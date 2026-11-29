@@ -225,6 +225,8 @@
           <option value="path-traversal">path-traversal (CWE-22)</option>
           <option value="ssrf-metadata">ssrf-metadata (CWE-918)</option>
           <option value="cmd-injection">cmd-injection (CWE-78)</option>
+          <option value="jwt-alg-none">jwt-alg-none (CWE-347)</option>
+          <option value="mcp-tool-shadow">mcp-tool-shadow (CWE-284)</option>
         </select>
         <button class="btn btn-green" onclick="runLiveArenaDuel()">▶ Red vs Blue 대결 실행</button>
       </div>
@@ -232,6 +234,29 @@
 
     <div class="status-bar" id="arena-summary-cards">
       <div class="stat-card"><div class="stat-title">로딩 중...</div><div class="stat-val">...</div></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+      <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 1rem;">
+        <h3 style="margin: 0 0 8px 0; color: #38bdf8;">🛡️ SOC 룰 실시간 채점기</h3>
+        <select id="soc-scenario-select" style="width:100%; background:#0f172a; color:#f8fafc; border:1px solid var(--card-border); padding:6px; border-radius:6px; margin-bottom:8px;">
+          <option value="sqli-webshell-chain">sqli-webshell-chain</option>
+          <option value="k8s-container-escape">k8s-container-escape</option>
+          <option value="c2-dns-beacon">c2-dns-beacon</option>
+          <option value="llm-prompt-exfil">llm-prompt-exfil</option>
+          <option value="cxl-tdisp-hijack">cxl-tdisp-hijack</option>
+          <option value="oran-xapp-poison">oran-xapp-poison</option>
+        </select>
+        <input id="soc-rule-input" type="text" value="payload~=/(HDM_REMAP_UNLOCKED|TDISP_STOP_BYPASS)/i" style="width:100%; box-sizing:border-box; background:#0f172a; color:#f8fafc; border:1px solid var(--card-border); padding:6px 8px; border-radius:6px; margin-bottom:8px; font-family:monospace;" />
+        <button class="btn btn-green" onclick="runPortalSocEval()">▶ 탐지 룰 채점</button>
+        <pre id="soc-eval-output" style="margin:8px 0 0; color:#cbd5e1; font-size:0.78rem; white-space:pre-wrap;"></pre>
+      </div>
+      <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 1rem;">
+        <h3 style="margin: 0 0 8px 0; color: #10b981;">🩹 라이브 시큐어 패치 검증기</h3>
+        <textarea id="patch-code-input" rows="4" style="width:100%; box-sizing:border-box; background:#0f172a; color:#f8fafc; border:1px solid var(--card-border); padding:6px 8px; border-radius:6px; margin-bottom:8px; font-family:monospace;" placeholder="선택한 타겟의 패치 Python 코드를 입력하세요..."></textarea>
+        <button class="btn btn-green" onclick="runPortalPatchVerify()">▶ 패치 AST + 익스플로잇 검증</button>
+        <pre id="patch-verify-output" style="margin:8px 0 0; color:#cbd5e1; font-size:0.78rem; white-space:pre-wrap;"></pre>
+      </div>
     </div>
 
     <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 1.25rem;">
@@ -790,6 +815,45 @@
       }
     } catch (e) {
       showToast('❌ 대결 실행 실패: ' + e.message);
+    }
+  }
+
+  async function runPortalSocEval() {
+    const scenarioId = document.getElementById('soc-scenario-select')?.value;
+    const rule = document.getElementById('soc-rule-input')?.value || '';
+    const out = document.getElementById('soc-eval-output');
+    try {
+      const res = await fetch('/api/arena/soc/eval', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scenario_id: scenarioId, rule })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'SOC eval error');
+      const r = data.result;
+      const m = r.metrics || {};
+      out.textContent = `[${r.status}] F1=${m.f1_score}% | Precision=${m.precision}% | Recall=${m.recall}% (TP=${m.tp}, FP=${m.fp}, FN=${m.fn})`;
+    } catch (e) {
+      out.textContent = '❌ 오류: ' + e.message;
+    }
+  }
+
+  async function runPortalPatchVerify() {
+    const challId = document.getElementById('arena-target-select')?.value;
+    const code = document.getElementById('patch-code-input')?.value || '';
+    const out = document.getElementById('patch-verify-output');
+    try {
+      const res = await fetch('/api/arena/patch/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chall_id: challId, code })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Patch verify error');
+      const r = data.result;
+      out.textContent = `[${r.status}] CWE=${r.cwe} | Functional=${r.functional_ok} | Exploits Blocked=${r.exploits_blocked}`;
+    } catch (e) {
+      out.textContent = '❌ 오류: ' + e.message;
     }
   }
 </script>

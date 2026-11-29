@@ -636,6 +636,16 @@ class ArenaDuelRequest(BaseModel):
     target_id: str = "sqli-login"
 
 
+class SocEvalRequest(BaseModel):
+    scenario_id: str
+    rule: str
+
+
+class PatchVerifyRequest(BaseModel):
+    chall_id: str
+    code: str
+
+
 @app.get("/api/arena/overview")
 def get_arena_overview():
     """4대 실전 공방 아레나(Range, SOC, Patch, AI Duel) 카탈로그 및 최신 리플레이 반환"""
@@ -687,3 +697,29 @@ def trigger_arena_duel(req: ArenaDuelRequest = ArenaDuelRequest()):
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Arena duel execution failed: {e}")
+
+
+@app.post("/api/arena/soc/eval")
+def evaluate_arena_soc(req: SocEvalRequest):
+    """웹 포털에서 실시간 SOC 탐지 룰 TP/FP/FN/F1 채점 실행"""
+    from tools.soc_arena import evaluate_soc_rule
+    try:
+        result = evaluate_soc_rule(req.scenario_id, req.rule)
+        return {"status": "success", "result": result}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"SOC evaluation failed: {e}")
+
+
+@app.post("/api/arena/patch/verify")
+def verify_arena_patch(req: PatchVerifyRequest):
+    """웹 포털에서 라이브 시큐어 코딩 패치 기능/익스플로잇 차단 검증"""
+    from tools.patch_arena import verify_patch
+    try:
+        result = verify_patch(req.chall_id, req.code)
+        return {"status": "success", "result": result}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Patch verification failed: {e}")

@@ -102,6 +102,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "SATCOM-CORE", "77", "satcom-qkd-core", "10.50.4.0/24", "10.50.4.40", None, "QKD Control Plane Pivot", "T1040", "위성 광통신 QKD 키 분배 로그 검증 및 최종 플래그 탈취"),
         ],
     ),
+    "cxl-fabric-breach": RangeScenario(
+        id="cxl-fabric-breach",
+        title="CXL 3.1 분산 메모리 패브릭 & 기밀 TDISP 킬체인 침투",
+        difficulty="Expert",
+        description="PCIe 6.0 에지 호스트에서 시작해 CXL.mem HDM 디코더, IDE 스누프 격리, TDISP 하드웨어 원격 증명 코어까지 검증합니다.",
+        jumpbox_port=18005,
+        hops=[
+            RangeHop(1, "CXL-HOST", "80", "cxl-edge-host", "10.60.1.0/24", "10.60.1.10", 18005, "HDM Decoder Enum", "T1200", "Type-3 메모리 풀 호스트 진입 및 HDM 매핑 감사"),
+            RangeHop(2, "IDE-SWITCH", "71", "gpu-cxl-switch", "10.60.2.0/24", "10.60.2.20", None, "Snoop Timing Pivot", "T1040", "CXL.cache 스누프 필터 격리 검증 및 사이드채널 차단 확인"),
+            RangeHop(3, "TEE-ENCLAVE", "67", "confidential-tee-node", "10.60.3.0/24", "10.60.3.30", None, "TDISP State Audit", "T1557", "TDISP CONFIG_LOCKED 상태 전이 및 AES-GCM-256 키 검증"),
+            RangeHop(4, "FABRIC-ROT", "80", "cxl-tdisp-core", "10.60.4.0/24", "10.60.4.40", None, "ML-DSA-87 Quorum", "T1552", "NIST FIPS 204 ML-DSA-87 패브릭 쿼럼 원격 증명 및 최종 플래그 탈취"),
+        ],
+    ),
 }
 
 

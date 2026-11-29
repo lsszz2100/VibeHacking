@@ -50,7 +50,7 @@ Features:
 
 We built VibeHacking to solve a major pain point in learning cybersecurity: the friction of heavy virtual machines, outdated tutorials, and disconnected theory.
 
-With VibeHacking, you can open your browser, enter an authentic simulated Linux terminal, and immediately start solving progressive penetration testing challenges across 91 specialized tracks. Coupled with 75 complete textbook sections, 80 Docker labs, 46 interactive architecture visualizers, and our AI security agent benchmark leaderboard, it bridges the gap from zero knowledge to industry-grade offensive & defensive security.
+With VibeHacking, you can open your browser, enter an authentic simulated Linux terminal, and immediately start solving progressive penetration testing challenges across 92 specialized tracks. Coupled with 75 complete textbook sections, 80 Docker labs, 46 interactive architecture visualizers, and our AI security agent benchmark leaderboard, it bridges the gap from zero knowledge to industry-grade offensive & defensive security.
 
 We'd love to hear your feedback, bug reports, and challenge suggestions! Let us know what you think! 🚀"""
     },

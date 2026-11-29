@@ -365,9 +365,9 @@ def test_portal_arena_overview_and_duel_api(client):
     assert res.status_code == 200
     data = res.json()
     assert data["status"] == "success"
-    assert len(data["ranges"]) == 4
-    assert len(data["soc_scenarios"]) == 4
-    assert len(data["patch_challenges"]) == 4
+    assert len(data["ranges"]) == 5
+    assert len(data["soc_scenarios"]) == 6
+    assert len(data["patch_challenges"]) == 6
     assert data["latest_duel"] is not None
     assert len(data["latest_duel"]["timeline"]) == 3
 
@@ -388,6 +388,28 @@ def test_portal_arena_overview_and_duel_api(client):
         "target_id": "nonexistent-target",
     })
     assert bad_res.status_code == 400
+
+    soc_res = client.post("/api/arena/soc/eval", json={
+        "scenario_id": "cxl-tdisp-hijack",
+        "rule": "payload~=/(HDM_REMAP_UNLOCKED|TDISP_STOP_BYPASS)/i",
+    })
+    assert soc_res.status_code == 200
+    assert soc_res.json()["result"]["metrics"]["f1_score"] == 100.0
+
+    from tools.patch_arena import PATCH_CHALLENGES
+    patch_res = client.post("/api/arena/patch/verify", json={
+        "chall_id": "jwt-alg-none",
+        "code": PATCH_CHALLENGES["jwt-alg-none"].reference_patch,
+    })
+    assert patch_res.status_code == 200
+    assert patch_res.json()["result"]["status"] == "PATCHED"
+
+    mcp_res = client.post("/api/arena/patch/verify", json={
+        "chall_id": "mcp-tool-shadow",
+        "code": PATCH_CHALLENGES["mcp-tool-shadow"].reference_patch,
+    })
+    assert mcp_res.status_code == 200
+    assert mcp_res.json()["result"]["status"] == "PATCHED"
 
 
 

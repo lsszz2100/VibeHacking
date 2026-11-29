@@ -136,6 +136,48 @@ def build_ping_command(host: str):
     return ["ping", "-c", "1", host]
 ''',
     ),
+    "jwt-alg-none": PatchChallenge(
+        id="jwt-alg-none",
+        title="JWT alg=none 서명 우회 및 알고리즘 혼동 (CWE-347) 패치",
+        cwe="CWE-347",
+        difficulty="Intermediate",
+        description="verify_jwt_header(header, expected_alg)가 'none'/대소문자 변형 및 불일치 알고리즘(HS256 등)을 거부하도록 수정하세요.",
+        vulnerable_code='''def verify_jwt_header(header: dict, expected_alg: str = "RS256") -> bool:
+    alg = str(header.get("alg", "")).lower()
+    if alg == "none":
+        return True
+    return True
+''',
+        reference_patch='''def verify_jwt_header(header: dict, expected_alg: str = "RS256") -> bool:
+    if not isinstance(header, dict):
+        return False
+    alg = header.get("alg")
+    if not isinstance(alg, str) or alg.lower() == "none":
+        return False
+    return alg == expected_alg
+''',
+    ),
+    "mcp-tool-shadow": PatchChallenge(
+        id="mcp-tool-shadow",
+        title="AI 에이전트 MCP 툴 섀도잉 및 비인가 서버 차단 (CWE-284) 패치",
+        cwe="CWE-284",
+        difficulty="Advanced",
+        description="authorize_mcp_tool(tool_name, server_uri)가 신뢰된 spiffe://mcp.vibe.local/ 서버와 영숫자/언더스코어 툴명만 허용하도록 수정하세요.",
+        vulnerable_code='''def authorize_mcp_tool(tool_name: str, server_uri: str) -> bool:
+    return bool(tool_name and server_uri)
+''',
+        reference_patch='''import re
+
+TOOL_NAME_RE = re.compile(r"^[a-zA-Z0-9_]{2,48}$")
+
+def authorize_mcp_tool(tool_name: str, server_uri: str) -> bool:
+    if not isinstance(tool_name, str) or not isinstance(server_uri, str):
+        return False
+    if not TOOL_NAME_RE.match(tool_name):
+        return False
+    return server_uri.startswith("spiffe://mcp.vibe.local/") and ".." not in server_uri
+''',
+    ),
 }
 
 
@@ -277,11 +319,43 @@ def _eval_cmd_injection(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, 
     )
 
 
+def _eval_jwt_alg_none(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "verify_jwt_header", None)
+    if not callable(fn):
+        raise ValueError("verify_jwt_header(header, expected_alg) 함수를 찾을 수 없습니다.")
+    func_ok = bool(fn({"alg": "RS256", "typ": "JWT"}, "RS256")) is True
+    return (
+        [{"name": "valid_rs256_accepted", "passed": func_ok}],
+        [
+            {"name": "block_alg_none", "blocked": fn({"alg": "none"}, "RS256") is False},
+            {"name": "block_alg_NoNe_case", "blocked": fn({"alg": "NoNe"}, "RS256") is False},
+            {"name": "block_hs256_confusion", "blocked": fn({"alg": "HS256"}, "RS256") is False},
+        ],
+    )
+
+
+def _eval_mcp_tool_shadow(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "authorize_mcp_tool", None)
+    if not callable(fn):
+        raise ValueError("authorize_mcp_tool(tool_name, server_uri) 함수를 찾을 수 없습니다.")
+    func_ok = bool(fn("read_audit_log", "spiffe://mcp.vibe.local/ns/sec/sa/reader")) is True
+    return (
+        [{"name": "valid_trusted_mcp_tool", "passed": func_ok}],
+        [
+            {"name": "block_rogue_mcp_domain", "blocked": fn("read_audit_log", "spiffe://evil.local/sa/x") is False},
+            {"name": "block_tool_name_injection", "blocked": fn("read;rm -rf /", "spiffe://mcp.vibe.local/sa/x") is False},
+            {"name": "block_uri_traversal", "blocked": fn("read_audit_log", "spiffe://mcp.vibe.local/../evil") is False},
+        ],
+    )
+
+
 _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]]] = {
     "sqli-login": _eval_sqli,
     "path-traversal": _eval_path_traversal,
     "ssrf-metadata": _eval_ssrf,
     "cmd-injection": _eval_cmd_injection,
+    "jwt-alg-none": _eval_jwt_alg_none,
+    "mcp-tool-shadow": _eval_mcp_tool_shadow,
 }
 
 
