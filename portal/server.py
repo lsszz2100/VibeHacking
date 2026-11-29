@@ -646,6 +646,12 @@ class PatchVerifyRequest(BaseModel):
     code: str
 
 
+class RangeSubmitRequest(BaseModel):
+    range_id: str
+    hop: int
+    flag: str
+
+
 @app.get("/api/arena/overview")
 def get_arena_overview():
     """4대 실전 공방 아레나(Range, SOC, Patch, AI Duel) 카탈로그 및 최신 리플레이 반환"""
@@ -723,3 +729,55 @@ def verify_arena_patch(req: PatchVerifyRequest):
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Patch verification failed: {e}")
+
+
+@app.get("/api/arena/range/{range_id}")
+def get_arena_range_topology(range_id: str):
+    """다중 홉 Cyber Range 토폴로지 및 홉 상세 반환 (플래그 미노출)"""
+    from tools.cyber_range import validate_range_id, render_topology_ascii
+    try:
+        sc = validate_range_id(range_id)
+        return {
+            "status": "success",
+            "range_id": sc.id,
+            "title": sc.title,
+            "difficulty": sc.difficulty,
+            "description": sc.description,
+            "ascii_topology": render_topology_ascii(sc.id),
+            "hops": [
+                {
+                    "hop": h.hop,
+                    "zone": h.zone,
+                    "service": h.service_name,
+                    "lab_id": h.lab_id,
+                    "ip": h.ip_addr,
+                    "mitre_id": h.mitre_id,
+                    "objective": h.objective,
+                }
+                for h in sc.hops
+            ],
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.post("/api/arena/range/submit")
+def submit_arena_range_flag(req: RangeSubmitRequest):
+    """Cyber Range 홉별 피벗 플래그 검증 및 진행도 갱신"""
+    from tools.cyber_range import submit_hop_flag
+    try:
+        result = submit_hop_flag(req.range_id, req.hop, req.flag)
+        return {"status": "success", "result": result}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/api/simulators")
+def list_simulators():
+    """wargame/simulators/*.html 인터랙티브 시뮬레이터 목록 반환"""
+    sim_dir = REPO_ROOT / "wargame" / "simulators"
+    sims = []
+    if sim_dir.exists():
+        for p in sorted(sim_dir.glob("*.html")):
+            sims.append({"id": p.stem, "filename": p.name})
+    return {"status": "success", "count": len(sims), "simulators": sims}

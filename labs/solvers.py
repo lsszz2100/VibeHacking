@@ -2664,6 +2664,48 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ CXL 3.1 TDISP confidential memory fabric attested -> FLAG{v230_s4_cxl_tdisp_mldsa87_attested}"
             }
         ]
+    },
+    "81": {
+        "title": "Lab 81: CuaBrowserIsolationLab (AI CUA 하이재킹 & 브라우저 격리 방어)",
+        "port": 8181,
+        "steps": [
+            {
+                "step": 1,
+                "name": "CUA 브라우저 오리진 화이트리스트 및 SPIFFE SVID 세션 바인딩",
+                "target": "POST /api/stage1/eval",
+                "poc_explanation": "자율 브라우저 에이전트(CUA) 세션에 SPIFFE SVID를 바인딩하고 오리진 화이트리스트 및 클립보드 격리를 강제합니다.",
+                "exploit_payload": "{\"cua_session_id\": \"cua_sess_2026_alpha\", \"agent_spiffe_uri\": \"spiffe://cua.vibe.local/ns/browser/sa/runner\", \"dom_origin_allowlisted\": true, \"clipboard_isolated\": true}",
+                "defense": "CUA 오리진 화이트리스트, 클립보드 격리, SPIFFE SVID 세션 인증.",
+                "sample_output": "✓ CUA origin allowlist and SPIFFE binding verified -> FLAG{v231_s1_cua_origin_spiffe_isolated}"
+            },
+            {
+                "step": 2,
+                "name": "시각적 간접 프롬프트 인젝션(IPI) 및 숨겨진 DOM 오버레이 차단",
+                "target": "POST /api/stage2/eval",
+                "poc_explanation": "스크린샷/OCR 입력 내 숨겨진 프롬프트 인젝션과 투명 클릭재킹 DOM 오버레이를 정제하고 액션 HMAC을 검증합니다.",
+                "exploit_payload": "{\"ocr_sanitized\": true, \"pixel_overlay_blocked\": true, \"cua_action_id\": \"cua_act_2026_81_click\", \"action_hmac\": \"<act_hmac>\"}",
+                "defense": "OCR 텍스트 정제, 투명 DOM 오버레이 차단, 액션 스코프 HMAC 서명.",
+                "sample_output": "✓ Visual IPI and hidden DOM overlays blocked -> FLAG{v231_s2_cua_visual_ipi_dom_blocked}"
+            },
+            {
+                "step": 3,
+                "name": "가상 디스플레이 입력 샌드박싱 및 HITL 민감 작업 승인 게이트",
+                "target": "POST /api/stage3/eval",
+                "poc_explanation": "결제/자격증명 도메인 접근 차단 및 분당 30회 이하 입력 속도 제한과 HITL 승인 게이트를 강제합니다.",
+                "exploit_payload": "{\"hitl_approval_enforced\": true, \"sensitive_domain_blocked\": true, \"max_actions_per_min\": 20}",
+                "defense": "HITL 승인 게이트, 민감 도메인 차단, 분당 30회 이하 레이트 리미트.",
+                "sample_output": "✓ HITL approval gate and CUA sandbox enforced -> FLAG{v231_s3_cua_hitl_sandbox_enforced}"
+            },
+            {
+                "step": 4,
+                "name": "CUA 실행 궤적 무결성 및 NIST FIPS 204 ML-DSA-87 쿼럼 원격 증명",
+                "target": "POST /api/stage4/eval",
+                "poc_explanation": "CUA 실행 궤적 해시에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+                "exploit_payload": "{\"pqc_suite\": \"X25519_MLKEM768\", \"fips204_mldsa87_cua_attestation\": \"sig_cua_mldsa87_sandbox_attested\", \"quorum_nodes\": 3, \"trajectory_hash\": \"<traj_hash>\", \"cua_audit_hmac\": \"<traj_hmac>\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 궤적 쿼럼 증명.",
+                "sample_output": "✓ CUA trajectory and FIPS 204 ML-DSA-87 attested -> FLAG{v231_s4_cua_trajectory_mldsa87_attested}"
+            }
+        ]
     }
 }
 

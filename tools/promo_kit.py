@@ -20,13 +20,13 @@ REPO_URL = "https://github.com/lsszz2100/VibeHacking"
 
 PROMO_TEMPLATES = {
     "geeknews": {
-        "title": "VibeHacking v2.30.0 — 실전 사이버보안 바이블 & 3,220제 브라우저 터미널 워게임 + AI 에이전트 벤치마크",
+        "title": "VibeHacking v2.31.0 — 실전 사이버보안 바이블 & 3,255제 브라우저 터미널 워게임 + AI 에이전트 벤치마크",
         "url": SITE_URL,
-        "body": """안녕하세요, 사이버보안 완전 정복 오픈소스 프로젝트 VibeHacking v2.30.0을 공유합니다.
+        "body": """안녕하세요, 사이버보안 완전 정복 오픈소스 프로젝트 VibeHacking v2.31.0을 공유합니다.
 
 - 📖 75개 섹션 종합 바이블 (리버싱, 시스템해킹, EDR 우회, 제로 트러스트 API, AI 모델 탈옥 및 연합학습 중독 방어, 기밀 컴퓨팅, eBPF LSM, PQC 하이브리드 TLS 1.3)
-- 🔬 80개 도커 핸즈온 실습 랩 (Lab 78 연합학습 비잔틴 중독 및 DP-SGD 방어 랩 포함, 127.0.0.1 격리 루프백, 원클릭 환경 구성 및 자동 채점 지원)
-- 🎮 브라우저 터미널 워게임 (92개 트랙, 3,220개 단계별 침투 챌린지, 46대 인터랙티브 취약점 시뮬레이터 탑재)
+- 🔬 81개 도커 핸즈온 실습 랩 (Lab 78 연합학습 비잔틴 중독 및 DP-SGD 방어 랩 포함, 127.0.0.1 격리 루프백, 원클릭 환경 구성 및 자동 채점 지원)
+- 🎮 브라우저 터미널 워게임 (93개 트랙, 3,255개 단계별 침투 챌린지, 47대 인터랙티브 취약점 시뮬레이터 탑재)
 - 🤖 AI 보안 에이전트 벤치마크 엔진 & 리더보드 (Pass@1 정확도, 레드/블루팀 공방전 및 KISA/NIST 컴플라이언스 다각도 평가)
 - 🌐 GitHub Pages 포털: https://lsszz2100.github.io/VibeHacking/
 - 💻 GitHub 저장소: https://github.com/lsszz2100/VibeHacking
@@ -34,42 +34,42 @@ PROMO_TEMPLATES = {
 설치 없이 브라우저에서 바로 즐길 수 있는 터미널 워게임과 실전 보안 교재를 무료로 이용하실 수 있습니다."""
     },
     "producthunt": {
-        "name": "VibeHacking v2.30.0",
-        "tagline": "Open-source cybersecurity bible & 3,220-challenge browser wargame + AI Security Agent Bench",
+        "name": "VibeHacking v2.31.0",
+        "tagline": "Open-source cybersecurity bible & 3,255-challenge browser wargame + AI Security Agent Bench",
         "url": SITE_URL,
         "topics": "Developer Tools, Open Source, Education, Security, Artificial Intelligence",
         "description": """VibeHacking is an all-in-one open-source offensive & defensive cybersecurity mastery platform.
 
 Features:
 • 75 In-Depth Sections: Binary exploitation, reverse engineering, kernel internals, EDR telemetry evasion, cloud/Kubernetes security, AI red teaming, and Zero Trust API architectures.
-• 80 Reproducible Docker Labs: Ready-to-deploy hands-on testing environments with automated validation and red/blue solvers (including Lab 78 Federated AI Poison Defense Lab).
-• In-Browser Terminal Wargame: 92 tracks with 3,220 progressive challenges and 46 interactive security architecture simulators (Track 90 fedsec, Track 77 PQC Hybrid TLS, Track 76 eBPF LSM, AI Agent MCP Security, ZTNA API, BGP, OAuth2, DBShield, TLS, Cache, K8s, CAN Bus, EDRShield, PQCMigrate, eBPFShield, AntiReversingShield, HypervisorEscapeLab, TEEConfidentialLab).
+• 81 Reproducible Docker Labs: Ready-to-deploy hands-on testing environments with automated validation and red/blue solvers (including Lab 78 Federated AI Poison Defense Lab).
+• In-Browser Terminal Wargame: 93 tracks with 3,255 progressive challenges and 47 interactive security architecture simulators (Track 90 fedsec, Track 77 PQC Hybrid TLS, Track 76 eBPF LSM, AI Agent MCP Security, ZTNA API, BGP, OAuth2, DBShield, TLS, Cache, K8s, CAN Bus, EDRShield, PQCMigrate, eBPFShield, AntiReversingShield, HypervisorEscapeLab, TEEConfidentialLab).
 • AI Security Agent Benchmark: Interactive web leaderboard evaluating LLM security models on Pass@1 accuracy, exploit synthesis, and zero-defect remediation.
 • 100% Free & Open Source under MIT License. No installation required to play.""",
         "maker_comment": """Hey Product Hunt community! 👋
 
 We built VibeHacking to solve a major pain point in learning cybersecurity: the friction of heavy virtual machines, outdated tutorials, and disconnected theory.
 
-With VibeHacking, you can open your browser, enter an authentic simulated Linux terminal, and immediately start solving progressive penetration testing challenges across 92 specialized tracks. Coupled with 75 complete textbook sections, 80 Docker labs, 46 interactive architecture visualizers, and our AI security agent benchmark leaderboard, it bridges the gap from zero knowledge to industry-grade offensive & defensive security.
+With VibeHacking, you can open your browser, enter an authentic simulated Linux terminal, and immediately start solving progressive penetration testing challenges across 93 specialized tracks. Coupled with 75 complete textbook sections, 81 Docker labs, 47 interactive architecture visualizers, and our AI security agent benchmark leaderboard, it bridges the gap from zero knowledge to industry-grade offensive & defensive security.
 
 We'd love to hear your feedback, bug reports, and challenge suggestions! Let us know what you think! 🚀"""
     },
     "reddit_netsec": {
-        "title": "VibeHacking: Open-source cybersecurity bible (75 sections, 80 labs) & browser-based terminal wargame with 3,220 challenges",
+        "title": "VibeHacking: Open-source cybersecurity bible (75 sections, 81 labs) & browser-based terminal wargame with 3,255 challenges",
         "url": REPO_URL,
         "body": """VibeHacking is an open-source offensive & defensive cybersecurity resource hub and hands-on wargame.
 
 Key Highlights:
 * 75 Comprehensive Sections: Binary reversing, exploit development, kernel exploitation, EDR telemetry bypass, cloud/k8s security, AI security, and zero-trust API security.
-* 80 Docker Hands-on Labs: Self-contained reproducible vulnerable lab environments with automated regression tests and solvers (including Lab 78 Federated AI Byzantine Poison Defense).
-* In-Browser Infiltration Wargame: A full terminal simulation covering 92 tracks with 3,220 progressive challenges and 46 interactive simulators (PQC TLS 1.3, eBPF LSM, AI MCP Sandbox, ZTNA API, BGP, OAuth2, DBShield, TLS, Cache, K8s, CanBus, EDRShield, PQCMigrate, eBPFShield, AntiReversingShield, HypervisorEscapeLab, TEEConfidentialLab, FedLearningSim).
+* 81 Docker Hands-on Labs: Self-contained reproducible vulnerable lab environments with automated regression tests and solvers (including Lab 78 Federated AI Byzantine Poison Defense).
+* In-Browser Infiltration Wargame: A full terminal simulation covering 93 tracks with 3,255 progressive challenges and 47 interactive simulators (PQC TLS 1.3, eBPF LSM, AI MCP Sandbox, ZTNA API, BGP, OAuth2, DBShield, TLS, Cache, K8s, CanBus, EDRShield, PQCMigrate, eBPFShield, AntiReversingShield, HypervisorEscapeLab, TEEConfidentialLab, FedLearningSim).
 * AI Agent Evaluation Engine & Portal Leaderboard: Built-in benchmark evaluating autonomous security agents on Pass@1 and zero-defect remediation.
 * Live Portal: https://lsszz2100.github.io/VibeHacking/
 * Interactive Wargame: https://lsszz2100.github.io/VibeHacking/wargame/
 * GitHub Repository: https://github.com/lsszz2100/VibeHacking"""
     },
     "reddit_cybersecurity": {
-        "title": "A free, open-source 75-chapter cybersecurity curriculum & interactive browser terminal wargame (3,220 challenges)",
+        "title": "A free, open-source 75-chapter cybersecurity curriculum & interactive browser terminal wargame (3,255 challenges)",
         "url": SITE_URL,
         "body": """Hey r/cybersecurity,
 
@@ -77,8 +77,8 @@ Wanted to share an open-source cybersecurity education and training resource we'
 
 Everything is completely free and browser-accessible without needing to spin up heavy VMs just to get started:
 1. Complete Curriculum (75 Sections): Covers foundations, network protocols, system internals, binary analysis, web vulnerabilities, Active Directory, cloud security, and modern AI red teaming.
-2. 80 Reproducible Docker Labs: Practical vulnerable targets with automated testing scripts and defense patches.
-3. Interactive Browser Terminal Wargame: 92 tracks and 3,220 progressive challenges simulating real shell environments (`connect`, `cat`, `submit`, privilege escalation).
+2. 81 Reproducible Docker Labs: Practical vulnerable targets with automated testing scripts and defense patches.
+3. Interactive Browser Terminal Wargame: 93 tracks and 3,255 progressive challenges simulating real shell environments (`connect`, `cat`, `submit`, privilege escalation).
 4. Interactive Architecture Simulators: 45 real-time visualizers for Federated Learning Defense, PQC TLS 1.3, eBPF LSM, AI MCP Agent Sandbox, Zero Trust API, OAuth2 flows, TLS handshakes, BGP hijacking, PQC lattice KEM, EDR detection bypass, AntiReversingShield, HypervisorEscapeLab, and TEE Confidential Computing.
 5. AI Security Agent Benchmark: Benchmark LLM cybersecurity agents on Pass@1 and compliance alignment with an interactive web leaderboard.
 
@@ -88,17 +88,17 @@ Everything is completely free and browser-accessible without needing to spin up 
 Feedback and contributions are always welcome!"""
     },
     "reddit_sideproject": {
-        "title": "I built an open-source terminal wargame with 3,220 challenges and a 75-chapter cybersecurity guide",
+        "title": "I built an open-source terminal wargame with 3,255 challenges and a 75-chapter cybersecurity guide",
         "url": SITE_URL,
         "body": """Hey r/SideProject,
 
 I spent months building VibeHacking, an open-source cybersecurity learning portal with a fully functional browser-based terminal wargame.
 
 What you can do:
-- Solve 3,220 progressive hacking & security challenges directly in an interactive browser terminal (no local software setup needed).
+- Solve 3,255 progressive hacking & security challenges directly in an interactive browser terminal (no local software setup needed).
 - Study 75 full chapters ranging from reverse engineering to AI security.
-- Explore 46 interactive security architecture simulators (Federated AI Poison Defense, PQC TLS 1.3, eBPF LSM, AI MCP Agent Sandbox, Zero Trust API Gateway, OAuth 2.0, TLS, K8s, EDR, PQC, eBPF, AntiReversingShield, HypervisorEscapeLab, TEE).
-- Run 80 Docker hands-on labs locally.
+- Explore 47 interactive security architecture simulators (Federated AI Poison Defense, PQC TLS 1.3, eBPF LSM, AI MCP Agent Sandbox, Zero Trust API Gateway, OAuth 2.0, TLS, K8s, EDR, PQC, eBPF, AntiReversingShield, HypervisorEscapeLab, TEE).
+- Run 81 Docker hands-on labs locally.
 - Benchmark AI security models using the built-in evaluation harness and portal leaderboard.
 
 Check it out live: https://lsszz2100.github.io/VibeHacking/
@@ -107,10 +107,10 @@ Source Code: https://github.com/lsszz2100/VibeHacking
 Would love to get your thoughts and feedback!"""
     },
     "twitter": {
-        "text": """🔥 실전 사이버보안 오픈소스 바이블 & 워게임 [VibeHacking v2.30.0]
+        "text": """🔥 실전 사이버보안 오픈소스 바이블 & 워게임 [VibeHacking v2.31.0]
 💻 75개 섹션 보안 교재
-🔬 80개 핸즈온 실습 랩
-🎮 92개 트랙 3,220제 브라우저 터미널 워게임 + 46대 EDR/보안 시뮬레이터
+🔬 81개 핸즈온 실습 랩
+🎮 93개 트랙 3,255제 브라우저 터미널 워게임 + 47대 EDR/보안 시뮬레이터
 🤖 AI 보안 에이전트 벤치마크 리더보드 탑재
 
 지금 브라우저에서 바로 침투 실습을 시작해보세요! 🚀
@@ -119,11 +119,11 @@ Would love to get your thoughts and feedback!"""
 #보안 #해킹 #CTF #Wargame #Cybersecurity #EDR #ZeroTrust #Infosec #DevSecOps #AIAgent"""
     },
     "disquiet": {
-        "title": "설치 없이 브라우저에서 즐기는 3,220제 사이버보안 워게임 & 교재 포털",
+        "title": "설치 없이 브라우저에서 즐기는 3,255제 사이버보안 워게임 & 교재 포털",
         "url": SITE_URL,
         "body": """보안 공부를 시작할 때 환경 구축의 번거로움 없이, 브라우저 가짜 셸 터미널(`connect`, `cat`, `submit`)로 단계별 침투를 실습할 수 있는 VibeHacking 워게임을 소개합니다.
 
-총 75개 섹션 교재와 80개 랩, 3,220개 워게임 챌린지가 모두 오픈소스로 공개되어 있습니다!"""
+총 75개 섹션 교재와 81개 랩, 3,255개 워게임 챌린지가 모두 오픈소스로 공개되어 있습니다!"""
     }
 }
 
@@ -164,14 +164,14 @@ def broadcast_discord_webhook(webhook_url: str) -> bool:
         "avatar_url": "https://raw.githubusercontent.com/lsszz2100/VibeHacking/main/wargame/assets/og-preview.svg",
         "embeds": [
             {
-                "title": "⚡ VibeHacking v2.30.0 — 실전 사이버보안 바이블 & 워게임 공개",
-                "description": "브라우저에서 설치 없이 즐기는 90트랙 3,220제 침투 워게임과 75개 챕터 보안 바이블",
+                "title": "⚡ VibeHacking v2.31.0 — 실전 사이버보안 바이블 & 워게임 공개",
+                "description": "브라우저에서 설치 없이 즐기는 90트랙 3,255제 침투 워게임과 75개 챕터 보안 바이블",
                 "url": SITE_URL,
                 "color": 2621323,  # #27ff8b in decimal
                 "fields": [
                     {"name": "📚 종합 교재", "value": "75개 섹션 492개 챕터 (리버싱, 익스플로잇, EDR, AI, TEE, PQC)", "inline": True},
-                    {"name": "🔬 실습 랩", "value": "80개 핸즈온 랩 (도커 기반 127.0.0.1 격리)", "inline": True},
-                    {"name": "🎮 터미널 워게임", "value": "3,220개 챌린지 + 45대 시뮬레이터", "inline": True},
+                    {"name": "🔬 실습 랩", "value": "81개 핸즈온 랩 (도커 기반 127.0.0.1 격리)", "inline": True},
+                    {"name": "🎮 터미널 워게임", "value": "3,255개 챌린지 + 45대 시뮬레이터", "inline": True},
                 ],
                 "footer": {"text": "VibeHacking Open Source Project"}
             }

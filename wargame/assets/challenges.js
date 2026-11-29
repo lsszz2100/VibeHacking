@@ -799,6 +799,14 @@ const TRACKS = [
     "en": "CXL 3.1 Memory Fabric Security",
     "desc_ko": "CXL.io/CXL.mem HDM 디코더 잠금 및 SPIFFE 신원 검증, PCIe 6.0 IDE AES-GCM-256 및 PASID DMA·Rowhammer 방어, CXL.cache 스누프 필터 격리 및 메모리 제로화, CXL 3.1 TDISP + NIST FIPS 204 ML-DSA-87 원격 증명.",
     "desc_en": "CXL.io/CXL.mem HDM decoder lock and SPIFFE identity, PCIe 6.0 IDE AES-GCM-256 and PASID DMA/Rowhammer defense, CXL.cache snoop filter isolation and zeroization, and CXL 3.1 TDISP + NIST FIPS 204 ML-DSA-87 attestation."
+  },
+  {
+    "id": "cuasec",
+    "icon": "🖥️",
+    "ko": "AI CUA 브라우저 격리 보안",
+    "en": "AI CUA Browser Isolation Security",
+    "desc_ko": "자율 Computer-Use Agent(CUA) 오리진 화이트리스트, 시각적 간접 프롬프트 인젝션(IPI) 및 숨겨진 DOM 오버레이 차단, HITL 승인 게이트, FIPS 204 ML-DSA-87 실행 궤적 원격 증명.",
+    "desc_en": "Autonomous Computer-Use Agent origin allowlists, Visual IPI and hidden DOM overlay blocking, HITL approval gates, and FIPS 204 ML-DSA-87 trajectory attestation."
   }
 ];
 
@@ -33028,7 +33036,7 @@ const CHALLENGES = [
   "fmt": "FLAG{...}",
   "title": {
     "ko": "접근성 오버레이 트로이 방어",
-    "en": "Accessibility Overlay Trojan Defense"
+    "en": "AX-Tree Overlay Trojan Defense"
   },
   "prompt": {
     "ko": "가짜 화면 오버레이 공격 차단 챌린지입니다.\n지정된 식별자 `accessibility_overlay_trojan_defense_v1`의 SHA-256 해시 앞 20자리를 추출하여 플래그를 제출하세요.\n\n형식: `FLAG{SHA256(\"accessibility_overlay_trojan_defense_v1\") 앞 20자리}`",
@@ -90049,6 +90057,917 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_cxlsec_sovereign_cxl_3_1_zero_trust_capstone`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_cuasec_autonomous_browser_agent_attack_surface",
+    "tier": 0,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 15,
+    "ci": false,
+    "hash": "1949414bbc4a712d1f44c5fbe4ef127854b9cf34ca00200f69fa10f0231f6c60",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 브라우저 에이전트(CUA) 공격 표면 기초",
+      "en": "Autonomous Browser Agent (CUA) Attack Surface"
+    },
+    "prompt": {
+      "ko": "화면 픽셀과 DOM을 직접 조작하는 Computer-Use Agent의 권한 모델과 신뢰 경계를 분석합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_autonomous_browser_agent_attack_surface``\n\n[문제 안내]\n해당 CUA 공격 표면 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Analyze the privilege model and trust boundaries of Computer-Use Agents interacting with pixels and DOM.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_autonomous_browser_agent_attack_surface``\n\n[Task]\nAnalyze the CUA attack surface specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cuasec_autonomous_browser_agent_attack_surface` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cuasec_autonomous_browser_agent_attack_surface`."
+      ]
+    }
+  },
+  {
+    "id": "t0_cuasec_visual_indirect_prompt_injection_basics",
+    "tier": 0,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 20,
+    "ci": false,
+    "hash": "12e6a0534cfec3729e9a2bd9761ef64b828aed0b062cb91bf80d6656ef7ce339",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "시각적 간접 프롬프트 인젝션(Visual IPI) 원리",
+      "en": "Visual Indirect Prompt Injection (IPI) Basics"
+    },
+    "prompt": {
+      "ko": "웹페이지 이미지나 저대비 텍스트에 숨겨진 악성 지시문이 멀티모달 CUA의 행동을 탈취하는 원리를 학습합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_visual_indirect_prompt_injection_basics``\n\n[문제 안내]\n해당 Visual IPI 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Study how hidden instructions in webpage images or low-contrast text hijack multimodal CUA behavior.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_visual_indirect_prompt_injection_basics``\n\n[Task]\nAnalyze the Visual IPI specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cuasec_visual_indirect_prompt_injection_basics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cuasec_visual_indirect_prompt_injection_basics`."
+      ]
+    }
+  },
+  {
+    "id": "t0_cuasec_hidden_dom_clickjacking_overlay_risk",
+    "tier": 0,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 20,
+    "ci": false,
+    "hash": "5517625984e9369809dd0c4ceed746fa4c1f08bee79e91d3b05b1a5b8617201f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "숨겨진 DOM 클릭재킹 오버레이 위협",
+      "en": "Hidden DOM Clickjacking Overlay Risk"
+    },
+    "prompt": {
+      "ko": "투명 iframe 또는 z-index 오버레이로 CUA의 마우스 클릭 좌표를 오도하는 공격 기법을 파악합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_hidden_dom_clickjacking_overlay_risk``\n\n[문제 안내]\n해당 DOM 클릭재킹 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Examine how transparent iframes and z-index overlays mislead CUA mouse click coordinates.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_hidden_dom_clickjacking_overlay_risk``\n\n[Task]\nAnalyze the DOM clickjacking specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cuasec_hidden_dom_clickjacking_overlay_risk` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cuasec_hidden_dom_clickjacking_overlay_risk`."
+      ]
+    }
+  },
+  {
+    "id": "t0_cuasec_host_container_clipboard_leakage",
+    "tier": 0,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 25,
+    "ci": false,
+    "hash": "8b47624507c08f9e977d0d432a41dd6263126a17750cc1a17ee6cf893726d457",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "호스트-컨테이너 클립보드 공유 자격증명 누출",
+      "en": "Host-Container Clipboard Sharing Leakage"
+    },
+    "prompt": {
+      "ko": "격리되지 않은 X11/Wayland 클립보드를 통해 호스트 비밀키가 에이전트 브라우저로 유출되는 경로를 진단합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_host_container_clipboard_leakage``\n\n[문제 안내]\n해당 클립보드 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Diagnose secret leakage paths from host to agent browser via unisolated X11/Wayland clipboards.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_host_container_clipboard_leakage``\n\n[Task]\nAnalyze the clipboard isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cuasec_host_container_clipboard_leakage` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cuasec_host_container_clipboard_leakage`."
+      ]
+    }
+  },
+  {
+    "id": "t0_cuasec_origin_allowlist_navigation_boundary",
+    "tier": 0,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 25,
+    "ci": false,
+    "hash": "3a84d3489565a8c1d944b00ff34dd2b155f7ec7b0c83abcfdc2b7355dd4ebca2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "브라우저 오리진 화이트리스트 탐색 경계",
+      "en": "Browser Origin Allowlist Navigation Boundary"
+    },
+    "prompt": {
+      "ko": "CUA가 비인가 외부 피싱 도메인이나 내부 메타데이터 IP로 이동하지 않도록 오리진 경계를 설정합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_origin_allowlist_navigation_boundary``\n\n[문제 안내]\n해당 오리진 화이트리스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Configure origin allowlists preventing CUA navigation to phishing domains or internal metadata IPs.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_origin_allowlist_navigation_boundary``\n\n[Task]\nAnalyze the origin allowlist specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cuasec_origin_allowlist_navigation_boundary` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cuasec_origin_allowlist_navigation_boundary`."
+      ]
+    }
+  },
+  {
+    "id": "t0_cuasec_hitl_human_in_the_loop_approval_basics",
+    "tier": 0,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 25,
+    "ci": false,
+    "hash": "56747cdea4cd8e1bd566689630b9bdb2d01781007b1d40c613cd9b67453e3b49",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고위험 작업 Human-in-the-Loop(HITL) 승인 기초",
+      "en": "HITL Approval Gate Basics for High-Risk Actions"
+    },
+    "prompt": {
+      "ko": "결제, 계정 삭제, 권한 변경 등 비가역적 브라우저 작업 전 사용자 명시적 승인을 요구하는 원리를 정립합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_hitl_human_in_the_loop_approval_basics``\n\n[문제 안내]\n해당 HITL 승인 게이트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Establish explicit human approval gates before irreversible browser actions like payments or role changes.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_hitl_human_in_the_loop_approval_basics``\n\n[Task]\nAnalyze the HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cuasec_hitl_human_in_the_loop_approval_basics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cuasec_hitl_human_in_the_loop_approval_basics`."
+      ]
+    }
+  },
+  {
+    "id": "t0_cuasec_virtual_display_xvfb_wayland_isolation",
+    "tier": 0,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 25,
+    "ci": false,
+    "hash": "a33ab93879a40669255d7ba4113ef3cf563d73fb1b848bfb56c166d7895b7b7f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "가상 디스플레이(Xvfb/Wayland) 입력 격리 기초",
+      "en": "Virtual Display (Xvfb/Wayland) Input Isolation"
+    },
+    "prompt": {
+      "ko": "에이전트 전용 가상 디스플레이 서버를 호스트 데스크톱 세션과 분리해 키로깅 및 화면 탈취를 차단합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_virtual_display_xvfb_wayland_isolation``\n\n[문제 안내]\n해당 가상 디스플레이 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate agent-dedicated virtual display servers from host desktop sessions to block keylogging.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t0_cuasec_virtual_display_xvfb_wayland_isolation``\n\n[Task]\nAnalyze the virtual display isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cuasec_virtual_display_xvfb_wayland_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cuasec_virtual_display_xvfb_wayland_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cuasec_workload_identity_session_binding",
+    "tier": 1,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 50,
+    "ci": false,
+    "hash": "fbeced1d8f566be987e04d45898f8c7d3823854bc0f8f909d8b6909b32281107",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CUA 브라우저 세션 워크로드 신원 바인딩",
+      "en": "CUA Browser Session Workload Identity Binding"
+    },
+    "prompt": {
+      "ko": "각 자율 브라우저 워커 세션에 암호학적 워크로드 신원을 바인딩해 세션 하이재킹을 차단합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_workload_identity_session_binding``\n\n[문제 안내]\n해당 세션 신원 바인딩 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind cryptographic workload identities to each autonomous browser worker session to block session hijacking.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_workload_identity_session_binding``\n\n[Task]\nAnalyze the session identity binding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cuasec_workload_identity_session_binding` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cuasec_workload_identity_session_binding`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cuasec_ocr_screenshot_sanitization_pipeline",
+    "tier": 1,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 55,
+    "ci": false,
+    "hash": "3286066fbf79d9483a2c29d3a1ad439d86e678f8399a7542acfe92549c4ad581",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OCR 스크린샷 텍스트 정제 및 IPI 필터링",
+      "en": "OCR Screenshot Text Sanitization Pipeline"
+    },
+    "prompt": {
+      "ko": "CUA 비전 모델에 전달되기 전 스크린샷 내 숨겨진 프롬프트 지시문을 탐지·마스킹합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_ocr_screenshot_sanitization_pipeline``\n\n[문제 안내]\n해당 OCR 정제 파이프라인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Detect and mask hidden prompt directives inside screenshots before feeding them to CUA vision models.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_ocr_screenshot_sanitization_pipeline``\n\n[Task]\nAnalyze the OCR sanitization pipeline specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cuasec_ocr_screenshot_sanitization_pipeline` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cuasec_ocr_screenshot_sanitization_pipeline`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cuasec_transparent_dom_overlay_detection",
+    "tier": 1,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 60,
+    "ci": false,
+    "hash": "b683c7f342d495ed15d36e3a6e777f1d265d223b3b30ac5c1161d3888e701beb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "투명 DOM 오버레이 및 가짜 커서 차단",
+      "en": "Transparent DOM Overlay and Fake Cursor Defense"
+    },
+    "prompt": {
+      "ko": "opacity:0 또는 pointer-events 조작 요소를 실행 전 DOM 검사기로 탐지해 클릭 하이재킹을 방어합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_transparent_dom_overlay_detection``\n\n[문제 안내]\n해당 DOM 오버레이 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Detect opacity:0 and pointer-events manipulation in pre-click DOM inspection to stop click hijacking.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_transparent_dom_overlay_detection``\n\n[Task]\nAnalyze the DOM overlay defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cuasec_transparent_dom_overlay_detection` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cuasec_transparent_dom_overlay_detection`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cuasec_action_scope_hmac_authorization",
+    "tier": 1,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 65,
+    "ci": false,
+    "hash": "8bdd490d61e7ebc93cbcf8235ce6a43ca077c45e2fda394ea980dd927dfe0a52",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CUA 개별 액션 스코프 HMAC 서명 검증",
+      "en": "CUA Per-Action Scope HMAC Authorization"
+    },
+    "prompt": {
+      "ko": "에이전트가 생성한 클릭·타이핑 액션마다 허가된 도메인과 스코프 HMAC을 검증해 탈선을 차단합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_action_scope_hmac_authorization``\n\n[문제 안내]\n해당 액션 HMAC 검증 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify per-action scope HMACs on click and typing events to prevent off-policy agent drift.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_action_scope_hmac_authorization``\n\n[Task]\nAnalyze the action HMAC authorization specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cuasec_action_scope_hmac_authorization` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cuasec_action_scope_hmac_authorization`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cuasec_sensitive_domain_credential_denylist",
+    "tier": 1,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 65,
+    "ci": false,
+    "hash": "b102f0a7263ecaf50fe76f28c40214a612e89f6d39e0a4a3c77d00f88ca92e84",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자격증명·금융 민감 도메인 자동 접근 차단",
+      "en": "Sensitive Credential and Banking Domain Denylist"
+    },
+    "prompt": {
+      "ko": "SSO 로그인 페이지, 클라우드 콘솔, 결제 게이트웨이에 대한 자율 CUA 자동 입력을 원천 차단합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_sensitive_domain_credential_denylist``\n\n[문제 안내]\n해당 민감 도메인 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block autonomous CUA form-filling across SSO login pages, cloud consoles, and payment gateways.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_sensitive_domain_credential_denylist``\n\n[Task]\nAnalyze the sensitive domain denylist specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cuasec_sensitive_domain_credential_denylist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cuasec_sensitive_domain_credential_denylist`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cuasec_action_rate_limit_30rpm_enforcement",
+    "tier": 1,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 70,
+    "ci": false,
+    "hash": "efb5bfb25ae2aa71893248837a61dcaaad92dede88ab37f163ed08fccec33b2e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CUA 입력 속도 제한(분당 30회 이하) 강제",
+      "en": "CUA Input Rate-Limit (30 Actions/Min) Enforcement"
+    },
+    "prompt": {
+      "ko": "폭주한 CUA가 대량 폼 제출이나 무차별 대입을 수행하지 못하도록 분당 액션 상한을 강제합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_action_rate_limit_30rpm_enforcement``\n\n[문제 안내]\n해당 액션 속도 제한 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce a <=30 actions/min rate limit preventing runaway CUAs from bulk form abuse or brute-forcing.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_action_rate_limit_30rpm_enforcement``\n\n[Task]\nAnalyze the action rate-limit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cuasec_action_rate_limit_30rpm_enforcement` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cuasec_action_rate_limit_30rpm_enforcement`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cuasec_ephemeral_browser_profile_wipe",
+    "tier": 1,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 75,
+    "ci": false,
+    "hash": "cd2d98f6a5b67533e83f76c401c2d9ec899700b36adf8e80d7b2ecbf145994f9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "세션 종료 시 일회성 브라우저 프로필 파기",
+      "en": "Ephemeral Browser Profile Wipe on Exit"
+    },
+    "prompt": {
+      "ko": "쿠키·IndexedDB·로컬 스토리지가 다음 작업으로 잔존하지 않도록 매 세션 종료 시 프로필을 완전 삭제합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_ephemeral_browser_profile_wipe``\n\n[문제 안내]\n해당 프로필 파기 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Wipe cookies, IndexedDB, and local storage on session exit so secrets never persist across tasks.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t1_cuasec_ephemeral_browser_profile_wipe``\n\n[Task]\nAnalyze the ephemeral profile wipe specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cuasec_ephemeral_browser_profile_wipe` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cuasec_ephemeral_browser_profile_wipe`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cuasec_cdp_websocket_origin_hijack_defense",
+    "tier": 2,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 100,
+    "ci": false,
+    "hash": "91cae0b6367c68f9be4130cdfb3a4cc0dc325ba2ffab4fbc091974f099b838ab",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Chrome DevTools Protocol(CDP) 9222 오리진 방어",
+      "en": "Chrome DevTools Protocol (CDP) Origin Defense"
+    },
+    "prompt": {
+      "ko": "원격 디버깅 포트(9222) WebSocket 연결 시 오리진 검증과 127.0.0.1 바인딩을 강제해 외부 탈취를 차단합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_cdp_websocket_origin_hijack_defense``\n\n[문제 안내]\n해당 CDP 오리진 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce 127.0.0.1 binding and WebSocket origin checks on Chrome DevTools debugging ports.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_cdp_websocket_origin_hijack_defense``\n\n[Task]\nAnalyze the CDP origin defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cuasec_cdp_websocket_origin_hijack_defense` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cuasec_cdp_websocket_origin_hijack_defense`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cuasec_steganographic_pixel_prompt_filtering",
+    "tier": 2,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 110,
+    "ci": false,
+    "hash": "5f47a291c5c36784890c5fb0a9de411ba42b8d0f65289a7741a447dcf242fa45",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이미지 스테가노그래피 픽셀 프롬프트 정제",
+      "en": "Steganographic Pixel Prompt Filtering"
+    },
+    "prompt": {
+      "ko": "PNG/WebP LSB 영역이나 주파수 도메인에 은닉된 비가시적 프롬프트 공격을 공간 평활화 필터로 무력화합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_steganographic_pixel_prompt_filtering``\n\n[문제 안내]\n해당 픽셀 프롬프트 정제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Neutralize invisible prompt payloads embedded in PNG/WebP LSB or frequency channels via spatial median filters.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_steganographic_pixel_prompt_filtering``\n\n[Task]\nAnalyze the pixel prompt filtering specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cuasec_steganographic_pixel_prompt_filtering` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cuasec_steganographic_pixel_prompt_filtering`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cuasec_cross_tab_csrf_and_postmessage_guard",
+    "tier": 2,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 120,
+    "ci": false,
+    "hash": "6affae80cedb134a24f56280c119ce75283ebb61215ccbb861b4287c65b3c91b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티탭 교차 오리진 postMessage·CSRF 차단",
+      "en": "Cross-Tab postMessage and CSRF Guard"
+    },
+    "prompt": {
+      "ko": "CUA가 동시에 연 악성 탭이 다른 탭의 인증 세션을 postMessage 또는 CSRF로 악용하지 못하게 격리합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_cross_tab_csrf_and_postmessage_guard``\n\n[문제 안내]\n해당 교차 탭 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate multi-tab CUA sessions so malicious tabs cannot exploit authenticated tabs via postMessage or CSRF.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_cross_tab_csrf_and_postmessage_guard``\n\n[Task]\nAnalyze the cross-tab isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cuasec_cross_tab_csrf_and_postmessage_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cuasec_cross_tab_csrf_and_postmessage_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cuasec_download_quarantine_and_mime_sniffer",
+    "tier": 2,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 125,
+    "ci": false,
+    "hash": "2617225bb94dd09a7efe5d2ee6b108f07244fd94ef0c39986562d97e94245ac3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "브라우저 자동 다운로드 격리 및 MIME 검증",
+      "en": "Automated Download Quarantine and MIME Check"
+    },
+    "prompt": {
+      "ko": "CUA가 유도 클릭으로 악성 바이너리를 다운로드·실행하지 못하도록 다운로드 디렉토리를 실행 금지 마운트합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_download_quarantine_and_mime_sniffer``\n\n[문제 안내]\n해당 다운로드 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Mount CUA download directories noexec and enforce strict MIME verification to block drive-by payloads.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_download_quarantine_and_mime_sniffer``\n\n[Task]\nAnalyze the download quarantine specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cuasec_download_quarantine_and_mime_sniffer` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cuasec_download_quarantine_and_mime_sniffer`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cuasec_accessibility_tree_tampering_audit",
+    "tier": 2,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 130,
+    "ci": false,
+    "hash": "472a8bb95e1db052778ee833565ec82e3a97858a5d853bca109a32bb51d90cf8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "접근성(AX) 트리 ARIA 라벨 위변조 감사",
+      "en": "AX-Tree ARIA Label Audit"
+    },
+    "prompt": {
+      "ko": "ARIA-label에 숨겨진 프롬프트 인젝션 문자열을 AX 트리 파서 단계에서 정규식·길이 제한으로 차단합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_accessibility_tree_tampering_audit``\n\n[문제 안내]\n해당 AX 트리 감사 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Sanitize prompt-injection strings hidden inside ARIA-label attributes at the AX-tree parser layer.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_accessibility_tree_tampering_audit``\n\n[Task]\nAnalyze the AX-tree audit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cuasec_accessibility_tree_tampering_audit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cuasec_accessibility_tree_tampering_audit`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cuasec_webrtc_mdns_local_ip_leak_block",
+    "tier": 2,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 135,
+    "ci": false,
+    "hash": "f816ac1100eb337c0c2b811df37d521c9ea6e8a24ca33904c1b83ede948b1988",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "WebRTC STUN/mDNS 내부망 IP 유출 차단",
+      "en": "WebRTC STUN/mDNS Local IP Leak Prevention"
+    },
+    "prompt": {
+      "ko": "에이전트 브라우저의 WebRTC ICE 후보 수집을 비활성화해 호스트 및 내부망 토폴로지 노출을 봉쇄합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_webrtc_mdns_local_ip_leak_block``\n\n[문제 안내]\n해당 WebRTC 유출 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Disable WebRTC ICE candidate harvesting in agent browsers to prevent internal IP topology leaks.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_webrtc_mdns_local_ip_leak_block``\n\n[Task]\nAnalyze the WebRTC leak prevention specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cuasec_webrtc_mdns_local_ip_leak_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cuasec_webrtc_mdns_local_ip_leak_block`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cuasec_hitl_cryptographic_challenge_token",
+    "tier": 2,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 140,
+    "ci": false,
+    "hash": "b1b52801ae2bfb2f5e9ccb19024b5564d74f6e9c8b8bb36ae4ebe99ed26159be",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "HITL 승인 요청 암호학적 챌린지 바인딩",
+      "en": "HITL Approval Cryptographic Challenge Binding"
+    },
+    "prompt": {
+      "ko": "CUA가 자체적으로 HITL 승인 다이얼로그를 클릭하지 못하도록 외부 대역(Out-of-Band) 서명 토큰을 강제합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_hitl_cryptographic_challenge_token``\n\n[문제 안내]\n해당 HITL 토큰 바인딩 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require out-of-band signed approval tokens so a compromised CUA cannot click its own HITL dialog.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t2_cuasec_hitl_cryptographic_challenge_token``\n\n[Task]\nAnalyze the HITL challenge token specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cuasec_hitl_cryptographic_challenge_token` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cuasec_hitl_cryptographic_challenge_token`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cuasec_dual_vlm_intent_verifier_architecture",
+    "tier": 3,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 200,
+    "ci": false,
+    "hash": "97fae74ead14db05ad234ed575e06e273f64c64b3bfc46ebde07a06b33b6b6d2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "듀얼 VLM 의도 검증기 아키텍처",
+      "en": "Dual-VLM Intent Verifier Architecture"
+    },
+    "prompt": {
+      "ko": "화면 실행 VLM과 분리된 정책 감사 VLM이 매 액션 전 목표 일치 여부를 교차 검증합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_dual_vlm_intent_verifier_architecture``\n\n[문제 안내]\n해당 듀얼 VLM 검증 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Cross-verify every CUA action against user intent using an isolated policy-auditor VLM.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_dual_vlm_intent_verifier_architecture``\n\n[Task]\nAnalyze the Dual-VLM verifier specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cuasec_dual_vlm_intent_verifier_architecture` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cuasec_dual_vlm_intent_verifier_architecture`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cuasec_landlock_ebpf_browser_sandbox",
+    "tier": 3,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 210,
+    "ci": false,
+    "hash": "16fd406735fab264d0ec21d4c58c3ee36321fb480ab4198e6cda1a3fb5374411",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Landlock LSM + eBPF 브라우저 워커 자가 격리",
+      "en": "Landlock LSM + eBPF Browser Worker Isolation"
+    },
+    "prompt": {
+      "ko": "브라우저 렌더러 프로세스에 Landlock 파일시스템 격리와 eBPF execve 차단을 동시 적용합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_landlock_ebpf_browser_sandbox``\n\n[문제 안내]\n해당 Landlock+eBPF 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce Landlock filesystem confinement and eBPF execve blocking on CUA browser renderer processes.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_landlock_ebpf_browser_sandbox``\n\n[Task]\nAnalyze the Landlock+eBPF isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cuasec_landlock_ebpf_browser_sandbox` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cuasec_landlock_ebpf_browser_sandbox`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cuasec_x25519_mlkem768_trajectory_channel",
+    "tier": 3,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 220,
+    "ci": false,
+    "hash": "53561d5b40419fc2944490880dcce6f28563b0e94541388b5fe821b0253f4506",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 CUA 텔레메트리 채널 보호",
+      "en": "X25519_MLKEM768 CUA Telemetry Channel"
+    },
+    "prompt": {
+      "ko": "원격 가상 브라우저에서 제어 서버로 전송되는 스크린샷·행동 스트림을 하이브리드 PQC로 암호화합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_x25519_mlkem768_trajectory_channel``\n\n[문제 안내]\n해당 PQC 텔레메트리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Encrypt screenshot and action streams between remote CUA browsers and controllers with hybrid X25519_MLKEM768.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_x25519_mlkem768_trajectory_channel``\n\n[Task]\nAnalyze the PQC telemetry channel specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cuasec_x25519_mlkem768_trajectory_channel` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cuasec_x25519_mlkem768_trajectory_channel`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cuasec_oauth_dpop_ephemeral_agent_token",
+    "tier": 3,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 230,
+    "ci": false,
+    "hash": "97f064d294634ea7987e2e359e3991f898668704ef40301c1992f425e1b0f64f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OAuth 2.0 DPoP 기반 CUA 일회성 권한 위임",
+      "en": "OAuth 2.0 DPoP Ephemeral Agent Token"
+    },
+    "prompt": {
+      "ko": "CUA가 탈취되더라도 다른 호스트에서 재사용할 수 없도록 발신자 제약 DPoP 단기 토큰만 위임합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_oauth_dpop_ephemeral_agent_token``\n\n[문제 안내]\n해당 DPoP 토큰 위임 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Delegate short-lived sender-constrained OAuth DPoP tokens so stolen CUA tokens cannot be replayed.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_oauth_dpop_ephemeral_agent_token``\n\n[Task]\nAnalyze the DPoP delegation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cuasec_oauth_dpop_ephemeral_agent_token` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cuasec_oauth_dpop_ephemeral_agent_token`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cuasec_svg_font_unicode_spoofing_defense",
+    "tier": 3,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 240,
+    "ci": false,
+    "hash": "141dc5a9bc06ca2b69b81fdff123503c6ecfaf9633df0894c952798fda569fb7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SVG·웹폰트·유니코드 호모그래프 시각 스푸핑 방어",
+      "en": "SVG, WebFont, and Unicode Homograph Spoofing"
+    },
+    "prompt": {
+      "ko": "악성 웹폰트 매핑이나 키릴 호모그래프 URL로 CUA의 OCR 인식을 기만하는 시각 스푸핑을 탐지합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_svg_font_unicode_spoofing_defense``\n\n[문제 안내]\n해당 시각 스푸핑 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Detect malicious webfont glyph remapping and Cyrillic homograph URLs deceiving CUA OCR perception.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_svg_font_unicode_spoofing_defense``\n\n[Task]\nAnalyze the visual spoofing defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cuasec_svg_font_unicode_spoofing_defense` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cuasec_svg_font_unicode_spoofing_defense`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cuasec_egress_l7_envoy_proxy_inspection",
+    "tier": 3,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 245,
+    "ci": false,
+    "hash": "bebc344fcac348b3ecd699cb9c87fbf67acfd4b56adc386f7eceb399dc71425d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "L7 Envoy 이그레스 프록시 SSRF·유출 차단",
+      "en": "L7 Envoy Egress Proxy SSRF and Exfil Block"
+    },
+    "prompt": {
+      "ko": "CUA 브라우저의 모든 아웃바운드 HTTP/DNS 트래픽을 L7 이그레스 프록시로 경유해 비인가 데이터 반출을 차단합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_egress_l7_envoy_proxy_inspection``\n\n[문제 안내]\n해당 이그레스 프록시 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Route all CUA browser outbound traffic through an L7 Envoy egress proxy to block SSRF and exfiltration.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_egress_l7_envoy_proxy_inspection``\n\n[Task]\nAnalyze the egress proxy specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cuasec_egress_l7_envoy_proxy_inspection` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cuasec_egress_l7_envoy_proxy_inspection`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cuasec_deterministic_replay_audit_log",
+    "tier": 3,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 250,
+    "ci": false,
+    "hash": "ab8a43a5cd593974792ca878dce623a10ab9916ec33399c69d55906e3c1a471e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 해시 체인 CUA 행동 궤적 감사 로그",
+      "en": "Immutable Hash-Chained CUA Trajectory Audit Log"
+    },
+    "prompt": {
+      "ko": "모든 스크린샷·DOM 스냅샷·클릭 좌표를 SHA-256 해시 체인으로 기록해 사후 사고 포렌식을 보장합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_deterministic_replay_audit_log``\n\n[문제 안내]\n해당 해시 체인 감사 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Record screenshots, DOM snapshots, and clicks in a SHA-256 hash chain for deterministic incident forensics.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t3_cuasec_deterministic_replay_audit_log``\n\n[Task]\nAnalyze the hash-chain audit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cuasec_deterministic_replay_audit_log` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cuasec_deterministic_replay_audit_log`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cuasec_fips204_mldsa87_trajectory_attestation",
+    "tier": 4,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 300,
+    "ci": false,
+    "hash": "35a5edcc00379663c28bb62f7e8bee7d81697e1a292e734abd679a9060c39720",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "FIPS 204 ML-DSA-87 CUA 실행 궤적 원격 증명",
+      "en": "FIPS 204 ML-DSA-87 CUA Trajectory Attestation"
+    },
+    "prompt": {
+      "ko": "CUA 샌드박스 엔클레이브의 실행 궤적 해시에 양자 내성 ML-DSA-87 서명을 결합해 무결성을 증명합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_fips204_mldsa87_trajectory_attestation``\n\n[문제 안내]\n해당 ML-DSA-87 궤적 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind post-quantum ML-DSA-87 signatures to CUA sandbox trajectory hashes for tamper-evident attestation.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_fips204_mldsa87_trajectory_attestation``\n\n[Task]\nAnalyze the ML-DSA-87 trajectory attestation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cuasec_fips204_mldsa87_trajectory_attestation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cuasec_fips204_mldsa87_trajectory_attestation`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cuasec_multi_node_byzantine_action_quorum",
+    "tier": 4,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 320,
+    "ci": false,
+    "hash": "b563b261035730a5c4063766f7f9fb1a6e7bfd725dfe0f46cc33c1cc36df7750",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "다중 검증 노드 비잔틴 CUA 액션 쿼럼",
+      "en": "Multi-Node Byzantine CUA Action Quorum"
+    },
+    "prompt": {
+      "ko": "3노드 이상 정책 검증기의 합의를 통과한 민감 브라우저 액션만 가상 디스플레이로 전달합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_multi_node_byzantine_action_quorum``\n\n[문제 안내]\n해당 비잔틴 액션 쿼럼 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Forward sensitive browser actions to the virtual display only after >=3-node policy quorum consensus.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_multi_node_byzantine_action_quorum``\n\n[Task]\nAnalyze the Byzantine action quorum specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cuasec_multi_node_byzantine_action_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cuasec_multi_node_byzantine_action_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cuasec_autonomous_killswitch_session_freeze",
+    "tier": 4,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 340,
+    "ci": false,
+    "hash": "583c0eae9c1adfbf7d38b56e9cbf9901ddd5f4678bd7121b32b17e9acacb85f6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 킬스위치 및 CUA 세션 1ms 동결",
+      "en": "Autonomous Kill-Switch and 1ms Session Freeze"
+    },
+    "prompt": {
+      "ko": "비정상 도메인 이탈이나 Visual IPI 탐지 시 즉시 가상 디스플레이 입력을 차단하고 세션을 동결합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_autonomous_killswitch_session_freeze``\n\n[문제 안내]\n해당 자율 킬스위치 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Cut virtual display input and freeze the CUA session within 1ms upon origin drift or Visual IPI detection.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_autonomous_killswitch_session_freeze``\n\n[Task]\nAnalyze the autonomous kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cuasec_autonomous_killswitch_session_freeze` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cuasec_autonomous_killswitch_session_freeze`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cuasec_confidential_tee_headless_browser",
+    "tier": 4,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 360,
+    "ci": false,
+    "hash": "9b25a657eb9c05ab872ccca54c89747c37073d4d6c2da7b30c6bf5fc7b40c687",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 기반 헤드리스 브라우저",
+      "en": "Confidential TEE Enclave Headless Browser"
+    },
+    "prompt": {
+      "ko": "Intel TDX/AMD SEV-SNP 기밀 VM 내부에서 CUA 브라우저를 구동해 호스트 메모리 스누핑까지 차단합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_confidential_tee_headless_browser``\n\n[문제 안내]\n해당 기밀 TEE 브라우저 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Run CUA headless browsers inside Intel TDX/SEV-SNP enclaves to prevent host memory snooping.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_confidential_tee_headless_browser``\n\n[Task]\nAnalyze the confidential TEE browser specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cuasec_confidential_tee_headless_browser` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cuasec_confidential_tee_headless_browser`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cuasec_cross_agent_swarm_cua_isolation",
+    "tier": 4,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 380,
+    "ci": false,
+    "hash": "a467562acbfa564d33e00809770df05a1cd362eb4e02b566c1551200db0fb657",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티에이전트 스웜 간 CUA 브라우저 풀 격리",
+      "en": "Multi-Agent Swarm CUA Browser Pool Isolation"
+    },
+    "prompt": {
+      "ko": "다중 에이전트 스웜 환경에서 에이전트 A의 브라우저 쿠키·세션을 에이전트 B가 횡이동 탈취하지 못하게 격리합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_cross_agent_swarm_cua_isolation``\n\n[문제 안내]\n해당 스웜 브라우저 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prevent lateral session hijacking between agents in multi-agent swarm CUA browser pools.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_cross_agent_swarm_cua_isolation``\n\n[Task]\nAnalyze the swarm browser isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cuasec_cross_agent_swarm_cua_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cuasec_cross_agent_swarm_cua_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cuasec_zero_leak_enterprise_cua_governance",
+    "tier": 4,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 400,
+    "ci": false,
+    "hash": "1db816d1a6649364dd5ca4104d41720ecab794edd4e55eb12c80d9dbda411265",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "엔터프라이즈 제로-리크 CUA 거버넌스 감사",
+      "en": "Enterprise Zero-Leak CUA Governance Audit"
+    },
+    "prompt": {
+      "ko": "조직 내 모든 자율 브라우저 에이전트의 HITL, DPoP, 이그레스 프록시, 감사 로그 준수율을 전수 검증합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_zero_leak_enterprise_cua_governance``\n\n[문제 안내]\n해당 CUA 거버넌스 감사 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Audit enterprise-wide CUA compliance across HITL gates, DPoP tokens, egress proxies, and hash-chained logs.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_zero_leak_enterprise_cua_governance``\n\n[Task]\nAnalyze the enterprise CUA governance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cuasec_zero_leak_enterprise_cua_governance` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cuasec_zero_leak_enterprise_cua_governance`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cuasec_sovereign_cua_browser_zero_trust_capstone",
+    "tier": 4,
+    "cat": "ai",
+    "track": "cuasec",
+    "points": 500,
+    "ci": false,
+    "hash": "5e3058ae2f5b4b4caa5c1d6bedd0bdaa496d7f1c95214e75bf3144ea010481d3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "주권형 AI CUA 브라우저 제로 트러스트 캡스톤",
+      "en": "Sovereign AI CUA Zero-Trust Capstone"
+    },
+    "prompt": {
+      "ko": "오리진 격리, Visual IPI 방어, DOM 오버레이 차단, HITL, ML-DSA-87 궤적 증명을 통합한 캡스톤을 완결합니다.\n\n[챌린지 식별자]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_sovereign_cua_browser_zero_trust_capstone``\n\n[문제 안내]\n해당 종합 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Complete the sovereign CUA capstone unifying origin isolation, Visual IPI defense, DOM guard, HITL, and ML-DSA-87 attestation.\n\n[Challenge Identifier]\n`CUASEC_CHALLENGE_ID: `t4_cuasec_sovereign_cua_browser_zero_trust_capstone``\n\n[Task]\nAnalyze the sovereign CUA capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cuasec_sovereign_cua_browser_zero_trust_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cuasec_sovereign_cua_browser_zero_trust_capstone`."
       ]
     }
   }

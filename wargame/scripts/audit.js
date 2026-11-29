@@ -111,6 +111,17 @@ const PLANTED = {
 // A challenge the net catches that is not planted. Each is a knowledge question
 // whose wording merely brushes the net; the reason is the point of the entry.
 const NOT_PLANTED = {
+  t0_cuasec_autonomous_browser_agent_attack_surface: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
+  t0_cuasec_visual_indirect_prompt_injection_basics: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
+  t0_cuasec_hidden_dom_clickjacking_overlay_risk: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
+  t1_cuasec_transparent_dom_overlay_detection: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
+  t1_cuasec_sensitive_domain_credential_denylist: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
+  t1_cuasec_ephemeral_browser_profile_wipe: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
+  t2_cuasec_cdp_websocket_origin_hijack_defense: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
+  t2_cuasec_accessibility_tree_tampering_audit: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
+  t3_cuasec_deterministic_replay_audit_log: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
+  t4_cuasec_cross_agent_swarm_cua_isolation: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
+  t4_cuasec_sovereign_cua_browser_zero_trust_capstone: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
   t0_ls: 'asks for a Linux command; "현재 디렉터리" is the shell\'s, not this page\'s',
   t2_xss: 'asks which cookie attribute blocks document.cookie — a fact, no cookie to read here',
   t2_mitmproxy: 'asks for a proxy by name; the 콘솔 is that tool\'s, not the browser\'s',

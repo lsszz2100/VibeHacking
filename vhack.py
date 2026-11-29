@@ -791,6 +791,14 @@ LABS: dict[str, dict] = {
         "difficulty": "★★★★★",
         "related": [11, 39, 57, 61, 67, 70, 71, 75, 79],
     },
+    "81": {
+        "name": "AI Computer-Use Agent(CUA) 하이재킹 & 브라우저 격리 방어 랩",
+        "dir":  "81_cua_browser_isolation_lab",
+        "desc": "CuaBrowserIsolationLab: CUA 브라우저 오리진 화이트리스트 및 SPIFFE SVID 세션 바인딩 · 시각적 간접 프롬프트 인젝션(IPI) 및 숨겨진 DOM 오버레이 차단 · 가상 디스플레이 입력 샌드박싱 및 HITL 승인 게이트 · 실행 궤적 무결성 및 NIST FIPS 204 ML-DSA-87 원격 증명",
+        "url":  "웹 콘솔 & CUA 브라우저 격리 관제기: http://localhost:8181",
+        "difficulty": "★★★★★",
+        "related": [11, 51, 56, 60, 66, 68, 69, 72, 80],
+    },
 }
 
 LABS_METADATA = LABS
@@ -1850,6 +1858,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8078, "Lab 78 (FedAiPoisonDefenseLab Federated AI Poison Defense Lab)"),
         (8079, "Lab 79 (Oran6gNtnSecurityLab 6G NTN & O-RAN Security Lab)"),
         (8180, "Lab 80 (CxlMemFabricSecurityLab CXL 3.1 Memory Fabric Security Lab)"),
+        (8181, "Lab 81 (CuaBrowserIsolationLab AI Computer-Use Agent Isolation Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

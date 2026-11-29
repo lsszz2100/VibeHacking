@@ -756,6 +756,14 @@ COMPLIANCE_MAP: Dict[str, Dict[str, str]] = {
         "owasp_id": "A01:2025",
         "owasp_name": "CXL Type-3 HDM Remapping, Cross-Tenant CXL.cache Snoop Leakage & TDISP Hardware Attestation Bypass",
     },
+    "81": {
+        "kisa_id": "2.10.16",
+        "kisa_name": "AI Computer-Use Agent(CUA) 브라우저 격리 통제 (오리진 화이트리스트·SPIFFE 바인딩, 시각적 IPI·숨겨진 DOM 차단, HITL 승인 게이트·레이트 리미트, FIPS 204 ML-DSA-87 실행 궤적 증명)",
+        "nist_csf_id": "PR.AC-09",
+        "nist_csf_name": "Autonomous Computer-Use Agent Browser Origin Isolation, Visual Prompt-Injection Defense & HITL Governance",
+        "owasp_id": "LLM01:2025",
+        "owasp_name": "Computer-Use Agent Visual Indirect Prompt Injection, DOM Clickjacking & Autonomous Action Hijacking",
+    },
 }
 
 @dataclass
@@ -2233,6 +2241,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "impact": "Attackers tamper with unlocked HDM decoders to remap host memory, sniff plaintext CXL.mem traffic or trigger Rowhammer flips, infer cross-tenant secrets via CXL.cache snoop timing, and attach unattested Type-3 memory expanders.",
                 "affected_component": "CxlMemFabricSecurityLab Fabric Manager & TDISP Attestation Gateway (Port 8180)",
                 "remediation": "Bind SPIFFE SVIDs to CXL nodes and lock HDM decoders, enforce PCIe 6.0 IDE AES-GCM-256 with IOMMU PASID and TRR <=10ns guard, partition CXL.cache snoop filters with zeroization on dealloc, and mandate TDISP X25519_MLKEM768 + FIPS 204 ML-DSA-87 quorum attestation."
+            }
+        ]
+    },
+    "81": {
+        "title": "81 CuaBrowserIsolationLab AI Computer-Use Agent & Browser Isolation Security Lab",
+        "category": "AI Agent & Browser Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-8101",
+                "name": "AI Computer-Use Agent (CUA) Visual Indirect Prompt Injection, DOM Clickjacking & Unattended Action Hijacking",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1185",
+                "mitre_technique": "Browser Session Hijacking: Autonomous CUA Visual IPI & DOM Overlay Manipulation",
+                "mitre_tactic": "Execution / Collection / Exfiltration",
+                "impact": "Malicious webpages embed hidden visual instructions or transparent DOM overlays that hijack autonomous Computer-Use Agents into leaking clipboard secrets, bypassing origin boundaries, and executing unauthorized credential or payment actions.",
+                "affected_component": "CuaBrowserIsolationLab Virtual Display & Action Gate Controller (Port 8181)",
+                "remediation": "Enforce browser origin allowlists, clipboard isolation, and SPIFFE SVID binding; sanitize OCR screenshots and block transparent DOM overlays with HMAC-signed action scopes; require HITL approval on sensitive domains; and attest trajectories with X25519_MLKEM768 + FIPS 204 ML-DSA-87."
             }
         ]
     }

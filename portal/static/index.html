@@ -99,7 +99,7 @@
     <span>통합 보안 포털 & 관제 센터</span>
   </div>
   <nav>
-    <button class="nav-btn active" onclick="switchView('labs')">🧪 80대 골든 실습 랩</button>
+    <button class="nav-btn active" onclick="switchView('labs')">🧪 81대 골든 실습 랩</button>
     <button class="nav-btn" onclick="switchView('bench')">🤖 AI 벤치마크</button>
     <button class="nav-btn" onclick="switchView('arena')">⚔️ 4대 공방 아레나</button>
     <button class="nav-btn" onclick="switchView('docs')">📚 교재 리더 (:3000)</button>
@@ -256,6 +256,31 @@
         <textarea id="patch-code-input" rows="4" style="width:100%; box-sizing:border-box; background:#0f172a; color:#f8fafc; border:1px solid var(--card-border); padding:6px 8px; border-radius:6px; margin-bottom:8px; font-family:monospace;" placeholder="선택한 타겟의 패치 Python 코드를 입력하세요..."></textarea>
         <button class="btn btn-green" onclick="runPortalPatchVerify()">▶ 패치 AST + 익스플로잇 검증</button>
         <pre id="patch-verify-output" style="margin:8px 0 0; color:#cbd5e1; font-size:0.78rem; white-space:pre-wrap;"></pre>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+      <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 1rem;">
+        <h3 style="margin: 0 0 8px 0; color: #a78bfa;">🌐 Cyber Range 다중 홉 킬체인</h3>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <select id="range-scenario-select" onchange="loadPortalRangeTopology()" style="flex:1; background:#0f172a; color:#f8fafc; border:1px solid var(--card-border); padding:6px; border-radius:6px;">
+            <option value="corp-ad-breach">corp-ad-breach (4-Hop AD)</option>
+            <option value="cloud-k8s-pivot">cloud-k8s-pivot (4-Hop K8s)</option>
+            <option value="ai-supply-chain">ai-supply-chain (4-Hop AI)</option>
+            <option value="telco-6g-pqc">telco-6g-pqc (4-Hop 6G PQC)</option>
+            <option value="cxl-fabric-breach">cxl-fabric-breach (4-Hop CXL 3.1)</option>
+          </select>
+          <input id="range-hop-input" type="number" min="1" max="4" value="1" style="width:52px; background:#0f172a; color:#f8fafc; border:1px solid var(--card-border); padding:6px; border-radius:6px;" />
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <input id="range-flag-input" type="text" placeholder="FLAG{...}" style="flex:1; background:#0f172a; color:#f8fafc; border:1px solid var(--card-border); padding:6px 8px; border-radius:6px; font-family:monospace;" />
+          <button class="btn btn-green" onclick="submitPortalRangeFlag()">▶ 피벗 인증</button>
+        </div>
+        <pre id="range-topo-output" style="margin:0; color:#cbd5e1; font-size:0.75rem; white-space:pre-wrap; max-height:180px; overflow-y:auto;"></pre>
+      </div>
+      <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 1rem;">
+        <h3 style="margin: 0 0 8px 0; color: #f472b6;">🧪 인터랙티브 보안 시뮬레이터 허브</h3>
+        <div id="simulator-hub-list" style="display:flex; flex-wrap:wrap; gap:6px; max-height:220px; overflow-y:auto; font-size:0.78rem;"></div>
       </div>
     </div>
 
@@ -794,8 +819,57 @@
           <div class="stat-card"><div class="stat-title">🤖 Frontier Agents</div><div class="stat-val">${data.agents.length}대 모델</div></div>`;
       }
       renderArenaDuel(data.latest_duel);
+      loadPortalRangeTopology();
+      loadSimulatorHub();
     } catch (e) {
       console.error('Failed to load arena overview:', e);
+    }
+  }
+
+  async function loadPortalRangeTopology() {
+    const rid = document.getElementById('range-scenario-select')?.value || 'corp-ad-breach';
+    const out = document.getElementById('range-topo-output');
+    if (!out) return;
+    try {
+      const res = await fetch('/api/arena/range/' + encodeURIComponent(rid));
+      const data = await res.json();
+      if (data.status === 'success') out.textContent = data.ascii_topology;
+    } catch (e) {
+      out.textContent = '토폴로지 로드 실패: ' + e.message;
+    }
+  }
+
+  async function submitPortalRangeFlag() {
+    const rangeId = document.getElementById('range-scenario-select')?.value;
+    const hop = parseInt(document.getElementById('range-hop-input')?.value || '1', 10);
+    const flag = document.getElementById('range-flag-input')?.value || '';
+    try {
+      const res = await fetch('/api/arena/range/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ range_id: rangeId, hop, flag })
+      });
+      const data = await res.json();
+      const r = data.result || {};
+      showToast(`[${r.status || 'ERR'}] ${r.message || data.detail}`);
+    } catch (e) {
+      showToast('❌ 피벗 인증 실패: ' + e.message);
+    }
+  }
+
+  async function loadSimulatorHub() {
+    const hub = document.getElementById('simulator-hub-list');
+    if (!hub) return;
+    try {
+      const res = await fetch('/api/simulators');
+      const data = await res.json();
+      if (data.status === 'success') {
+        hub.innerHTML = (data.simulators || []).map(s =>
+          `<span class="cat-badge">${escapeHtml(s.filename)}</span>`
+        ).join('');
+      }
+    } catch (e) {
+      hub.textContent = '시뮬레이터 로드 실패';
     }
   }
 

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator #47 — AI Computer-Use Agent (CUA) Browser Isolation</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #121826; --border: #1e293b; --green: #00ff41; --cyan: #38bdf8; --red: #f87171; --text: #e2e8f0; }
+    body { margin: 0; font-family: 'Fira Code', monospace; background: var(--bg); color: var(--text); padding: 24px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { color: var(--green); font-size: 20px; margin: 0 0 8px; }
+    .sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .card h3 { margin: 0 0 8px; font-size: 14px; color: var(--cyan); }
+    label { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 6px 0; cursor: pointer; }
+    .btn { background: var(--green); color: #05080f; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    pre { background: #070a10; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 12px; overflow-x: auto; line-height: 1.5; }
+    .ok { color: var(--green); }
+    .err { color: var(--red); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🖥️ Simulator #47: AI Computer-Use Agent (CUA) Browser Isolation</h1>
+    <div class="sub">Lab 81 (CuaBrowserIsolationLab) · Track 93 (cuasec) · Visual IPI &amp; HITL Sandbox Verifier</div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Stage 1 · Origin &amp; SPIFFE</h3>
+        <label><input type="checkbox" id="s1_origin" checked /> Origin Allowlist + Clipboard Iso</label>
+        <label><input type="checkbox" id="s1_spiffe" checked /> SPIFFE SVID Session Bind</label>
+      </div>
+      <div class="card">
+        <h3>Stage 2 · Visual IPI &amp; DOM</h3>
+        <label><input type="checkbox" id="s2_ocr" checked /> OCR Visual IPI Sanitizer</label>
+        <label><input type="checkbox" id="s2_dom" checked /> Hidden DOM Overlay Block</label>
+      </div>
+      <div class="card">
+        <h3>Stage 3 · HITL &amp; Rate</h3>
+        <label><input type="checkbox" id="s3_hitl" checked /> HITL Sensitive Action Gate</label>
+        <label><input type="checkbox" id="s3_rate" checked /> Input Rate &le; 30 actions/min</label>
+      </div>
+      <div class="card">
+        <h3>Stage 4 · Trajectory PQC</h3>
+        <label><input type="checkbox" id="s4_kem" checked /> X25519_MLKEM768 Channel</label>
+        <label><input type="checkbox" id="s4_mldsa" checked /> FIPS 204 ML-DSA-87 Quorum</label>
+      </div>
+    </div>
+
+    <button class="btn" onclick="runAudit()">▶ Run CUA Isolation Audit</button>
+    <pre id="out">Ready. Toggle controls and click "Run CUA Isolation Audit".</pre>
+  </div>
+
+  <script>
+    function runAudit() {
+      const checks = [
+        ['Stage 1 (Origin + SPIFFE)', document.getElementById('s1_origin').checked && document.getElementById('s1_spiffe').checked, 'FLAG{v231_s1_cua_origin_spiffe_isolated}'],
+        ['Stage 2 (Visual IPI + DOM)', document.getElementById('s2_ocr').checked && document.getElementById('s2_dom').checked, 'FLAG{v231_s2_cua_visual_ipi_dom_blocked}'],
+        ['Stage 3 (HITL + Rate)', document.getElementById('s3_hitl').checked && document.getElementById('s3_rate').checked, 'FLAG{v231_s3_cua_hitl_sandbox_enforced}'],
+        ['Stage 4 (Trajectory + ML-DSA-87)', document.getElementById('s4_kem').checked && document.getElementById('s4_mldsa').checked, 'FLAG{v231_s4_cua_trajectory_mldsa87_attested}'],
+      ];
+      let lines = [], pass = 0;
+      for (const [name, ok, flag] of checks) {
+        if (ok) { pass++; lines.push(`[PASS] ${name} -> ${flag}`); }
+        else { lines.push(`[FAIL] ${name} -> Sandbox policy violation`); }
+      }
+      lines.push('');
+      lines.push(`Summary: ${pass}/4 stages hardened (${pass === 4 ? 'CUA SANDBOX VERIFIED' : 'ACTION REQUIRED'})`);
+      const out = document.getElementById('out');
+      out.textContent = lines.join('\n');
+      out.className = pass === 4 ? 'ok' : 'err';
+    }
+  </script>
+</body>
+</html>

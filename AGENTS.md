@@ -967,6 +967,12 @@ node wargame/scripts/solve-derivable.js
   - **Docsify 웹 뷰어 플러그인 고도화**: Mermaid 10 실시간 다이어그램 렌더링, `docsify-pagination` 챕터 이동 네비게이션, `docsify-copy-code` 코드 복사, `zoom-image` 이미지 확대, 상단 고정 네비게이션 바 & 실습 랩/워게임 원클릭 연동 배너 배치
   - **17개 랩 124개 무결성 테스트 통과**: `vhack lab test --all` -> 17개 랩 124개 테스트 100% All Green, 전체 Pytest 127개 테스트 통과
   - **원격 저장소 동기화**: `main` 브랜치 커밋(`64e82c1`, `4f0fdfc`) 원격 저장소(`https://github.com/lsszz2100/VibeHacking.git`) 푸시 완료
+- **2026-11-29 (v2.31.0 완료 — Lab 81, Track 93, Simulator #47, 포털 Cyber Range·시뮬레이터 허브, 다국어 동기화)**:
+  - **Lab 81 `CuaBrowserIsolationLab` 신설**: `labs/81_cua_browser_isolation_lab/` (CUA 브라우저 오리진 화이트리스트·SPIFFE SVID 세션 바인딩, 시각적 IPI OCR 정제·숨겨진 DOM 오버레이 차단·액션 HMAC, HITL 승인 게이트·분당 30회 레이트 리미트, X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 궤적 원격 증명, 포트 `8181`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
+  - **워게임 93번째 트랙 (`cuasec`) 및 35개 문제 추가**: 총 **93개 트랙 / 3,255개 문제** 돌파, 4대 사전 감사 게이트(`verify`, `leakscan`, `audit --strict`, `solve-derivable`) 100% 통과 (2,257개 결정론적 플래그 도출)
+  - **47번째 인터랙티브 시뮬레이터 신설**: `wargame/simulators/cua_isolation_sim.html`
+  - **웹 포털(`portal/`) Cyber Range & 시뮬레이터 허브 연동**: `GET /api/arena/range/{range_id}`, `POST /api/arena/range/submit`, `GET /api/simulators` 추가 및 UI 연동 (`portal/tests/test_portal.py` 21/21 통과)
+  - **오프라인 릴리즈 및 전사 검증**: `release/v2.31.0/vibe-hacking-v2.31.0-offline.tar.gz` (11.55MB, SHA-256 `5eee8269402fbb615078eb42898d09091ccb234257ef333db3280dc210b544fe`), `build/books/vibe-hacking-curriculum-v2.31.0.{md,html}` (75섹션/492챕터), `verify_offline_deployment.sh` 7단계 스모크 테스트 통과, 288개 Python 파일 AST 오류 0건, 전체 Pytest **861/861 100% 통과**
 - **2026-11-29 (v2.30.0 완료 — Lab 80, Track 92, Simulator #46, 웹 포털 4대 아레나 UI, 전사 보안점검·리팩터링)**:
   - **Lab 80 `CxlMemFabricSecurityLab` 신설**: `labs/80_cxl_mem_fabric_security_lab/` (CXL Type-3 HDM 디코더 잠금 및 패브릭 SPIFFE 신원 검증, PCIe 6.0/CXL IDE AES-GCM-256 및 PASID DMA·Rowhammer TRR 10ns 방어, 다중 테넌트 CXL.cache 스누프 필터 격리 및 메모리 제로화, CXL 3.1 TDISP + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명, 포트 `8180`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
   - **워게임 92번째 트랙 (`cxlsec`) 및 35개 문제 추가**: 총 **92개 트랙 / 3,220개 문제** 돌파, 4대 사전 감사 게이트(`verify`, `leakscan`, `audit --strict`, `solve-derivable`) 100% 통과 (2,222개 결정론적 플래그 도출)

@@ -3727,6 +3727,59 @@ for (const id of CXLSEC_IDS) {
   });
 }
 
+
+const CUASEC_IDS = [
+  "t0_cuasec_autonomous_browser_agent_attack_surface",
+  "t0_cuasec_visual_indirect_prompt_injection_basics",
+  "t0_cuasec_hidden_dom_clickjacking_overlay_risk",
+  "t0_cuasec_host_container_clipboard_leakage",
+  "t0_cuasec_origin_allowlist_navigation_boundary",
+  "t0_cuasec_hitl_human_in_the_loop_approval_basics",
+  "t0_cuasec_virtual_display_xvfb_wayland_isolation",
+  "t1_cuasec_workload_identity_session_binding",
+  "t1_cuasec_ocr_screenshot_sanitization_pipeline",
+  "t1_cuasec_transparent_dom_overlay_detection",
+  "t1_cuasec_action_scope_hmac_authorization",
+  "t1_cuasec_sensitive_domain_credential_denylist",
+  "t1_cuasec_action_rate_limit_30rpm_enforcement",
+  "t1_cuasec_ephemeral_browser_profile_wipe",
+  "t2_cuasec_cdp_websocket_origin_hijack_defense",
+  "t2_cuasec_steganographic_pixel_prompt_filtering",
+  "t2_cuasec_cross_tab_csrf_and_postmessage_guard",
+  "t2_cuasec_download_quarantine_and_mime_sniffer",
+  "t2_cuasec_accessibility_tree_tampering_audit",
+  "t2_cuasec_webrtc_mdns_local_ip_leak_block",
+  "t2_cuasec_hitl_cryptographic_challenge_token",
+  "t3_cuasec_dual_vlm_intent_verifier_architecture",
+  "t3_cuasec_landlock_ebpf_browser_sandbox",
+  "t3_cuasec_x25519_mlkem768_trajectory_channel",
+  "t3_cuasec_oauth_dpop_ephemeral_agent_token",
+  "t3_cuasec_svg_font_unicode_spoofing_defense",
+  "t3_cuasec_egress_l7_envoy_proxy_inspection",
+  "t3_cuasec_deterministic_replay_audit_log",
+  "t4_cuasec_fips204_mldsa87_trajectory_attestation",
+  "t4_cuasec_multi_node_byzantine_action_quorum",
+  "t4_cuasec_autonomous_killswitch_session_freeze",
+  "t4_cuasec_confidential_tee_headless_browser",
+  "t4_cuasec_cross_agent_swarm_cua_isolation",
+  "t4_cuasec_zero_leak_enterprise_cua_governance",
+  "t4_cuasec_sovereign_cua_browser_zero_trust_capstone"
+];
+
+for (const id of CUASEC_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/CUASEC_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_cuasec_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

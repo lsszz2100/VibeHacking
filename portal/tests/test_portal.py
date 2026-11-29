@@ -411,5 +411,21 @@ def test_portal_arena_overview_and_duel_api(client):
     assert mcp_res.status_code == 200
     assert mcp_res.json()["result"]["status"] == "PATCHED"
 
+    topo_res = client.get("/api/arena/range/cxl-fabric-breach")
+    assert topo_res.status_code == 200
+    assert len(topo_res.json()["hops"]) == 4
+
+    range_sub = client.post("/api/arena/range/submit", json={
+        "range_id": "cxl-fabric-breach",
+        "hop": 1,
+        "flag": "FLAG{wrong}",
+    })
+    assert range_sub.status_code == 200
+    assert range_sub.json()["result"]["valid"] is False
+
+    sim_res = client.get("/api/simulators")
+    assert sim_res.status_code == 200
+    assert sim_res.json()["count"] >= 15
+
 
 

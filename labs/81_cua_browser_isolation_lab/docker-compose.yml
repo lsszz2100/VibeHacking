@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  cua-browser-isolation-lab:
+    build: .
+    container_name: vhack-lab81-cua-browser-isolation
+    ports:
+      - "127.0.0.1:8181:8181"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
