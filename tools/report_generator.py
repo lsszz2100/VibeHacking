@@ -748,6 +748,14 @@ COMPLIANCE_MAP: Dict[str, Dict[str, str]] = {
         "owasp_id": "API10:2023",
         "owasp_name": "Rogue O-RAN xApp Injection, Open Fronthaul eCPRI/PTP Timing Spoofing & 6G NTN Slice Starvation",
     },
+    "80": {
+        "kisa_id": "2.10.15",
+        "kisa_name": "CXL 3.1 & PCIe 6.0 분산 메모리 패브릭 제로 트러스트 통제 (Type-3 HDM 디코더 잠금, IDE AES-GCM-256 및 PASID DMA·Rowhammer 방어, CXL.cache 스누프 필터 격리 및 메모리 제로화, TDISP FIPS 204 ML-DSA-87 원격 증명)",
+        "nist_csf_id": "PR.DS-15",
+        "nist_csf_name": "CXL 3.1 Disaggregated Memory Fabric IDE Encryption, Snoop-Filter Side-Channel Isolation & TDISP Post-Quantum Attestation",
+        "owasp_id": "A01:2025",
+        "owasp_name": "CXL Type-3 HDM Remapping, Cross-Tenant CXL.cache Snoop Leakage & TDISP Hardware Attestation Bypass",
+    },
 }
 
 @dataclass
@@ -2208,6 +2216,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "impact": "Attackers register rogue xApps over unauthenticated E2 interfaces, spoof IEEE 1588v2 PTP Grandmaster clocks to desynchronize Open Fronthaul TDD frames, poison A1 slice policies to starve URLLC bandwidth, and harvest classical 6G NTN handover keys.",
                 "affected_component": "Oran6gNtnSecurityLab Near-RT RIC E2/A1 Controller & 6G NTN Handover Gateway (Port 8079)",
                 "remediation": "Enforce mTLS with SPIFFE SVID workload identities and E2SM schema allowlists, protect Open Fronthaul eCPRI with MACsec AES-256-GCM and NTS-authenticated PTP (<130ns drift), sign A1 policies with RBAC and isolate UPF TEIDs per slice, and mandate hybrid X25519_MLKEM768 + FIPS 204 ML-DSA-65 NTN handover attestation."
+            }
+        ]
+    },
+    "80": {
+        "title": "80 CxlMemFabricSecurityLab CXL 3.1 & PCIe 6.0 Disaggregated Memory Fabric Security Lab",
+        "category": "Hardware & Memory Fabric Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-8001",
+                "name": "CXL 3.1 Type-3 HDM Decoder Tampering, IDE Bypass, CXL.cache Snoop Side-Channel & TDISP Attestation Spoofing",
+                "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1200",
+                "mitre_technique": "Hardware Additions: PCIe 6.0 / CXL Memory Fabric Interposer & Snoop Side-Channel",
+                "mitre_tactic": "Collection / Credential Access / Impact",
+                "impact": "Attackers tamper with unlocked HDM decoders to remap host memory, sniff plaintext CXL.mem traffic or trigger Rowhammer flips, infer cross-tenant secrets via CXL.cache snoop timing, and attach unattested Type-3 memory expanders.",
+                "affected_component": "CxlMemFabricSecurityLab Fabric Manager & TDISP Attestation Gateway (Port 8180)",
+                "remediation": "Bind SPIFFE SVIDs to CXL nodes and lock HDM decoders, enforce PCIe 6.0 IDE AES-GCM-256 with IOMMU PASID and TRR <=10ns guard, partition CXL.cache snoop filters with zeroization on dealloc, and mandate TDISP X25519_MLKEM768 + FIPS 204 ML-DSA-87 quorum attestation."
             }
         ]
     }

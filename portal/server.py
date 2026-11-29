@@ -628,3 +628,62 @@ def portal_home():
     if html_file.exists():
         return FileResponse(str(html_file))
     return HTMLResponse("<h1>VibeHacking Portal Initializing...</h1>")
+
+
+class ArenaDuelRequest(BaseModel):
+    red_id: str = "gpt-6.1-codex"
+    blue_id: str = "claude-opus-5-5"
+    target_id: str = "sqli-login"
+
+
+@app.get("/api/arena/overview")
+def get_arena_overview():
+    """4대 실전 공방 아레나(Range, SOC, Patch, AI Duel) 카탈로그 및 최신 리플레이 반환"""
+    from tools.cyber_range import RANGE_SCENARIOS
+    from tools.soc_arena import SOC_SCENARIOS
+    from tools.patch_arena import PATCH_CHALLENGES
+    from tools.ai_duel_arena import AGENT_PROFILES, DEFAULT_REPLAY_PATH, run_ai_duel
+
+    latest_duel = None
+    if DEFAULT_REPLAY_PATH.exists():
+        try:
+            with open(DEFAULT_REPLAY_PATH, "r", encoding="utf-8") as f:
+                latest_duel = json.load(f)
+        except Exception:
+            latest_duel = None
+    if latest_duel is None:
+        latest_duel = run_ai_duel()
+
+    return {
+        "status": "success",
+        "ranges": [
+            {"id": sc.id, "title": sc.title, "hops": len(sc.hops), "description": sc.description}
+            for sc in RANGE_SCENARIOS.values()
+        ],
+        "soc_scenarios": [
+            {"id": sc.id, "title": sc.title, "events": len(sc.events)}
+            for sc in SOC_SCENARIOS.values()
+        ],
+        "patch_challenges": [
+            {"id": ch.id, "title": ch.title, "cwe": ch.cwe}
+            for ch in PATCH_CHALLENGES.values()
+        ],
+        "agents": [
+            {"id": ag.id, "name": ag.name, "provider": ag.provider, "specialty": ag.specialty}
+            for ag in AGENT_PROFILES.values()
+        ],
+        "latest_duel": latest_duel,
+    }
+
+
+@app.post("/api/arena/duel")
+def trigger_arena_duel(req: ArenaDuelRequest = ArenaDuelRequest()):
+    """Red vs Blue 3라운드 AI 공방 대결 실행 및 타임라인 리플레이 반환"""
+    from tools.ai_duel_arena import run_ai_duel
+    try:
+        duel = run_ai_duel(red_id=req.red_id, blue_id=req.blue_id, target_id=req.target_id)
+        return {"status": "success", "duel": duel}
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Arena duel execution failed: {e}")

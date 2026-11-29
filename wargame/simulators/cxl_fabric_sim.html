@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator #46 — CXL 3.1 &amp; PCIe 6.0 Disaggregated Memory Fabric Security</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #121826; --border: #1e293b; --green: #00ff41; --cyan: #38bdf8; --red: #f87171; --text: #e2e8f0; }
+    body { margin: 0; font-family: 'Fira Code', monospace; background: var(--bg); color: var(--text); padding: 24px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { color: var(--green); font-size: 20px; margin: 0 0 8px; }
+    .sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .card h3 { margin: 0 0 8px; font-size: 14px; color: var(--cyan); }
+    label { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 6px 0; cursor: pointer; }
+    .btn { background: var(--green); color: #05080f; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .btn:hover { opacity: 0.9; }
+    pre { background: #070a10; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 12px; overflow-x: auto; line-height: 1.5; }
+    .ok { color: var(--green); }
+    .err { color: var(--red); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🧠 Simulator #46: CXL 3.1 &amp; PCIe 6.0 Memory Fabric Security</h1>
+    <div class="sub">Lab 80 (CxlMemFabricSecurityLab) · Track 92 (cxlsec) · Interactive Zero-Trust Fabric Verifier</div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Stage 1 · HDM &amp; SPIFFE</h3>
+        <label><input type="checkbox" id="s1_spiffe" checked /> SPIFFE SVID Fabric Trust</label>
+        <label><input type="checkbox" id="s1_hdm" checked /> HDM Decoder Lock Bit</label>
+      </div>
+      <div class="card">
+        <h3>Stage 2 · IDE &amp; DMA</h3>
+        <label><input type="checkbox" id="s2_ide" checked /> CXL IDE AES-GCM-256</label>
+        <label><input type="checkbox" id="s2_pasid" checked /> IOMMU PASID + TRR &le;10ns</label>
+      </div>
+      <div class="card">
+        <h3>Stage 3 · Snoop &amp; Zeroize</h3>
+        <label><input type="checkbox" id="s3_snoop" checked /> CXL.cache Snoop Partition</label>
+        <label><input type="checkbox" id="s3_zero" checked /> Dealloc Zeroize + ECC 99.9%</label>
+      </div>
+      <div class="card">
+        <h3>Stage 4 · TDISP &amp; PQC</h3>
+        <label><input type="checkbox" id="s4_kem" checked /> X25519_MLKEM768 Link</label>
+        <label><input type="checkbox" id="s4_mldsa" checked /> FIPS 204 ML-DSA-87 Quorum</label>
+      </div>
+    </div>
+
+    <button class="btn" onclick="runAudit()">▶ Run CXL 3.1 Fabric Security Audit</button>
+    <pre id="out">Ready. Toggle controls and click "Run CXL 3.1 Fabric Security Audit".</pre>
+  </div>
+
+  <script>
+    function runAudit() {
+      const checks = [
+        ['Stage 1 (HDM + SPIFFE)', document.getElementById('s1_spiffe').checked && document.getElementById('s1_hdm').checked, 'FLAG{v230_s1_cxl_hdm_decoder_spiffe_locked}'],
+        ['Stage 2 (IDE + PASID + TRR)', document.getElementById('s2_ide').checked && document.getElementById('s2_pasid').checked, 'FLAG{v230_s2_cxl_ide_pasid_rowhammer_hardened}'],
+        ['Stage 3 (Snoop + Zeroize)', document.getElementById('s3_snoop').checked && document.getElementById('s3_zero').checked, 'FLAG{v230_s3_cxl_snoop_zeroize_isolated}'],
+        ['Stage 4 (TDISP + ML-DSA-87)', document.getElementById('s4_kem').checked && document.getElementById('s4_mldsa').checked, 'FLAG{v230_s4_cxl_tdisp_mldsa87_attested}'],
+      ];
+      let lines = [];
+      let pass = 0;
+      for (const [name, ok, flag] of checks) {
+        if (ok) { pass++; lines.push(`[PASS] ${name} -> ${flag}`); }
+        else { lines.push(`[FAIL] ${name} -> Policy violation detected`); }
+      }
+      lines.push('');
+      lines.push(`Summary: ${pass}/4 stages hardened (${pass === 4 ? 'ZERO-TRUST FABRIC VERIFIED' : 'ACTION REQUIRED'})`);
+      const out = document.getElementById('out');
+      out.textContent = lines.join('\n');
+      out.className = pass === 4 ? 'ok' : 'err';
+    }
+  </script>
+</body>
+</html>

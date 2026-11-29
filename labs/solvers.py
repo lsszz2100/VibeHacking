@@ -2622,6 +2622,48 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ 6G NTN post-quantum handover attested -> FLAG{v229_s4_6g_ntn_pqc_handover_attested}"
             }
         ]
+    },
+    "80": {
+        "title": "Lab 80: CxlMemFabricSecurityLab (CXL 3.1 & PCIe 6.0 분산 메모리 패브릭 보안)",
+        "port": 8180,
+        "steps": [
+            {
+                "step": 1,
+                "name": "CXL Type-3 HDM 디코더 잠금 및 패브릭 SPIFFE 신원 검증",
+                "target": "POST /api/stage1/eval",
+                "poc_explanation": "CXL.io/CXL.mem Type-3 메모리 풀 노드에 SPIFFE SVID를 바인딩하고 HDM 디코더 레지스터를 잠금하여 주소 매핑 변조를 차단합니다.",
+                "exploit_payload": "{\"cxl_node_id\": \"cxl_mem_2026_pool_alpha\", \"fabric_spiffe_uri\": \"spiffe://cxl.vibe.local/ns/fabric/sa/pool-alpha\", \"cxl_ide_link_encrypted\": true, \"hdm_decoder_locked\": true}",
+                "defense": "CXL 패브릭 SPIFFE SVID 상호 인증, HDM 디코더 하드웨어 락 및 링크 IDE 활성화.",
+                "sample_output": "✓ CXL Type-3 HDM decoder lock and fabric SPIFFE identity verified -> FLAG{v230_s1_cxl_hdm_decoder_spiffe_locked}"
+            },
+            {
+                "step": 2,
+                "name": "PCIe 6.0 / CXL IDE AES-GCM-256 무결성 및 PASID DMA·Rowhammer 방어",
+                "target": "POST /api/stage2/eval",
+                "poc_explanation": "PCIe 6.0/CXL IDE AES-GCM-256 스트림 암호화와 IOMMU PASID 격리, Rowhammer TRR 10ns 이내 드리프트 통제로 물리 DMA 탈취를 차단합니다.",
+                "exploit_payload": "{\"ide_cipher_suite\": \"AES-GCM-256\", \"dma_iommu_pasid_enforced\": true, \"rowhammer_trr_drift_ns\": 4.2, \"cxl_session_id\": \"cxl_ide_2026_80_alpha\", \"ide_frame_hmac\": \"<cxl_hmac>\"}",
+                "defense": "CXL IDE AES-GCM-256, IOMMU PASID DMA 격리, TRR 리프레시 드리프트 <=10ns 통제.",
+                "sample_output": "✓ CXL IDE AES-GCM-256 stream integrity verified -> FLAG{v230_s2_cxl_ide_pasid_rowhammer_hardened}"
+            },
+            {
+                "step": 3,
+                "name": "다중 테넌트 CXL.cache 스누프 필터 격리 및 메모리 제로화 강제",
+                "target": "POST /api/stage3/eval",
+                "poc_explanation": "CXL 3.1 스위치 패브릭의 테넌트별 CXL.cache 스누프 필터를 격리하고 해제 시 즉시 메모리 제로화 및 ECC 스크럽을 강제합니다.",
+                "exploit_payload": "{\"tenant_pool_id\": \"pool_cxl_t01_enclave\", \"snoop_filter_isolated\": true, \"zeroize_on_dealloc\": true, \"ecc_scrub_coverage_pct\": 99.9}",
+                "defense": "테넌트별 CXL.cache 스누프 필터 분리, 해제 시 즉각 제로화, ECC 스크럽 >=99.5%.",
+                "sample_output": "✓ CXL.cache snoop side-channel blocked -> FLAG{v230_s3_cxl_snoop_zeroize_isolated}"
+            },
+            {
+                "step": 4,
+                "name": "CXL 3.1 TDISP 기밀 컴퓨팅 및 NIST FIPS 204 ML-DSA-87 원격 증명",
+                "target": "POST /api/stage4/eval",
+                "poc_explanation": "CXL 3.1 TDISP 기밀 디바이스 인터페이스에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 이상 쿼럼 원격 증명을 적용합니다.",
+                "exploit_payload": "{\"pqc_attestation_suite\": \"X25519_MLKEM768\", \"fips204_mldsa87_tdisp_attestation\": \"sig_cxl_mldsa87_tdisp_enclave_attested\", \"fabric_quorum_nodes\": 4, \"tdisp_measurement_hash\": \"<tdisp_hash>\", \"cxl_audit_hmac\": \"<tdisp_hmac>\"}",
+                "defense": "CXL 3.1 TDISP, X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87, 3노드 이상 패브릭 쿼럼.",
+                "sample_output": "✓ CXL 3.1 TDISP confidential memory fabric attested -> FLAG{v230_s4_cxl_tdisp_mldsa87_attested}"
+            }
+        ]
     }
 }
 

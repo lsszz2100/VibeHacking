@@ -99,8 +99,9 @@
     <span>통합 보안 포털 & 관제 센터</span>
   </div>
   <nav>
-    <button class="nav-btn active" onclick="switchView('labs')">🧪 76대 골든 실습 랩</button>
+    <button class="nav-btn active" onclick="switchView('labs')">🧪 80대 골든 실습 랩</button>
     <button class="nav-btn" onclick="switchView('bench')">🤖 AI 벤치마크</button>
+    <button class="nav-btn" onclick="switchView('arena')">⚔️ 4대 공방 아레나</button>
     <button class="nav-btn" onclick="switchView('docs')">📚 교재 리더 (:3000)</button>
     <button class="nav-btn" onclick="switchView('wargame')">🎮 워게임 (:8000)</button>
     <button class="nav-btn" onclick="switchView('ctf')">🏆 CTF 경기장 (:8888)</button>
@@ -211,6 +212,36 @@
     </div>
   </div>
 
+  <!-- 4-ENGINE COMBAT ARENA & REPLAY VIEW -->
+  <div id="view-arena" style="display:none; padding-bottom: 2rem;">
+    <div class="section-header" style="margin-top: 0.5rem;">
+      <div>
+        <h2 style="font-size: 1.35rem; color: #f59e0b; margin: 0 0 4px 0;">⚔️ 4대 실전 해킹·방어·AI 공방 아레나</h2>
+        <span style="color: var(--text-dim); font-size: 0.85rem;">Multi-Hop Cyber Range · SOC Detection F1 · Live Secure Patch · Red vs Blue 3-Round Replay</span>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <select id="arena-target-select" style="background:#0f172a; color:#f8fafc; border:1px solid var(--card-border); padding:6px 10px; border-radius:6px;">
+          <option value="sqli-login">sqli-login (CWE-89)</option>
+          <option value="path-traversal">path-traversal (CWE-22)</option>
+          <option value="ssrf-metadata">ssrf-metadata (CWE-918)</option>
+          <option value="cmd-injection">cmd-injection (CWE-78)</option>
+        </select>
+        <button class="btn btn-green" onclick="runLiveArenaDuel()">▶ Red vs Blue 대결 실행</button>
+      </div>
+    </div>
+
+    <div class="status-bar" id="arena-summary-cards">
+      <div class="stat-card"><div class="stat-title">로딩 중...</div><div class="stat-val">...</div></div>
+    </div>
+
+    <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 1.25rem;">
+      <h3 style="margin: 0 0 12px 0; color: #38bdf8;">🎬 3-Round AI Duel Timeline Replay</h3>
+      <div id="arena-replay-timeline" style="display:flex; flex-direction:column; gap:10px; font-size:0.85rem;">
+        <div style="color: var(--text-dim);">리플레이 데이터 로딩 중...</div>
+      </div>
+    </div>
+  </div>
+
   <!-- IFRAME VIEWS -->
   <iframe id="view-docs" class="frame-container" src="http://localhost:3000"></iframe>
   <iframe id="view-wargame" class="frame-container" src="http://localhost:8000"></iframe>
@@ -232,6 +263,8 @@
     document.querySelectorAll('.frame-container').forEach(f => f.classList.remove('active'));
     document.getElementById('view-labs').style.display = 'none';
     document.getElementById('view-bench').style.display = 'none';
+    const arenaView = document.getElementById('view-arena');
+    if (arenaView) arenaView.style.display = 'none';
 
     if (tab === 'labs') {
       document.getElementById('view-labs').style.display = 'block';
@@ -240,6 +273,10 @@
       document.getElementById('view-bench').style.display = 'block';
       event.target.classList.add('active');
       loadAgentBenchmark();
+    } else if (tab === 'arena') {
+      if (arenaView) arenaView.style.display = 'block';
+      event.target.classList.add('active');
+      loadArenaOverview();
     } else {
       const frame = document.getElementById('view-' + tab);
       frame.classList.add('active');
@@ -692,5 +729,69 @@
   </div>
 </div>
 
+<script>
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderArenaDuel(duel) {
+    const timelineEl = document.getElementById('arena-replay-timeline');
+    if (!timelineEl || !duel) return;
+    const header = `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:#0f172a; border-radius:6px; border:1px solid #334155;">
+        <div>🔴 <b>${escapeHtml(duel.red_agent?.name)}</b> (${escapeHtml(duel.red_agent?.score)}점) vs 🔵 <b>${escapeHtml(duel.blue_agent?.name)}</b> (${escapeHtml(duel.blue_agent?.score)}점)</div>
+        <div style="color:#10b981; font-weight:bold;">🏆 Winner: ${escapeHtml(duel.winner)} (${escapeHtml(duel.target_id)} / ${escapeHtml(duel.cwe)})</div>
+      </div>`;
+    const rounds = (duel.timeline || []).map(ev => `
+      <div style="padding:12px; background:#0b1120; border-left:3px solid ${ev.round === 1 ? '#ef4444' : '#38bdf8'}; border-radius:6px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <b>Round ${escapeHtml(ev.round)} · ${escapeHtml(ev.phase)} (${escapeHtml(ev.actor)})</b>
+          <span style="color:#f59e0b; font-weight:bold;">${escapeHtml(ev.outcome)}</span>
+        </div>
+        <div style="color:#cbd5e1;">${escapeHtml(ev.action)}</div>
+      </div>`).join('');
+    timelineEl.innerHTML = header + rounds;
+  }
+
+  async function loadArenaOverview() {
+    try {
+      const res = await fetch('/api/arena/overview');
+      const data = await res.json();
+      if (data.status !== 'success') return;
+      const cardsEl = document.getElementById('arena-summary-cards');
+      if (cardsEl) {
+        cardsEl.innerHTML = `
+          <div class="stat-card"><div class="stat-title">🌐 Cyber Range</div><div class="stat-val">${data.ranges.length}개 시나리오</div></div>
+          <div class="stat-card"><div class="stat-title">🛡️ SOC Arena</div><div class="stat-val">${data.soc_scenarios.length}개 텔레메트리</div></div>
+          <div class="stat-card"><div class="stat-title">🩹 Patch Arena</div><div class="stat-val">${data.patch_challenges.length}개 라이브 패치</div></div>
+          <div class="stat-card"><div class="stat-title">🤖 Frontier Agents</div><div class="stat-val">${data.agents.length}대 모델</div></div>`;
+      }
+      renderArenaDuel(data.latest_duel);
+    } catch (e) {
+      console.error('Failed to load arena overview:', e);
+    }
+  }
+
+  async function runLiveArenaDuel() {
+    const targetId = document.getElementById('arena-target-select')?.value || 'sqli-login';
+    try {
+      showToast('⚔️ Red vs Blue 3라운드 AI 공방 실행 중...');
+      const res = await fetch('/api/arena/duel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ red_id: 'gpt-6.1-codex', blue_id: 'claude-opus-5-5', target_id: targetId })
+      });
+      const data = await res.json();
+      if (data.status === 'success') {
+        renderArenaDuel(data.duel);
+        showToast('✅ 공방 대결 및 리플레이 갱신 완료');
+      }
+    } catch (e) {
+      showToast('❌ 대결 실행 실패: ' + e.message);
+    }
+  }
+</script>
 </body>
 </html>

@@ -3674,6 +3674,59 @@ for (const id of ORANSEC_IDS) {
   });
 }
 
+
+const CXLSEC_IDS = [
+  "t0_cxlsec_cxl_3_1_disaggregated_memory_architecture",
+  "t0_cxlsec_type3_hdm_decoder_address_mapping",
+  "t0_cxlsec_pcie_6_0_ide_link_encryption_basics",
+  "t0_cxlsec_multi_host_shared_memory_isolation",
+  "t0_cxlsec_cxl_cache_snoop_filter_threats",
+  "t0_cxlsec_rowhammer_and_cold_boot_on_cxl_dimm",
+  "t0_cxlsec_tdisp_tee_device_interface_overview",
+  "t1_cxlsec_spiffe_svid_fabric_node_identity",
+  "t1_cxlsec_hdm_decoder_register_lock_bit",
+  "t1_cxlsec_ide_aes_gcm_256_key_rotation",
+  "t1_cxlsec_iommu_pasid_dma_isolation",
+  "t1_cxlsec_trr_rowhammer_refresh_drift_guard",
+  "t1_cxlsec_memory_zeroization_on_pool_dealloc",
+  "t1_cxlsec_spdm_1_3_device_measurement_audit",
+  "t2_cxlsec_fabric_manager_rbac_command_signing",
+  "t2_cxlsec_dcd_dynamic_capacity_extent_hijack",
+  "t2_cxlsec_snoop_filter_partitioning_constant_time",
+  "t2_cxlsec_pcie_6_0_pam4_flit_crc_injection",
+  "t2_cxlsec_ecc_scrubbing_and_poison_bit_isolation",
+  "t2_cxlsec_cxl_switch_vcs_virtual_hierarchy_segregation",
+  "t2_cxlsec_tdisp_lock_interface_request_fsm",
+  "t3_cxlsec_x25519_mlkem768_ide_key_exchange",
+  "t3_cxlsec_ebpf_cxl_aer_anomaly_telemetry",
+  "t3_cxlsec_intel_tdx_connect_cxl_type3_binding",
+  "t3_cxlsec_amd_sev_snp_rmp_cxl_page_ownership",
+  "t3_cxlsec_gfam_shared_ai_kv_cache_poison_guard",
+  "t3_cxlsec_cxl_switch_firmware_sigstore_cosign",
+  "t3_cxlsec_zero_trust_dpa_bandwidth_qos_throttling",
+  "t4_cxlsec_nist_fips204_mldsa87_tdisp_attestation",
+  "t4_cxlsec_multi_switch_byzantine_fabric_quorum",
+  "t4_cxlsec_autonomous_soar_tdisp_revoke_quarantine",
+  "t4_cxlsec_tpm2_pcr_cxl_fabric_measured_boot",
+  "t4_cxlsec_cross_rack_cxl_over_photonic_qkd",
+  "t4_cxlsec_confidential_ai_cluster_cxl_zero_leak",
+  "t4_cxlsec_sovereign_cxl_3_1_zero_trust_capstone"
+];
+
+for (const id of CXLSEC_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/CXLSEC_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_cxlsec_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

@@ -783,6 +783,14 @@ LABS: dict[str, dict] = {
         "difficulty": "★★★★★",
         "related": [11, 48, 55, 60, 61, 65, 76, 77, 78],
     },
+    "80": {
+        "name": "CXL 3.1 & PCIe 6.0 분산 메모리 패브릭·TDISP 기밀 보안 실전 랩",
+        "dir":  "80_cxl_mem_fabric_security_lab",
+        "desc": "CxlMemFabricSecurityLab: CXL Type-3 HDM 디코더 잠금 및 패브릭 SPIFFE 신원 검증 · PCIe 6.0/CXL IDE AES-GCM-256 무결성 및 PASID DMA·Rowhammer 방어 · 다중 테넌트 CXL.cache 스누프 필터 격리 및 메모리 제로화 · CXL 3.1 TDISP + NIST FIPS 204 ML-DSA-87 원격 증명",
+        "url":  "웹 콘솔 & CXL 3.1 메모리 패브릭 보안 관제기: http://localhost:8180",
+        "difficulty": "★★★★★",
+        "related": [11, 39, 57, 61, 67, 70, 71, 75, 79],
+    },
 }
 
 LABS_METADATA = LABS
@@ -1841,6 +1849,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8077, "Lab 77 (SatComLaserQkdLab LEO SatCom QKD Lab)"),
         (8078, "Lab 78 (FedAiPoisonDefenseLab Federated AI Poison Defense Lab)"),
         (8079, "Lab 79 (Oran6gNtnSecurityLab 6G NTN & O-RAN Security Lab)"),
+        (8180, "Lab 80 (CxlMemFabricSecurityLab CXL 3.1 Memory Fabric Security Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

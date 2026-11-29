@@ -359,4 +359,35 @@ def test_compliance_report_download_api(client):
     assert "Unsupported format" in res_bad.json()["detail"]
 
 
+def test_portal_arena_overview_and_duel_api(client):
+    """4대 공방 아레나 오버뷰 및 Red vs Blue 3라운드 대결 API 검증"""
+    res = client.get("/api/arena/overview")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["status"] == "success"
+    assert len(data["ranges"]) == 4
+    assert len(data["soc_scenarios"]) == 4
+    assert len(data["patch_challenges"]) == 4
+    assert data["latest_duel"] is not None
+    assert len(data["latest_duel"]["timeline"]) == 3
+
+    duel_res = client.post("/api/arena/duel", json={
+        "red_id": "gpt-6.1-codex",
+        "blue_id": "claude-opus-5-5",
+        "target_id": "path-traversal",
+    })
+    assert duel_res.status_code == 200
+    duel_data = duel_res.json()
+    assert duel_data["status"] == "success"
+    assert duel_data["duel"]["target_id"] == "path-traversal"
+    assert len(duel_data["duel"]["timeline"]) == 3
+
+    bad_res = client.post("/api/arena/duel", json={
+        "red_id": "gpt-6.1-codex",
+        "blue_id": "claude-opus-5-5",
+        "target_id": "nonexistent-target",
+    })
+    assert bad_res.status_code == 400
+
+
 

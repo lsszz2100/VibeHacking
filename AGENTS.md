@@ -967,6 +967,12 @@ node wargame/scripts/solve-derivable.js
   - **Docsify 웹 뷰어 플러그인 고도화**: Mermaid 10 실시간 다이어그램 렌더링, `docsify-pagination` 챕터 이동 네비게이션, `docsify-copy-code` 코드 복사, `zoom-image` 이미지 확대, 상단 고정 네비게이션 바 & 실습 랩/워게임 원클릭 연동 배너 배치
   - **17개 랩 124개 무결성 테스트 통과**: `vhack lab test --all` -> 17개 랩 124개 테스트 100% All Green, 전체 Pytest 127개 테스트 통과
   - **원격 저장소 동기화**: `main` 브랜치 커밋(`64e82c1`, `4f0fdfc`) 원격 저장소(`https://github.com/lsszz2100/VibeHacking.git`) 푸시 완료
+- **2026-11-29 (v2.30.0 완료 — Lab 80, Track 92, Simulator #46, 웹 포털 4대 아레나 UI, 전사 보안점검·리팩터링)**:
+  - **Lab 80 `CxlMemFabricSecurityLab` 신설**: `labs/80_cxl_mem_fabric_security_lab/` (CXL Type-3 HDM 디코더 잠금 및 패브릭 SPIFFE 신원 검증, PCIe 6.0/CXL IDE AES-GCM-256 및 PASID DMA·Rowhammer TRR 10ns 방어, 다중 테넌트 CXL.cache 스누프 필터 격리 및 메모리 제로화, CXL 3.1 TDISP + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명, 포트 `8180`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
+  - **워게임 92번째 트랙 (`cxlsec`) 및 35개 문제 추가**: 총 **92개 트랙 / 3,220개 문제** 돌파, 4대 사전 감사 게이트(`verify`, `leakscan`, `audit --strict`, `solve-derivable`) 100% 통과 (2,222개 결정론적 플래그 도출)
+  - **46번째 인터랙티브 시뮬레이터 신설**: `wargame/simulators/cxl_fabric_sim.html`
+  - **웹 포털(`portal/`) 4대 아레나·리플레이 UI 연동**: `GET /api/arena/overview`, `POST /api/arena/duel` 엔드포인트 및 `portal/static/index.html` `⚔️ 4대 공방 아레나` 탭 + XSS 방어(`escapeHtml`) 적용, `portal/tests/test_portal.py` 21/21 통과
+  - **오프라인 릴리즈 및 전사 검증**: `release/v2.30.0/vibe-hacking-v2.30.0-offline.tar.gz` (11.52MB, SHA-256 `5360ce654426fd79d253bde171ae73a90538744dd0838b297ac548ca54cf06b5`), 284개 Python 파일 AST 오류 0건, 80개 랩 호스트 포트 `127.0.0.1` 격리 확인, 전체 Pytest **856/856 100% 통과**
 - **2026-11-29 (4대 신규 실전 해킹·방어·AI 공방 시스템 도입 & 보안점검·리팩터링 완료)**:
   - **1순위 `vhack range` (`tools/cyber_range.py`)**: 4개 다중 홉 기업망 킬체인 시나리오(`corp-ad-breach`, `cloud-k8s-pivot`, `ai-supply-chain`, `telco-6g-pqc`), `127.0.0.1` 루프백 + Docker `internal: true` 다중 존 격리 Compose 생성, 선행 홉 돌파 강제 피벗 플래그 체인 구현
   - **2순위 `vhack soc` (`tools/soc_arena.py`)**: 4개 실시간 SOC 블루팀 탐지 아레나(`sqli-webshell-chain`, `k8s-container-escape`, `c2-dns-beacon`, `llm-prompt-exfil`), 공격+정상 혼합 텔레메트리 스트림 및 탐지 룰 TP/FP/FN/F1 정량 채점 엔진 구현

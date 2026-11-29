@@ -791,6 +791,14 @@ const TRACKS = [
     "en": "6G NTN & O-RAN Telecom Security",
     "desc_ko": "O-RAN Near-RT RIC E2 SPIFFE mTLS, Open Fronthaul eCPRI MACsec 및 IEEE 1588v2 PTP NTS 동기화 방어, A1/O1 정책 JWS 서명 및 UPF TEID 슬라이스 격리, 6G NTN FIPS 203 ML-KEM-768 + FIPS 204 ML-DSA-65 핸드오버 원격 증명.",
     "desc_en": "O-RAN Near-RT RIC E2 SPIFFE mTLS, Open Fronthaul eCPRI MACsec and NTS-secured PTP timing, A1 signed policy and UPF slice TEID isolation, and 6G NTN FIPS 203 ML-KEM-768 + FIPS 204 ML-DSA-65 handover attestation."
+  },
+  {
+    "id": "cxlsec",
+    "icon": "🧠",
+    "ko": "CXL 3.1 분산 메모리 패브릭 보안",
+    "en": "CXL 3.1 Memory Fabric Security",
+    "desc_ko": "CXL.io/CXL.mem HDM 디코더 잠금 및 SPIFFE 신원 검증, PCIe 6.0 IDE AES-GCM-256 및 PASID DMA·Rowhammer 방어, CXL.cache 스누프 필터 격리 및 메모리 제로화, CXL 3.1 TDISP + NIST FIPS 204 ML-DSA-87 원격 증명.",
+    "desc_en": "CXL.io/CXL.mem HDM decoder lock and SPIFFE identity, PCIe 6.0 IDE AES-GCM-256 and PASID DMA/Rowhammer defense, CXL.cache snoop filter isolation and zeroization, and CXL 3.1 TDISP + NIST FIPS 204 ML-DSA-87 attestation."
   }
 ];
 
@@ -89130,6 +89138,917 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_oransec_sovereign_6g_ntn_oran_capstone`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_cxlsec_cxl_3_1_disaggregated_memory_architecture",
+    "tier": 0,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 15,
+    "ci": false,
+    "hash": "c218954c4ecd937985d4183cf66b74a9eec49d6d5bace93097adb24f0e05ff21",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CXL 3.1 분산 메모리 풀링 아키텍처 기초",
+      "en": "CXL 3.1 Disaggregated Memory Pooling Architecture"
+    },
+    "prompt": {
+      "ko": "PCIe 6.0 기반 CXL.io, CXL.cache, CXL.mem 3대 프로토콜의 신뢰 경계와 Type-3 메모리 확장 장치의 공격 표면을 분석합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_cxl_3_1_disaggregated_memory_architecture``\n\n[문제 안내]\n해당 CXL 3.1 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Analyze the trust boundaries of CXL.io, CXL.cache, and CXL.mem over PCIe 6.0 and the attack surface of Type-3 memory expanders.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_cxl_3_1_disaggregated_memory_architecture``\n\n[Task]\nAnalyze the CXL 3.1 architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cxlsec_cxl_3_1_disaggregated_memory_architecture` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cxlsec_cxl_3_1_disaggregated_memory_architecture`."
+      ]
+    }
+  },
+  {
+    "id": "t0_cxlsec_type3_hdm_decoder_address_mapping",
+    "tier": 0,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 20,
+    "ci": false,
+    "hash": "d6b3422d965c3b6c83f1a4372e956126bcb6f8c5294c99dea3a9b618d6861554",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Type-3 HDM 디코더 주소 매핑 구조",
+      "en": "Type-3 HDM Decoder Address Mapping"
+    },
+    "prompt": {
+      "ko": "호스트 물리 주소(HPA)를 CXL 장치 물리 주소(DPA)로 변환하는 HDM(Host-managed Device Memory) 디코더 레지스터 변조 위험을 파악합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_type3_hdm_decoder_address_mapping``\n\n[문제 안내]\n해당 HDM 디코더 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Examine tampering risks in HDM decoder registers translating Host Physical Addresses to CXL Device Physical Addresses.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_type3_hdm_decoder_address_mapping``\n\n[Task]\nAnalyze the HDM decoder specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cxlsec_type3_hdm_decoder_address_mapping` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cxlsec_type3_hdm_decoder_address_mapping`."
+      ]
+    }
+  },
+  {
+    "id": "t0_cxlsec_pcie_6_0_ide_link_encryption_basics",
+    "tier": 0,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 20,
+    "ci": false,
+    "hash": "edeec1894bf61672ae10a8d40aaf4770f84dc80904ec9448eaaed0a827595291",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "PCIe 6.0 / CXL IDE 링크 암호화 기초",
+      "en": "PCIe 6.0 / CXL IDE Link Encryption Basics"
+    },
+    "prompt": {
+      "ko": "물리 인터포저 도청을 방어하기 위해 PCIe 6.0 및 CXL 링크 계층에 적용되는 IDE(Integrity and Data Encryption) AES-GCM-256 구조를 학습합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_pcie_6_0_ide_link_encryption_basics``\n\n[문제 안내]\n해당 CXL IDE 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Study PCIe 6.0 and CXL IDE AES-GCM-256 link encryption protecting against physical interposer eavesdropping.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_pcie_6_0_ide_link_encryption_basics``\n\n[Task]\nAnalyze the CXL IDE specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cxlsec_pcie_6_0_ide_link_encryption_basics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cxlsec_pcie_6_0_ide_link_encryption_basics`."
+      ]
+    }
+  },
+  {
+    "id": "t0_cxlsec_multi_host_shared_memory_isolation",
+    "tier": 0,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 25,
+    "ci": false,
+    "hash": "2024a480a75cbef4a82014d40b183d55cb775b365c281f56851f286b6e3fc123",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "다중 호스트 공유 메모리(GFAM) 격리 기초",
+      "en": "Multi-Host Shared Memory (GFAM) Isolation"
+    },
+    "prompt": {
+      "ko": "여러 서버가 CXL 3.1 스위치 패브릭을 통해 메모리 풀을 공유할 때 발생하는 교차 호스트 메모리 누출 위협을 진단합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_multi_host_shared_memory_isolation``\n\n[문제 안내]\n해당 GFAM 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Diagnose cross-host memory leakage threats when multiple servers share CXL 3.1 switch fabric memory pools.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_multi_host_shared_memory_isolation``\n\n[Task]\nAnalyze the GFAM isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cxlsec_multi_host_shared_memory_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cxlsec_multi_host_shared_memory_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t0_cxlsec_cxl_cache_snoop_filter_threats",
+    "tier": 0,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 25,
+    "ci": false,
+    "hash": "5952cd7a651f6559a4cf6f470bf0ebe1c7ba2ae2d8d5fe36815e511c79bf8853",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CXL.cache 스누프 필터 부채널 위협",
+      "en": "CXL.cache Snoop Filter Side-Channel Threats"
+    },
+    "prompt": {
+      "ko": "일관성 프로토콜 CXL.cache의 스누프 필터 응답 지연 차이를 악용해 타 테넌트 캐시 접근 패턴을 추론하는 부채널을 분석합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_cxl_cache_snoop_filter_threats``\n\n[문제 안내]\n해당 스누프 필터 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Analyze side-channel attacks exploiting CXL.cache snoop filter timing differences to infer cross-tenant cache access.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_cxl_cache_snoop_filter_threats``\n\n[Task]\nAnalyze the snoop filter specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cxlsec_cxl_cache_snoop_filter_threats` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cxlsec_cxl_cache_snoop_filter_threats`."
+      ]
+    }
+  },
+  {
+    "id": "t0_cxlsec_rowhammer_and_cold_boot_on_cxl_dimm",
+    "tier": 0,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 25,
+    "ci": false,
+    "hash": "97c20006c01461894c029f705b832fe66a17fabf4f04d59970008bc8c63024a8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CXL 메모리 풀 Rowhammer 및 콜드부트 위협",
+      "en": "Rowhammer and Cold-Boot Threats on CXL DIMMs"
+    },
+    "prompt": {
+      "ko": "원격 CXL 메모리 박스의 DRAM 모듈에 대한 Rowhammer 비트 플립 및 물리 추출 콜드부트 공격 벡터를 식별합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_rowhammer_and_cold_boot_on_cxl_dimm``\n\n[문제 안내]\n해당 물리 메모리 위협 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Identify Rowhammer bit-flip and physical cold-boot extraction vectors targeting remote CXL memory pool DRAM modules.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_rowhammer_and_cold_boot_on_cxl_dimm``\n\n[Task]\nAnalyze the physical memory threat specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cxlsec_rowhammer_and_cold_boot_on_cxl_dimm` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cxlsec_rowhammer_and_cold_boot_on_cxl_dimm`."
+      ]
+    }
+  },
+  {
+    "id": "t0_cxlsec_tdisp_tee_device_interface_overview",
+    "tier": 0,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 25,
+    "ci": false,
+    "hash": "a263eea450173feecd70fdcbe36eab6de56d9b24c9e360837618634eaff808df",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CXL 3.1 TDISP 기밀 디바이스 인터페이스 개요",
+      "en": "CXL 3.1 TDISP Confidential Interface Overview"
+    },
+    "prompt": {
+      "ko": "기밀 컴퓨팅(TDX/SEV-SNP) VM이 외부 CXL 메모리 장치를 안전하게 바인딩하기 위한 TDISP(TEE Device Interface Security Protocol) 상태를 학습합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_tdisp_tee_device_interface_overview``\n\n[문제 안내]\n해당 TDISP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Study TDISP states enabling confidential VMs (TDX/SEV-SNP) to securely bind external CXL memory devices.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t0_cxlsec_tdisp_tee_device_interface_overview``\n\n[Task]\nAnalyze the TDISP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_cxlsec_tdisp_tee_device_interface_overview` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_cxlsec_tdisp_tee_device_interface_overview`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cxlsec_spiffe_svid_fabric_node_identity",
+    "tier": 1,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 50,
+    "ci": false,
+    "hash": "4a8766beb04af1ca816d4afb22bd56c9d410c5c33ba56ed3f862c6340a854596",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CXL 패브릭 노드 SPIFFE SVID 신원 검증",
+      "en": "CXL Fabric Node SPIFFE SVID Identity Verification"
+    },
+    "prompt": {
+      "ko": "CXL 스위치 패브릭 매니저(FM)에 연결되는 Type-3 메모리 풀 노드에 SPIFFE SVID를 바인딩해 위조 장치 연결을 차단합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_spiffe_svid_fabric_node_identity``\n\n[문제 안내]\n해당 패브릭 신원 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind SPIFFE SVID workload identities to Type-3 memory pool nodes to block rogue device attachment on the CXL fabric.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_spiffe_svid_fabric_node_identity``\n\n[Task]\nAnalyze the fabric identity specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cxlsec_spiffe_svid_fabric_node_identity` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cxlsec_spiffe_svid_fabric_node_identity`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cxlsec_hdm_decoder_register_lock_bit",
+    "tier": 1,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 55,
+    "ci": false,
+    "hash": "e72b80dbba2aaf40ee165bee0fbe431fc54afe2bc0c95943bd540685ebbcc768",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "HDM 디코더 Lock 비트 및 범위 무결성 강제",
+      "en": "HDM Decoder Lock Bit and Range Integrity"
+    },
+    "prompt": {
+      "ko": "부팅 및 메모리 핫플러그 직후 HDM 디코더 Lock 비트를 설정해 런타임 주소 재매핑 하이재킹을 방지합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_hdm_decoder_register_lock_bit``\n\n[문제 안내]\n해당 HDM 잠금 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce HDM decoder Lock bits immediately after enumeration to prevent runtime address remapping hijacks.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_hdm_decoder_register_lock_bit``\n\n[Task]\nAnalyze the HDM lock specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cxlsec_hdm_decoder_register_lock_bit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cxlsec_hdm_decoder_register_lock_bit`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cxlsec_ide_aes_gcm_256_key_rotation",
+    "tier": 1,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 60,
+    "ci": false,
+    "hash": "dda1444989904d4c8ef3325c107480a51410b777a40cd4c0b1b8a63d7c85c701",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CXL IDE AES-GCM-256 세션 키 회전 및 재전송 방어",
+      "en": "CXL IDE AES-GCM-256 Key Rotation and Replay Defense"
+    },
+    "prompt": {
+      "ko": "PCIe 6.0 Flit 단위 IDE 암호화 스트림에서 키 회전 주기와 단조 증가 IV를 검증해 프레임 재전송 공격을 차단합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_ide_aes_gcm_256_key_rotation``\n\n[문제 안내]\n해당 IDE 키 회전 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify key rotation intervals and monotonic IVs in PCIe 6.0 Flit IDE streams to prevent frame replay attacks.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_ide_aes_gcm_256_key_rotation``\n\n[Task]\nAnalyze the IDE key rotation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cxlsec_ide_aes_gcm_256_key_rotation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cxlsec_ide_aes_gcm_256_key_rotation`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cxlsec_iommu_pasid_dma_isolation",
+    "tier": 1,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 65,
+    "ci": false,
+    "hash": "0387cb6777dc3b82ae082e541cf2b6e1b6a7fde58ca958707305a913bbbc0edf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "IOMMU PASID 기반 CXL DMA 주소 공간 격리",
+      "en": "IOMMU PASID-Based CXL DMA Address Isolation"
+    },
+    "prompt": {
+      "ko": "프로세스 주소 공간 ID(PASID)와 IOMMU 페이지 테이블 격리를 통해 비인가 CXL.io DMA 메모리 읽기를 차단합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_iommu_pasid_dma_isolation``\n\n[문제 안내]\n해당 PASID DMA 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce PASID and IOMMU page-table isolation to block unauthorized CXL.io DMA memory reads.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_iommu_pasid_dma_isolation``\n\n[Task]\nAnalyze the PASID DMA isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cxlsec_iommu_pasid_dma_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cxlsec_iommu_pasid_dma_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cxlsec_trr_rowhammer_refresh_drift_guard",
+    "tier": 1,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 65,
+    "ci": false,
+    "hash": "fa65538c2ffdbcf5f36a76a83078dd2aa8fc33025580f10fd537797a65a4d415",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TRR Rowhammer 리프레시 드리프트 10ns 통제",
+      "en": "TRR Rowhammer Refresh Drift 10ns Guard"
+    },
+    "prompt": {
+      "ko": "CXL 메모리 컨트롤러의 Target Row Refresh(TRR) 타이밍 드리프트를 10ns 이내로 감시해 비정상 해머링 패턴을 차단합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_trr_rowhammer_refresh_drift_guard``\n\n[문제 안내]\n해당 TRR 드리프트 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Monitor Target Row Refresh timing drift within 10ns on CXL memory controllers to mitigate Rowhammer bit flips.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_trr_rowhammer_refresh_drift_guard``\n\n[Task]\nAnalyze the TRR drift guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cxlsec_trr_rowhammer_refresh_drift_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cxlsec_trr_rowhammer_refresh_drift_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cxlsec_memory_zeroization_on_pool_dealloc",
+    "tier": 1,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 70,
+    "ci": false,
+    "hash": "d326432e1e793e967d97ffb86941545e4455a2574517c07dc59955bed5d9352f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "메모리 풀 해제 시 즉각 제로화(Zeroization) 강제",
+      "en": "Immediate Memory Zeroization on Pool Deallocation"
+    },
+    "prompt": {
+      "ko": "테넌트가 반환한 CXL 동적 용량(DCD) 익스텐트를 다른 호스트에 재할당하기 전 하드웨어 제로화를 강제합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_memory_zeroization_on_pool_dealloc``\n\n[문제 안내]\n해당 메모리 제로화 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce hardware zeroization of released CXL Dynamic Capacity Device extents before reassignment to another host.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_memory_zeroization_on_pool_dealloc``\n\n[Task]\nAnalyze the memory zeroization specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cxlsec_memory_zeroization_on_pool_dealloc` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cxlsec_memory_zeroization_on_pool_dealloc`."
+      ]
+    }
+  },
+  {
+    "id": "t1_cxlsec_spdm_1_3_device_measurement_audit",
+    "tier": 1,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 75,
+    "ci": false,
+    "hash": "064961de8e0ece5c52faf39560add33733de524ce02cc04de90950edc6575e84",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SPDM 1.3 CXL 장치 펌웨어 측정값 감사",
+      "en": "SPDM 1.3 CXL Device Firmware Measurement Audit"
+    },
+    "prompt": {
+      "ko": "CMA-SPDM 1.3 프로토콜을 통해 CXL 스위치와 Type-3 컨트롤러 펌웨어 해시 무결성을 사전 검증합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_spdm_1_3_device_measurement_audit``\n\n[문제 안내]\n해당 SPDM 1.3 감사 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Audit firmware hash measurements of CXL switches and Type-3 controllers via CMA-SPDM 1.3 prior to binding.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t1_cxlsec_spdm_1_3_device_measurement_audit``\n\n[Task]\nAnalyze the SPDM 1.3 audit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_cxlsec_spdm_1_3_device_measurement_audit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_cxlsec_spdm_1_3_device_measurement_audit`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cxlsec_fabric_manager_rbac_command_signing",
+    "tier": 2,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 100,
+    "ci": false,
+    "hash": "eb54259eae926dae484311e1841476435ed643d90012fa6f73b7dba111de4a7f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "패브릭 매니저(FM) API 서명 인가 검증",
+      "en": "Fabric Manager (FM) Signed Authorization Verification"
+    },
+    "prompt": {
+      "ko": "MCTP/PCIe VDM 기반 CXL 패브릭 매니저 제어 명령에 JWS 서명과 최소 권한 정책을 적용해 비인가 포트 바인딩을 차단합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_fabric_manager_rbac_command_signing``\n\n[문제 안내]\n해당 FM 서명 인가 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce JWS command signing and least-privilege authorization on CXL Fabric Manager MCTP/VDM APIs.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_fabric_manager_rbac_command_signing``\n\n[Task]\nAnalyze the FM signed authorization specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cxlsec_fabric_manager_rbac_command_signing` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cxlsec_fabric_manager_rbac_command_signing`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cxlsec_dcd_dynamic_capacity_extent_hijack",
+    "tier": 2,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 110,
+    "ci": false,
+    "hash": "5af6edfd0123c84f249a2bfa27655d297d7d20bd7a4e98d457f3da25ceadf69f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DCD 동적 용량 익스텐트 하이재킹 방어",
+      "en": "DCD Dynamic Capacity Extent Hijacking Defense"
+    },
+    "prompt": {
+      "ko": "CXL 3.1 DCD Add/Release Capacity 트랜잭션에서 태그 불일치 및 중첩 물리 범위 할당 공격을 차단합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_dcd_dynamic_capacity_extent_hijack``\n\n[문제 안내]\n해당 DCD 익스텐트 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block overlapping physical range allocation and tag mismatch attacks in CXL 3.1 DCD capacity transactions.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_dcd_dynamic_capacity_extent_hijack``\n\n[Task]\nAnalyze the DCD extent defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cxlsec_dcd_dynamic_capacity_extent_hijack` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cxlsec_dcd_dynamic_capacity_extent_hijack`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cxlsec_snoop_filter_partitioning_constant_time",
+    "tier": 2,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 120,
+    "ci": false,
+    "hash": "cbb0c4b0a2bad88201e742e05095cbb45d77ad846d107075bf06fad2d26268d0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스누프 필터 파티셔닝 및 상수 시간 응답",
+      "en": "Snoop Filter Partitioning and Constant-Time Response"
+    },
+    "prompt": {
+      "ko": "테넌트별 CXL.cache 스누프 필터 웨이(Way)를 물리 분할하고 상수 시간 미스 응답을 강제해 캐시 추론을 봉쇄합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_snoop_filter_partitioning_constant_time``\n\n[문제 안내]\n해당 스누프 필터 분할 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Partition CXL.cache snoop filter ways per tenant with constant-time miss responses to eliminate timing inference.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_snoop_filter_partitioning_constant_time``\n\n[Task]\nAnalyze the snoop filter partitioning specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cxlsec_snoop_filter_partitioning_constant_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cxlsec_snoop_filter_partitioning_constant_time`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cxlsec_pcie_6_0_pam4_flit_crc_injection",
+    "tier": 2,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 125,
+    "ci": false,
+    "hash": "dc1d5b8dbd74acc8f5db6f3be74ffd53a5b6247d218733d46dcf2b4a9fc12c65",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "PCIe 6.0 PAM4 Flit FEC/CRC 오류 주입 탐지",
+      "en": "PCIe 6.0 PAM4 Flit FEC/CRC Fault Injection Detection"
+    },
+    "prompt": {
+      "ko": "64GT/s PAM4 물리 계층 Flit 모드에서 의도적 FEC/CRC 오류 주입을 통한 IDE 링크 다운그레이드 시도를 탐지합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_pcie_6_0_pam4_flit_crc_injection``\n\n[문제 안내]\n해당 PAM4 Flit 탐지 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Detect intentional FEC/CRC fault injection attempts trying to downgrade IDE protection in PCIe 6.0 PAM4 Flit mode.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_pcie_6_0_pam4_flit_crc_injection``\n\n[Task]\nAnalyze the PAM4 Flit fault detection specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cxlsec_pcie_6_0_pam4_flit_crc_injection` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cxlsec_pcie_6_0_pam4_flit_crc_injection`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cxlsec_ecc_scrubbing_and_poison_bit_isolation",
+    "tier": 2,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 130,
+    "ci": false,
+    "hash": "f43d4eef7a3505b120e3ae4c4601eeabdd5343b6c5fe261d16a8a7d55de3a3b6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "ECC 스크러빙 99.5%+ 및 포이즌 비트 격리",
+      "en": "ECC Scrubbing 99.5%+ and Poison Bit Isolation"
+    },
+    "prompt": {
+      "ko": "비정상 비트 플립이 발생한 CXL 메모리 페이지에 Poison 비트를 마킹하고 즉시 오프라인 격리합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_ecc_scrubbing_and_poison_bit_isolation``\n\n[문제 안내]\n해당 ECC 스크러빙 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce >=99.5% ECC scrubbing coverage and immediate poison-bit page quarantine upon anomalous bit flips.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_ecc_scrubbing_and_poison_bit_isolation``\n\n[Task]\nAnalyze the ECC scrubbing specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cxlsec_ecc_scrubbing_and_poison_bit_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cxlsec_ecc_scrubbing_and_poison_bit_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cxlsec_cxl_switch_vcs_virtual_hierarchy_segregation",
+    "tier": 2,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 135,
+    "ci": false,
+    "hash": "a1104d058f7b8388511127b524500c4cf3132124e968542ef5eba4eec720fee6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CXL 스위치 VCS 가상 계층(vPPB) 분리",
+      "en": "CXL Switch VCS Virtual Hierarchy Segregation"
+    },
+    "prompt": {
+      "ko": "단일 물리 스위치 내 복수의 가상 CXL 스위치(VCS)와 vPPB 포트 바인딩을 엄격 분리해 크로스-VCS 패킷 누출을 차단합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_cxl_switch_vcs_virtual_hierarchy_segregation``\n\n[문제 안내]\n해당 VCS 분리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Segregate Virtual CXL Switches (VCS) and vPPB bindings inside multi-tenant switches to prevent cross-VCS leakage.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_cxl_switch_vcs_virtual_hierarchy_segregation``\n\n[Task]\nAnalyze the VCS segregation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cxlsec_cxl_switch_vcs_virtual_hierarchy_segregation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cxlsec_cxl_switch_vcs_virtual_hierarchy_segregation`."
+      ]
+    }
+  },
+  {
+    "id": "t2_cxlsec_tdisp_lock_interface_request_fsm",
+    "tier": 2,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 140,
+    "ci": false,
+    "hash": "ab6b9b5be026e70f57415ec045e212f1c13353e12c104da01cc988b98d4c0977",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TDISP LOCK_INTERFACE 상태 머신 무결성",
+      "en": "TDISP LOCK_INTERFACE FSM Integrity"
+    },
+    "prompt": {
+      "ko": "TDISP CONFIG_UNLOCKED에서 CONFIG_LOCKED 및 RUN 상태 전이 시 MMIO/MSI-X 구성 공간 불변성을 검증합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_tdisp_lock_interface_request_fsm``\n\n[문제 안내]\n해당 TDISP 상태 머신 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MMIO and MSI-X configuration immutability across TDISP CONFIG_UNLOCKED -> CONFIG_LOCKED -> RUN transitions.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t2_cxlsec_tdisp_lock_interface_request_fsm``\n\n[Task]\nAnalyze the TDISP FSM specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_cxlsec_tdisp_lock_interface_request_fsm` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_cxlsec_tdisp_lock_interface_request_fsm`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cxlsec_x25519_mlkem768_ide_key_exchange",
+    "tier": 3,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 200,
+    "ci": false,
+    "hash": "1fc5b10038d08390268996997a930e97da67699e5b1d1bfe2cbc13b6fbb46d31",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CXL IDE 하이브리드 X25519_MLKEM768 키 교환",
+      "en": "CXL IDE Hybrid X25519_MLKEM768 Key Exchange"
+    },
+    "prompt": {
+      "ko": "장기 기밀 데이터를 취급하는 CXL 패브릭 링크에 양자 내성 하이브리드 X25519_MLKEM768 키 합의를 적용합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_x25519_mlkem768_ide_key_exchange``\n\n[문제 안내]\n해당 PQC IDE 키 교환 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Deploy post-quantum hybrid X25519_MLKEM768 key exchange across CXL fabric IDE links carrying long-lived secrets.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_x25519_mlkem768_ide_key_exchange``\n\n[Task]\nAnalyze the PQC IDE key exchange specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cxlsec_x25519_mlkem768_ide_key_exchange` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cxlsec_x25519_mlkem768_ide_key_exchange`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cxlsec_ebpf_cxl_aer_anomaly_telemetry",
+    "tier": 3,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 210,
+    "ci": false,
+    "hash": "1316d206bc644b1487620b1358df6913ae4baafbc536a65ad132238178143a0d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF 기반 CXL AER/RAS 오류 텔레메트리 헌팅",
+      "en": "eBPF-Based CXL AER/RAS Anomaly Telemetry Hunting"
+    },
+    "prompt": {
+      "ko": "커널 eBPF 트레이스포인트로 CXL.io/CXL.mem AER(Advanced Error Reporting) 급증 패턴을 실시간 수집해 물리 침투를 탐지합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_ebpf_cxl_aer_anomaly_telemetry``\n\n[문제 안내]\n해당 eBPF CXL 텔레메트리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Capture CXL AER/RAS error spikes via kernel eBPF tracepoints to detect physical interposer tampering in real time.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_ebpf_cxl_aer_anomaly_telemetry``\n\n[Task]\nAnalyze the eBPF CXL telemetry specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cxlsec_ebpf_cxl_aer_anomaly_telemetry` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cxlsec_ebpf_cxl_aer_anomaly_telemetry`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cxlsec_intel_tdx_connect_cxl_type3_binding",
+    "tier": 3,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 220,
+    "ci": false,
+    "hash": "05b0c4e88a6387030a2b93d72c66ca4d536e44e052ae9d18261fb82390099df0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Intel TDX Connect 기반 CXL Type-3 기밀 바인딩",
+      "en": "Intel TDX Connect CXL Type-3 Confidential Binding"
+    },
+    "prompt": {
+      "ko": "TDX Connect 아키텍처에서 Trust Domain(TD)이 VMM을 신뢰하지 않고 원격 CXL Type-3 메모리를 직접 검증·마운트합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_intel_tdx_connect_cxl_type3_binding``\n\n[문제 안내]\n해당 TDX Connect 바인딩 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind remote CXL Type-3 memory directly to an Intel TDX Trust Domain without trusting the host VMM.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_intel_tdx_connect_cxl_type3_binding``\n\n[Task]\nAnalyze the TDX Connect binding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cxlsec_intel_tdx_connect_cxl_type3_binding` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cxlsec_intel_tdx_connect_cxl_type3_binding`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cxlsec_amd_sev_snp_rmp_cxl_page_ownership",
+    "tier": 3,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 230,
+    "ci": false,
+    "hash": "3ca9cfd67fb57800a8db5eb5be012b3683a3adcd6da9ca1fc3fecf6848a910bb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "AMD SEV-SNP RMP CXL 페이지 소유권 검증",
+      "en": "AMD SEV-SNP RMP CXL Page Ownership Verification"
+    },
+    "prompt": {
+      "ko": "RMP(Reverse Map Table) 검증을 확장해 하이퍼바이저가 CXL 풀링 메모리의 게스트 물리 페이지를 이중 매핑하지 못하게 차단합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_amd_sev_snp_rmp_cxl_page_ownership``\n\n[문제 안내]\n해당 RMP 소유권 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Extend AMD SEV-SNP RMP checks to prevent hypervisor double-mapping of guest physical pages in CXL pooled memory.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_amd_sev_snp_rmp_cxl_page_ownership``\n\n[Task]\nAnalyze the RMP ownership specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cxlsec_amd_sev_snp_rmp_cxl_page_ownership` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cxlsec_amd_sev_snp_rmp_cxl_page_ownership`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cxlsec_gfam_shared_ai_kv_cache_poison_guard",
+    "tier": 3,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 240,
+    "ci": false,
+    "hash": "a1fbfc7a349244539e6a776d3d8f2d61ecb4d8c698fd180854f16c82a9a48d12",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "GFAM 공유 AI KV-Cache 메모리 중독 방어",
+      "en": "GFAM Shared AI KV-Cache Memory Poisoning Guard"
+    },
+    "prompt": {
+      "ko": "다중 GPU/AI 노드가 CXL 3.1 GFAM을 통해 거대 언어 모델 KV-Cache를 공유할 때 발생하는 비인가 가중치/텐서 변조를 차단합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_gfam_shared_ai_kv_cache_poison_guard``\n\n[문제 안내]\n해당 KV-Cache 보호 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block unauthorized tensor tampering when multiple AI nodes share LLM KV-Cache over CXL 3.1 GFAM.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_gfam_shared_ai_kv_cache_poison_guard``\n\n[Task]\nAnalyze the KV-Cache protection specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cxlsec_gfam_shared_ai_kv_cache_poison_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cxlsec_gfam_shared_ai_kv_cache_poison_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cxlsec_cxl_switch_firmware_sigstore_cosign",
+    "tier": 3,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 245,
+    "ci": false,
+    "hash": "30f7cd811ee215237fb138dda732f65af1b74d654e4c7be8a24a6d843b6f00e9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CXL 스위치 펌웨어 Sigstore Cosign 공급망 서명",
+      "en": "CXL Switch Firmware Sigstore Cosign Supply-Chain"
+    },
+    "prompt": {
+      "ko": "CXL 3.1 스위치 SoC 펌웨어 업데이트 번들에 Sigstore Cosign 키리스 서명과 Rekor 투명성 로그 검증을 강제합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_cxl_switch_firmware_sigstore_cosign``\n\n[문제 안내]\n해당 펌웨어 공급망 서명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce Sigstore Cosign keyless signatures and Rekor transparency log checks on CXL 3.1 switch firmware updates.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_cxl_switch_firmware_sigstore_cosign``\n\n[Task]\nAnalyze the firmware supply-chain specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cxlsec_cxl_switch_firmware_sigstore_cosign` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cxlsec_cxl_switch_firmware_sigstore_cosign`."
+      ]
+    }
+  },
+  {
+    "id": "t3_cxlsec_zero_trust_dpa_bandwidth_qos_throttling",
+    "tier": 3,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 250,
+    "ci": false,
+    "hash": "793518ef863c8fed7c519e38e6b4be182b3ade511b83408d3c6f494204f7e034",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 CXL 패브릭 대역폭 기아 방어",
+      "en": "Zero-Trust CXL Fabric Bandwidth Starvation Guard"
+    },
+    "prompt": {
+      "ko": "악성 호스트가 CXL.mem 읽기/쓰기 플러딩으로 스위치 크레딧을 고갈시키는 노이지 네이버 DoS를 QoS 쓰로틀링으로 격리합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_zero_trust_dpa_bandwidth_qos_throttling``\n\n[문제 안내]\n해당 QoS 쓰로틀링 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate noisy-neighbor CXL.mem credit exhaustion DoS attacks using per-host switch QoS throttling.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t3_cxlsec_zero_trust_dpa_bandwidth_qos_throttling``\n\n[Task]\nAnalyze the QoS throttling specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_cxlsec_zero_trust_dpa_bandwidth_qos_throttling` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_cxlsec_zero_trust_dpa_bandwidth_qos_throttling`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cxlsec_nist_fips204_mldsa87_tdisp_attestation",
+    "tier": 4,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 300,
+    "ci": false,
+    "hash": "7941f929129ef77b84b380758d14ea4cd966112187c59d58e68eb075d6c9eb4e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NIST FIPS 204 ML-DSA-87 TDISP 원격 증명",
+      "en": "NIST FIPS 204 ML-DSA-87 TDISP Attestation"
+    },
+    "prompt": {
+      "ko": "CXL 3.1 TDISP 기밀 디바이스 리포트에 NIST FIPS 204 ML-DSA-87 양자 내성 전자서명을 결합해 하드웨어 신뢰점을 증명합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_nist_fips204_mldsa87_tdisp_attestation``\n\n[문제 안내]\n해당 FIPS 204 TDISP 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind NIST FIPS 204 ML-DSA-87 post-quantum signatures to CXL 3.1 TDISP device reports for hardware RoT attestation.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_nist_fips204_mldsa87_tdisp_attestation``\n\n[Task]\nAnalyze the FIPS 204 TDISP attestation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cxlsec_nist_fips204_mldsa87_tdisp_attestation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cxlsec_nist_fips204_mldsa87_tdisp_attestation`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cxlsec_multi_switch_byzantine_fabric_quorum",
+    "tier": 4,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 320,
+    "ci": false,
+    "hash": "a0812a53efcdc7f8637dfb35d6b3811348d06493b134ce374e5bfcc7be608a24",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "다중 CXL 스위치 비잔틴 패브릭 증명 쿼럼",
+      "en": "Multi-Switch Byzantine Fabric Attestation Quorum"
+    },
+    "prompt": {
+      "ko": "3노드 이상의 독립 CXL 패브릭 매니저 쿼럼 합의로 단일 스위치 침해 시에도 잘못된 HDM/DCD 바인딩을 거부합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_multi_switch_byzantine_fabric_quorum``\n\n[문제 안내]\n해당 비잔틴 패브릭 쿼럼 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require a >=3-node Byzantine Fabric Manager quorum to reject malicious HDM/DCD bindings even if one switch is compromised.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_multi_switch_byzantine_fabric_quorum``\n\n[Task]\nAnalyze the Byzantine fabric quorum specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cxlsec_multi_switch_byzantine_fabric_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cxlsec_multi_switch_byzantine_fabric_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cxlsec_autonomous_soar_tdisp_revoke_quarantine",
+    "tier": 4,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 340,
+    "ci": false,
+    "hash": "cfdd2c5bf112c8341ed9efc7d01014a3d57cee36cb33ad0ff791a52d0c0d671d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 SOAR TDISP 세션 즉시 폐기 및 격리",
+      "en": "Autonomous SOAR TDISP Session Revocation"
+    },
+    "prompt": {
+      "ko": "IDE 무결성 오류 또는 Rowhammer 이상 징후 탐지 시 1ms 이내에 TDISP STOP_INTERFACE를 발동해 기밀 메모리를 자동 잠금합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_autonomous_soar_tdisp_revoke_quarantine``\n\n[문제 안내]\n해당 자율 TDISP 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Trigger autonomous TDISP STOP_INTERFACE within 1ms upon IDE integrity or Rowhammer alerts to lock confidential memory.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_autonomous_soar_tdisp_revoke_quarantine``\n\n[Task]\nAnalyze the autonomous TDISP revocation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cxlsec_autonomous_soar_tdisp_revoke_quarantine` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cxlsec_autonomous_soar_tdisp_revoke_quarantine`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cxlsec_tpm2_pcr_cxl_fabric_measured_boot",
+    "tier": 4,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 360,
+    "ci": false,
+    "hash": "60d90536b176a8a3df372fad5dc0c3b462e099b8c6d97bb79fbf120955ac962f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TPM 2.0 PCR 연동 CXL 패브릭 측정 부팅",
+      "en": "TPM 2.0 PCR CXL Fabric Measured Boot"
+    },
+    "prompt": {
+      "ko": "호스트 BMC TPM 2.0 PCR과 CXL 스위치 SPDM 측정값을 단일 원격 증명 체인으로 결합해 부팅 시점 변조를 차단합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_tpm2_pcr_cxl_fabric_measured_boot``\n\n[문제 안내]\n해당 측정 부팅 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Unify host BMC TPM 2.0 PCRs and CXL switch SPDM measurements into a single measured-boot attestation chain.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_tpm2_pcr_cxl_fabric_measured_boot``\n\n[Task]\nAnalyze the measured-boot specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cxlsec_tpm2_pcr_cxl_fabric_measured_boot` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cxlsec_tpm2_pcr_cxl_fabric_measured_boot`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cxlsec_cross_rack_cxl_over_photonic_qkd",
+    "tier": 4,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 380,
+    "ci": false,
+    "hash": "ac494fc2e7b5df0efed943238b3be62275f571fd1ac03c4ecf41fb7976964573",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "랙 간 광학 CXL 패브릭 + QKD 키 주입 통합",
+      "en": "Cross-Rack Optical CXL Fabric + QKD Key Injection"
+    },
+    "prompt": {
+      "ko": "데이터센터 랙 간 광학 CXL 인터커넥트에 실리콘 포토닉스 QKD 키를 동적 주입해 물리 도청을 정보이론적으로 봉쇄합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_cross_rack_cxl_over_photonic_qkd``\n\n[문제 안내]\n해당 광학 CXL QKD 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Inject silicon photonics QKD keys into cross-rack optical CXL interconnects for information-theoretic link security.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_cross_rack_cxl_over_photonic_qkd``\n\n[Task]\nAnalyze the optical CXL QKD specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cxlsec_cross_rack_cxl_over_photonic_qkd` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cxlsec_cross_rack_cxl_over_photonic_qkd`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cxlsec_confidential_ai_cluster_cxl_zero_leak",
+    "tier": 4,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 400,
+    "ci": false,
+    "hash": "fe927d5f0967a53149251f649feb94a62187895f4c2bd7965a9e3cc0b4a534f7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 AI 클러스터 CXL 공유 메모리 무결성 감사",
+      "en": "Confidential AI Cluster CXL Memory Integrity Audit"
+    },
+    "prompt": {
+      "ko": "멀티노드 기밀 AI 추론 클러스터의 CXL.mem 텐서 파이프라인 전체에 대한 종단간 HMAC 및 제로화 무결성을 감사·증명합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_confidential_ai_cluster_cxl_zero_leak``\n\n[문제 안내]\n해당 기밀 AI 클러스터 감사 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Audit end-to-end HMAC and zeroization invariants across CXL.mem tensor pipelines in confidential AI inference clusters.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_confidential_ai_cluster_cxl_zero_leak``\n\n[Task]\nAnalyze the confidential AI cluster audit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cxlsec_confidential_ai_cluster_cxl_zero_leak` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cxlsec_confidential_ai_cluster_cxl_zero_leak`."
+      ]
+    }
+  },
+  {
+    "id": "t4_cxlsec_sovereign_cxl_3_1_zero_trust_capstone",
+    "tier": 4,
+    "cat": "hardware",
+    "track": "cxlsec",
+    "points": 500,
+    "ci": false,
+    "hash": "230ecfa0df2f4f5d993e6253a2a2a69e0dbb381028676efcc0c1cfb8666df967",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "주권형 CXL 3.1 제로 트러스트 메모리 패브릭 캡스톤",
+      "en": "Sovereign CXL 3.1 Zero-Trust Memory Fabric Capstone"
+    },
+    "prompt": {
+      "ko": "HDM 잠금, IDE AES-GCM-256, PASID DMA 격리, CXL.cache 스누프 분할, TDISP ML-DSA-87 원격 증명을 통합한 최종 캡스톤을 완결합니다.\n\n[챌린지 식별자]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_sovereign_cxl_3_1_zero_trust_capstone``\n\n[문제 안내]\n해당 종합 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Complete the sovereign CXL 3.1 capstone unifying HDM lock, IDE AES-GCM-256, PASID isolation, snoop partitioning, and TDISP ML-DSA-87 attestation.\n\n[Challenge Identifier]\n`CXLSEC_CHALLENGE_ID: `t4_cxlsec_sovereign_cxl_3_1_zero_trust_capstone``\n\n[Task]\nAnalyze the sovereign CXL 3.1 capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_cxlsec_sovereign_cxl_3_1_zero_trust_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_cxlsec_sovereign_cxl_3_1_zero_trust_capstone`."
       ]
     }
   }

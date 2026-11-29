@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  cxl-mem-fabric-security-lab:
+    build: .
+    container_name: vhack-lab80-cxl-mem-fabric-security
+    ports:
+      - "127.0.0.1:8180:8180"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
