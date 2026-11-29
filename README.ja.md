@@ -12,7 +12,7 @@
 [![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·3185-9933ff)](https://lsszz2100.github.io/VibeHacking/)
 &nbsp; [![Wargame source](https://img.shields.io/badge/Wargame_source-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
 
-> 🎮 **ブラウザのターミナルで遊ぶ侵入CTFワーゲーム** — 偽シェル（`connect`・`cat`・`submit`）でターゲット `vibe.corp` のセキュリティ層5つ（外周→Web→内部→金庫→コア）を1層ずつ突破し、3185 問をクリア。起動シーケンス・`ACCESS GRANTED` 演出・マトリックスレイン・サウンド・ヒント・日英対応。本リポジトリの88 トラック基盤。([紹介](wargame/README.md) · GitHub Pages有効化後にアクセス可能)
+> 🎮 **ブラウザのターミナルで遊ぶ侵入CTFワーゲーム** — 偽シェル（`connect`・`cat`・`submit`）でターゲット `vibe.corp` のセキュリティ層5つ（外周→Web→内部→金庫→コア）を1層ずつ突破し、3185 問をクリア。起動シーケンス・`ACCESS GRANTED` 演出・マトリックスレイン・サウンド・ヒント・日英対応。本リポジトリの91 トラック基盤。([紹介](wargame/README.md) · GitHub Pages有効化後にアクセス可能)
 
 <br/>
 

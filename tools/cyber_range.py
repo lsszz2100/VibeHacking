@@ -1,0 +1,433 @@
+#!/usr/bin/env python3
+"""
+tools/cyber_range.py — 다중 홉 기업망 침투 레인지 오케스트레이터 (vhack range)
+
+기존 단일 컨테이너(127.0.0.1:80xx) 실습 랩들을 DMZ -> App/API -> Internal -> Core
+다중 네트워크 존(Multi-Zone)으로 연결하여 실제 킬체인(Kill-Chain) 피벗팅 훈련을 제공합니다.
+모든 외부 노출 포트는 127.0.0.1 루프백으로만 바인딩되며, 내부망은 Docker internal 네트워크로 격리됩니다.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from dataclasses import dataclass, field, asdict
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+LABS_DIR = REPO_ROOT / "labs"
+DEFAULT_PROGRESS_FILE = Path.home() / ".vhack_range_progress.json"
+RANGE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,40}$")
+
+
+@dataclass(frozen=True)
+class RangeHop:
+    hop: int
+    zone: str
+    lab_id: str
+    service_name: str
+    subnet: str
+    ip_addr: str
+    exposed_port: Optional[int]
+    pivot_technique: str
+    mitre_id: str
+    objective: str
+
+
+@dataclass(frozen=True)
+class RangeScenario:
+    id: str
+    title: str
+    difficulty: str
+    description: str
+    jumpbox_port: int
+    hops: List[RangeHop] = field(default_factory=list)
+
+
+RANGE_SCENARIOS: Dict[str, RangeScenario] = {
+    "corp-ad-breach": RangeScenario(
+        id="corp-ad-breach",
+        title="기업 내부망 Active Directory 풀 킬체인 침투",
+        difficulty="Intermediate",
+        description="DMZ 웹 취약점으로 거점을 확보한 뒤, API BOLA와 Kerberoasting 피벗팅을 거쳐 코어 DB를 장악합니다.",
+        jumpbox_port=18001,
+        hops=[
+            RangeHop(1, "DMZ", "01", "dmz-web-portal", "10.20.1.0/24", "10.20.1.10", 18001, "SQLi / XSS Foothold", "T1190", "DMZ 웹 포털 인증 우회 및 내부 API 키 획득"),
+            RangeHop(2, "APP-TIER", "52", "internal-api-gw", "10.20.2.0/24", "10.20.2.20", None, "SOCKS5 Pivot + BOLA IDOR", "T1090", "내부 API 게이트웨이 피벗 후 관리자 서비스 토큰 탈취"),
+            RangeHop(3, "CORP-AD", "54", "corp-ad-dc", "10.20.3.0/24", "10.20.3.30", None, "Kerberoasting / Pass-the-Hash", "T1558.003", "도메인 컨트롤러 서비스 티켓 크래킹 및 DA 권한 상승"),
+            RangeHop(4, "CROWN-CORE", "23", "crown-jewel-db", "10.20.4.0/24", "10.20.4.40", None, "Lateral Movement -> DB Dump", "T1005", "코어 데이터베이스 접속 및 최종 기밀 플래그 추출"),
+        ],
+    ),
+    "cloud-k8s-pivot": RangeScenario(
+        id="cloud-k8s-pivot",
+        title="클라우드 네이티브 & 쿠버네티스 탈출 피벗 레인지",
+        difficulty="Advanced",
+        description="외부 DevSecOps 파이프라인에서 시작해 서버리스 SSRF, K8s 컨테이너 탈출, 클라우드 IAM 장악까지 수행합니다.",
+        jumpbox_port=18002,
+        hops=[
+            RangeHop(1, "DMZ", "18", "ci-webhook-gw", "10.30.1.0/24", "10.30.1.10", 18002, "CI/CD Secret Leak", "T1552.001", "빌드 웹훅 로그에서 서버리스 호출 자격증명 획득"),
+            RangeHop(2, "SERVERLESS", "53", "lambda-worker", "10.30.2.0/24", "10.30.2.20", None, "SSRF -> IMDSv1 Token Theft", "T1552.005", "서버리스 함수 SSRF로 클러스터 메타데이터 토큰 탈취"),
+            RangeHop(3, "K8S-NODE", "17", "k8s-worker-pod", "10.30.3.0/24", "10.30.3.30", None, "Privileged Pod Escape", "T1611", "특권 파드 호스트 마운트 탈출 및 kubelet 인증서 획득"),
+            RangeHop(4, "CLOUD-CORE", "14", "iam-control-plane", "10.30.4.0/24", "10.30.4.40", None, "IAM AssumeRole Escalation", "T1078.004", "클라우드 컨트롤 플레인 관리자 역할 승격 완료"),
+        ],
+    ),
+    "ai-supply-chain": RangeScenario(
+        id="ai-supply-chain",
+        title="에이전틱 AI & 연합학습 공급망 복합 침투",
+        difficulty="Expert",
+        description="LLM 게이트웨이 인젝션으로 에이전트 메모리를 오염시키고 연합학습 집계 서버와 모델 가중치 저장소를 침투합니다.",
+        jumpbox_port=18003,
+        hops=[
+            RangeHop(1, "DMZ", "69", "llm-gateway", "10.40.1.0/24", "10.40.1.10", 18003, "Indirect Prompt Injection", "AML.T0051", "LLM 게이트웨이 시스템 프롬프트 및 내부 에이전트 엔드포인트 유출"),
+            RangeHop(2, "AGENT-BUS", "72", "agent-memory-store", "10.40.2.0/24", "10.40.2.20", None, "Vector Memory Poisoning", "AML.T0020", "에이전트 장기 기억 벡터 DB 오염으로 내부 연합학습 API 호출 유도"),
+            RangeHop(3, "FED-MESH", "78", "fed-ai-aggregator", "10.40.3.0/24", "10.40.3.30", None, "Byzantine Gradient Pivot", "AML.T0018", "연합학습 집계 노드 인증 우회 및 모델 가중치 저장소 접근"),
+            RangeHop(4, "MODEL-VAULT", "65", "model-weight-vault", "10.40.4.0/24", "10.40.4.40", None, "Artifact Decryption", "T1555", "모델 가중치 금고 복호화 키 추출 및 마스터 플래그 획득"),
+        ],
+    ),
+    "telco-6g-pqc": RangeScenario(
+        id="telco-6g-pqc",
+        title="6G NTN · O-RAN & 양자내성 코어망 침투",
+        difficulty="Expert",
+        description="O-RAN Near-RT RIC에서 시작해 eBPF 커널 센서 우회, PQC 다운그레이드, 위성 광통신 코어까지 검증합니다.",
+        jumpbox_port=18004,
+        hops=[
+            RangeHop(1, "EDGE-RAN", "79", "oran-near-rt-ric", "10.50.1.0/24", "10.50.1.10", 18004, "E2 Interface Spoofing", "T1200", "O-RAN xApp 비인가 등록으로 E2 제어 평면 거점 확보"),
+            RangeHop(2, "KERNEL-GW", "56", "ebpf-security-gw", "10.50.2.0/24", "10.50.2.20", None, "RingBuffer Evasion Pivot", "T1014", "eBPF 커널 게이트웨이 필터 우회 후 코어 PQC 프록시 진입"),
+            RangeHop(3, "PQC-TRANSIT", "67", "pqc-migration-proxy", "10.50.3.0/24", "10.50.3.30", None, "Hybrid Cipher Downgrade", "T1557", "X25519+ML-KEM-768 다운그레이드 시뮬레이션 및 세션 키 추출"),
+            RangeHop(4, "SATCOM-CORE", "77", "satcom-qkd-core", "10.50.4.0/24", "10.50.4.40", None, "QKD Control Plane Pivot", "T1040", "위성 광통신 QKD 키 분배 로그 검증 및 최종 플래그 탈취"),
+        ],
+    ),
+}
+
+
+def validate_range_id(range_id: str) -> RangeScenario:
+    """레인지 ID 유효성 검증 (경로 조작 및 인젝션 방지)."""
+    if not RANGE_ID_RE.match(range_id) or range_id not in RANGE_SCENARIOS:
+        available = ", ".join(sorted(RANGE_SCENARIOS.keys()))
+        raise ValueError(f"알 수 없는 레인지 ID: {range_id!r} (사용 가능: {available})")
+    return RANGE_SCENARIOS[range_id]
+
+
+def derive_hop_flag(range_id: str, hop_num: int) -> str:
+    """각 홉에 대한 결정론적 검증 플래그 생성 (시크릿 미노출)."""
+    scenario = validate_range_id(range_id)
+    matching = [h for h in scenario.hops if h.hop == hop_num]
+    if not matching:
+        raise ValueError(f"유효하지 않은 홉 번호: {hop_num}")
+    h = matching[0]
+    seed = f"vhack-range-v1:{scenario.id}:hop{h.hop}:{h.lab_id}:{h.ip_addr}"
+    digest = hashlib.sha256(seed.encode("utf-8")).hexdigest()[:12].upper()
+    return f"VHACK{{RANGE_{scenario.id.upper().replace('-', '_')}_H{h.hop}_{digest}}}"
+
+
+def _find_lab_dir(lab_id: str) -> Optional[Path]:
+    matches = sorted(LABS_DIR.glob(f"{lab_id}_*"))
+    return matches[0] if matches else None
+
+
+def generate_compose_manifest(range_id: str) -> Dict[str, Any]:
+    """
+    127.0.0.1 루프백 바인딩 + 내부망(internal: true) 격리를 강제하는
+    다중 홉 Docker Compose 매니페스트 딕셔너리를 생성합니다.
+    """
+    scenario = validate_range_id(range_id)
+    services: Dict[str, Any] = {}
+    networks: Dict[str, Any] = {
+        "dmz_ingress": {"driver": "bridge"},
+    }
+
+    prev_net: Optional[str] = None
+    for idx, hop in enumerate(scenario.hops):
+        net_name = f"zone_{hop.zone.lower().replace('-', '_')}"
+        networks[net_name] = {
+            "driver": "bridge",
+            "internal": True,  # 내부 존은 외부 인터넷 및 호스트 직접 접근 차단
+            "ipam": {"config": [{"subnet": hop.subnet}]},
+        }
+
+        lab_dir = _find_lab_dir(hop.lab_id)
+        build_ctx = str(lab_dir.relative_to(REPO_ROOT)) if lab_dir else f"labs/{hop.lab_id}_placeholder"
+
+        svc_networks: Dict[str, Any] = {
+            net_name: {"ipv4_address": hop.ip_addr}
+        }
+        if idx == 0:
+            svc_networks["dmz_ingress"] = {}
+        elif prev_net:
+            svc_networks[prev_net] = {}
+
+        svc_def: Dict[str, Any] = {
+            "build": {"context": f"./{build_ctx}"},
+            "container_name": f"vhack-range-{scenario.id}-{hop.service_name}",
+            "restart": "unless-stopped",
+            "networks": svc_networks,
+            "environment": {
+                "VHACK_RANGE_ID": scenario.id,
+                "VHACK_HOP": str(hop.hop),
+                "VHACK_ZONE": hop.zone,
+                "VHACK_BIND_HOST": "127.0.0.1",
+            },
+            "security_opt": ["no-new-privileges:true"],
+        }
+        # 오직 DMZ 진입점(Hop 1)만 127.0.0.1 루프백으로 노출
+        if hop.exposed_port is not None:
+            svc_def["ports"] = [f"127.0.0.1:{hop.exposed_port}:8000"]
+
+        services[hop.service_name] = svc_def
+        prev_net = net_name
+
+    return {
+        "name": f"vhack-range-{scenario.id}",
+        "services": services,
+        "networks": networks,
+    }
+
+
+def render_compose_yaml(manifest: Dict[str, Any]) -> str:
+    """의존성(PyYAML) 없이 안전하게 Docker Compose YAML 문자열로 직렬화합니다."""
+    lines: List[str] = [
+        "# Auto-generated by vhack range — 127.0.0.1 loopback + internal multi-hop isolation",
+        f"name: {manifest['name']}",
+        "services:",
+    ]
+    for svc_name, svc in manifest["services"].items():
+        lines.append(f"  {svc_name}:")
+        lines.append("    build:")
+        lines.append(f"      context: {svc['build']['context']}")
+        lines.append(f"    container_name: {svc['container_name']}")
+        lines.append(f"    restart: {svc['restart']}")
+        if "ports" in svc:
+            lines.append("    ports:")
+            for p in svc["ports"]:
+                lines.append(f"      - \"{p}\"")
+        lines.append("    security_opt:")
+        for opt in svc["security_opt"]:
+            lines.append(f"      - {opt}")
+        lines.append("    environment:")
+        for k, v in svc["environment"].items():
+            lines.append(f"      {k}: \"{v}\"")
+        lines.append("    networks:")
+        for n_name, n_cfg in svc["networks"].items():
+            if n_cfg:
+                lines.append(f"      {n_name}:")
+                lines.append(f"        ipv4_address: {n_cfg['ipv4_address']}")
+            else:
+                lines.append(f"      {n_name}: {{}}")
+
+    lines.append("networks:")
+    for net_name, net_cfg in manifest["networks"].items():
+        lines.append(f"  {net_name}:")
+        lines.append(f"    driver: {net_cfg['driver']}")
+        if net_cfg.get("internal"):
+            lines.append("    internal: true")
+        if "ipam" in net_cfg:
+            subnet = net_cfg["ipam"]["config"][0]["subnet"]
+            lines.append("    ipam:")
+            lines.append("      config:")
+            lines.append(f"        - subnet: {subnet}")
+    return "\n".join(lines) + "\n"
+
+
+def _load_progress(progress_file: Path = DEFAULT_PROGRESS_FILE) -> Dict[str, Any]:
+    if not progress_file.exists():
+        return {"ranges": {}}
+    try:
+        return json.loads(progress_file.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return {"ranges": {}}
+
+
+def _save_progress(data: Dict[str, Any], progress_file: Path = DEFAULT_PROGRESS_FILE) -> None:
+    progress_file.parent.mkdir(parents=True, exist_ok=True)
+    progress_file.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    try:
+        os.chmod(progress_file, 0o600)
+    except OSError:
+        pass
+
+
+def submit_hop_flag(
+    range_id: str,
+    hop_num: int,
+    flag: str,
+    progress_file: Path = DEFAULT_PROGRESS_FILE,
+) -> Dict[str, Any]:
+    """특정 홉의 플래그를 검증하고, 선행 홉 완료 여부(피벗 체인)와 진행도를 갱신합니다."""
+    scenario = validate_range_id(range_id)
+    expected = derive_hop_flag(range_id, hop_num)
+    submitted = flag.strip()
+    is_valid = submitted == expected
+
+    prog = _load_progress(progress_file)
+    r_state = prog["ranges"].setdefault(scenario.id, {"solved_hops": []})
+
+    if hop_num > 1 and (hop_num - 1) not in r_state["solved_hops"]:
+        return {
+            "status": "LOCKED",
+            "valid": False,
+            "range_id": scenario.id,
+            "hop": hop_num,
+            "message": f"선행 홉(Hop {hop_num - 1})을 먼저 돌파해야 피벗팅할 수 있습니다.",
+        }
+
+    if is_valid:
+        if hop_num not in r_state["solved_hops"]:
+            r_state["solved_hops"].append(hop_num)
+            r_state["solved_hops"].sort()
+        _save_progress(prog, progress_file)
+        completed = len(r_state["solved_hops"]) == len(scenario.hops)
+        return {
+            "status": "COMPLETED" if completed else "SOLVED",
+            "valid": True,
+            "range_id": scenario.id,
+            "hop": hop_num,
+            "solved_hops": r_state["solved_hops"],
+            "total_hops": len(scenario.hops),
+            "message": "전체 레인지 킬체인 완주!" if completed else f"Hop {hop_num} 돌파 성공! 다음 홉으로 피벗하세요.",
+        }
+
+    return {
+        "status": "INVALID",
+        "valid": False,
+        "range_id": scenario.id,
+        "hop": hop_num,
+        "message": "플래그가 일치하지 않습니다.",
+    }
+
+
+def simulate_range(range_id: str) -> Dict[str, Any]:
+    """Docker 없이도 전체 킬체인 피벗 경로와 예상 플래그 흐름을 시뮬레이션합니다."""
+    scenario = validate_range_id(range_id)
+    steps: List[Dict[str, Any]] = []
+    for hop in scenario.hops:
+        lab_exists = _find_lab_dir(hop.lab_id) is not None
+        steps.append({
+            "hop": hop.hop,
+            "zone": hop.zone,
+            "service": hop.service_name,
+            "lab_id": hop.lab_id,
+            "lab_present": lab_exists,
+            "ip": hop.ip_addr,
+            "subnet": hop.subnet,
+            "exposed": f"127.0.0.1:{hop.exposed_port}" if hop.exposed_port else "internal-only",
+            "technique": hop.pivot_technique,
+            "mitre": hop.mitre_id,
+            "objective": hop.objective,
+            "flag_preview": derive_hop_flag(scenario.id, hop.hop),
+        })
+    return {
+        "status": "SIMULATED",
+        "range_id": scenario.id,
+        "title": scenario.title,
+        "difficulty": scenario.difficulty,
+        "total_hops": len(steps),
+        "isolation": "127.0.0.1 loopback + Docker internal bridge zones",
+        "steps": steps,
+    }
+
+
+def render_topology_ascii(range_id: str) -> str:
+    """터미널용 다중 홉 네트워크 토폴로지 다이어그램을 생성합니다."""
+    scenario = validate_range_id(range_id)
+    lines = [
+        f"\n⚔️  Cyber Range Topology: {scenario.title} ({scenario.id})",
+        f"    난이도: {scenario.difficulty} | 진입점: 127.0.0.1:{scenario.jumpbox_port} (Loopback Only)\n",
+        "  [Attacker / 127.0.0.1]",
+    ]
+    for hop in scenario.hops:
+        port_info = f"127.0.0.1:{hop.exposed_port} -> " if hop.exposed_port else "PIVOT -> "
+        lines.append("          │")
+        lines.append(f"          ▼  ({port_info}{hop.pivot_technique} [{hop.mitre_id}])")
+        lines.append(f"  ┌─[Hop {hop.hop}: {hop.zone}]─────────────────────────────────────")
+        lines.append(f"  │ Service: {hop.service_name} (Lab {hop.lab_id}) | IP: {hop.ip_addr} ({hop.subnet})")
+        lines.append(f"  │ Goal:    {hop.objective}")
+        lines.append("  └──────────────────────────────────────────────────────────")
+    return "\n".join(lines) + "\n"
+
+
+def _compose_file_path(range_id: str) -> Path:
+    build_dir = REPO_ROOT / "build" / "ranges"
+    build_dir.mkdir(parents=True, exist_ok=True)
+    return build_dir / f"docker-compose.{range_id}.yml"
+
+
+def run_range_cli(args: Any) -> None:
+    """`vhack range` CLI 엔트리포인트."""
+    sub = getattr(args, "range_cmd", None) or "ls"
+
+    if sub == "ls":
+        if getattr(args, "json", False):
+            payload = [
+                {
+                    "id": s.id,
+                    "title": s.title,
+                    "difficulty": s.difficulty,
+                    "hops": len(s.hops),
+                    "jumpbox_port": s.jumpbox_port,
+                }
+                for s in RANGE_SCENARIOS.values()
+            ]
+            print(json.dumps(payload, indent=2, ensure_ascii=False))
+            return
+        print("\n⚔️  VibeHacking Multi-Hop Cyber Range 목록 (127.0.0.1 격리)\n")
+        for s in RANGE_SCENARIOS.values():
+            print(f"  • {s.id:<18} [{s.difficulty:<12}] ({len(s.hops)} hops, 127.0.0.1:{s.jumpbox_port}) — {s.title}")
+        print("\n  사용법: vhack range topology <id> | vhack range compose <id> | vhack range sim <id>\n")
+        return
+
+    range_id = getattr(args, "range_id", None)
+    if not range_id:
+        print("오류: range_id를 지정하세요.", file=sys.stderr)
+        sys.exit(2)
+
+    try:
+        validate_range_id(range_id)
+    except ValueError as exc:
+        print(f"오류: {exc}", file=sys.stderr)
+        sys.exit(2)
+
+    if sub == "topology":
+        print(render_topology_ascii(range_id))
+    elif sub == "compose":
+        yaml_text = render_compose_yaml(generate_compose_manifest(range_id))
+        out = getattr(args, "out", None)
+        if out:
+            out_path = Path(out).resolve()
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(yaml_text, encoding="utf-8")
+            print(f"[✓] Range Compose 파일 생성 완료: {out_path}")
+        else:
+            print(yaml_text)
+    elif sub == "sim":
+        res = simulate_range(range_id)
+        if getattr(args, "json", False):
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(render_topology_ascii(range_id))
+            print("  [Kill-Chain Simulation Results]")
+            for st in res["steps"]:
+                lab_tag = "OK" if st["lab_present"] else "MISSING"
+                print(f"  Hop {st['hop']} ({st['zone']}) Lab {st['lab_id']} [{lab_tag}] -> {st['flag_preview']}")
+            print()
+    elif sub == "submit":
+        res = submit_hop_flag(range_id, args.hop, args.flag)
+        if getattr(args, "json", False):
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(f"[{res['status']}] {res['message']}")
+        if not res["valid"]:
+            sys.exit(1)
+    elif sub in ("start", "stop"):
+        compose_path = _compose_file_path(range_id)
+        compose_path.write_text(render_compose_yaml(generate_compose_manifest(range_id)), encoding="utf-8")
+        action = ["up", "-d"] if sub == "start" else ["down"]
+        cmd = ["docker", "compose", "-f", str(compose_path), *action]
+        print(f"[*] Executing: {' '.join(cmd)}")
+        proc = subprocess.run(cmd, cwd=str(REPO_ROOT))
+        if proc.returncode != 0:
+            sys.exit(proc.returncode)

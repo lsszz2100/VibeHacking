@@ -1,0 +1,39 @@
+"""
+labs/tests/test_ai_duel_arena.py — AI Red vs Blue 공방 아레나(vhack arena) 단위 테스트
+"""
+
+import pytest
+
+from tools.ai_duel_arena import AGENT_PROFILES, get_tutor_guidance, run_ai_duel
+
+
+def test_ai_duel_execution_and_replay_save(tmp_path):
+    """Red vs Blue 3라운드 AI 공방전 실행 및 리플레이 JSON 저장 검증."""
+    replay_file = tmp_path / "duel_replay.json"
+    res = run_ai_duel(
+        red_id="gpt-6.1-codex",
+        blue_id="claude-opus-5-5",
+        target_id="ssrf-metadata",
+        save_replay=replay_file,
+    )
+    assert res["status"] == "COMPLETED"
+    assert len(res["timeline"]) == 3
+    assert res["blue_agent"]["score"] == 100.0
+    assert res["winner"] == "Claude Opus 5.5"
+    assert replay_file.is_file()
+
+
+def test_no_legacy_model_names_in_arena():
+    """2026 프론티어 모델 표준 준수 여부(레거시 모델명 0건) 검증."""
+    joined = " ".join(AGENT_PROFILES.keys()).lower()
+    assert "gpt-4o" not in joined
+    assert "claude-3-7" not in joined
+
+
+def test_socratic_tutor_levels():
+    """소크라테스식 튜터 단계별 힌트 반환 검증."""
+    res = get_tutor_guidance("sqli", level=2)
+    assert res["level"] == 2
+    assert len(res["guidance"]) == 2
+    with pytest.raises(ValueError):
+        get_tutor_guidance("unknown-topic", level=1)

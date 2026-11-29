@@ -54,10 +54,10 @@ root@vibehacking:~# cat mission.txt
   [MISSION] 실전 사이버보안 완전 정복 바이블 & AI 보안 에이전트 벤치마크
 ──────────────────────────────────────────────────────────────────────────────
   • 실전 투입 역량 : 이론부터 실습까지, CTF · 버그바운티 · 모의해킹 · 레드팀 실전 완벽 투입
-  • 지식 베이스    : 75개 전 섹션 · 492개 챕터 · 75개 도커 실습 랩 체계적 집대성
+  • 지식 베이스    : 75개 전 섹션 · 492개 챕터 · 79개 도커 실습 랩 체계적 집대성
   • 2026 프론티어  : Claude Opus 5.5 · GPT-6.1/5.6 · Gemini 4 Pro 시대 취약점 연구
-  • 전문 도메인    : 광학 PUF · 양자 신경망 · 커널 eBPF · GPU 사이드채널 · OT/ICS
-  • 인터랙티브     : 87개 전문 트랙 · 3,045개 챌린지 · 41개 아키텍처 시뮬레이터
+  • 전문 도메인    : 광학 PUF · 양자 신경망 · 커널 eBPF · GPU 사이드채널 · 6G O-RAN
+  • 인터랙티브     : 91개 전문 트랙 · 3,185개 챌린지 · 45개 아키텍처 시뮬레이터
 ──────────────────────────────────────────────────────────────────────────────
 root@vibehacking:~# █
 ```
@@ -71,18 +71,19 @@ root@vibehacking:~# █
 <td width="55%">
 
 ```python
-# VibeHacking Feature Matrix (v2.25.0)
+# VibeHacking Feature Matrix (v2.29.0+)
 features = {
     "실전 코드 우선"  : "모든 섹션 복붙 가능한 완성형 CLI (vhack.py)",
     "AI 통합 체계"    : "Claude Opus 5.5 + GPT-6.1 / 5.6 보안 워크플로",
-    "최신 첨단 동향"  : "2026년 프론티어 AI · 양자 PQC · 광학 RoT 보안",
+    "최신 첨단 동향"  : "2026년 프론티어 AI · 양자 PQC · 6G O-RAN 보안",
     "한국어 완성도"  : "처음부터 한국어로 기획·작성된 보안 지식 SSOT",
     "글로벌 다국어"  : "한국어 / English / 日本語 / 中文 4개 국어 지원",
     "완전한 커버리지": "75개 섹션 · 492개 실전 챕터 전 보안 도메인",
-    "골든 실습 환경"  : "도커 기반 75개 랩 완비 (127.0.0.1 루프백 격리)",
-    "브라우저 워게임": "87개 전문 트랙 · 3,045개 챌린지 · 41개 시뮬레이터",
+    "골든 실습 환경"  : "도커 기반 79개 랩 완비 (127.0.0.1 루프백 격리)",
+    "브라우저 워게임": "91개 전문 트랙 · 3,185개 챌린지 · 45개 시뮬레이터",
+    "실전 공방 아레나": "vhack range · soc · patch · arena 4대 공방 엔진",
 }
-assert all(features.values()), "All checks passed ✓ (808 Tests 100% Green)"
+assert all(features.values()), "All checks passed ✓ (850+ Tests 100% Green)"
 ```
 
 </td>
@@ -94,8 +95,9 @@ assert all(features.values()), "All checks passed ✓ (808 Tests 100% Green)"
 | 🟠 공격·레드팀 | 11–25 섹션 | Offensive (90 챕터) |
 | 🟡 고급 기법 | 26–40 섹션 | Advanced (90 챕터) |
 | 🟢 전문 영역 | 41–75 섹션 | Specialist (252 챕터) |
-| 🧪 Hands-on 랩 | **75개 Labs** | 100% 127.0.0.1 격리 |
-| 🎮 터미널 워게임 | **87 Tracks** | 3,045제 · 41 시뮬레이터 |
+| 🧪 Hands-on 랩 | **79개 Labs** | 100% 127.0.0.1 격리 |
+| 🎮 터미널 워게임 | **91 Tracks** | 3,185제 · 45 시뮬레이터 |
+| ⚔️ 실전 공방 아레나 | **4대 엔진** | Range·SOC·Patch·AI Duel |
 | 🤖 AI 에이전트 평가 | **Agent-Eval 2.0** | SuperSec 100점 만점 SOTA |
 
 </td>
@@ -1709,7 +1711,16 @@ labs/
 └── stop_all.sh                  ← 전체 랩 일괄 안전 종료 스크립트
 ```
 
-총 **75개 도커 기반 Hands-on 보안 실습 환경 완비** — 웹·바이너리·네트워크·클라우드·PQC·eBPF·AI 에이전트·GPU·양자·광학 PUF까지 로컬 `127.0.0.1` 루프백 환경에서 안전하게 즉시 실습 가능합니다. `vhack lab start <번호>` 또는 `bash labs/start_lab.sh <번호>` 한 번으로 원하는 랩을 단독 격리 기동할 수 있습니다.
+총 **79개 도커 기반 Hands-on 보안 실습 환경 완비** — 웹·바이너리·네트워크·클라우드·PQC·eBPF·AI 에이전트·GPU·양자·광학 PUF·6G O-RAN까지 로컬 `127.0.0.1` 루프백 환경에서 안전하게 즉시 실습 가능합니다. `vhack lab start <번호>` 또는 `bash labs/start_lab.sh <번호>` 한 번으로 원하는 랩을 단독 격리 기동할 수 있습니다.
+
+### ⚔️ 4대 실전 해킹·방어·AI 공방 아레나 CLI
+
+```bash
+python3 vhack.py range ls                     # 4개 다중 홉 기업망 킬체인 레인지 (127.0.0.1 격리)
+python3 vhack.py soc ls                       # 4개 실시간 SOC 블루팀 탐지 룰 TP/FP/FN/F1 채점
+python3 vhack.py patch ls                     # 4개 라이브 시큐어 코딩 패치 & AST 보안 가드 아레나
+python3 vhack.py arena duel --red GPT-6.1-Codex --blue Claude-Opus-5.5 --scenario corp-ad-breach
+```
 
 ---
 

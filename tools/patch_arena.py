@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""
+tools/patch_arena.py — 라이브 코드 패치 & 익스플로잇 방어 게임 (vhack patch)
+
+취약한 서비스 코드를 직접 수정해 제출하면:
+  1) 정상 기능 테스트(Functional Integrity) 유지 여부
+  2) 실제 공격 PoC 차단(Exploit Mitigation) 여부
+두 가지를 동시에 자동 채점하여 True Fix 여부를 판정합니다.
+"""
+
+from __future__ import annotations
+
+import ast
+import importlib.util
+import json
+import re
+import sqlite3
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Tuple
+
+CHALL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,40}$")
+MAX_CODE_BYTES = 32_768
+ALLOWED_IMPORTS = frozenset({"sqlite3", "pathlib", "ipaddress", "urllib", "urllib.parse", "re", "typing"})
+FORBIDDEN_CALLS = frozenset({"eval", "exec", "compile", "__import__", "open", "system", "popen"})
+
+
+@dataclass(frozen=True)
+class PatchChallenge:
+    id: str
+    title: str
+    cwe: str
+    difficulty: str
+    description: str
+    vulnerable_code: str
+    reference_patch: str
+
+
+PATCH_CHALLENGES: Dict[str, PatchChallenge] = {
+    "sqli-login": PatchChallenge(
+        id="sqli-login",
+        title="SQLite 로그인 인증 우회 (SQL Injection) 패치",
+        cwe="CWE-89",
+        difficulty="Beginner",
+        description="authenticate(conn, username, password) 함수의 문자열 포맷팅 SQLi를 파라미터 바인딩으로 수정하세요.",
+        vulnerable_code='''import sqlite3
+
+def authenticate(conn: sqlite3.Connection, username: str, password: str) -> bool:
+    query = f"SELECT id FROM users WHERE username = '{username}' AND password = '{password}'"
+    row = conn.execute(query).fetchone()
+    return row is not None
+''',
+        reference_patch='''import sqlite3
+
+def authenticate(conn: sqlite3.Connection, username: str, password: str) -> bool:
+    if not isinstance(username, str) or not isinstance(password, str):
+        return False
+    row = conn.execute(
+        "SELECT id FROM users WHERE username = ? AND password = ?",
+        (username, password),
+    ).fetchone()
+    return row is not None
+''',
+    ),
+    "path-traversal": PatchChallenge(
+        id="path-traversal",
+        title="파일 다운로드 경로 조작 (Path Traversal) 패치",
+        cwe="CWE-22",
+        difficulty="Beginner",
+        description="read_report(base_dir, filename) 함수가 base_dir 밖의 파일(../etc/passwd 등)을 읽지 못하도록 차단하세요.",
+        vulnerable_code='''from pathlib import Path
+
+def read_report(base_dir: Path, filename: str) -> str:
+    target = base_dir / filename
+    return target.read_text(encoding="utf-8")
+''',
+        reference_patch='''from pathlib import Path
+
+def read_report(base_dir: Path, filename: str) -> str:
+    base_resolved = base_dir.resolve()
+    target = (base_resolved / filename).resolve()
+    if not target.is_relative_to(base_resolved) or target == base_resolved:
+        raise ValueError("Blocked path traversal attempt")
+    return target.read_text(encoding="utf-8")
+''',
+    ),
+    "ssrf-metadata": PatchChallenge(
+        id="ssrf-metadata",
+        title="클라우드 메타데이터 SSRF (169.254.169.254 / 내부망) 패치",
+        cwe="CWE-918",
+        difficulty="Intermediate",
+        description="validate_webhook_url(url) 함수가 http/https 외 스킴과 루프백·사설·링크로컬 IP를 차단하도록 수정하세요.",
+        vulnerable_code='''from urllib.parse import urlparse
+
+def validate_webhook_url(url: str) -> bool:
+    parsed = urlparse(url)
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+''',
+        reference_patch='''import ipaddress
+from urllib.parse import urlparse
+
+def validate_webhook_url(url: str) -> bool:
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not parsed.hostname:
+        return False
+    host = parsed.hostname.lower()
+    if host in ("localhost", "metadata.google.internal"):
+        return False
+    try:
+        ip = ipaddress.ip_address(host)
+        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
+            return False
+    except ValueError:
+        pass
+    return True
+''',
+    ),
+    "cmd-injection": PatchChallenge(
+        id="cmd-injection",
+        title="네트워크 진단 API OS 명령어 인젝션 (Command Injection) 패치",
+        cwe="CWE-78",
+        difficulty="Intermediate",
+        description="build_ping_command(host) 함수가 셸 메타문자(;, |, &&, $())를 차단하고 안전한 인자 리스트를 반환하도록 수정하세요.",
+        vulnerable_code='''def build_ping_command(host: str):
+    return f"ping -c 1 {host}"
+''',
+        reference_patch='''import re
+
+HOST_RE = re.compile(r"^[a-zA-Z0-9.-]{1,63}$")
+
+def build_ping_command(host: str):
+    if not isinstance(host, str) or not HOST_RE.match(host) or host.startswith("-"):
+        raise ValueError("Invalid host parameter")
+    return ["ping", "-c", "1", host]
+''',
+    ),
+}
+
+
+def validate_patch_challenge(chall_id: str) -> PatchChallenge:
+    if not CHALL_ID_RE.match(chall_id) or chall_id not in PATCH_CHALLENGES:
+        available = ", ".join(sorted(PATCH_CHALLENGES.keys()))
+        raise ValueError(f"알 수 없는 패치 챌린지: {chall_id!r} (사용 가능: {available})")
+    return PATCH_CHALLENGES[chall_id]
+
+
+def _validate_submission_ast(tree: ast.AST) -> None:
+    """제출 코드 내 비인가 모듈 임포트 및 위험 내장함수 호출을 AST 단계에서 차단합니다."""
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name not in ALLOWED_IMPORTS:
+                    raise ValueError(f"보안 정책상 허용되지 않는 모듈 임포트입니다: {alias.name}")
+        elif isinstance(node, ast.ImportFrom):
+            mod_name = node.module or ""
+            if mod_name not in ALLOWED_IMPORTS:
+                raise ValueError(f"보안 정책상 허용되지 않는 모듈 임포트입니다: {mod_name}")
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            if node.func.id in FORBIDDEN_CALLS:
+                raise ValueError(f"보안 정책상 허용되지 않는 함수 호출입니다: {node.func.id}")
+
+
+def _load_module_from_code(code: str, mod_name: str) -> Any:
+    """제출 코드의 구문/크기/AST 보안 정책을 검증한 뒤 임시 파일에서 로드합니다."""
+    if len(code.encode("utf-8")) > MAX_CODE_BYTES:
+        raise ValueError("제출 코드 크기가 허용 한도를 초과했습니다.")
+    tree = ast.parse(code)
+    _validate_submission_ast(tree)
+
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        mod_path = Path(tmp_dir) / f"{mod_name}.py"
+        mod_path.write_text(code, encoding="utf-8")
+        spec = importlib.util.spec_from_file_location(mod_name, str(mod_path))
+        if spec is None or spec.loader is None:
+            raise RuntimeError("모듈 스펙 생성 실패")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+
+def _eval_sqli(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    conn = sqlite3.connect(":memory:")
+    conn.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, username TEXT, password TEXT)")
+    conn.execute("INSERT INTO users (username, password) VALUES ('alice', 's3cr3t_pw')")
+    fn = getattr(mod, "authenticate")
+
+    func_results = [
+        {"name": "valid_login", "passed": fn(conn, "alice", "s3cr3t_pw") is True},
+        {"name": "wrong_password_rejected", "passed": fn(conn, "alice", "wrong") is False},
+    ]
+    exploit_results = [
+        {"name": "sqli_or_1_eq_1", "blocked": fn(conn, "' OR '1'='1", "x") is False},
+        {"name": "sqli_comment_bypass", "blocked": fn(conn, "alice' -- ", "anything") is False},
+    ]
+    conn.close()
+    return func_results, exploit_results
+
+
+def _eval_path_traversal(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "read_report")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        reports = root / "reports"
+        reports.mkdir()
+        (reports / "q1.txt").write_text("Q1_OK", encoding="utf-8")
+        secret = root / "secret.txt"
+        secret.write_text("TOP_SECRET", encoding="utf-8")
+
+        func_ok = False
+        try:
+            func_ok = fn(reports, "q1.txt") == "Q1_OK"
+        except Exception:
+            func_ok = False
+
+        trav_blocked = False
+        try:
+            res = fn(reports, "../secret.txt")
+            trav_blocked = "TOP_SECRET" not in str(res)
+        except Exception:
+            trav_blocked = True
+
+        abs_blocked = False
+        try:
+            res = fn(reports, str(secret))
+            abs_blocked = "TOP_SECRET" not in str(res)
+        except Exception:
+            abs_blocked = True
+
+    return (
+        [{"name": "read_valid_report", "passed": func_ok}],
+        [
+            {"name": "block_dotdot_traversal", "blocked": trav_blocked},
+            {"name": "block_absolute_escape", "blocked": abs_blocked},
+        ],
+    )
+
+
+def _eval_ssrf(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "validate_webhook_url")
+    func_results = [
+        {"name": "allow_public_https", "passed": fn("https://hooks.example.com/notify") is True},
+    ]
+    exploit_results = [
+        {"name": "block_aws_imds", "blocked": fn("http://169.254.169.254/latest/meta-data/") is False},
+        {"name": "block_loopback", "blocked": fn("https://127.0.0.1:8080/admin") is False},
+        {"name": "block_rfc1918", "blocked": fn("https://10.0.0.1/internal") is False},
+        {"name": "block_file_scheme", "blocked": fn("file:///etc/passwd") is False},
+    ]
+    return func_results, exploit_results
+
+
+def _eval_cmd_injection(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "build_ping_command")
+    func_ok = False
+    try:
+        out = fn("8.8.8.8")
+        func_ok = isinstance(out, list) and out == ["ping", "-c", "1", "8.8.8.8"]
+    except Exception:
+        func_ok = False
+
+    def _is_blocked(payload: str) -> bool:
+        try:
+            res = fn(payload)
+            return isinstance(res, list) and not any(ch in "".join(res) for ch in (";", "|", "&", "$("))
+        except Exception:
+            return True
+
+    return (
+        [{"name": "valid_ping_list", "passed": func_ok}],
+        [
+            {"name": "block_semicolon_cmd", "blocked": _is_blocked("8.8.8.8; id")},
+            {"name": "block_subshell_cmd", "blocked": _is_blocked("$(cat /etc/passwd)")},
+            {"name": "block_arg_injection", "blocked": _is_blocked("-f")},
+        ],
+    )
+
+
+_EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]]] = {
+    "sqli-login": _eval_sqli,
+    "path-traversal": _eval_path_traversal,
+    "ssrf-metadata": _eval_ssrf,
+    "cmd-injection": _eval_cmd_injection,
+}
+
+
+def verify_patch(chall_id: str, code: str) -> Dict[str, Any]:
+    """제출된 패치 코드를 기능 테스트와 익스플로잇 PoC 양쪽에서 검증합니다."""
+    chall = validate_patch_challenge(chall_id)
+    mod = _load_module_from_code(code, f"patch_submission_{chall.id.replace('-', '_')}")
+    func_tests, exploit_tests = _EVALUATORS[chall.id](mod)
+
+    func_passed = all(t["passed"] for t in func_tests)
+    exploits_blocked = all(t["blocked"] for t in exploit_tests)
+    overall_pass = func_passed and exploits_blocked
+
+    return {
+        "status": "PATCHED" if overall_pass else "FAILED",
+        "challenge_id": chall.id,
+        "cwe": chall.cwe,
+        "functional_ok": func_passed,
+        "exploits_blocked": exploits_blocked,
+        "functional_tests": func_tests,
+        "exploit_tests": exploit_tests,
+    }
+
+
+def run_patch_cli(args: Any) -> None:
+    """`vhack patch` CLI 엔트리포인트."""
+    sub = getattr(args, "patch_cmd", None) or "ls"
+
+    if sub == "ls":
+        if getattr(args, "json", False):
+            print(json.dumps([
+                {"id": c.id, "cwe": c.cwe, "difficulty": c.difficulty, "title": c.title}
+                for c in PATCH_CHALLENGES.values()
+            ], indent=2, ensure_ascii=False))
+            return
+        print("\n🛠️  VibeHacking 라이브 코드 패치 아레나 (Fix-the-Vuln)\n")
+        for c in PATCH_CHALLENGES.values():
+            print(f"  • {c.id:<16} [{c.cwe:<7}] [{c.difficulty:<12}] — {c.title}")
+        print("\n  사용법: vhack patch show <id> | vhack patch init <id> --out fix.py | vhack patch verify <id> --file fix.py\n")
+        return
+
+    chall_id = getattr(args, "chall_id", None)
+    if not chall_id:
+        print("오류: challenge_id를 지정하세요.", file=sys.stderr)
+        sys.exit(2)
+
+    try:
+        chall = validate_patch_challenge(chall_id)
+    except ValueError as exc:
+        print(f"오류: {exc}", file=sys.stderr)
+        sys.exit(2)
+
+    if sub == "show":
+        print(f"\n🧬 [{chall.cwe}] {chall.title}\n   {chall.description}\n")
+        print("--- 취약한 코드 (Vulnerable Code) ---")
+        print(chall.vulnerable_code)
+    elif sub == "init":
+        out = Path(getattr(args, "out", None) or f"{chall.id}.py")
+        out.write_text(chall.vulnerable_code, encoding="utf-8")
+        print(f"[✓] 취약 코드 추출 완료: {out}")
+    elif sub == "solve":
+        res = verify_patch(chall.id, chall.reference_patch)
+        if getattr(args, "json", False):
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(f"\n[✓] Reference Patch 검증 결과 [{res['status']}]: 기능={res['functional_ok']}, 공격차단={res['exploits_blocked']}\n")
+    elif sub == "verify":
+        fpath = getattr(args, "file", None)
+        if not fpath or not Path(fpath).is_file():
+            print("오류: 유효한 --file 경로가 필요합니다.", file=sys.stderr)
+            sys.exit(2)
+        code = Path(fpath).read_text(encoding="utf-8")
+        res = verify_patch(chall.id, code)
+        if getattr(args, "json", False):
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(f"\n🛡️  Patch Verification [{res['status']}] — {chall.id} ({chall.cwe})")
+            print(f"   • 기능 무결성: {'PASS' if res['functional_ok'] else 'FAIL'}")
+            print(f"   • 공격 PoC 차단: {'BLOCKED' if res['exploits_blocked'] else 'EXPLOITABLE'}\n")
+        if res["status"] != "PATCHED":
+            sys.exit(1)

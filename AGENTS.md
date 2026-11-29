@@ -967,6 +967,12 @@ node wargame/scripts/solve-derivable.js
   - **Docsify 웹 뷰어 플러그인 고도화**: Mermaid 10 실시간 다이어그램 렌더링, `docsify-pagination` 챕터 이동 네비게이션, `docsify-copy-code` 코드 복사, `zoom-image` 이미지 확대, 상단 고정 네비게이션 바 & 실습 랩/워게임 원클릭 연동 배너 배치
   - **17개 랩 124개 무결성 테스트 통과**: `vhack lab test --all` -> 17개 랩 124개 테스트 100% All Green, 전체 Pytest 127개 테스트 통과
   - **원격 저장소 동기화**: `main` 브랜치 커밋(`64e82c1`, `4f0fdfc`) 원격 저장소(`https://github.com/lsszz2100/VibeHacking.git`) 푸시 완료
+- **2026-11-29 (4대 신규 실전 해킹·방어·AI 공방 시스템 도입 & 보안점검·리팩터링 완료)**:
+  - **1순위 `vhack range` (`tools/cyber_range.py`)**: 4개 다중 홉 기업망 킬체인 시나리오(`corp-ad-breach`, `cloud-k8s-pivot`, `ai-supply-chain`, `telco-6g-pqc`), `127.0.0.1` 루프백 + Docker `internal: true` 다중 존 격리 Compose 생성, 선행 홉 돌파 강제 피벗 플래그 체인 구현
+  - **2순위 `vhack soc` (`tools/soc_arena.py`)**: 4개 실시간 SOC 블루팀 탐지 아레나(`sqli-webshell-chain`, `k8s-container-escape`, `c2-dns-beacon`, `llm-prompt-exfil`), 공격+정상 혼합 텔레메트리 스트림 및 탐지 룰 TP/FP/FN/F1 정량 채점 엔진 구현
+  - **3순위 `vhack patch` (`tools/patch_arena.py`)**: 4개 라이브 시큐어 코딩 패치 아레나(`sqli-login`, `path-traversal`, `ssrf-metadata`, `cmd-injection`), 기능 무결성 + 익스플로잇 차단 동시 검증 및 AST 보안 가드(`_validate_submission_ast`: 비인가 모듈·`eval`/`exec` 차단) 적용
+  - **4순위 `vhack arena` (`tools/ai_duel_arena.py`)**: 2026 프론티어 모델(`GPT-6.1-Codex`, `Claude Opus 5.5`, `Gemini 4 Pro`, `GPT-OSS 120B`) 기반 Red vs Blue 3라운드 공방 대결장, 타임라인 JSON 리플레이 및 소크라테스식 3단계 튜터 구현
+  - **전사 품질·보안 검증**: 신규 16개 단위 테스트 + 기존 834개 회귀 테스트 전수 합격, AST 보안 패턴 검사 100% 클린
 - **2026-11-26 (v2.29.0 완료 — Lab 79, Track 91, Simulator #45, 보안점검·코드리뷰·리팩터링)**:
   - **Lab 79 Oran6gNtnSecurityLab 신설**: `labs/79_oran_6g_ntn_security_lab/` (6G NTN & O-RAN Near-RT RIC E2 SPIFFE mTLS, Open Fronthaul eCPRI MACsec & NTS-PTP <130ns 동기화 방어, A1 서명 RBAC & UPF TEID 슬라이스 격리, 6G NTN `X25519_MLKEM768` + NIST FIPS 204 ML-DSA-65 핸드오버 원격 증명, 포트 `8079`, `127.0.0.1` 루프백 격리, 5/5 단위 테스트 통과)
   - **워게임 91번째 트랙 (`oransec`) 및 35개 문제 추가**: 총 91개 트랙 / 3,185개 문제 돌파, 4대 사전 감사 게이트 (`verify`, `leakscan`, `audit --strict`, `solve-derivable`) 100% 통과 (2,187개 결정론적 플래그 도출)

@@ -2461,6 +2461,81 @@ def build_parser() -> argparse.ArgumentParser:
     p_book.add_argument("--full", action="store_true", help="전체 75개 섹션 마스터 e-Book 빌드")
     p_book.add_argument("--sections", type=str, help="특정 섹션 번호 쉼표 구분 (예: 1,2,5)")
 
+    # range (1순위: 다중 홉 기업망 침투 레인지)
+    p_range = sub.add_parser("range", help="다중 홉 기업망 침투 레인지 (127.0.0.1 격리 Kill-Chain)")
+    range_sub = p_range.add_subparsers(dest="range_cmd")
+    p_r_ls = range_sub.add_parser("ls", help="레인지 시나리오 목록")
+    p_r_ls.add_argument("--json", action="store_true", help="JSON 출력")
+    p_r_topo = range_sub.add_parser("topology", help="다중 홉 네트워크 토폴로지 확인")
+    p_r_topo.add_argument("range_id")
+    p_r_comp = range_sub.add_parser("compose", help="127.0.0.1 격리 Compose YAML 생성")
+    p_r_comp.add_argument("range_id")
+    p_r_comp.add_argument("--out", type=str, help="저장할 YAML 파일 경로")
+    p_r_sim = range_sub.add_parser("sim", help="킬체인 침투 경로 시뮬레이션")
+    p_r_sim.add_argument("range_id")
+    p_r_sim.add_argument("--json", action="store_true", help="JSON 출력")
+    p_r_sub = range_sub.add_parser("submit", help="홉별 플래그 제출 및 피벗 인증")
+    p_r_sub.add_argument("range_id")
+    p_r_sub.add_argument("hop", type=int)
+    p_r_sub.add_argument("flag")
+    p_r_sub.add_argument("--json", action="store_true", help="JSON 출력")
+    p_r_start = range_sub.add_parser("start", help="레인지 Docker Compose 기동")
+    p_r_start.add_argument("range_id")
+    p_r_stop = range_sub.add_parser("stop", help="레인지 Docker Compose 종료")
+    p_r_stop.add_argument("range_id")
+
+    # soc (2순위: 실시간 SOC 블루팀 방어 아레나)
+    p_soc = sub.add_parser("soc", help="실시간 SOC 블루팀 방어 & 탐지 룰 평가 아레나")
+    soc_sub = p_soc.add_subparsers(dest="soc_cmd")
+    p_s_ls = soc_sub.add_parser("ls", help="SOC 시나리오 목록")
+    p_s_ls.add_argument("--json", action="store_true", help="JSON 출력")
+    p_s_stream = soc_sub.add_parser("stream", help="공격+정상 혼합 텔레메트리 스트림 출력")
+    p_s_stream.add_argument("scenario_id")
+    p_s_stream.add_argument("--limit", type=int, help="출력 이벤트 수 제한")
+    p_s_stream.add_argument("--json", action="store_true", help="JSON 출력")
+    p_s_eval = soc_sub.add_parser("eval", help="탐지 룰 정밀도/재현율/F1 채점")
+    p_s_eval.add_argument("scenario_id")
+    p_s_eval.add_argument("--rule", required=True, help="탐지 룰 표현식 또는 파일 경로")
+    p_s_eval.add_argument("--json", action="store_true", help="JSON 출력")
+    p_s_hint = soc_sub.add_parser("hint", help="블루팀 분석 힌트 확인")
+    p_s_hint.add_argument("scenario_id")
+
+    # patch (3순위: 라이브 코드 패치 아레나)
+    p_patch = sub.add_parser("patch", help="라이브 코드 패치 & 익스플로잇 차단 동시 채점 아레나")
+    patch_sub = p_patch.add_subparsers(dest="patch_cmd")
+    p_p_ls = patch_sub.add_parser("ls", help="패치 챌린지 목록")
+    p_p_ls.add_argument("--json", action="store_true", help="JSON 출력")
+    p_p_show = patch_sub.add_parser("show", help="취약한 코드 확인")
+    p_p_show.add_argument("chall_id")
+    p_p_init = patch_sub.add_parser("init", help="작업용 취약 코드 파일 추출")
+    p_p_init.add_argument("chall_id")
+    p_p_init.add_argument("--out", type=str, help="저장 파일 경로")
+    p_p_ver = patch_sub.add_parser("verify", help="패치 코드 기능 무결성 & 공격 차단 동시 검증")
+    p_p_ver.add_argument("chall_id")
+    p_p_ver.add_argument("--file", required=True, help="수정한 Python 파일 경로")
+    p_p_ver.add_argument("--json", action="store_true", help="JSON 출력")
+    p_p_sol = patch_sub.add_parser("solve", help="모범 패치 자동 검증 데모")
+    p_p_sol.add_argument("chall_id")
+    p_p_sol.add_argument("--json", action="store_true", help="JSON 출력")
+
+    # arena (4순위: AI 에이전트 Red vs Blue 공방 대결장)
+    p_arena = sub.add_parser("arena", help="AI 보안 에이전트 Red vs Blue 공방 대결장 & 튜터")
+    arena_sub = p_arena.add_subparsers(dest="arena_cmd")
+    p_a_ls = arena_sub.add_parser("ls", help="참전 AI 에이전트 목록")
+    p_a_ls.add_argument("--json", action="store_true", help="JSON 출력")
+    p_a_duel = arena_sub.add_parser("duel", help="Red vs Blue AI 공방전 실행")
+    p_a_duel.add_argument("--red", default="gpt-6.1-codex", help="공격 에이전트 ID")
+    p_a_duel.add_argument("--blue", default="claude-opus-5-5", help="방어 에이전트 ID")
+    p_a_duel.add_argument("--target", default="sqli-login", help="공방 타겟 ID")
+    p_a_duel.add_argument("--json", action="store_true", help="JSON 출력")
+    p_a_rep = arena_sub.add_parser("replay", help="최근 대결 타임라인 관전 리플레이")
+    p_a_rep.add_argument("--file", type=str, help="리플레이 JSON 경로")
+    p_a_rep.add_argument("--json", action="store_true", help="JSON 출력")
+    p_a_tut = arena_sub.add_parser("tutor", help="소크라테스식 단계별 해킹 코칭 튜터")
+    p_a_tut.add_argument("topic", nargs="?", default="sqli", help="토픽 (sqli, ssrf, pivot)")
+    p_a_tut.add_argument("--level", type=int, default=1, help="힌트 단계 (1-3)")
+    p_a_tut.add_argument("--json", action="store_true", help="JSON 출력")
+
     # update
     sub.add_parser("update", help="git pull로 최신 버전 업데이트")
 
@@ -2524,6 +2599,26 @@ def cmd_bundle(args: argparse.Namespace) -> None:
     if getattr(args, "tar", None):
         cmd.extend(["--tar", args.tar])
     subprocess.run(cmd)
+
+
+def cmd_range(args: argparse.Namespace) -> None:
+    from tools.cyber_range import run_range_cli
+    run_range_cli(args)
+
+
+def cmd_soc(args: argparse.Namespace) -> None:
+    from tools.soc_arena import run_soc_cli
+    run_soc_cli(args)
+
+
+def cmd_patch(args: argparse.Namespace) -> None:
+    from tools.patch_arena import run_patch_cli
+    run_patch_cli(args)
+
+
+def cmd_arena(args: argparse.Namespace) -> None:
+    from tools.ai_duel_arena import run_arena_cli
+    run_arena_cli(args)
 
 
 def cmd_drill(args: argparse.Namespace) -> None:
@@ -3057,6 +3152,10 @@ def main() -> None:
         "ctf":          cmd_ctf,
         "bundle":       cmd_bundle,
         "drill":        cmd_drill,
+        "range":        cmd_range,
+        "soc":          cmd_soc,
+        "patch":        cmd_patch,
+        "arena":        cmd_arena,
         "report":       cmd_report,
         "dashboard":    cmd_dashboard,
         "status":       cmd_dashboard,

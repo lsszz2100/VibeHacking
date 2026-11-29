@@ -37,8 +37,12 @@ vhack — VibeHacking CLI
 명령어:
   list        전체 75개 섹션 목록 표시
   study       섹션 파일 열람
-  lab         Docker 실습 환경 관리 (01~65)
-  dashboard   시스템 리소스, 65개 랩 상태, 워게임 진행도, 보안 지표 통합 대시보드 (aliases: status, stats)
+  lab         Docker 실습 환경 관리 (01~79)
+  range       다중 홉 기업망 침투 레인지 (127.0.0.1 격리 Kill-Chain)
+  soc         실시간 SOC 블루팀 방어 & 탐지 룰 TP/FP/FN/F1 평가 아레나
+  patch       라이브 코드 패치 & 익스플로잇 차단 동시 채점 아레나
+  arena       2026 프론티어 AI Red vs Blue 공방 대결장 & 소크라테스 튜터
+  dashboard   시스템 리소스, 전체 랩 상태, 워게임 진행도, 보안 지표 통합 대시보드 (aliases: status, stats)
   benchmark   실습 랩 기동 지연시간, 헬스체크 및 메모리 성능 벤치마크 진단
   search      전체 마크다운 문서 검색
   info        섹션 상세 정보
