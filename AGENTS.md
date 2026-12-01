@@ -967,6 +967,10 @@ node wargame/scripts/solve-derivable.js
   - **Docsify 웹 뷰어 플러그인 고도화**: Mermaid 10 실시간 다이어그램 렌더링, `docsify-pagination` 챕터 이동 네비게이션, `docsify-copy-code` 코드 복사, `zoom-image` 이미지 확대, 상단 고정 네비게이션 바 & 실습 랩/워게임 원클릭 연동 배너 배치
   - **17개 랩 124개 무결성 테스트 통과**: `vhack lab test --all` -> 17개 랩 124개 테스트 100% All Green, 전체 Pytest 127개 테스트 통과
   - **원격 저장소 동기화**: `main` 브랜치 커밋(`64e82c1`, `4f0fdfc`) 원격 저장소(`https://github.com/lsszz2100/VibeHacking.git`) 푸시 완료
+- **2026-12-02 (v2.31.0 후속 리포트 동기화·보안점검·리팩터링 완료 — `6855f97`)**:
+  - **전사 리포트 & 팀 드릴 최신화**: `tools/team_drill_runner.py`에 Lab 77~81 반영 및 `reports/enterprise_security_diagnostic.{md,html,json}`, `reports/team_drill_latest.json` (10개 팀 / 115개 랩 / 공격 388건 / 탐지·차단 100.0%) 재생성 완료
+  - **코드 정리·리팩터링**: `labs/81_cua_browser_isolation_lab/tests/test_cxl_browser_isolation_lab.py` → `test_cua_browser_isolation_lab.py` 리네이밍, `vhack.py` CLI/대시보드 표기(`2.31.0`, 81개 랩, 93개 트랙, 3,255제) 현행화, `tools/check_repo_integrity.py` 동적 카운트 개선
+  - **전사 보안·기능 검증**: `check_repo_integrity.py` (282 Python AST OK, 81개 랩 `127.0.0.1` 격리, 시크릿 0건), 워게임 4대 게이트, Pytest **861/861 통과** 및 `origin/main` 푸시 완료
 - **2026-11-29 (v2.31.0 완료 — Lab 81, Track 93, Simulator #47, 포털 Cyber Range·시뮬레이터 허브, 다국어 동기화)**:
   - **Lab 81 `CuaBrowserIsolationLab` 신설**: `labs/81_cua_browser_isolation_lab/` (CUA 브라우저 오리진 화이트리스트·SPIFFE SVID 세션 바인딩, 시각적 IPI OCR 정제·숨겨진 DOM 오버레이 차단·액션 HMAC, HITL 승인 게이트·분당 30회 레이트 리미트, X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 궤적 원격 증명, 포트 `8181`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
   - **워게임 93번째 트랙 (`cuasec`) 및 35개 문제 추가**: 총 **93개 트랙 / 3,255개 문제** 돌파, 4대 사전 감사 게이트(`verify`, `leakscan`, `audit --strict`, `solve-derivable`) 100% 통과 (2,257개 결정론적 플래그 도출)
