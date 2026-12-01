@@ -14,11 +14,12 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 print("[1/3] Running AST parse check on all Python files...")
-py_files = glob.glob(f"{ROOT}/**/*.py", recursive=True)
+py_files = [
+    f for f in glob.glob(f"{ROOT}/**/*.py", recursive=True)
+    if not any(skip in f for skip in ["venv", ".venv", ".git", "node_modules"])
+]
 errs = []
 for f in py_files:
-    if any(skip in f for skip in ["venv", ".venv", ".git", "node_modules"]):
-        continue
     try:
         with open(f, "r", encoding="utf-8") as fp:
             ast.parse(fp.read(), filename=f)
@@ -31,8 +32,8 @@ if errs:
     sys.exit(1)
 print(f"  ✓ {len(py_files)} Python files parsed cleanly.")
 
-print("[2/3] Checking 127.0.0.1 loopback isolation on all 75 labs...")
 dc_files = glob.glob(f"{ROOT}/labs/**/docker-compose.yml", recursive=True)
+print(f"[2/3] Checking 127.0.0.1 loopback isolation on {len(dc_files)} labs...")
 bad_bindings = []
 for dc in dc_files:
     with open(dc, "r", encoding="utf-8") as fp:

@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "timestamp": "2026-11-22 00:59:10",
+  "timestamp": "2026-12-01 22:09:12",
   "teams_tested": [
     "red",
     "blue",
@@ -13,30 +13,30 @@
     "re",
     "antire"
   ],
-  "total_drills": 100,
-  "total_attacks_executed": 328,
-  "total_attacks_detected": 328,
-  "total_attacks_blocked": 328,
+  "total_drills": 115,
+  "total_attacks_executed": 388,
+  "total_attacks_detected": 388,
+  "total_attacks_blocked": 388,
   "overall_detection_rate": 100.0,
   "overall_mitigation_rate": 100.0,
   "overall_composite_score": 100.0,
   "team_breakdown": {
     "red": {
       "team_name": "레드팀",
-      "labs_tested": 15,
-      "attacks": 50,
-      "detected": 50,
-      "blocked": 50,
+      "labs_tested": 20,
+      "attacks": 70,
+      "detected": 70,
+      "blocked": 70,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
     },
     "blue": {
       "team_name": "블루팀",
-      "labs_tested": 15,
-      "attacks": 52,
-      "detected": 52,
-      "blocked": 52,
+      "labs_tested": 20,
+      "attacks": 72,
+      "detected": 72,
+      "blocked": 72,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -53,10 +53,10 @@
     },
     "white": {
       "team_name": "화이트팀",
-      "labs_tested": 19,
-      "attacks": 71,
-      "detected": 71,
-      "blocked": 71,
+      "labs_tested": 24,
+      "attacks": 91,
+      "detected": 91,
+      "blocked": 91,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -154,7 +154,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.17
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "05",
@@ -187,7 +187,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "20",
@@ -231,7 +231,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.1
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "25",
@@ -286,7 +286,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "29",
@@ -341,7 +341,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "38",
@@ -407,7 +407,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "52",
@@ -473,7 +473,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "54",
@@ -539,7 +539,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "70",
@@ -605,7 +605,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "71",
@@ -671,7 +671,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "72",
@@ -737,7 +737,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "73",
@@ -803,7 +803,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "74",
@@ -869,7 +869,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.19
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "75",
@@ -935,7 +935,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.12
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "76",
@@ -1001,7 +1001,337 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "77",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 77: SatComLaserQkdLab",
+      "cve": "VIBE-2026-7701",
+      "cvss": 8.3,
+      "mitre": "T1499",
+      "kisa": "2.10.12",
+      "nist": "PR.DS-13",
+      "owasp": "LLM10:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "LEO SatCom Laser ISL Sentinel & Space QKD Telemetry Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "LEO 위성 간 레이저 광통신(ISL) 도플러 주파수 변이 보정 & 빔 조준 지문 검증",
+          "red_attack": "저궤도 위성의 고속 이동에 따른 도플러 주파수 변이를 정밀 보정하고 빔 발산각 및 포인팅 정확도(mas)를 고정하여 광학 링크를 동기화합니다.",
+          "blue_defense": "광학 빔 발산각 물리 제한, 도플러 주파수 오프셋 동기화, 초정밀 포인팅 텔레메트리 잠금.",
+          "detection_rule": "SATCOM-LASER-ISL-EKF-MLDSA87-7701-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "위성 궤도력(TLE/궤도 상태 벡터) 위조 탐지 & 확장 칼만 필터(EKF) 궤적 드리프트 차단",
+          "red_attack": "지상 레이더 추적 데이터와 위성 TLE 궤도 매개변수를 교차 대조하여 장반경 분산 및 이심률 섭동을 억제하고 궤도 상태 HMAC을 검증합니다.",
+          "blue_defense": "확장 칼만 필터(EKF) 기반 실시간 궤적 이상치 감지, 궤도 매개변수 분산 임계값 제한, 텔레메트리 HMAC 검증.",
+          "detection_rule": "SATCOM-LASER-ISL-EKF-MLDSA87-7701-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "원격 측정·명령(TT&C) 업링크 명령 주입 방어 & NIST FIPS 204 ML-DSA-87 서명 인가",
+          "red_attack": "업링크 안티 리플레이 카운터를 강제하고 제로 트러스트 업링크 격리망 상에서 NIST FIPS 204 표준 포스트 양자 전자서명 ML-DSA-87로 명령을 인증합니다.",
+          "blue_defense": "TT&C 단조 증가 카운터 재전송 방어, 제로 트러스트 에어갭 격리, ML-DSA-87 양자 내성 서명 검증.",
+          "detection_rule": "SATCOM-LASER-ISL-EKF-MLDSA87-7701-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "지상국-위성 간 연속변수 양자키 분배(CV-QKD) 채널 상태 검증 & 데코이 상태 위상 무작위화",
+          "red_attack": "우주-지상 자유공간 채널 양자 비트 오차율(QBER)을 3.5% 이하로 통제하고 데코이 상태 강도 비율 및 ML-KEM-1024 하이브리드 키 교환 상호 감사를 수행합니다.",
+          "blue_defense": "QBER 도청 임계값 감시, 데코이 상태 위상 무작위화, FIPS 203 ML-KEM-1024 양자 내성 키 교환.",
+          "detection_rule": "SATCOM-LASER-ISL-EKF-MLDSA87-7701-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "78",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "FedAiPoisonDefenseLab (연합 학습 모델 중독 공격 및 차분 프라이버시 방어 랩)",
+      "cve": "VIBE-2026-7801",
+      "cvss": 8.5,
+      "mitre": "T1499",
+      "kisa": "2.10.13",
+      "nist": "PR.DS-14",
+      "owasp": "LLM04:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Federated Learning Byzantine Multi-Krum & DP-SGD Epsilon Shield",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "비잔틴 클라이언트 가중치 그래디언트 폭탄 투하 차단 & L2-Norm 클리핑 및 코사인 유사도 이상치 검출",
+          "red_attack": "비잔틴 클러스터 노드의 가중치 폭발을 억제하기 위해 L2-Norm 클리핑을 활성화하고 전역 모델 대비 방향 코사인 유사도를 교차 검증합니다.",
+          "blue_defense": "그래디언트 L2-norm 클리핑(norm <= 1.0), 코사인 유사도 이상치 필터링(cos >= 0.85).",
+          "detection_rule": "FL-BYZANTINE-MULTIKRUM-DPSGD-7801-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "Multi-Krum 및 트림드 평균(Trimmed-Mean) 비잔틴 견고 집계 & 악의적 참여자 n-2f 노드 가중치 격리",
+          "red_attack": "단순 FedAvg의 취약점을 보완하여 f개 비잔틴 공격 노드를 배제하는 Multi-Krum 견고 집계 프로토콜을 수행하고 라운드 토큰 HMAC을 검증합니다.",
+          "blue_defense": "Multi-Krum/Trimmed-Mean 비잔틴 내결함 집계, 비잔틴 허용 한도 n-2f 격리, 라운드 세션 무결성 검증.",
+          "detection_rule": "FL-BYZANTINE-MULTIKRUM-DPSGD-7801-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "멤버십 추론 공격(MIA) 방어 & RDP 가우시안 노이즈 주입 및 차분 프라이버시 예산 Epsilon (ε <= 3.0) 통제",
+          "red_attack": "개인정보 역추적 및 멤버십 추론 공격을 원천 차단하기 위해 르니 차분 프라이버시(RDP) 기반 가우시안 노이즈를 그래디언트에 주입하고 누적 엡실론을 3.0 이하로 제어합니다.",
+          "blue_defense": "DP-SGD 가우시안 보정 노이즈 주입(sigma >= 1.2), 프라이버시 누적 예산(epsilon <= 3.0, delta <= 1e-5) 엄격 제한.",
+          "detection_rule": "FL-BYZANTINE-MULTIKRUM-DPSGD-7801-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "비밀 분할(Secret Sharing) 안전 집계 마스킹 & NIST FIPS 204 ML-DSA-87 연합 참여 노드 하드웨어 원격 증명",
+          "red_attack": "서버에 평문 그래디언트가 노출되지 않도록 영합(Zero-Sum) 비밀 분할 마스킹을 적용하고 양자 내성 FIPS 204 ML-DSA-87 하드웨어 TEE 엔클레이브 원격 증명을 완료합니다.",
+          "blue_defense": "다자간 안전 집계(Secure MPC) 마스킹, FIPS 204 ML-DSA-87 노드 인증서 고정, 분산 상호 감사 HMAC.",
+          "detection_rule": "FL-BYZANTINE-MULTIKRUM-DPSGD-7801-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "79",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Oran6gNtnSecurityLab (6G NTN & O-RAN 통신망 인프라 제로 트러스트 보안 랩)",
+      "cve": "VIBE-2026-7901",
+      "cvss": 8.5,
+      "mitre": "T1557",
+      "kisa": "2.10.14",
+      "nist": "PR.AC-08",
+      "owasp": "API10:2023",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "6G NTN & O-RAN Zero-Trust RIC SPIFFE mTLS & MACsec Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Near-RT RIC E2 xApp 등록 인가 및 SPIFFE mTLS 스키마 화이트리스트 검증",
+          "red_attack": "비인가 xApp의 E2AP 제어 루프 침투를 차단하기 위해 SPIFFE SVID 워크로드 신원, 상호 mTLS, E2SM-KPM 스키마 화이트리스트를 검증합니다.",
+          "blue_defense": "E2 인터페이스 mTLS 1.3, SPIFFE SVID 도메인 고정, E2SM-KPM 서비스 모델 화이트리스트.",
+          "detection_rule": "ORAN-6G-NTN-E2-MACSEC-PTP-7901-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "Open Fronthaul eCPRI MACsec AES-256-GCM 암호화 및 IEEE 1588v2 PTP NTS 동기화 방어",
+          "red_attack": "O-DU와 O-RU 간 eCPRI Split 7.2x 프론트홀 트래픽을 MACsec AES-256-GCM으로 보호하고 NTS 인증 PTP 위상 드리프트를 130ns 이내로 통제합니다.",
+          "blue_defense": "IEEE 802.1AE MACsec AES-256-GCM, NTS 인증 PTP 경계 시계(<=130ns), 프레임 HMAC 검증.",
+          "detection_rule": "ORAN-6G-NTN-E2-MACSEC-PTP-7901-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "A1 정책 서명 RBAC 강제 및 6G 네트워크 슬라이스 UPF GTP-U TEID 격리",
+          "red_attack": "A1 정책 포이즈닝으로 인한 URLLC 슬라이스 SLA 기아 공격을 차단하기 위해 서명된 RBAC 정책과 슬라이스별 UPF TEID 격리를 강제합니다.",
+          "blue_defense": "A1-P 정책 JWS 서명 및 RBAC 검증, 슬라이스별 UPF GTP-U TEID 엄격 격리.",
+          "detection_rule": "ORAN-6G-NTN-E2-MACSEC-PTP-7901-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "6G NTN 위성-지상국 PQC 핸드오버(ML-KEM-768 + ML-DSA-65) 및 원격 증명",
+          "red_attack": "광역 위성 빔 SNDL 도청에 대응해 하이브리드 X25519_MLKEM768 핸드오버 키 합의와 NIST FIPS 204 ML-DSA-65 RIC 원격 증명을 수행합니다.",
+          "blue_defense": "하이브리드 X25519_MLKEM768 핸드오버, NIST FIPS 204 ML-DSA-65 RIC 증명, 3노드 이상 다중 궤도 쿼럼.",
+          "detection_rule": "ORAN-6G-NTN-E2-MACSEC-PTP-7901-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "80",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 80: CxlMemFabricSecurityLab (CXL 3.1 & PCIe 6.0 분산 메모리 패브릭 보안)",
+      "cve": "VIBE-2026-8001",
+      "cvss": 8.0,
+      "mitre": "T1200",
+      "kisa": "2.10.15",
+      "nist": "PR.DS-15",
+      "owasp": "A01:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "CXL 3.1 IDE AES-GCM-256 & TDISP Hardware Attestation Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "CXL Type-3 HDM 디코더 잠금 및 패브릭 SPIFFE 신원 검증",
+          "red_attack": "CXL.io/CXL.mem Type-3 메모리 풀 노드에 SPIFFE SVID를 바인딩하고 HDM 디코더 레지스터를 잠금하여 주소 매핑 변조를 차단합니다.",
+          "blue_defense": "CXL 패브릭 SPIFFE SVID 상호 인증, HDM 디코더 하드웨어 락 및 링크 IDE 활성화.",
+          "detection_rule": "CXL-MEM-FABRIC-IDE-TDISP-8001-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "PCIe 6.0 / CXL IDE AES-GCM-256 무결성 및 PASID DMA·Rowhammer 방어",
+          "red_attack": "PCIe 6.0/CXL IDE AES-GCM-256 스트림 암호화와 IOMMU PASID 격리, Rowhammer TRR 10ns 이내 드리프트 통제로 물리 DMA 탈취를 차단합니다.",
+          "blue_defense": "CXL IDE AES-GCM-256, IOMMU PASID DMA 격리, TRR 리프레시 드리프트 <=10ns 통제.",
+          "detection_rule": "CXL-MEM-FABRIC-IDE-TDISP-8001-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "다중 테넌트 CXL.cache 스누프 필터 격리 및 메모리 제로화 강제",
+          "red_attack": "CXL 3.1 스위치 패브릭의 테넌트별 CXL.cache 스누프 필터를 격리하고 해제 시 즉시 메모리 제로화 및 ECC 스크럽을 강제합니다.",
+          "blue_defense": "테넌트별 CXL.cache 스누프 필터 분리, 해제 시 즉각 제로화, ECC 스크럽 >=99.5%.",
+          "detection_rule": "CXL-MEM-FABRIC-IDE-TDISP-8001-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "CXL 3.1 TDISP 기밀 컴퓨팅 및 NIST FIPS 204 ML-DSA-87 원격 증명",
+          "red_attack": "CXL 3.1 TDISP 기밀 디바이스 인터페이스에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 이상 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "CXL 3.1 TDISP, X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87, 3노드 이상 패브릭 쿼럼.",
+          "detection_rule": "CXL-MEM-FABRIC-IDE-TDISP-8001-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "81",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 81: CuaBrowserIsolationLab (AI CUA 하이재킹 & 브라우저 격리 방어)",
+      "cve": "VIBE-2026-8101",
+      "cvss": 9.6,
+      "mitre": "T1185",
+      "kisa": "2.10.16",
+      "nist": "PR.AC-09",
+      "owasp": "LLM01:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "CUA Browser Origin Isolation & Visual Prompt-Injection Sentinel",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "CUA 브라우저 오리진 화이트리스트 및 SPIFFE SVID 세션 바인딩",
+          "red_attack": "자율 브라우저 에이전트(CUA) 세션에 SPIFFE SVID를 바인딩하고 오리진 화이트리스트 및 클립보드 격리를 강제합니다.",
+          "blue_defense": "CUA 오리진 화이트리스트, 클립보드 격리, SPIFFE SVID 세션 인증.",
+          "detection_rule": "CUA-BROWSER-ORIGIN-HITL-MLDSA87-8101-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "시각적 간접 프롬프트 인젝션(IPI) 및 숨겨진 DOM 오버레이 차단",
+          "red_attack": "스크린샷/OCR 입력 내 숨겨진 프롬프트 인젝션과 투명 클릭재킹 DOM 오버레이를 정제하고 액션 HMAC을 검증합니다.",
+          "blue_defense": "OCR 텍스트 정제, 투명 DOM 오버레이 차단, 액션 스코프 HMAC 서명.",
+          "detection_rule": "CUA-BROWSER-ORIGIN-HITL-MLDSA87-8101-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "가상 디스플레이 입력 샌드박싱 및 HITL 민감 작업 승인 게이트",
+          "red_attack": "결제/자격증명 도메인 접근 차단 및 분당 30회 이하 입력 속도 제한과 HITL 승인 게이트를 강제합니다.",
+          "blue_defense": "HITL 승인 게이트, 민감 도메인 차단, 분당 30회 이하 레이트 리미트.",
+          "detection_rule": "CUA-BROWSER-ORIGIN-HITL-MLDSA87-8101-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "CUA 실행 궤적 무결성 및 NIST FIPS 204 ML-DSA-87 쿼럼 원격 증명",
+          "red_attack": "CUA 실행 궤적 해시에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 궤적 쿼럼 증명.",
+          "detection_rule": "CUA-BROWSER-ORIGIN-HITL-MLDSA87-8101-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "07",
@@ -1034,7 +1364,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "13",
@@ -1067,7 +1397,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.14
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "23",
@@ -1122,7 +1452,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "26",
@@ -1177,7 +1507,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "40",
@@ -1243,7 +1573,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "50",
@@ -1309,7 +1639,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.07
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "51",
@@ -1375,7 +1705,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.1
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "56",
@@ -1441,7 +1771,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "70",
@@ -1507,7 +1837,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "71",
@@ -1573,7 +1903,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "72",
@@ -1639,7 +1969,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "73",
@@ -1705,7 +2035,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "74",
@@ -1771,7 +2101,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "75",
@@ -1837,7 +2167,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "76",
@@ -1903,7 +2233,337 @@
           "ttd_ms": 29.3
         }
       ],
+      "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "77",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 77: SatComLaserQkdLab",
+      "cve": "VIBE-2026-7701",
+      "cvss": 8.3,
+      "mitre": "T1499",
+      "kisa": "2.10.12",
+      "nist": "PR.DS-13",
+      "owasp": "LLM10:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "LEO SatCom Laser ISL Sentinel & Space QKD Telemetry Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "LEO 위성 간 레이저 광통신(ISL) 도플러 주파수 변이 보정 & 빔 조준 지문 검증",
+          "red_attack": "저궤도 위성의 고속 이동에 따른 도플러 주파수 변이를 정밀 보정하고 빔 발산각 및 포인팅 정확도(mas)를 고정하여 광학 링크를 동기화합니다.",
+          "blue_defense": "광학 빔 발산각 물리 제한, 도플러 주파수 오프셋 동기화, 초정밀 포인팅 텔레메트리 잠금.",
+          "detection_rule": "SATCOM-LASER-ISL-EKF-MLDSA87-7701-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "위성 궤도력(TLE/궤도 상태 벡터) 위조 탐지 & 확장 칼만 필터(EKF) 궤적 드리프트 차단",
+          "red_attack": "지상 레이더 추적 데이터와 위성 TLE 궤도 매개변수를 교차 대조하여 장반경 분산 및 이심률 섭동을 억제하고 궤도 상태 HMAC을 검증합니다.",
+          "blue_defense": "확장 칼만 필터(EKF) 기반 실시간 궤적 이상치 감지, 궤도 매개변수 분산 임계값 제한, 텔레메트리 HMAC 검증.",
+          "detection_rule": "SATCOM-LASER-ISL-EKF-MLDSA87-7701-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "원격 측정·명령(TT&C) 업링크 명령 주입 방어 & NIST FIPS 204 ML-DSA-87 서명 인가",
+          "red_attack": "업링크 안티 리플레이 카운터를 강제하고 제로 트러스트 업링크 격리망 상에서 NIST FIPS 204 표준 포스트 양자 전자서명 ML-DSA-87로 명령을 인증합니다.",
+          "blue_defense": "TT&C 단조 증가 카운터 재전송 방어, 제로 트러스트 에어갭 격리, ML-DSA-87 양자 내성 서명 검증.",
+          "detection_rule": "SATCOM-LASER-ISL-EKF-MLDSA87-7701-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "지상국-위성 간 연속변수 양자키 분배(CV-QKD) 채널 상태 검증 & 데코이 상태 위상 무작위화",
+          "red_attack": "우주-지상 자유공간 채널 양자 비트 오차율(QBER)을 3.5% 이하로 통제하고 데코이 상태 강도 비율 및 ML-KEM-1024 하이브리드 키 교환 상호 감사를 수행합니다.",
+          "blue_defense": "QBER 도청 임계값 감시, 데코이 상태 위상 무작위화, FIPS 203 ML-KEM-1024 양자 내성 키 교환.",
+          "detection_rule": "SATCOM-LASER-ISL-EKF-MLDSA87-7701-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "78",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "FedAiPoisonDefenseLab (연합 학습 모델 중독 공격 및 차분 프라이버시 방어 랩)",
+      "cve": "VIBE-2026-7801",
+      "cvss": 8.5,
+      "mitre": "T1499",
+      "kisa": "2.10.13",
+      "nist": "PR.DS-14",
+      "owasp": "LLM04:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Federated Learning Byzantine Multi-Krum & DP-SGD Epsilon Shield",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "비잔틴 클라이언트 가중치 그래디언트 폭탄 투하 차단 & L2-Norm 클리핑 및 코사인 유사도 이상치 검출",
+          "red_attack": "비잔틴 클러스터 노드의 가중치 폭발을 억제하기 위해 L2-Norm 클리핑을 활성화하고 전역 모델 대비 방향 코사인 유사도를 교차 검증합니다.",
+          "blue_defense": "그래디언트 L2-norm 클리핑(norm <= 1.0), 코사인 유사도 이상치 필터링(cos >= 0.85).",
+          "detection_rule": "FL-BYZANTINE-MULTIKRUM-DPSGD-7801-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "Multi-Krum 및 트림드 평균(Trimmed-Mean) 비잔틴 견고 집계 & 악의적 참여자 n-2f 노드 가중치 격리",
+          "red_attack": "단순 FedAvg의 취약점을 보완하여 f개 비잔틴 공격 노드를 배제하는 Multi-Krum 견고 집계 프로토콜을 수행하고 라운드 토큰 HMAC을 검증합니다.",
+          "blue_defense": "Multi-Krum/Trimmed-Mean 비잔틴 내결함 집계, 비잔틴 허용 한도 n-2f 격리, 라운드 세션 무결성 검증.",
+          "detection_rule": "FL-BYZANTINE-MULTIKRUM-DPSGD-7801-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "멤버십 추론 공격(MIA) 방어 & RDP 가우시안 노이즈 주입 및 차분 프라이버시 예산 Epsilon (ε <= 3.0) 통제",
+          "red_attack": "개인정보 역추적 및 멤버십 추론 공격을 원천 차단하기 위해 르니 차분 프라이버시(RDP) 기반 가우시안 노이즈를 그래디언트에 주입하고 누적 엡실론을 3.0 이하로 제어합니다.",
+          "blue_defense": "DP-SGD 가우시안 보정 노이즈 주입(sigma >= 1.2), 프라이버시 누적 예산(epsilon <= 3.0, delta <= 1e-5) 엄격 제한.",
+          "detection_rule": "FL-BYZANTINE-MULTIKRUM-DPSGD-7801-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "비밀 분할(Secret Sharing) 안전 집계 마스킹 & NIST FIPS 204 ML-DSA-87 연합 참여 노드 하드웨어 원격 증명",
+          "red_attack": "서버에 평문 그래디언트가 노출되지 않도록 영합(Zero-Sum) 비밀 분할 마스킹을 적용하고 양자 내성 FIPS 204 ML-DSA-87 하드웨어 TEE 엔클레이브 원격 증명을 완료합니다.",
+          "blue_defense": "다자간 안전 집계(Secure MPC) 마스킹, FIPS 204 ML-DSA-87 노드 인증서 고정, 분산 상호 감사 HMAC.",
+          "detection_rule": "FL-BYZANTINE-MULTIKRUM-DPSGD-7801-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "79",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Oran6gNtnSecurityLab (6G NTN & O-RAN 통신망 인프라 제로 트러스트 보안 랩)",
+      "cve": "VIBE-2026-7901",
+      "cvss": 8.5,
+      "mitre": "T1557",
+      "kisa": "2.10.14",
+      "nist": "PR.AC-08",
+      "owasp": "API10:2023",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "6G NTN & O-RAN Zero-Trust RIC SPIFFE mTLS & MACsec Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Near-RT RIC E2 xApp 등록 인가 및 SPIFFE mTLS 스키마 화이트리스트 검증",
+          "red_attack": "비인가 xApp의 E2AP 제어 루프 침투를 차단하기 위해 SPIFFE SVID 워크로드 신원, 상호 mTLS, E2SM-KPM 스키마 화이트리스트를 검증합니다.",
+          "blue_defense": "E2 인터페이스 mTLS 1.3, SPIFFE SVID 도메인 고정, E2SM-KPM 서비스 모델 화이트리스트.",
+          "detection_rule": "ORAN-6G-NTN-E2-MACSEC-PTP-7901-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "Open Fronthaul eCPRI MACsec AES-256-GCM 암호화 및 IEEE 1588v2 PTP NTS 동기화 방어",
+          "red_attack": "O-DU와 O-RU 간 eCPRI Split 7.2x 프론트홀 트래픽을 MACsec AES-256-GCM으로 보호하고 NTS 인증 PTP 위상 드리프트를 130ns 이내로 통제합니다.",
+          "blue_defense": "IEEE 802.1AE MACsec AES-256-GCM, NTS 인증 PTP 경계 시계(<=130ns), 프레임 HMAC 검증.",
+          "detection_rule": "ORAN-6G-NTN-E2-MACSEC-PTP-7901-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "A1 정책 서명 RBAC 강제 및 6G 네트워크 슬라이스 UPF GTP-U TEID 격리",
+          "red_attack": "A1 정책 포이즈닝으로 인한 URLLC 슬라이스 SLA 기아 공격을 차단하기 위해 서명된 RBAC 정책과 슬라이스별 UPF TEID 격리를 강제합니다.",
+          "blue_defense": "A1-P 정책 JWS 서명 및 RBAC 검증, 슬라이스별 UPF GTP-U TEID 엄격 격리.",
+          "detection_rule": "ORAN-6G-NTN-E2-MACSEC-PTP-7901-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "6G NTN 위성-지상국 PQC 핸드오버(ML-KEM-768 + ML-DSA-65) 및 원격 증명",
+          "red_attack": "광역 위성 빔 SNDL 도청에 대응해 하이브리드 X25519_MLKEM768 핸드오버 키 합의와 NIST FIPS 204 ML-DSA-65 RIC 원격 증명을 수행합니다.",
+          "blue_defense": "하이브리드 X25519_MLKEM768 핸드오버, NIST FIPS 204 ML-DSA-65 RIC 증명, 3노드 이상 다중 궤도 쿼럼.",
+          "detection_rule": "ORAN-6G-NTN-E2-MACSEC-PTP-7901-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
       "elapsed_ms": 0.04
+    },
+    {
+      "lab_id": "80",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 80: CxlMemFabricSecurityLab (CXL 3.1 & PCIe 6.0 분산 메모리 패브릭 보안)",
+      "cve": "VIBE-2026-8001",
+      "cvss": 8.0,
+      "mitre": "T1200",
+      "kisa": "2.10.15",
+      "nist": "PR.DS-15",
+      "owasp": "A01:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "CXL 3.1 IDE AES-GCM-256 & TDISP Hardware Attestation Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "CXL Type-3 HDM 디코더 잠금 및 패브릭 SPIFFE 신원 검증",
+          "red_attack": "CXL.io/CXL.mem Type-3 메모리 풀 노드에 SPIFFE SVID를 바인딩하고 HDM 디코더 레지스터를 잠금하여 주소 매핑 변조를 차단합니다.",
+          "blue_defense": "CXL 패브릭 SPIFFE SVID 상호 인증, HDM 디코더 하드웨어 락 및 링크 IDE 활성화.",
+          "detection_rule": "CXL-MEM-FABRIC-IDE-TDISP-8001-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "PCIe 6.0 / CXL IDE AES-GCM-256 무결성 및 PASID DMA·Rowhammer 방어",
+          "red_attack": "PCIe 6.0/CXL IDE AES-GCM-256 스트림 암호화와 IOMMU PASID 격리, Rowhammer TRR 10ns 이내 드리프트 통제로 물리 DMA 탈취를 차단합니다.",
+          "blue_defense": "CXL IDE AES-GCM-256, IOMMU PASID DMA 격리, TRR 리프레시 드리프트 <=10ns 통제.",
+          "detection_rule": "CXL-MEM-FABRIC-IDE-TDISP-8001-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "다중 테넌트 CXL.cache 스누프 필터 격리 및 메모리 제로화 강제",
+          "red_attack": "CXL 3.1 스위치 패브릭의 테넌트별 CXL.cache 스누프 필터를 격리하고 해제 시 즉시 메모리 제로화 및 ECC 스크럽을 강제합니다.",
+          "blue_defense": "테넌트별 CXL.cache 스누프 필터 분리, 해제 시 즉각 제로화, ECC 스크럽 >=99.5%.",
+          "detection_rule": "CXL-MEM-FABRIC-IDE-TDISP-8001-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "CXL 3.1 TDISP 기밀 컴퓨팅 및 NIST FIPS 204 ML-DSA-87 원격 증명",
+          "red_attack": "CXL 3.1 TDISP 기밀 디바이스 인터페이스에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 이상 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "CXL 3.1 TDISP, X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87, 3노드 이상 패브릭 쿼럼.",
+          "detection_rule": "CXL-MEM-FABRIC-IDE-TDISP-8001-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "81",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 81: CuaBrowserIsolationLab (AI CUA 하이재킹 & 브라우저 격리 방어)",
+      "cve": "VIBE-2026-8101",
+      "cvss": 9.6,
+      "mitre": "T1185",
+      "kisa": "2.10.16",
+      "nist": "PR.AC-09",
+      "owasp": "LLM01:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "CUA Browser Origin Isolation & Visual Prompt-Injection Sentinel",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "CUA 브라우저 오리진 화이트리스트 및 SPIFFE SVID 세션 바인딩",
+          "red_attack": "자율 브라우저 에이전트(CUA) 세션에 SPIFFE SVID를 바인딩하고 오리진 화이트리스트 및 클립보드 격리를 강제합니다.",
+          "blue_defense": "CUA 오리진 화이트리스트, 클립보드 격리, SPIFFE SVID 세션 인증.",
+          "detection_rule": "CUA-BROWSER-ORIGIN-HITL-MLDSA87-8101-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "시각적 간접 프롬프트 인젝션(IPI) 및 숨겨진 DOM 오버레이 차단",
+          "red_attack": "스크린샷/OCR 입력 내 숨겨진 프롬프트 인젝션과 투명 클릭재킹 DOM 오버레이를 정제하고 액션 HMAC을 검증합니다.",
+          "blue_defense": "OCR 텍스트 정제, 투명 DOM 오버레이 차단, 액션 스코프 HMAC 서명.",
+          "detection_rule": "CUA-BROWSER-ORIGIN-HITL-MLDSA87-8101-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "가상 디스플레이 입력 샌드박싱 및 HITL 민감 작업 승인 게이트",
+          "red_attack": "결제/자격증명 도메인 접근 차단 및 분당 30회 이하 입력 속도 제한과 HITL 승인 게이트를 강제합니다.",
+          "blue_defense": "HITL 승인 게이트, 민감 도메인 차단, 분당 30회 이하 레이트 리미트.",
+          "detection_rule": "CUA-BROWSER-ORIGIN-HITL-MLDSA87-8101-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "CUA 실행 궤적 무결성 및 NIST FIPS 204 ML-DSA-87 쿼럼 원격 증명",
+          "red_attack": "CUA 실행 궤적 해시에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 궤적 쿼럼 증명.",
+          "detection_rule": "CUA-BROWSER-ORIGIN-HITL-MLDSA87-8101-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "01",
@@ -1947,7 +2607,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "03",
@@ -1980,7 +2640,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "05",
@@ -2013,7 +2673,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "13",
@@ -2046,7 +2706,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "23",
@@ -2101,7 +2761,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "38",
@@ -2167,7 +2827,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "50",
@@ -2233,7 +2893,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "56",
@@ -2299,7 +2959,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.17
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "02",
@@ -2343,7 +3003,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.09
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "10",
@@ -2376,7 +3036,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "39",
@@ -2442,7 +3102,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.16
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "49",
@@ -2508,7 +3168,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "54",
@@ -2574,7 +3234,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "58",
@@ -2706,7 +3366,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "60",
@@ -2970,7 +3630,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "69",
@@ -3036,7 +3696,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "70",
@@ -3102,7 +3762,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "71",
@@ -3168,7 +3828,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "72",
@@ -3234,7 +3894,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "73",
@@ -3300,7 +3960,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "74",
@@ -3366,7 +4026,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "75",
@@ -3432,7 +4092,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.12
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "76",
@@ -3498,7 +4158,337 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "77",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 77: SatComLaserQkdLab",
+      "cve": "VIBE-2026-7701",
+      "cvss": 8.3,
+      "mitre": "T1499",
+      "kisa": "2.10.12",
+      "nist": "PR.DS-13",
+      "owasp": "LLM10:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "LEO SatCom Laser ISL Sentinel & Space QKD Telemetry Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "LEO 위성 간 레이저 광통신(ISL) 도플러 주파수 변이 보정 & 빔 조준 지문 검증",
+          "red_attack": "저궤도 위성의 고속 이동에 따른 도플러 주파수 변이를 정밀 보정하고 빔 발산각 및 포인팅 정확도(mas)를 고정하여 광학 링크를 동기화합니다.",
+          "blue_defense": "광학 빔 발산각 물리 제한, 도플러 주파수 오프셋 동기화, 초정밀 포인팅 텔레메트리 잠금.",
+          "detection_rule": "SATCOM-LASER-ISL-EKF-MLDSA87-7701-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "위성 궤도력(TLE/궤도 상태 벡터) 위조 탐지 & 확장 칼만 필터(EKF) 궤적 드리프트 차단",
+          "red_attack": "지상 레이더 추적 데이터와 위성 TLE 궤도 매개변수를 교차 대조하여 장반경 분산 및 이심률 섭동을 억제하고 궤도 상태 HMAC을 검증합니다.",
+          "blue_defense": "확장 칼만 필터(EKF) 기반 실시간 궤적 이상치 감지, 궤도 매개변수 분산 임계값 제한, 텔레메트리 HMAC 검증.",
+          "detection_rule": "SATCOM-LASER-ISL-EKF-MLDSA87-7701-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "원격 측정·명령(TT&C) 업링크 명령 주입 방어 & NIST FIPS 204 ML-DSA-87 서명 인가",
+          "red_attack": "업링크 안티 리플레이 카운터를 강제하고 제로 트러스트 업링크 격리망 상에서 NIST FIPS 204 표준 포스트 양자 전자서명 ML-DSA-87로 명령을 인증합니다.",
+          "blue_defense": "TT&C 단조 증가 카운터 재전송 방어, 제로 트러스트 에어갭 격리, ML-DSA-87 양자 내성 서명 검증.",
+          "detection_rule": "SATCOM-LASER-ISL-EKF-MLDSA87-7701-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "지상국-위성 간 연속변수 양자키 분배(CV-QKD) 채널 상태 검증 & 데코이 상태 위상 무작위화",
+          "red_attack": "우주-지상 자유공간 채널 양자 비트 오차율(QBER)을 3.5% 이하로 통제하고 데코이 상태 강도 비율 및 ML-KEM-1024 하이브리드 키 교환 상호 감사를 수행합니다.",
+          "blue_defense": "QBER 도청 임계값 감시, 데코이 상태 위상 무작위화, FIPS 203 ML-KEM-1024 양자 내성 키 교환.",
+          "detection_rule": "SATCOM-LASER-ISL-EKF-MLDSA87-7701-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "78",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "FedAiPoisonDefenseLab (연합 학습 모델 중독 공격 및 차분 프라이버시 방어 랩)",
+      "cve": "VIBE-2026-7801",
+      "cvss": 8.5,
+      "mitre": "T1499",
+      "kisa": "2.10.13",
+      "nist": "PR.DS-14",
+      "owasp": "LLM04:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Federated Learning Byzantine Multi-Krum & DP-SGD Epsilon Shield",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "비잔틴 클라이언트 가중치 그래디언트 폭탄 투하 차단 & L2-Norm 클리핑 및 코사인 유사도 이상치 검출",
+          "red_attack": "비잔틴 클러스터 노드의 가중치 폭발을 억제하기 위해 L2-Norm 클리핑을 활성화하고 전역 모델 대비 방향 코사인 유사도를 교차 검증합니다.",
+          "blue_defense": "그래디언트 L2-norm 클리핑(norm <= 1.0), 코사인 유사도 이상치 필터링(cos >= 0.85).",
+          "detection_rule": "FL-BYZANTINE-MULTIKRUM-DPSGD-7801-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "Multi-Krum 및 트림드 평균(Trimmed-Mean) 비잔틴 견고 집계 & 악의적 참여자 n-2f 노드 가중치 격리",
+          "red_attack": "단순 FedAvg의 취약점을 보완하여 f개 비잔틴 공격 노드를 배제하는 Multi-Krum 견고 집계 프로토콜을 수행하고 라운드 토큰 HMAC을 검증합니다.",
+          "blue_defense": "Multi-Krum/Trimmed-Mean 비잔틴 내결함 집계, 비잔틴 허용 한도 n-2f 격리, 라운드 세션 무결성 검증.",
+          "detection_rule": "FL-BYZANTINE-MULTIKRUM-DPSGD-7801-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "멤버십 추론 공격(MIA) 방어 & RDP 가우시안 노이즈 주입 및 차분 프라이버시 예산 Epsilon (ε <= 3.0) 통제",
+          "red_attack": "개인정보 역추적 및 멤버십 추론 공격을 원천 차단하기 위해 르니 차분 프라이버시(RDP) 기반 가우시안 노이즈를 그래디언트에 주입하고 누적 엡실론을 3.0 이하로 제어합니다.",
+          "blue_defense": "DP-SGD 가우시안 보정 노이즈 주입(sigma >= 1.2), 프라이버시 누적 예산(epsilon <= 3.0, delta <= 1e-5) 엄격 제한.",
+          "detection_rule": "FL-BYZANTINE-MULTIKRUM-DPSGD-7801-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "비밀 분할(Secret Sharing) 안전 집계 마스킹 & NIST FIPS 204 ML-DSA-87 연합 참여 노드 하드웨어 원격 증명",
+          "red_attack": "서버에 평문 그래디언트가 노출되지 않도록 영합(Zero-Sum) 비밀 분할 마스킹을 적용하고 양자 내성 FIPS 204 ML-DSA-87 하드웨어 TEE 엔클레이브 원격 증명을 완료합니다.",
+          "blue_defense": "다자간 안전 집계(Secure MPC) 마스킹, FIPS 204 ML-DSA-87 노드 인증서 고정, 분산 상호 감사 HMAC.",
+          "detection_rule": "FL-BYZANTINE-MULTIKRUM-DPSGD-7801-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "79",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Oran6gNtnSecurityLab (6G NTN & O-RAN 통신망 인프라 제로 트러스트 보안 랩)",
+      "cve": "VIBE-2026-7901",
+      "cvss": 8.5,
+      "mitre": "T1557",
+      "kisa": "2.10.14",
+      "nist": "PR.AC-08",
+      "owasp": "API10:2023",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "6G NTN & O-RAN Zero-Trust RIC SPIFFE mTLS & MACsec Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Near-RT RIC E2 xApp 등록 인가 및 SPIFFE mTLS 스키마 화이트리스트 검증",
+          "red_attack": "비인가 xApp의 E2AP 제어 루프 침투를 차단하기 위해 SPIFFE SVID 워크로드 신원, 상호 mTLS, E2SM-KPM 스키마 화이트리스트를 검증합니다.",
+          "blue_defense": "E2 인터페이스 mTLS 1.3, SPIFFE SVID 도메인 고정, E2SM-KPM 서비스 모델 화이트리스트.",
+          "detection_rule": "ORAN-6G-NTN-E2-MACSEC-PTP-7901-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "Open Fronthaul eCPRI MACsec AES-256-GCM 암호화 및 IEEE 1588v2 PTP NTS 동기화 방어",
+          "red_attack": "O-DU와 O-RU 간 eCPRI Split 7.2x 프론트홀 트래픽을 MACsec AES-256-GCM으로 보호하고 NTS 인증 PTP 위상 드리프트를 130ns 이내로 통제합니다.",
+          "blue_defense": "IEEE 802.1AE MACsec AES-256-GCM, NTS 인증 PTP 경계 시계(<=130ns), 프레임 HMAC 검증.",
+          "detection_rule": "ORAN-6G-NTN-E2-MACSEC-PTP-7901-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "A1 정책 서명 RBAC 강제 및 6G 네트워크 슬라이스 UPF GTP-U TEID 격리",
+          "red_attack": "A1 정책 포이즈닝으로 인한 URLLC 슬라이스 SLA 기아 공격을 차단하기 위해 서명된 RBAC 정책과 슬라이스별 UPF TEID 격리를 강제합니다.",
+          "blue_defense": "A1-P 정책 JWS 서명 및 RBAC 검증, 슬라이스별 UPF GTP-U TEID 엄격 격리.",
+          "detection_rule": "ORAN-6G-NTN-E2-MACSEC-PTP-7901-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "6G NTN 위성-지상국 PQC 핸드오버(ML-KEM-768 + ML-DSA-65) 및 원격 증명",
+          "red_attack": "광역 위성 빔 SNDL 도청에 대응해 하이브리드 X25519_MLKEM768 핸드오버 키 합의와 NIST FIPS 204 ML-DSA-65 RIC 원격 증명을 수행합니다.",
+          "blue_defense": "하이브리드 X25519_MLKEM768 핸드오버, NIST FIPS 204 ML-DSA-65 RIC 증명, 3노드 이상 다중 궤도 쿼럼.",
+          "detection_rule": "ORAN-6G-NTN-E2-MACSEC-PTP-7901-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "80",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 80: CxlMemFabricSecurityLab (CXL 3.1 & PCIe 6.0 분산 메모리 패브릭 보안)",
+      "cve": "VIBE-2026-8001",
+      "cvss": 8.0,
+      "mitre": "T1200",
+      "kisa": "2.10.15",
+      "nist": "PR.DS-15",
+      "owasp": "A01:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "CXL 3.1 IDE AES-GCM-256 & TDISP Hardware Attestation Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "CXL Type-3 HDM 디코더 잠금 및 패브릭 SPIFFE 신원 검증",
+          "red_attack": "CXL.io/CXL.mem Type-3 메모리 풀 노드에 SPIFFE SVID를 바인딩하고 HDM 디코더 레지스터를 잠금하여 주소 매핑 변조를 차단합니다.",
+          "blue_defense": "CXL 패브릭 SPIFFE SVID 상호 인증, HDM 디코더 하드웨어 락 및 링크 IDE 활성화.",
+          "detection_rule": "CXL-MEM-FABRIC-IDE-TDISP-8001-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "PCIe 6.0 / CXL IDE AES-GCM-256 무결성 및 PASID DMA·Rowhammer 방어",
+          "red_attack": "PCIe 6.0/CXL IDE AES-GCM-256 스트림 암호화와 IOMMU PASID 격리, Rowhammer TRR 10ns 이내 드리프트 통제로 물리 DMA 탈취를 차단합니다.",
+          "blue_defense": "CXL IDE AES-GCM-256, IOMMU PASID DMA 격리, TRR 리프레시 드리프트 <=10ns 통제.",
+          "detection_rule": "CXL-MEM-FABRIC-IDE-TDISP-8001-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "다중 테넌트 CXL.cache 스누프 필터 격리 및 메모리 제로화 강제",
+          "red_attack": "CXL 3.1 스위치 패브릭의 테넌트별 CXL.cache 스누프 필터를 격리하고 해제 시 즉시 메모리 제로화 및 ECC 스크럽을 강제합니다.",
+          "blue_defense": "테넌트별 CXL.cache 스누프 필터 분리, 해제 시 즉각 제로화, ECC 스크럽 >=99.5%.",
+          "detection_rule": "CXL-MEM-FABRIC-IDE-TDISP-8001-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "CXL 3.1 TDISP 기밀 컴퓨팅 및 NIST FIPS 204 ML-DSA-87 원격 증명",
+          "red_attack": "CXL 3.1 TDISP 기밀 디바이스 인터페이스에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 이상 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "CXL 3.1 TDISP, X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87, 3노드 이상 패브릭 쿼럼.",
+          "detection_rule": "CXL-MEM-FABRIC-IDE-TDISP-8001-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "81",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 81: CuaBrowserIsolationLab (AI CUA 하이재킹 & 브라우저 격리 방어)",
+      "cve": "VIBE-2026-8101",
+      "cvss": 9.6,
+      "mitre": "T1185",
+      "kisa": "2.10.16",
+      "nist": "PR.AC-09",
+      "owasp": "LLM01:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "CUA Browser Origin Isolation & Visual Prompt-Injection Sentinel",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "CUA 브라우저 오리진 화이트리스트 및 SPIFFE SVID 세션 바인딩",
+          "red_attack": "자율 브라우저 에이전트(CUA) 세션에 SPIFFE SVID를 바인딩하고 오리진 화이트리스트 및 클립보드 격리를 강제합니다.",
+          "blue_defense": "CUA 오리진 화이트리스트, 클립보드 격리, SPIFFE SVID 세션 인증.",
+          "detection_rule": "CUA-BROWSER-ORIGIN-HITL-MLDSA87-8101-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "시각적 간접 프롬프트 인젝션(IPI) 및 숨겨진 DOM 오버레이 차단",
+          "red_attack": "스크린샷/OCR 입력 내 숨겨진 프롬프트 인젝션과 투명 클릭재킹 DOM 오버레이를 정제하고 액션 HMAC을 검증합니다.",
+          "blue_defense": "OCR 텍스트 정제, 투명 DOM 오버레이 차단, 액션 스코프 HMAC 서명.",
+          "detection_rule": "CUA-BROWSER-ORIGIN-HITL-MLDSA87-8101-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "가상 디스플레이 입력 샌드박싱 및 HITL 민감 작업 승인 게이트",
+          "red_attack": "결제/자격증명 도메인 접근 차단 및 분당 30회 이하 입력 속도 제한과 HITL 승인 게이트를 강제합니다.",
+          "blue_defense": "HITL 승인 게이트, 민감 도메인 차단, 분당 30회 이하 레이트 리미트.",
+          "detection_rule": "CUA-BROWSER-ORIGIN-HITL-MLDSA87-8101-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "CUA 실행 궤적 무결성 및 NIST FIPS 204 ML-DSA-87 쿼럼 원격 증명",
+          "red_attack": "CUA 실행 궤적 해시에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 궤적 쿼럼 증명.",
+          "detection_rule": "CUA-BROWSER-ORIGIN-HITL-MLDSA87-8101-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "01",
@@ -3542,7 +4532,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "18",
@@ -3575,7 +4565,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "22",
@@ -3630,7 +4620,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "24",
@@ -3685,7 +4675,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "31",
@@ -3740,7 +4730,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "41",
@@ -3806,7 +4796,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "53",
@@ -3872,7 +4862,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "69",
@@ -3938,7 +4928,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "04",
@@ -3971,7 +4961,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "10",
@@ -4004,7 +4994,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "28",
@@ -4059,7 +5049,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "32",
@@ -4114,7 +5104,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "35",
@@ -4169,7 +5159,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "46",
@@ -4235,7 +5225,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "55",
@@ -4301,7 +5291,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "58",
@@ -4367,7 +5357,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "59",
@@ -4433,7 +5423,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "60",
@@ -4499,7 +5489,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "61",
@@ -4565,7 +5555,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "01",
@@ -4609,7 +5599,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "06",
@@ -4642,7 +5632,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "33",
@@ -4697,7 +5687,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "42",
@@ -4763,7 +5753,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.07
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "43",
@@ -4895,7 +5885,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "13",
@@ -4928,7 +5918,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "25",
@@ -4983,7 +5973,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "33",
@@ -5038,7 +6028,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "41",
@@ -5104,7 +6094,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "48",
@@ -5170,7 +6160,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "55",
@@ -5236,7 +6226,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "56",
@@ -5302,7 +6292,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "03",
@@ -5335,7 +6325,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "20",
@@ -5379,7 +6369,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.15
     },
     {
       "lab_id": "21",
@@ -5478,7 +6468,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "47",
@@ -5544,7 +6534,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "57",
@@ -5610,7 +6600,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "36",
@@ -5665,7 +6655,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "51",
@@ -5731,7 +6721,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "57",
@@ -5797,7 +6787,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "75",
@@ -5863,7 +6853,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "76",
@@ -5929,7 +6919,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     }
   ]
 }

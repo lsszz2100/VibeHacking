@@ -68,9 +68,9 @@
         <header>
             <h1>🛡️ VibeHacking Enterprise Security Diagnostic Report</h1>
             <div class="header-meta">
-                <span><b>Generated:</b> 2026-11-22 00:59:14</span>
-                <span><b>Assessment Scope:</b> 76 Labs</span>
-                <span><b>Total Vulnerabilities:</b> 76 Findings</span>
+                <span><b>Generated:</b> 2026-12-01 22:09:10</span>
+                <span><b>Assessment Scope:</b> 81 Labs</span>
+                <span><b>Total Vulnerabilities:</b> 81 Findings</span>
                 <span><b>Standard:</b> CVSS 3.1, MITRE ATT&amp;CK, KISA ISMS-P, NIST CSF 2.0 &amp; OWASP Top 10</span>
             </div>
         </header>
@@ -80,7 +80,7 @@
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">Assessed Labs</div>
-                    <div class="stat-value">76</div>
+                    <div class="stat-value">81</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">Average CVSS</div>
@@ -88,11 +88,11 @@
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">Critical Findings</div>
-                    <div class="stat-value" style="color: var(--crit-color)">39</div>
+                    <div class="stat-value" style="color: var(--crit-color)">40</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">High Findings</div>
-                    <div class="stat-value" style="color: var(--high-color)">31</div>
+                    <div class="stat-value" style="color: var(--high-color)">35</div>
                 </div>
             </div>
         </section>
@@ -102,21 +102,21 @@
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">KISA ISMS-P Controls</div>
-                    <div class="stat-value" style="color: #34d399">76</div>
+                    <div class="stat-value" style="color: #34d399">81</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">NIST CSF 2.0 Categories</div>
-                    <div class="stat-value" style="color: var(--accent-blue)">74</div>
+                    <div class="stat-value" style="color: var(--accent-blue)">79</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">OWASP Top 10 Categories</div>
-                    <div class="stat-value" style="color: var(--med-color)">39</div>
+                    <div class="stat-value" style="color: var(--med-color)">44</div>
                 </div>
             </div>
         </section>
 
         <section>
-            <h2 class="section-title">3. Detailed Findings (76 Findings)</h2>
+            <h2 class="section-title">3. Detailed Findings (81 Findings)</h2>
             
             <div class="finding-card critical">
                 <div class="finding-header">
@@ -2243,6 +2243,146 @@
                 <div class="remediation-box">
                     <b>🛡️ 대응 권고사항 (Remediation):</b>
                     <pre>Deploy crossbar voltage glitch detection circuits with calibrated thresholds (&lt;30.0mV), enforce physical memristor conductance drift bounds (&lt;5%), integrate sub-20ns destructive synaptic circuit zeroization upon tamper detection, and verify full-stack neuromorphic firmware and crossbar Merkle trees via NIST FIPS 204 ML-DSA-87 post-quantum remote attestation signatures.</pre>
+                </div>
+            </div>
+            
+            <div class="finding-card high">
+                <div class="finding-header">
+                    <div class="finding-title-group">
+                        <span class="finding-num">#77</span>
+                        <span class="badge high">HIGH 8.3</span>
+                        
+                        <h3 class="finding-title">Satellite Laser ISL Eavesdropping, Orbital Ephemeris Telemetry Spoofing &amp; TT&amp;C Uplink Command Injection</h3>
+                    </div>
+                    <span class="vuln-id">VIBE-2026-7701</span>
+                </div>
+                <div class="finding-meta">
+                    <span class="meta-item"><b>Target:</b> 77 SatComLaserQkdLab LEO Satellite Laser Optical Communication &amp; Space Quantum Key Distribution Defense Lab</span>
+                    <span class="meta-item"><b>Category:</b> Space &amp; Quantum Cryptography</span>
+                    <span class="meta-item"><b>MITRE:</b> <span class="tag">T1499</span> Endpoint Denial of Service: SatCom Ephemeris Drift &amp; Laser ISL Jamming (Initial Access / Impact / Defense Evasion)</span>
+                    <span class="meta-item"><b>Compliance:</b> <span class="tag comp-kisa">ISMS-P 2.10.12</span> <span class="tag comp-nist">NIST PR.DS-13</span> <span class="tag comp-owasp">LLM10:2025</span></span>
+                </div>
+                <div class="vector-box"><code>CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H</code></div>
+                <div class="finding-body">
+                    <p><b>🔍 취약점 분석:</b> Adversary exploiting unshielded satellite laser terminals intercepts optical ISL telemetry via Doppler drift desynchronization, manipulates orbital ephemeris TLE state vectors to cause constellation routing failures, and injects unauthorized TT&amp;C telemetry commands to seize satellite attitude control.</p>
+                    <p><b>💥 영향도:</b> Adversary exploiting unshielded satellite laser terminals intercepts optical ISL telemetry via Doppler drift desynchronization, manipulates orbital ephemeris TLE state vectors to cause constellation routing failures, and injects unauthorized TT&amp;C telemetry commands to seize satellite attitude control.</p>
+                    <p><b>🎯 영향 컴포넌트:</b> <code>SatComLaserQkdLab Optical Terminal Controller &amp; TT&amp;C Uplink Gateway (Port 8077)</code></p>
+                </div>
+                <div class="remediation-box">
+                    <b>🛡️ 대응 권고사항 (Remediation):</b>
+                    <pre>Deploy fine beam tracking divergence clamping, enforce Extended Kalman Filter (EKF) orbital drift surveillance, mandate NIST FIPS 204 ML-DSA-87 signatures on all TT&amp;C uplinks, and establish Continuous-Variable QKD (CV-QKD) with decoy-state phase randomization.</pre>
+                </div>
+            </div>
+            
+            <div class="finding-card high">
+                <div class="finding-header">
+                    <div class="finding-title-group">
+                        <span class="finding-num">#78</span>
+                        <span class="badge high">HIGH 8.5</span>
+                        
+                        <h3 class="finding-title">Federated Learning Byzantine Gradient Poisoning, Membership Inference Privacy Leakage &amp; Sybil Worker Hijacking</h3>
+                    </div>
+                    <span class="vuln-id">VIBE-2026-7801</span>
+                </div>
+                <div class="finding-meta">
+                    <span class="meta-item"><b>Target:</b> 78 FedAiPoisonDefenseLab Federated Learning Byzantine Model Poisoning &amp; Differential Privacy DP-SGD Defense Lab</span>
+                    <span class="meta-item"><b>Category:</b> AI Security &amp; Federated Learning</span>
+                    <span class="meta-item"><b>MITRE:</b> <span class="tag">T1499</span> Adversarial Machine Learning: Model Inversion &amp; Byzantine Parameter Manipulation (Initial Access / Impact / Defense Evasion)</span>
+                    <span class="meta-item"><b>Compliance:</b> <span class="tag comp-kisa">ISMS-P 2.10.13</span> <span class="tag comp-nist">NIST PR.DS-14</span> <span class="tag comp-owasp">LLM04:2025</span></span>
+                </div>
+                <div class="vector-box"><code>CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H</code></div>
+                <div class="finding-body">
+                    <p><b>🔍 취약점 분석:</b> Malicious federated learning participants upload crafted gradient explosion vectors to poison global model convergence, execute membership inference attacks against sensitive local training partitions, and bypass standard FedAvg aggregation mechanisms.</p>
+                    <p><b>💥 영향도:</b> Malicious federated learning participants upload crafted gradient explosion vectors to poison global model convergence, execute membership inference attacks against sensitive local training partitions, and bypass standard FedAvg aggregation mechanisms.</p>
+                    <p><b>🎯 영향 컴포넌트:</b> <code>FedAiPoisonDefenseLab Aggregation Engine &amp; Secure MPC Node Attestation Gateway (Port 8078)</code></p>
+                </div>
+                <div class="remediation-box">
+                    <b>🛡️ 대응 권고사항 (Remediation):</b>
+                    <pre>Deploy L2-norm gradient clipping and cosine similarity directional pruning, enforce Byzantine-tolerant Multi-Krum and Trimmed-Mean aggregation, inject calibrated Rényi Differential Privacy (RDP) Gaussian noise (epsilon &lt;= 3.0), and mandate NIST FIPS 204 ML-DSA-87 enclave attestation.</pre>
+                </div>
+            </div>
+            
+            <div class="finding-card high">
+                <div class="finding-header">
+                    <div class="finding-title-group">
+                        <span class="finding-num">#79</span>
+                        <span class="badge high">HIGH 8.5</span>
+                        
+                        <h3 class="finding-title">O-RAN Near-RT RIC Rogue xApp Injection, eCPRI/PTP Timing Spoofing &amp; 6G NTN Handover Interception</h3>
+                    </div>
+                    <span class="vuln-id">VIBE-2026-7901</span>
+                </div>
+                <div class="finding-meta">
+                    <span class="meta-item"><b>Target:</b> 79 Oran6gNtnSecurityLab 6G NTN &amp; O-RAN Telecom Infrastructure Security Lab</span>
+                    <span class="meta-item"><b>Category:</b> Telecom &amp; 6G NTN Security</span>
+                    <span class="meta-item"><b>MITRE:</b> <span class="tag">T1557</span> Adversary-in-the-Middle: Telecom Fronthaul Timing Spoofing &amp; RIC Policy Poisoning (Initial Access / Impact / Credential Access)</span>
+                    <span class="meta-item"><b>Compliance:</b> <span class="tag comp-kisa">ISMS-P 2.10.14</span> <span class="tag comp-nist">NIST PR.AC-08</span> <span class="tag comp-owasp">API10:2023</span></span>
+                </div>
+                <div class="vector-box"><code>CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H</code></div>
+                <div class="finding-body">
+                    <p><b>🔍 취약점 분석:</b> Attackers register rogue xApps over unauthenticated E2 interfaces, spoof IEEE 1588v2 PTP Grandmaster clocks to desynchronize Open Fronthaul TDD frames, poison A1 slice policies to starve URLLC bandwidth, and harvest classical 6G NTN handover keys.</p>
+                    <p><b>💥 영향도:</b> Attackers register rogue xApps over unauthenticated E2 interfaces, spoof IEEE 1588v2 PTP Grandmaster clocks to desynchronize Open Fronthaul TDD frames, poison A1 slice policies to starve URLLC bandwidth, and harvest classical 6G NTN handover keys.</p>
+                    <p><b>🎯 영향 컴포넌트:</b> <code>Oran6gNtnSecurityLab Near-RT RIC E2/A1 Controller &amp; 6G NTN Handover Gateway (Port 8079)</code></p>
+                </div>
+                <div class="remediation-box">
+                    <b>🛡️ 대응 권고사항 (Remediation):</b>
+                    <pre>Enforce mTLS with SPIFFE SVID workload identities and E2SM schema allowlists, protect Open Fronthaul eCPRI with MACsec AES-256-GCM and NTS-authenticated PTP (&lt;130ns drift), sign A1 policies with RBAC and isolate UPF TEIDs per slice, and mandate hybrid X25519_MLKEM768 + FIPS 204 ML-DSA-65 NTN handover attestation.</pre>
+                </div>
+            </div>
+            
+            <div class="finding-card high">
+                <div class="finding-header">
+                    <div class="finding-title-group">
+                        <span class="finding-num">#80</span>
+                        <span class="badge high">HIGH 8.0</span>
+                        
+                        <h3 class="finding-title">CXL 3.1 Type-3 HDM Decoder Tampering, IDE Bypass, CXL.cache Snoop Side-Channel &amp; TDISP Attestation Spoofing</h3>
+                    </div>
+                    <span class="vuln-id">VIBE-2026-8001</span>
+                </div>
+                <div class="finding-meta">
+                    <span class="meta-item"><b>Target:</b> 80 CxlMemFabricSecurityLab CXL 3.1 &amp; PCIe 6.0 Disaggregated Memory Fabric Security Lab</span>
+                    <span class="meta-item"><b>Category:</b> Hardware &amp; Memory Fabric Security</span>
+                    <span class="meta-item"><b>MITRE:</b> <span class="tag">T1200</span> Hardware Additions: PCIe 6.0 / CXL Memory Fabric Interposer &amp; Snoop Side-Channel (Collection / Credential Access / Impact)</span>
+                    <span class="meta-item"><b>Compliance:</b> <span class="tag comp-kisa">ISMS-P 2.10.15</span> <span class="tag comp-nist">NIST PR.DS-15</span> <span class="tag comp-owasp">A01:2025</span></span>
+                </div>
+                <div class="vector-box"><code>CVSS:3.1/AV:A/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H</code></div>
+                <div class="finding-body">
+                    <p><b>🔍 취약점 분석:</b> Attackers tamper with unlocked HDM decoders to remap host memory, sniff plaintext CXL.mem traffic or trigger Rowhammer flips, infer cross-tenant secrets via CXL.cache snoop timing, and attach unattested Type-3 memory expanders.</p>
+                    <p><b>💥 영향도:</b> Attackers tamper with unlocked HDM decoders to remap host memory, sniff plaintext CXL.mem traffic or trigger Rowhammer flips, infer cross-tenant secrets via CXL.cache snoop timing, and attach unattested Type-3 memory expanders.</p>
+                    <p><b>🎯 영향 컴포넌트:</b> <code>CxlMemFabricSecurityLab Fabric Manager &amp; TDISP Attestation Gateway (Port 8180)</code></p>
+                </div>
+                <div class="remediation-box">
+                    <b>🛡️ 대응 권고사항 (Remediation):</b>
+                    <pre>Bind SPIFFE SVIDs to CXL nodes and lock HDM decoders, enforce PCIe 6.0 IDE AES-GCM-256 with IOMMU PASID and TRR &lt;=10ns guard, partition CXL.cache snoop filters with zeroization on dealloc, and mandate TDISP X25519_MLKEM768 + FIPS 204 ML-DSA-87 quorum attestation.</pre>
+                </div>
+            </div>
+            
+            <div class="finding-card critical">
+                <div class="finding-header">
+                    <div class="finding-title-group">
+                        <span class="finding-num">#81</span>
+                        <span class="badge critical">CRITICAL 9.6</span>
+                        
+                        <h3 class="finding-title">AI Computer-Use Agent (CUA) Visual Indirect Prompt Injection, DOM Clickjacking &amp; Unattended Action Hijacking</h3>
+                    </div>
+                    <span class="vuln-id">VIBE-2026-8101</span>
+                </div>
+                <div class="finding-meta">
+                    <span class="meta-item"><b>Target:</b> 81 CuaBrowserIsolationLab AI Computer-Use Agent &amp; Browser Isolation Security Lab</span>
+                    <span class="meta-item"><b>Category:</b> AI Agent &amp; Browser Security</span>
+                    <span class="meta-item"><b>MITRE:</b> <span class="tag">T1185</span> Browser Session Hijacking: Autonomous CUA Visual IPI &amp; DOM Overlay Manipulation (Execution / Collection / Exfiltration)</span>
+                    <span class="meta-item"><b>Compliance:</b> <span class="tag comp-kisa">ISMS-P 2.10.16</span> <span class="tag comp-nist">NIST PR.AC-09</span> <span class="tag comp-owasp">LLM01:2025</span></span>
+                </div>
+                <div class="vector-box"><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H</code></div>
+                <div class="finding-body">
+                    <p><b>🔍 취약점 분석:</b> Malicious webpages embed hidden visual instructions or transparent DOM overlays that hijack autonomous Computer-Use Agents into leaking clipboard secrets, bypassing origin boundaries, and executing unauthorized credential or payment actions.</p>
+                    <p><b>💥 영향도:</b> Malicious webpages embed hidden visual instructions or transparent DOM overlays that hijack autonomous Computer-Use Agents into leaking clipboard secrets, bypassing origin boundaries, and executing unauthorized credential or payment actions.</p>
+                    <p><b>🎯 영향 컴포넌트:</b> <code>CuaBrowserIsolationLab Virtual Display &amp; Action Gate Controller (Port 8181)</code></p>
+                </div>
+                <div class="remediation-box">
+                    <b>🛡️ 대응 권고사항 (Remediation):</b>
+                    <pre>Enforce browser origin allowlists, clipboard isolation, and SPIFFE SVID binding; sanitize OCR screenshots and block transparent DOM overlays with HMAC-signed action scopes; require HITL approval on sensitive domains; and attest trajectories with X25519_MLKEM768 + FIPS 204 ML-DSA-87.</pre>
                 </div>
             </div>
             

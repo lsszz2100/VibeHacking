@@ -1,54 +1,57 @@
 # 🛡️ VibeHacking Enterprise Security Diagnostic & Threat Assessment Report
-> **Generated at**: `2026-11-22 00:59:12` &nbsp;|&nbsp; **Target Scope**: `76 Labs` &nbsp;|&nbsp; **Standard**: `CVSS 3.1, MITRE ATT&CK, KISA ISMS-P, NIST CSF 2.0 & OWASP Top 10`
+> **Generated at**: `2026-12-01 22:09:10` &nbsp;|&nbsp; **Target Scope**: `81 Labs` &nbsp;|&nbsp; **Standard**: `CVSS 3.1, MITRE ATT&CK, KISA ISMS-P, NIST CSF 2.0 & OWASP Top 10`
 
 ---
 
 ## 1. Executive Summary (경영진 요약)
 
-본 진단 보고서는 VibeHacking 플랫폼 내 총 **76개 실습 랩** 전반에 걸쳐 식별된 **76개 핵심 취약점**에 대한 보안 태세를 종합 진단한 결과입니다.
+본 진단 보고서는 VibeHacking 플랫폼 내 총 **81개 실습 랩** 전반에 걸쳐 식별된 **81개 핵심 취약점**에 대한 보안 태세를 종합 진단한 결과입니다.
 - **평균 CVSS 3.1 Base Score**: **`8.7 / 10.0`**
-- **취약점 심각도 분포**: 🚨 Critical: `39` &nbsp;|&nbsp; ⚠️ High: `31` &nbsp;|&nbsp; 🟡 Medium: `6` &nbsp;|&nbsp; 🟢 Low: `0`
+- **취약점 심각도 분포**: 🚨 Critical: `40` &nbsp;|&nbsp; ⚠️ High: `35` &nbsp;|&nbsp; 🟡 Medium: `6` &nbsp;|&nbsp; 🟢 Low: `0`
 
 ### 📊 취약점 심각도 매트릭스 (Severity Matrix)
 | 심각도 (Severity) | 식별 건수 | 비율 | 대응 우선순위 |
 |---|---|---|---|
-| 🚨 **Critical** (9.0~10.0) | 39 | 51.3% | **P0 (즉시 긴급 패치 필요)** |
-| ⚠️ **High** (7.0~8.9) | 31 | 40.8% | **P1 (차기 스프린트 내 교정)** |
-| 🟡 **Medium** (4.0~6.9) | 6 | 7.9% | **P2 (정기 패치 주기 반영)** |
+| 🚨 **Critical** (9.0~10.0) | 40 | 49.4% | **P0 (즉시 긴급 패치 필요)** |
+| ⚠️ **High** (7.0~8.9) | 35 | 43.2% | **P1 (차기 스프린트 내 교정)** |
+| 🟡 **Medium** (4.0~6.9) | 6 | 7.4% | **P2 (정기 패치 주기 반영)** |
 | 🟢 **Low** (0.1~3.9) | 0 | 0.0% | **P3 (모니터링 및 하드닝 권고)** |
 
 ### 🎯 MITRE ATT&CK 전술 분포 (Tactics Distribution)
 | MITRE 전술 (Tactic) | 매핑된 취약점 수 | 비중 |
 |---|---|---|
-| `Credential Access` | 11 | 14.5% |
-| `Execution` | 10 | 13.2% |
-| `Defense Evasion` | 10 | 13.2% |
-| `Privilege Escalation` | 9 | 11.8% |
-| `Initial Access` | 7 | 9.2% |
-| `Lateral Movement` | 2 | 2.6% |
-| `Command and Control` | 2 | 2.6% |
-| `Credential Access / Collection` | 2 | 2.6% |
-| `Privilege Escalation / Defense Evasion` | 2 | 2.6% |
-| `Initial Access / Privilege Escalation` | 2 | 2.6% |
-| `Resource Development` | 1 | 1.3% |
-| `Impact` | 1 | 1.3% |
-| `Persistence` | 1 | 1.3% |
-| `Execution / Privilege Escalation` | 1 | 1.3% |
-| `Defense Evasion / Privilege Escalation` | 1 | 1.3% |
-| `Discovery / Defense Evasion` | 1 | 1.3% |
-| `Credential Access / Defense Evasion` | 1 | 1.3% |
-| `Execution / Defense Evasion / Exfiltration` | 1 | 1.3% |
-| `Defense Evasion / Impact` | 1 | 1.3% |
-| `Defense Evasion / Credential Access` | 1 | 1.3% |
-| `Initial Access / Lateral Movement / Impact` | 1 | 1.3% |
-| `Initial Access / Defense Evasion / Persistence` | 1 | 1.3% |
-| `Privilege Escalation / Defense Evasion / Persistence` | 1 | 1.3% |
-| `Exfiltration / Privilege Escalation / Impact` | 1 | 1.3% |
-| `Persistence / Privilege Escalation / Impact` | 1 | 1.3% |
-| `Collection / Initial Access / Impact` | 1 | 1.3% |
-| `Defense Evasion / Impact / Initial Access` | 1 | 1.3% |
-| `Initial Access / Collection / Defense Evasion` | 1 | 1.3% |
-| `Initial Access / Impact / Defense Evasion` | 1 | 1.3% |
+| `Credential Access` | 11 | 13.6% |
+| `Execution` | 10 | 12.3% |
+| `Defense Evasion` | 10 | 12.3% |
+| `Privilege Escalation` | 9 | 11.1% |
+| `Initial Access` | 7 | 8.6% |
+| `Initial Access / Impact / Defense Evasion` | 3 | 3.7% |
+| `Lateral Movement` | 2 | 2.5% |
+| `Command and Control` | 2 | 2.5% |
+| `Credential Access / Collection` | 2 | 2.5% |
+| `Privilege Escalation / Defense Evasion` | 2 | 2.5% |
+| `Initial Access / Privilege Escalation` | 2 | 2.5% |
+| `Resource Development` | 1 | 1.2% |
+| `Impact` | 1 | 1.2% |
+| `Persistence` | 1 | 1.2% |
+| `Execution / Privilege Escalation` | 1 | 1.2% |
+| `Defense Evasion / Privilege Escalation` | 1 | 1.2% |
+| `Discovery / Defense Evasion` | 1 | 1.2% |
+| `Credential Access / Defense Evasion` | 1 | 1.2% |
+| `Execution / Defense Evasion / Exfiltration` | 1 | 1.2% |
+| `Defense Evasion / Impact` | 1 | 1.2% |
+| `Defense Evasion / Credential Access` | 1 | 1.2% |
+| `Initial Access / Lateral Movement / Impact` | 1 | 1.2% |
+| `Initial Access / Defense Evasion / Persistence` | 1 | 1.2% |
+| `Privilege Escalation / Defense Evasion / Persistence` | 1 | 1.2% |
+| `Exfiltration / Privilege Escalation / Impact` | 1 | 1.2% |
+| `Persistence / Privilege Escalation / Impact` | 1 | 1.2% |
+| `Collection / Initial Access / Impact` | 1 | 1.2% |
+| `Defense Evasion / Impact / Initial Access` | 1 | 1.2% |
+| `Initial Access / Collection / Defense Evasion` | 1 | 1.2% |
+| `Initial Access / Impact / Credential Access` | 1 | 1.2% |
+| `Collection / Credential Access / Impact` | 1 | 1.2% |
+| `Execution / Collection / Exfiltration` | 1 | 1.2% |
 
 ### 📋 컴플라이언스 표준 매핑 현황 (Compliance Frameworks)
 
@@ -131,6 +134,11 @@
 | `2.10.9 양자 신경망 적대적 섭동 필터링 및 QPU 메모리 잔류 상태 무결성 통제 (양자 피셔 정보 발산 감시, Pauli Twirling 제로화, 하이브리드 PQC 엔클레이브 격리)` | 1건 |
 | `2.10.10 반도체 실리콘 포토닉스 물리적 복제 방지(PUF) 및 칩let 하드웨어 무결성 통제 (광학 스페클 위상 지문 추출, CRP 모델링 능동 스크램블링, 광학 소광 RoT 바인딩, ML-DSA-87 상호 원격 증명)` | 1건 |
 | `2.10.11 뉴로모픽 하드웨어 프로세서 및 SNN 비동기 이벤트 통신 무결성 통제 (AER 프로토콜 암호화, 멤리스터 크로스바 전압 글리치 방어, STDP 가중치 변조 차단, ML-DSA-87 원격 증명)` | 1건 |
+| `2.10.12 저궤도 군집 위성 광통신(ISL) 도플러 변이 보정 및 우주 양자키 분배(QKD) 무결성 통제 (위성 TLE 궤도 상태 EKF 감사, TT&C 업링크 FIPS 204 ML-DSA-87 명령 인가, 지상국-위성 간 CV-QKD 데코이 상태 보안)` | 1건 |
+| `2.10.13 연합 학습(Federated Learning) 비잔틴 모델 중독 공격 차단 및 차분 프라이버시(DP-SGD) 통제 (L2-Norm 그래디언트 클리핑, Multi-Krum/Trimmed-Mean 견고 집계, 가우시안 노이즈 주입 및 엡실론 예산 통제, NIST FIPS 204 ML-DSA-87 하드웨어 원격 증명)` | 1건 |
+| `2.10.14 6G NTN & O-RAN 통신망 인프라 제로 트러스트 보안 통제 (Near-RT RIC E2 SPIFFE mTLS 및 스키마 검증, Open Fronthaul eCPRI MACsec 및 NTS-PTP 동기화 방어, A1 서명 RBAC 및 UPF 슬라이스 TEID 격리, FIPS 203/204 사후양자 핸드오버 원격 증명)` | 1건 |
+| `2.10.15 CXL 3.1 & PCIe 6.0 분산 메모리 패브릭 제로 트러스트 통제 (Type-3 HDM 디코더 잠금, IDE AES-GCM-256 및 PASID DMA·Rowhammer 방어, CXL.cache 스누프 필터 격리 및 메모리 제로화, TDISP FIPS 204 ML-DSA-87 원격 증명)` | 1건 |
+| `2.10.16 AI Computer-Use Agent(CUA) 브라우저 격리 통제 (오리진 화이트리스트·SPIFFE 바인딩, 시각적 IPI·숨겨진 DOM 차단, HITL 승인 게이트·레이트 리미트, FIPS 204 ML-DSA-87 실행 궤적 증명)` | 1건 |
 
 #### 🏛️ NIST CSF 2.0 프레임워크 카테고리
 | NIST CSF 2.0 카테고리 | 해당 취약점 수 |
@@ -209,6 +217,11 @@
 | `PR.DS-10 Quantum-assisted Adversarial Perturbation Filtering, QPU Memory Residual Zeroization & Hybrid Classical-Quantum PQC Enclave Shield` | 1건 |
 | `PR.DS-11 Silicon Photonic IC Physical Unclonable Function (PUF), Micro-Ring CRP Modeling Resistance & Inter-Chiplet Destructive Optical Erasure RoT` | 1건 |
 | `PR.DS-12 Neuromorphic SNN Asynchronous Event Representation (AER) Integrity, Memristor Crossbar Glitch Hardening & Post-Quantum Hardware Attestation` | 1건 |
+| `PR.DS-13 Low Earth Orbit (LEO) Satellite Laser ISL Doppler Compensation, Ephemeris EKF Drift Guard & Continuous-Variable Space QKD Decoy Attestation` | 1건 |
+| `PR.DS-14 Federated Learning Byzantine Model Poisoning Mitigation, Differential Privacy DP-SGD Epsilon Clamping & Secure Multi-Party Aggregation Hardware Attestation` | 1건 |
+| `PR.AC-08 6G NTN & O-RAN Disaggregated RIC Zero-Trust Attestation, Open Fronthaul MACsec/PTP Integrity & Post-Quantum Handover Protection` | 1건 |
+| `PR.DS-15 CXL 3.1 Disaggregated Memory Fabric IDE Encryption, Snoop-Filter Side-Channel Isolation & TDISP Post-Quantum Attestation` | 1건 |
+| `PR.AC-09 Autonomous Computer-Use Agent Browser Origin Isolation, Visual Prompt-Injection Defense & HITL Governance` | 1건 |
 
 #### 🌐 OWASP Top 10 (2021) 취약점 분류
 | OWASP 분류 | 해당 취약점 수 |
@@ -252,6 +265,11 @@
 | `LLM09:2025 Quantum Adversarial Perturbations, Cross-Tenant QPU Coherence Bleed & Variational Quantum Circuit Inversion` | 1건 |
 | `LLM10:2025 Optical PUF CRP Modeling Eavesdropping, Inter-Chiplet Waveguide Tapping & Photonic Hardware Trojan Injection` | 1건 |
 | `LLM10:2025 Neuromorphic Hardware Glitch Fault Injection, Asynchronous AER Spike Hijacking & Synaptic Weight Drift Poisoning` | 1건 |
+| `LLM10:2025 Satellite Laser Link Eavesdropping, Orbital Ephemeris Telemetry Spoofing & TT&C Uplink Injection` | 1건 |
+| `LLM04:2025 Federated Learning Gradient Poisoning, Membership Inference Privacy Leakage & Byzantine Worker Sybil Manipulation` | 1건 |
+| `API10:2023 Rogue O-RAN xApp Injection, Open Fronthaul eCPRI/PTP Timing Spoofing & 6G NTN Slice Starvation` | 1건 |
+| `A01:2025 CXL Type-3 HDM Remapping, Cross-Tenant CXL.cache Snoop Leakage & TDISP Hardware Attestation Bypass` | 1건 |
+| `LLM01:2025 Computer-Use Agent Visual Indirect Prompt Injection, DOM Clickjacking & Autonomous Action Hijacking` | 1건 |
 
 ---
 
@@ -1925,6 +1943,116 @@ Deploy gigahertz-rate optical phase scrambling against CRP modeling attacks, enf
 **🛡️ 권고 교정 방안 (Remediation)**:
 ```text
 Deploy crossbar voltage glitch detection circuits with calibrated thresholds (<30.0mV), enforce physical memristor conductance drift bounds (<5%), integrate sub-20ns destructive synaptic circuit zeroization upon tamper detection, and verify full-stack neuromorphic firmware and crossbar Merkle trees via NIST FIPS 204 ML-DSA-87 post-quantum remote attestation signatures.
+```
+
+---
+
+### 77. [VIBE-2026-7701] Satellite Laser ISL Eavesdropping, Orbital Ephemeris Telemetry Spoofing & TT&C Uplink Command Injection
+- **대상 랩 / 환경**: `77 SatComLaserQkdLab LEO Satellite Laser Optical Communication & Space Quantum Key Distribution Defense Lab` (`Lab 77`)
+- **보안 분류**: `Space & Quantum Cryptography`
+- **심각도**: **⚠️ HIGH** (CVSS 3.1 Base Score: **`8.3`**)
+- **CVSS 3.1 Vector**: `CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H`
+- **MITRE ATT&CK 매핑**: `T1499` — **Endpoint Denial of Service: SatCom Ephemeris Drift & Laser ISL Jamming** (전술: `Initial Access / Impact / Defense Evasion`)
+- **컴플라이언스 매핑**: 🇰🇷 KISA ISMS-P: `2.10.12 저궤도 군집 위성 광통신(ISL) 도플러 변이 보정 및 우주 양자키 분배(QKD) 무결성 통제 (위성 TLE 궤도 상태 EKF 감사, TT&C 업링크 FIPS 204 ML-DSA-87 명령 인가, 지상국-위성 간 CV-QKD 데코이 상태 보안)` | 🏛️ NIST CSF 2.0: `PR.DS-13` | 🌐 OWASP Top 10: `LLM10:2025`
+- **영향을 받는 컴포넌트**: `SatComLaserQkdLab Optical Terminal Controller & TT&C Uplink Gateway (Port 8077)`
+
+**🔍 상세 취약점 분석 (Description)**:
+> Adversary exploiting unshielded satellite laser terminals intercepts optical ISL telemetry via Doppler drift desynchronization, manipulates orbital ephemeris TLE state vectors to cause constellation routing failures, and injects unauthorized TT&C telemetry commands to seize satellite attitude control.
+
+**💥 잠재적 보안 영향도 (Impact)**:
+> Adversary exploiting unshielded satellite laser terminals intercepts optical ISL telemetry via Doppler drift desynchronization, manipulates orbital ephemeris TLE state vectors to cause constellation routing failures, and injects unauthorized TT&C telemetry commands to seize satellite attitude control.
+
+**🛡️ 권고 교정 방안 (Remediation)**:
+```text
+Deploy fine beam tracking divergence clamping, enforce Extended Kalman Filter (EKF) orbital drift surveillance, mandate NIST FIPS 204 ML-DSA-87 signatures on all TT&C uplinks, and establish Continuous-Variable QKD (CV-QKD) with decoy-state phase randomization.
+```
+
+---
+
+### 78. [VIBE-2026-7801] Federated Learning Byzantine Gradient Poisoning, Membership Inference Privacy Leakage & Sybil Worker Hijacking
+- **대상 랩 / 환경**: `78 FedAiPoisonDefenseLab Federated Learning Byzantine Model Poisoning & Differential Privacy DP-SGD Defense Lab` (`Lab 78`)
+- **보안 분류**: `AI Security & Federated Learning`
+- **심각도**: **⚠️ HIGH** (CVSS 3.1 Base Score: **`8.5`**)
+- **CVSS 3.1 Vector**: `CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H`
+- **MITRE ATT&CK 매핑**: `T1499` — **Adversarial Machine Learning: Model Inversion & Byzantine Parameter Manipulation** (전술: `Initial Access / Impact / Defense Evasion`)
+- **컴플라이언스 매핑**: 🇰🇷 KISA ISMS-P: `2.10.13 연합 학습(Federated Learning) 비잔틴 모델 중독 공격 차단 및 차분 프라이버시(DP-SGD) 통제 (L2-Norm 그래디언트 클리핑, Multi-Krum/Trimmed-Mean 견고 집계, 가우시안 노이즈 주입 및 엡실론 예산 통제, NIST FIPS 204 ML-DSA-87 하드웨어 원격 증명)` | 🏛️ NIST CSF 2.0: `PR.DS-14` | 🌐 OWASP Top 10: `LLM04:2025`
+- **영향을 받는 컴포넌트**: `FedAiPoisonDefenseLab Aggregation Engine & Secure MPC Node Attestation Gateway (Port 8078)`
+
+**🔍 상세 취약점 분석 (Description)**:
+> Malicious federated learning participants upload crafted gradient explosion vectors to poison global model convergence, execute membership inference attacks against sensitive local training partitions, and bypass standard FedAvg aggregation mechanisms.
+
+**💥 잠재적 보안 영향도 (Impact)**:
+> Malicious federated learning participants upload crafted gradient explosion vectors to poison global model convergence, execute membership inference attacks against sensitive local training partitions, and bypass standard FedAvg aggregation mechanisms.
+
+**🛡️ 권고 교정 방안 (Remediation)**:
+```text
+Deploy L2-norm gradient clipping and cosine similarity directional pruning, enforce Byzantine-tolerant Multi-Krum and Trimmed-Mean aggregation, inject calibrated Rényi Differential Privacy (RDP) Gaussian noise (epsilon <= 3.0), and mandate NIST FIPS 204 ML-DSA-87 enclave attestation.
+```
+
+---
+
+### 79. [VIBE-2026-7901] O-RAN Near-RT RIC Rogue xApp Injection, eCPRI/PTP Timing Spoofing & 6G NTN Handover Interception
+- **대상 랩 / 환경**: `79 Oran6gNtnSecurityLab 6G NTN & O-RAN Telecom Infrastructure Security Lab` (`Lab 79`)
+- **보안 분류**: `Telecom & 6G NTN Security`
+- **심각도**: **⚠️ HIGH** (CVSS 3.1 Base Score: **`8.5`**)
+- **CVSS 3.1 Vector**: `CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H`
+- **MITRE ATT&CK 매핑**: `T1557` — **Adversary-in-the-Middle: Telecom Fronthaul Timing Spoofing & RIC Policy Poisoning** (전술: `Initial Access / Impact / Credential Access`)
+- **컴플라이언스 매핑**: 🇰🇷 KISA ISMS-P: `2.10.14 6G NTN & O-RAN 통신망 인프라 제로 트러스트 보안 통제 (Near-RT RIC E2 SPIFFE mTLS 및 스키마 검증, Open Fronthaul eCPRI MACsec 및 NTS-PTP 동기화 방어, A1 서명 RBAC 및 UPF 슬라이스 TEID 격리, FIPS 203/204 사후양자 핸드오버 원격 증명)` | 🏛️ NIST CSF 2.0: `PR.AC-08` | 🌐 OWASP Top 10: `API10:2023`
+- **영향을 받는 컴포넌트**: `Oran6gNtnSecurityLab Near-RT RIC E2/A1 Controller & 6G NTN Handover Gateway (Port 8079)`
+
+**🔍 상세 취약점 분석 (Description)**:
+> Attackers register rogue xApps over unauthenticated E2 interfaces, spoof IEEE 1588v2 PTP Grandmaster clocks to desynchronize Open Fronthaul TDD frames, poison A1 slice policies to starve URLLC bandwidth, and harvest classical 6G NTN handover keys.
+
+**💥 잠재적 보안 영향도 (Impact)**:
+> Attackers register rogue xApps over unauthenticated E2 interfaces, spoof IEEE 1588v2 PTP Grandmaster clocks to desynchronize Open Fronthaul TDD frames, poison A1 slice policies to starve URLLC bandwidth, and harvest classical 6G NTN handover keys.
+
+**🛡️ 권고 교정 방안 (Remediation)**:
+```text
+Enforce mTLS with SPIFFE SVID workload identities and E2SM schema allowlists, protect Open Fronthaul eCPRI with MACsec AES-256-GCM and NTS-authenticated PTP (<130ns drift), sign A1 policies with RBAC and isolate UPF TEIDs per slice, and mandate hybrid X25519_MLKEM768 + FIPS 204 ML-DSA-65 NTN handover attestation.
+```
+
+---
+
+### 80. [VIBE-2026-8001] CXL 3.1 Type-3 HDM Decoder Tampering, IDE Bypass, CXL.cache Snoop Side-Channel & TDISP Attestation Spoofing
+- **대상 랩 / 환경**: `80 CxlMemFabricSecurityLab CXL 3.1 & PCIe 6.0 Disaggregated Memory Fabric Security Lab` (`Lab 80`)
+- **보안 분류**: `Hardware & Memory Fabric Security`
+- **심각도**: **⚠️ HIGH** (CVSS 3.1 Base Score: **`8.0`**)
+- **CVSS 3.1 Vector**: `CVSS:3.1/AV:A/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H`
+- **MITRE ATT&CK 매핑**: `T1200` — **Hardware Additions: PCIe 6.0 / CXL Memory Fabric Interposer & Snoop Side-Channel** (전술: `Collection / Credential Access / Impact`)
+- **컴플라이언스 매핑**: 🇰🇷 KISA ISMS-P: `2.10.15 CXL 3.1 & PCIe 6.0 분산 메모리 패브릭 제로 트러스트 통제 (Type-3 HDM 디코더 잠금, IDE AES-GCM-256 및 PASID DMA·Rowhammer 방어, CXL.cache 스누프 필터 격리 및 메모리 제로화, TDISP FIPS 204 ML-DSA-87 원격 증명)` | 🏛️ NIST CSF 2.0: `PR.DS-15` | 🌐 OWASP Top 10: `A01:2025`
+- **영향을 받는 컴포넌트**: `CxlMemFabricSecurityLab Fabric Manager & TDISP Attestation Gateway (Port 8180)`
+
+**🔍 상세 취약점 분석 (Description)**:
+> Attackers tamper with unlocked HDM decoders to remap host memory, sniff plaintext CXL.mem traffic or trigger Rowhammer flips, infer cross-tenant secrets via CXL.cache snoop timing, and attach unattested Type-3 memory expanders.
+
+**💥 잠재적 보안 영향도 (Impact)**:
+> Attackers tamper with unlocked HDM decoders to remap host memory, sniff plaintext CXL.mem traffic or trigger Rowhammer flips, infer cross-tenant secrets via CXL.cache snoop timing, and attach unattested Type-3 memory expanders.
+
+**🛡️ 권고 교정 방안 (Remediation)**:
+```text
+Bind SPIFFE SVIDs to CXL nodes and lock HDM decoders, enforce PCIe 6.0 IDE AES-GCM-256 with IOMMU PASID and TRR <=10ns guard, partition CXL.cache snoop filters with zeroization on dealloc, and mandate TDISP X25519_MLKEM768 + FIPS 204 ML-DSA-87 quorum attestation.
+```
+
+---
+
+### 81. [VIBE-2026-8101] AI Computer-Use Agent (CUA) Visual Indirect Prompt Injection, DOM Clickjacking & Unattended Action Hijacking
+- **대상 랩 / 환경**: `81 CuaBrowserIsolationLab AI Computer-Use Agent & Browser Isolation Security Lab` (`Lab 81`)
+- **보안 분류**: `AI Agent & Browser Security`
+- **심각도**: **🚨 CRITICAL** (CVSS 3.1 Base Score: **`9.6`**)
+- **CVSS 3.1 Vector**: `CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H`
+- **MITRE ATT&CK 매핑**: `T1185` — **Browser Session Hijacking: Autonomous CUA Visual IPI & DOM Overlay Manipulation** (전술: `Execution / Collection / Exfiltration`)
+- **컴플라이언스 매핑**: 🇰🇷 KISA ISMS-P: `2.10.16 AI Computer-Use Agent(CUA) 브라우저 격리 통제 (오리진 화이트리스트·SPIFFE 바인딩, 시각적 IPI·숨겨진 DOM 차단, HITL 승인 게이트·레이트 리미트, FIPS 204 ML-DSA-87 실행 궤적 증명)` | 🏛️ NIST CSF 2.0: `PR.AC-09` | 🌐 OWASP Top 10: `LLM01:2025`
+- **영향을 받는 컴포넌트**: `CuaBrowserIsolationLab Virtual Display & Action Gate Controller (Port 8181)`
+
+**🔍 상세 취약점 분석 (Description)**:
+> Malicious webpages embed hidden visual instructions or transparent DOM overlays that hijack autonomous Computer-Use Agents into leaking clipboard secrets, bypassing origin boundaries, and executing unauthorized credential or payment actions.
+
+**💥 잠재적 보안 영향도 (Impact)**:
+> Malicious webpages embed hidden visual instructions or transparent DOM overlays that hijack autonomous Computer-Use Agents into leaking clipboard secrets, bypassing origin boundaries, and executing unauthorized credential or payment actions.
+
+**🛡️ 권고 교정 방안 (Remediation)**:
+```text
+Enforce browser origin allowlists, clipboard isolation, and SPIFFE SVID binding; sanitize OCR screenshots and block transparent DOM overlays with HMAC-signed action scopes; require HITL approval on sensitive domains; and attest trajectories with X25519_MLKEM768 + FIPS 204 ML-DSA-87.
 ```
 
 ---
