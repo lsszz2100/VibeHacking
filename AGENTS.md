@@ -48,7 +48,7 @@
     38. `54_Active_Directory_Attacks/08_bloodhound_graph_theory_and_acl_exploitation_deepdive.md` (Active Directory BloodHound 공격 그래프 이론 해부, SharpHound 수집 메커니즘, Neo4j Dijkstra 최단 공격 경로 탐색, GenericAll/WriteDacl 복합 ACL 악용, Toxic ACE 최소 컷 제거 및 Protected Users 티어링 방어 심층 분석)
     39. `69_LLM_Security/08_ai_agent_sandbox_escape_and_landlock_defense_deepdive.md` (AI 에이전트 탈출 공격·Landlock LSM 비특권 샌드박스 & eBPF 듀얼 런타임 방어 심층 분석: 간접 프롬프트 주입 IPI, 도구 탈취 Confused Deputy, Linux 5.13+ Landlock LSM 무특권 자가 격리, Cilium Tetragon eBPF sys_enter_execve 0ms Sigkill 차단)
   - **75개 전 챕터 웹 뷰어 / 온라인 리더 포털 구축**: Docsify 기반 다크 테마 웹 리더(`index.html`, `docs/`, `docs/vendor/` 오프라인 자산화 완비), `vhack docs [--port 3000]` 로컬 포털 CLI 완비
-  - **75개 전 섹션 README.md 인덱스 동기화 완비**: [tools/sync_section_readmes.py](file:///mnt/d/바이브해킹%20자료/vibe-hacking/tools/sync_section_readmes.py)를 통한 자동 동기화 (26개 섹션 목차 테이블 코드 누출 전면 정제 완료)
+  - **75개 전 섹션 README.md 인덱스 동기화 완비**: [tools/sync_section_readmes.py](tools/sync_section_readmes.py)를 통한 자동 동기화 (26개 섹션 목차 테이블 코드 누출 전면 정제 완료)
 - **인터랙티브 실습 랩 (Docker Labs)**: **총 78개 골든 실전 랩 완비** (`labs/01` ~ `labs/78`)
   - **Lab 78 (FedAiPoisonDefenseLab)**: 연합 학습 모델 중독 공격 & 차분 프라이버시(DP-SGD) 방어 랩 (포트: `8078`, `127.0.0.1` 루프백 격리, Stage 1: 비잔틴 클라이언트 가중치 폭탄 투하 차단 & L2-Norm 클리핑 및 코사인 유사도 이상치 검출, Stage 2: Multi-Krum/Trimmed-Mean 견고 집계 & 악의적 참여자 n-2f 노드 가중치 격리, Stage 3: 멤버십 추론 공격(MIA) 방어 & RDP 가우시안 노이즈 주입 및 차분 프라이버시 예산 Epsilon ($\epsilon \le 3.0$) 통제, Stage 4: 비밀 분할 안전 집계 마스킹 & NIST FIPS 204 ML-DSA-87 연합 참여 노드 하드웨어 원격 증명 4단계 구축)
   - **Lab 77 (SatComLaserQkdLab)**: 저궤도 위성 광통신 & 우주 QKD 양자 인터커넥트 방어 랩 (포트: `8077`, `127.0.0.1` 루프백 격리, Stage 1: FSO 동적 광학 도플러 주파수 변이 및 마이크로라디안 빔 발산각 보정, Stage 2: TLE 위성 궤도 벡터 위조 및 EKF 칼만 필터 드리프트 억제, Stage 3: FIPS 204 ML-DSA-87 TT&C 원격명령 서명 인가 및 지상국 QBER 임계값 감시, Stage 4: LEO 위성 간 양자 메모리 벨 상태 측정 BSM 및 CHSH 벨 부등식 위반 검증 4단계 구축)
@@ -181,10 +181,10 @@
   - `vhack report summary`: 76개 랩 취약점 통계, 심각도 및 KISA ISMS-P, NIST CSF 2.0, OWASP Top 10 컴플라이언스 요약
   - `vhack disclaimer` / `vhack legal`: 법적 고지, 정보통신망법/CFAA 처벌 법령, AS-IS 면책 안내
 - **CI/CD 및 자동 색인 파이프라인**:
-  - [`.github/workflows/ci.yml`](file:///.github/workflows/ci.yml): Labs 01~56, `vhack doctor`, Pytest All Green, Wargame 4대 엄격 검증 스위트 자동화
-  - [`.github/workflows/security.yml`](file:///.github/workflows/security.yml): CodeQL 정적 분석, Dependabot 보안 패치, pip-audit 및 비밀정보 스캔 자동화
-  - [`.github/workflows/deploy-docs.yml`](file:///.github/workflows/deploy-docs.yml): GitHub Pages 통합 배포 (Docsify 포털 + 워게임) 및 4대 사전 감사/라이브 CDN 무결성 검증 자동화
-  - [`.github/workflows/seo-submit.yml`](file:///.github/workflows/seo-submit.yml): 커밋 시 검색엔진 자동 색인 및 IndexNow 즉시 전송
+  - [`.github/workflows/ci.yml`](.github/workflows/ci.yml): Labs 01~56, `vhack doctor`, Pytest All Green, Wargame 4대 엄격 검증 스위트 자동화
+  - [`.github/workflows/security.yml`](.github/workflows/security.yml): CodeQL 정적 분석, Dependabot 보안 패치, pip-audit 및 비밀정보 스캔 자동화
+  - [`.github/workflows/deploy-docs.yml`](.github/workflows/deploy-docs.yml): GitHub Pages 통합 배포 (Docsify 포털 + 워게임) 및 4대 사전 감사/라이브 CDN 무결성 검증 자동화
+  - [`.github/workflows/seo-submit.yml`](.github/workflows/seo-submit.yml): 커밋 시 검색엔진 자동 색인 및 IndexNow 즉시 전송
 - **검색엔진 최적화 (SEO) & 웹 홍보 툴킷**:
   - `Open Graph / Twitter Cards / Schema.org JSON-LD`: 1200x630 터미널 배너(`assets/og-preview.svg`) 및 리치 카드 최적화
   - `sitemap.xml` & `robots.txt`: 75개 섹션, 52개 랩, 워게임 전체 URL 표준 색인 매핑 및 크롤러 허용
@@ -200,10 +200,10 @@
   - **Progressive Disclosure**: 초벌 컨텍스트 최소화(name/description) 및 온디맨드 심층 레퍼런스(`references/`) 로딩
   - **Deterministic Script Offloading**: 토큰 소모 및 환각을 방지하기 위해 결정론적 파싱/컴파일/검증 로직을 `scripts/` 파이썬 CLI로 오프로딩
   - **4대 핵심 스킬 구축 완료**:
-    1. [`wargame-chall-builder`](file:///mnt/d/바이브해킹%20자료/vibe-hacking/.agents/skills/wargame-chall-builder/SKILL.md): 워게임 신규 문제 0결함 자동 저작 및 4대 엄격 감사 게이트(`verify`, `audit --strict`, `leakscan`, `solve-derivable`) 100% 보장
-    2. [`hands-on-lab-creator`](file:///mnt/d/바이브해킹%20자료/vibe-hacking/.agents/skills/hands-on-lab-creator/SKILL.md): 도커 기반 신규 실습 랩(Lab 56+) 스캐폴딩(Dockerfile, Compose, App, TestClient) 및 CVSS 3.1 카탈로그 자동 등록
-    3. [`remote-chrome-publisher`](file:///mnt/d/바이브해킹%20자료/vibe-hacking/.agents/skills/remote-chrome-publisher/SKILL.md): Windows 호스트 Chrome 원격 디버깅(`127.0.0.1:9222`)을 연동한 2FA/SSO/Cloudflare 우회 및 Product Hunt / Reddit 무인 홍보 집행
-    4. [`sec-compliance-reporter`](file:///mnt/d/바이브해킹%20자료/vibe-hacking/.agents/skills/sec-compliance-reporter/SKILL.md): KISA ISMS-P, NIST CSF 2.0, OWASP Top 10, CVSS 3.1 기반 전사 보안 진단 보고서 다중 포맷(MD, HTML, JSON, CSV) 원클릭 생성
+    1. [`wargame-chall-builder`](.agents/skills/wargame-chall-builder/SKILL.md): 워게임 신규 문제 0결함 자동 저작 및 4대 엄격 감사 게이트(`verify`, `audit --strict`, `leakscan`, `solve-derivable`) 100% 보장
+    2. [`hands-on-lab-creator`](.agents/skills/hands-on-lab-creator/SKILL.md): 도커 기반 신규 실습 랩(Lab 56+) 스캐폴딩(Dockerfile, Compose, App, TestClient) 및 CVSS 3.1 카탈로그 자동 등록
+    3. [`remote-chrome-publisher`](.agents/skills/remote-chrome-publisher/SKILL.md): Windows 호스트 Chrome 원격 디버깅(`127.0.0.1:9222`)을 연동한 2FA/SSO/Cloudflare 우회 및 Product Hunt / Reddit 무인 홍보 집행
+    4. [`sec-compliance-reporter`](.agents/skills/sec-compliance-reporter/SKILL.md): KISA ISMS-P, NIST CSF 2.0, OWASP Top 10, CVSS 3.1 기반 전사 보안 진단 보고서 다중 포맷(MD, HTML, JSON, CSV) 원클릭 생성
 
 ---
 
@@ -457,7 +457,7 @@ node wargame/scripts/solve-derivable.js
   - **전사 보안 컴플라이언스 종합 진단 보고서 공식 발간**:
     - `reports/2026_q4_audit/compliance_report_2026_q4.{md,html,json,csv}` 4종 다중 포맷 발간 완료.
     - 57개 랩 전수 대상 KISA ISMS-P, NIST CSF 2.0, OWASP Top 10, CVSS 3.1 (평균 8.7, 56개 취약점) 심층 매핑.
-  - **사내 10대 보안 기술팀([HumanAPI_Lab/Security/Technical_Team](file:///mnt/d/HumanAPI_Lab/Security/Technical_Team)) 교차 훈련 로드맵 수립**:
+  - **사내 10대 보안 기술팀(`HumanAPI_Lab/Security/Technical_Team`) 교차 훈련 로드맵 수립**:
     - `Technical_Team.md` Section 7 & 10 갱신: 10개 팀(Red, Blue, Purple, White, Yellow, Green, Orange, Gold, RE, Anti-RE) ↔ 57개 랩 ↔ 68개 트랙 ↔ 사내 로컬 무기체계(`ghidra`, `rea`, `rea-video`, `bla`) 5단계 통합 훈련 체계 구축.
 
 - **2026-11-13 (Enterprise AI Agent Skills Suite 4종 구축 및 Anthropic/Superpowers/Vercel 오픈소스 표준 통합)**:

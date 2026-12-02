@@ -47,6 +47,10 @@ def blue(t: str) -> str:    return _c("34", t)
 REPO_ROOT = Path(__file__).parent.resolve()
 LABS_DIR  = REPO_ROOT / "labs"
 
+# ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
+# 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
+VERSION = "2.31.0"
+
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
     1:  {"name": "Linux_Basics",               "ko": "리눅스 기초",              "emoji": "🐧"},
@@ -2833,7 +2837,7 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
 
     data = {
         "timestamp": datetime.now().isoformat(),
-        "version": "2.31.0",
+        "version": VERSION,
         "system": {
             "os": f"{platform.system()} {platform.release()}",
             "arch": platform.machine(),
@@ -2866,7 +2870,7 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
     print()
     print(bold(cyan("╭──────────────────────────────────────────────────────────────────────────────╮")))
     print(bold(cyan("│") + "                 🛡️  " + bold("VIBEHACKING UNIFIED TELEMETRY DASHBOARD") + "                " + cyan("│")))
-    print(bold(cyan("│") + "                     Release v2.31.0 · Defense-In-Depth                       " + cyan("│")))
+    print(bold(cyan("│") + f"                     Release v{VERSION} · Defense-In-Depth                       " + cyan("│")))
     print(bold(cyan("╰──────────────────────────────────────────────────────────────────────────────╯")))
 
     # Host & Resources Box
