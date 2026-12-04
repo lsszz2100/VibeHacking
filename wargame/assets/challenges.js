@@ -823,6 +823,14 @@ const TRACKS = [
     "en": "Multi-Cloud SPIFFE Mesh Security",
     "desc_ko": "크로스-클라우드 SPIFFE Trust Bundle 연합, 워크로드 어테스테이션 및 600초 X.509-SVID 회전, Envoy/OPA mTLS 인가, X25519_MLKEM768 + FIPS 204 ML-DSA-87 3노드 원장 원격 증명.",
     "desc_en": "Cross-cloud SPIFFE Trust Bundle federation, workload attestation and <=600s X.509-SVID rotation, Envoy/OPA mTLS authorization, and X25519_MLKEM768 + FIPS 204 ML-DSA-87 3-node ledger attestation."
+  },
+  {
+    "id": "ebpfwasm",
+    "icon": "🧱",
+    "ko": "AI 에이전트 eBPF/Wasm 샌드박스 보안",
+    "en": "AI Agent eBPF/Wasm Sandbox Security",
+    "desc_ko": "Wasmtime WASI 최소 권한 및 Landlock LSM 격리, Seccomp-BPF(ptrace/bpf 차단) 및 eBPF 정책 HMAC 무결성, Fuel 미터링·메모리 경계 보호, X25519_MLKEM768 + FIPS 204 ML-DSA-87 3노드 샌드박스 원격 증명.",
+    "desc_en": "Wasmtime WASI least-privilege and Landlock LSM isolation, Seccomp-BPF (ptrace/bpf block) and eBPF policy HMAC integrity, Fuel metering & memory bounds, and X25519_MLKEM768 + FIPS 204 ML-DSA-87 3-node sandbox attestation."
   }
 ];
 
@@ -92806,6 +92814,917 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_spiffemesh_zero_trust_federation_capstone`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_ebpfwasm_wasi_capability_minimization",
+    "tier": 0,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 15,
+    "ci": false,
+    "hash": "109ad95c8c22f56d2a9b6aaa5773480c859f9f80379acaf6dfc4808ced0c8ad0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Wasmtime 시스템 인터페이스 Capability 최소 권한 부여",
+      "en": "Wasmtime System-Interface Capability Minimization"
+    },
+    "prompt": {
+      "ko": "AI 에이전트가 생성한 코드를 실행할 때 파일·소켓 프리오픈(preopen) 권한을 최소한으로 제한하는 샌드박스 권한 모델을 학습합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_wasi_capability_minimization``\n\n[문제 안내]\n해당 샌드박스 Capability 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Learn how Wasmtime capability-based preopens restrict filesystem and socket access for AI-generated code.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_wasi_capability_minimization``\n\n[Task]\nAnalyze the capability specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_ebpfwasm_wasi_capability_minimization` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_ebpfwasm_wasi_capability_minimization`."
+      ]
+    }
+  },
+  {
+    "id": "t0_ebpfwasm_landlock_lsm_path_isolation",
+    "tier": 0,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 20,
+    "ci": false,
+    "hash": "04cc231480c99993f326cb508e55ce343c5696e754bb64f3651be0c543b8dd1b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Landlock LSM 비특권 프로세스 경로 격리",
+      "en": "Landlock LSM Unprivileged Path Isolation"
+    },
+    "prompt": {
+      "ko": "루트 권한 없이도 프로세스 스스로 허용 디렉토리만 접근하도록 커널 Landlock 규칙셋을 적용합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_landlock_lsm_path_isolation``\n\n[문제 안내]\n해당 Landlock LSM 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Apply unprivileged Linux Landlock LSM rulesets to confine AI sandbox processes to explicit directories.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_landlock_lsm_path_isolation``\n\n[Task]\nAnalyze the Landlock LSM isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_ebpfwasm_landlock_lsm_path_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_ebpfwasm_landlock_lsm_path_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t0_ebpfwasm_no_host_network_namespace",
+    "tier": 0,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 20,
+    "ci": false,
+    "hash": "16bd8567ace247d7c5a5505bfe110891346d162a4ecabd3e7023773ba1ed5a52",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "호스트 네트워크 네임스페이스(CLONE_NEWNET) 차단",
+      "en": "Host Network Namespace Isolation"
+    },
+    "prompt": {
+      "ko": "샌드박스 실행 환경에서 CLONE_NEWNET으로 외부·IMDS(169.254.169.254) 네트워크 접근을 원천 차단합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_no_host_network_namespace``\n\n[문제 안내]\n해당 네트워크 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce CLONE_NEWNET network isolation so sandboxed agent code cannot reach external or metadata endpoints.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_no_host_network_namespace``\n\n[Task]\nAnalyze the network namespace isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_ebpfwasm_no_host_network_namespace` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_ebpfwasm_no_host_network_namespace`."
+      ]
+    }
+  },
+  {
+    "id": "t0_ebpfwasm_memory_cap_512mb_cgroup",
+    "tier": 0,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 25,
+    "ci": false,
+    "hash": "8788c2580ac5f16f6434fdf8bb7deb8d4b77da7b48da28757792893b49f183d7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "cgroup v2 메모리 상한(<=512MB) 강제",
+      "en": "Cgroup v2 Memory Cap (<=512MB) Enforcement"
+    },
+    "prompt": {
+      "ko": "에이전트 코드의 메모리 폭탄(OOM DoS)을 막기 위해 cgroup v2 `memory.max`를 512MB 이하로 제한합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_memory_cap_512mb_cgroup``\n\n[문제 안내]\n해당 메모리 상한 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce a <=512MB cgroup v2 memory.max cap to prevent OOM denial-of-service from untrusted agent payloads.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_memory_cap_512mb_cgroup``\n\n[Task]\nAnalyze the cgroup memory cap specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_ebpfwasm_memory_cap_512mb_cgroup` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_ebpfwasm_memory_cap_512mb_cgroup`."
+      ]
+    }
+  },
+  {
+    "id": "t0_ebpfwasm_seccomp_ptrace_bpf_deny",
+    "tier": 0,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 25,
+    "ci": false,
+    "hash": "7542bead98781b46a5ead6f4758ac1dd10d7d85d856a6810ae8ef7ef8e9382ae",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Seccomp-BPF 위험 시스콜(ptrace/bpf) 차단",
+      "en": "Seccomp-BPF Dangerous Syscall Blocking"
+    },
+    "prompt": {
+      "ko": "컨테이너 탈출에 악용되는 `ptrace`, `bpf`, `kexec_load` 시스콜을 Seccomp-BPF 필터로 즉시 거부합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_seccomp_ptrace_bpf_deny``\n\n[문제 안내]\n해당 Seccomp 시스콜 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block high-risk syscalls such as ptrace, bpf, and kexec_load using strict Seccomp-BPF filters.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_seccomp_ptrace_bpf_deny``\n\n[Task]\nAnalyze the Seccomp-BPF syscall block specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_ebpfwasm_seccomp_ptrace_bpf_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_ebpfwasm_seccomp_ptrace_bpf_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t0_ebpfwasm_wasm_fuel_metering_dos_guard",
+    "tier": 0,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 25,
+    "ci": false,
+    "hash": "73bcbd4cadafa7cc489b7712dd2b37d35dc24554fa10a651e5d7f8dd01c6def6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Wasmtime Fuel 미터링 기반 무한 루프 차단",
+      "en": "Wasmtime Fuel Metering Execution Guard"
+    },
+    "prompt": {
+      "ko": "명령어 단위 Fuel 카운터가 소진되면 즉시 트랩을 발생시켜 CPU 고갈 무한 루프를 차단합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_wasm_fuel_metering_dos_guard``\n\n[문제 안내]\n해당 Wasm Fuel 미터링 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce Wasmtime instruction fuel metering to trap runaway infinite loops before CPU exhaustion.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_wasm_fuel_metering_dos_guard``\n\n[Task]\nAnalyze the Wasm fuel metering specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_ebpfwasm_wasm_fuel_metering_dos_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_ebpfwasm_wasm_fuel_metering_dos_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t0_ebpfwasm_readonly_rootfs_overlay",
+    "tier": 0,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 25,
+    "ci": false,
+    "hash": "99f529c37351129af450a021b50d17fdd14f7956469e31adb9b77707cdea5ded",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "읽기 전용 루트 파일시스템 및 tmpfs 격리",
+      "en": "Read-Only Rootfs and Ephemeral Tmpfs Isolation"
+    },
+    "prompt": {
+      "ko": "에이전트 실행 후 영속 백도어가 남지 않도록 루트 파일시스템을 읽기 전용으로 마운트하고 작업 공간만 휘발성 tmpfs로 제공합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_readonly_rootfs_overlay``\n\n[문제 안내]\n해당 읽기 전용 루트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Mount the sandbox rootfs read-only with an ephemeral tmpfs scratchpad to eliminate persistence.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t0_ebpfwasm_readonly_rootfs_overlay``\n\n[Task]\nAnalyze the read-only rootfs specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_ebpfwasm_readonly_rootfs_overlay` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_ebpfwasm_readonly_rootfs_overlay`."
+      ]
+    }
+  },
+  {
+    "id": "t1_ebpfwasm_wasm_linear_memory_bounds",
+    "tier": 1,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 50,
+    "ci": false,
+    "hash": "fc55fac7e38a4406e32e1cdb37a125ff9fba34fad4b35537810ec28e0dba35e5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Wasm 선형 메모리 가드 페이지 경계 검증",
+      "en": "Wasm Linear Memory Guard-Page Range Guard"
+    },
+    "prompt": {
+      "ko": "WebAssembly 선형 메모리 앞뒤 4GB 가상 가드 페이지를 배치해 OOB 포인터 역참조를 하드웨어 트랩으로 차단합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_wasm_linear_memory_bounds``\n\n[문제 안내]\n해당 선형 메모리 경계 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Trap out-of-bounds Wasm linear memory accesses deterministically via virtual guard pages.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_wasm_linear_memory_bounds``\n\n[Task]\nAnalyze the linear memory range-guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_ebpfwasm_wasm_linear_memory_bounds` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_ebpfwasm_wasm_linear_memory_bounds`."
+      ]
+    }
+  },
+  {
+    "id": "t1_ebpfwasm_ebpf_policy_hmac_integrity",
+    "tier": 1,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 55,
+    "ci": false,
+    "hash": "2124c79478f1e85d349f8f19938f9bb7b001853168150a98484cbe4d78be461d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF LSM 정책 파일 HMAC-SHA256 무결성 검증",
+      "en": "eBPF LSM Policy HMAC-SHA256 Integrity"
+    },
+    "prompt": {
+      "ko": "커널에 로드되는 eBPF LSM 정책 바이트코드와 설정에 도메인 분리 HMAC-SHA256 서명을 검증합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_ebpf_policy_hmac_integrity``\n\n[문제 안내]\n해당 eBPF 정책 HMAC 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify domain-separated HMAC-SHA256 digests on eBPF LSM policy payloads before kernel attachment.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_ebpf_policy_hmac_integrity``\n\n[Task]\nAnalyze the eBPF policy HMAC specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_ebpfwasm_ebpf_policy_hmac_integrity` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_ebpfwasm_ebpf_policy_hmac_integrity`."
+      ]
+    }
+  },
+  {
+    "id": "t1_ebpfwasm_user_namespace_uid_mapping",
+    "tier": 1,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 60,
+    "ci": false,
+    "hash": "f4382fbc0b20a8386ecd8b0259aaab2c5a871e641cd8fa45bef8fe98a1b2bfbd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비특권 User Namespace UID 0 매핑 차단",
+      "en": "Unprivileged User Namespace UID Mapping Guard"
+    },
+    "prompt": {
+      "ko": "호스트 UID 0과 매핑되지 않는 비특권 사용자 네임스페이스와 `no_new_privs` 플래그를 강제합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_user_namespace_uid_mapping``\n\n[문제 안내]\n해당 사용자 네임스페이스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce unprivileged user namespace remapping and PR_SET_NO_NEW_PRIVS to block SUID escalation.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_user_namespace_uid_mapping``\n\n[Task]\nAnalyze the user namespace mapping specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_ebpfwasm_user_namespace_uid_mapping` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_ebpfwasm_user_namespace_uid_mapping`."
+      ]
+    }
+  },
+  {
+    "id": "t1_ebpfwasm_wasi_symlink_escape_guard",
+    "tier": 1,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 65,
+    "ci": false,
+    "hash": "47e4cf66ac87f1463be31620e846f82cf5b01428fa4cb73bddf05438ce8398b4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "openat2 RESOLVE_BENEATH 심볼릭 링크 탈출 방어",
+      "en": "Hostcall openat2 RESOLVE_BENEATH Symlink Escape Guard"
+    },
+    "prompt": {
+      "ko": "샌드박스 작업 디렉토리 내부 심볼릭 링크가 호스트 `/etc/shadow`를 가리키는 TOCTOU 경로 탈출을 `RESOLVE_BENEATH`로 차단합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_wasi_symlink_escape_guard``\n\n[문제 안내]\n해당 심볼릭 링크 탈출 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Use openat2 RESOLVE_BENEATH in sandbox hostcalls to block symlink traversal escapes out of preopened dirs.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_wasi_symlink_escape_guard``\n\n[Task]\nAnalyze the symlink escape guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_ebpfwasm_wasi_symlink_escape_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_ebpfwasm_wasi_symlink_escape_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t1_ebpfwasm_wasm_epoch_interruption_timeout",
+    "tier": 1,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 65,
+    "ci": false,
+    "hash": "144781ab455dc07041a8660ddc8a088717e90b54d8dd0d74ac469e05c8ff3079",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Wasmtime Epoch 인터럽트 기반 500ms 실행 타임아웃",
+      "en": "Wasmtime Epoch Interruption Execution Timeout"
+    },
+    "prompt": {
+      "ko": "호스트 런타임이 10ms마다 Epoch 카운터를 증가시켜 장시간 블로킹 호스트콜이나 연산 지연을 500ms 내에 강제 중단합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_wasm_epoch_interruption_timeout``\n\n[문제 안내]\n해당 Epoch 인터럽트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Preempt long-running Wasm sandbox invocations within 500ms using Wasmtime epoch-based interruption.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_wasm_epoch_interruption_timeout``\n\n[Task]\nAnalyze the epoch interruption specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_ebpfwasm_wasm_epoch_interruption_timeout` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_ebpfwasm_wasm_epoch_interruption_timeout`."
+      ]
+    }
+  },
+  {
+    "id": "t1_ebpfwasm_stack_canary_and_shadow_stack",
+    "tier": 1,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 70,
+    "ci": false,
+    "hash": "1ffdcc878c582f95a540309bcb0b96819ad32cc946df5c5411752d28f810daf6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스택 카나리 및 제어 흐름 무결성 방어",
+      "en": "Stack Canary and Control-Flow Guard"
+    },
+    "prompt": {
+      "ko": "샌드박스 런타임 바인딩과 네이티브 FFI 브리지에 스택 카나리 토큰 및 간접 분기 테이블 검증을 적용합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_stack_canary_and_shadow_stack``\n\n[문제 안내]\n해당 스택 카나리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Protect native FFI hostcall bridges with stack canary tokens and indirect-branch table checks.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_stack_canary_and_shadow_stack``\n\n[Task]\nAnalyze the stack canary and control-flow guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_ebpfwasm_stack_canary_and_shadow_stack` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_ebpfwasm_stack_canary_and_shadow_stack`."
+      ]
+    }
+  },
+  {
+    "id": "t1_ebpfwasm_procfs_sysfs_masking",
+    "tier": 1,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 75,
+    "ci": false,
+    "hash": "6c18088cf729876ff5f0029619c725f426d54e6476725318063806a2584c4090",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "/proc 및 /sys 커널 정보 노출 마스킹",
+      "en": "Procfs and Sysfs Kernel Telemetry Masking"
+    },
+    "prompt": {
+      "ko": "호스트 커널 주소·모듈 목록·타 프로세스 환경변수가 유출되지 않도록 `/proc/kcore`, `/proc/kallsyms`, `/sys/kernel`을 마스킹합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_procfs_sysfs_masking``\n\n[문제 안내]\n해당 procfs/sysfs 마스킹 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Mask /proc/kallsyms, /proc/kcore, and /sys/kernel paths inside sandboxes to stop kernel info leaks.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t1_ebpfwasm_procfs_sysfs_masking``\n\n[Task]\nAnalyze the procfs/sysfs masking specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_ebpfwasm_procfs_sysfs_masking` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_ebpfwasm_procfs_sysfs_masking`."
+      ]
+    }
+  },
+  {
+    "id": "t2_ebpfwasm_ebpf_verifier_bounds_audit",
+    "tier": 2,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 100,
+    "ci": false,
+    "hash": "23ebe6f4ad261bb1b0283f64bbec6e03c9faf93140f397d2d979dcd8846ffe29",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF Verifier ALU32/64 범위 추적 우회 감사",
+      "en": "eBPF Verifier ALU Bounds-Tracking Bypass Audit"
+    },
+    "prompt": {
+      "ko": "악성 eBPF 프로그램이 32비트/64비트 레지스터 범위 불일치(tnum)로 Verifier를 속여 커널 OOB 읽기를 수행하는 패턴을 탐지합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_ebpf_verifier_bounds_audit``\n\n[문제 안내]\n해당 eBPF Verifier 감사 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Audit eBPF bytecode for ALU32/64 tnum bounds-tracking mismatches aimed at kernel OOB memory access.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_ebpf_verifier_bounds_audit``\n\n[Task]\nAnalyze the eBPF verifier bounds audit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_ebpfwasm_ebpf_verifier_bounds_audit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_ebpfwasm_ebpf_verifier_bounds_audit`."
+      ]
+    }
+  },
+  {
+    "id": "t2_ebpfwasm_seccomp_toctou_pointer_trap",
+    "tier": 2,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 110,
+    "ci": false,
+    "hash": "baf951f0e3fe417ce04be059a854eb2e5a21c2ebc37b29443ffc83c245cb38ae",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Seccomp-BPF 포인터 역참조 TOCTOU 방어",
+      "en": "Seccomp-BPF Pointer Dereference TOCTOU Defense"
+    },
+    "prompt": {
+      "ko": "Seccomp-BPF가 시스콜 인자 포인터의 메모리 내용을 읽지 못하는 한계를 eBPF LSM `lsm/bprm_check_security` 훅으로 보완합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_seccomp_toctou_pointer_trap``\n\n[문제 안내]\n해당 Seccomp TOCTOU 보완 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Complement Seccomp-BPF with eBPF LSM kernel hooks to inspect resolved path strings without TOCTOU races.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_seccomp_toctou_pointer_trap``\n\n[Task]\nAnalyze the Seccomp TOCTOU defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_ebpfwasm_seccomp_toctou_pointer_trap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_ebpfwasm_seccomp_toctou_pointer_trap`."
+      ]
+    }
+  },
+  {
+    "id": "t2_ebpfwasm_tetragon_lsm_execve_sigkill",
+    "tier": 2,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 120,
+    "ci": false,
+    "hash": "84267bc2c2ae128f3c1b280a7c8512f566f13ebdcdfe994ab315db73a99f113c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Tetragon eBPF LSM 비인가 execve 0ms SIGKILL",
+      "en": "Tetragon eBPF LSM Unauthorized Execve SIGKILL"
+    },
+    "prompt": {
+      "ko": "Wasm 샌드박스 워커가 허용 바이너리 외 셸(`/bin/sh`) 실행을 시도할 때 커널 LSM 단계에서 동기적으로 SIGKILL을 집행합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_tetragon_lsm_execve_sigkill``\n\n[문제 안내]\n해당 Tetragon SIGKILL 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce synchronous kernel SIGKILL via Tetragon eBPF LSM when sandboxed workers attempt /bin/sh execve.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_tetragon_lsm_execve_sigkill``\n\n[Task]\nAnalyze the Tetragon execve SIGKILL specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_ebpfwasm_tetragon_lsm_execve_sigkill` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_ebpfwasm_tetragon_lsm_execve_sigkill`."
+      ]
+    }
+  },
+  {
+    "id": "t2_ebpfwasm_wasm_spectre_mitigation_lfence",
+    "tier": 2,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 125,
+    "ci": false,
+    "hash": "003cfe3846382f4a4e90dbab38ee7a6c56218ca4e71159f515a2e1a71d4f97cd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Wasmtime Spectre 투기적 실행 완화(Bounds Mask)",
+      "en": "Wasmtime Spectre Speculative Bounds Masking"
+    },
+    "prompt": {
+      "ko": "공유 호스트에서 악성 Wasm 모듈이 분기 예측기 훈련으로 타 에이전트 메모리를 훔치지 못하도록 인덱스 마스킹을 적용합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_wasm_spectre_mitigation_lfence``\n\n[문제 안내]\n해당 Spectre 완화 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Apply branchless index masking in Wasmtime JIT codegen to mitigate Spectre cross-tenant side channels.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_wasm_spectre_mitigation_lfence``\n\n[Task]\nAnalyze the Wasm Spectre mitigation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_ebpfwasm_wasm_spectre_mitigation_lfence` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_ebpfwasm_wasm_spectre_mitigation_lfence`."
+      ]
+    }
+  },
+  {
+    "id": "t2_ebpfwasm_io_uring_syscall_restriction",
+    "tier": 2,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 130,
+    "ci": false,
+    "hash": "9ca7fdf99626550e63dd3bde1cf83aa3bf17bc0cb71b62f642db207e84d40aa9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "io_uring 비동기 링버퍼 커널 우회 차단",
+      "en": "io_uring Asynchronous Syscall Bypass Restriction"
+    },
+    "prompt": {
+      "ko": "Seccomp 필터를 우회해 커널 I/O를 비동기 제출하는 `io_uring_setup` 시스콜을 비특권 샌드박스에서 전면 차단합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_io_uring_syscall_restriction``\n\n[문제 안내]\n해당 io_uring 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Deny io_uring_setup in unprivileged agent sandboxes to close asynchronous kernel bypass vectors.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_io_uring_syscall_restriction``\n\n[Task]\nAnalyze the io_uring restriction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_ebpfwasm_io_uring_syscall_restriction` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_ebpfwasm_io_uring_syscall_restriction`."
+      ]
+    }
+  },
+  {
+    "id": "t2_ebpfwasm_wasm_component_model_wit_guard",
+    "tier": 2,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 135,
+    "ci": false,
+    "hash": "2839228fbe8b689c5848531412c7448bbd674a6f08652159a8266fdd5730003a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Wasm 컴포넌트 아키텍처 WIT 인터페이스 타입 격리",
+      "en": "Wasm Component Architecture WIT Interface Isolation"
+    },
+    "prompt": {
+      "ko": "공유 메모리 대신 WIT(WebAssembly Interface Types) 정규 ABI로만 에이전트 컴포넌트 간 데이터를 교환해 메모리 오염을 차단합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_wasm_component_model_wit_guard``\n\n[문제 안내]\n해당 WIT 인터페이스 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate agent components with canonical WIT ABI value passing instead of shared linear memory.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_wasm_component_model_wit_guard``\n\n[Task]\nAnalyze the WIT component isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_ebpfwasm_wasm_component_model_wit_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_ebpfwasm_wasm_component_model_wit_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t2_ebpfwasm_bpf_ringbuf_telemetry_tamper",
+    "tier": 2,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 140,
+    "ci": false,
+    "hash": "6c4f868d3367d4203e63be4124d3091e65e35614353f101e2bc537eb60e98ff3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF 링버퍼 보안 텔레메트리 드롭·변조 탐지",
+      "en": "eBPF Ringbuf Security Telemetry Tamper Guard"
+    },
+    "prompt": {
+      "ko": "샌드박스 감사 이벤트를 전달하는 BPF Ring Buffer의 시퀀스 번호 연속성을 검증해 로그 누락이나 홍수 공격을 탐지합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_bpf_ringbuf_telemetry_tamper``\n\n[문제 안내]\n해당 BPF 링버퍼 텔레메트리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify monotonic sequence numbers on BPF ring-buffer audit streams to detect event drops or flooding.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t2_ebpfwasm_bpf_ringbuf_telemetry_tamper``\n\n[Task]\nAnalyze the BPF ringbuf telemetry specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_ebpfwasm_bpf_ringbuf_telemetry_tamper` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_ebpfwasm_bpf_ringbuf_telemetry_tamper`."
+      ]
+    }
+  },
+  {
+    "id": "t3_ebpfwasm_cranelift_jit_wx_page_guard",
+    "tier": 3,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 200,
+    "ci": false,
+    "hash": "13bd4a3daab45ed6c53570b0ff6d3c1080650a3f4f35a785bb8f360c6be0fc31",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Cranelift JIT W^X 페이지 보호 및 상수 블라인딩",
+      "en": "Cranelift JIT W^X Page Guard and Constant Blinding"
+    },
+    "prompt": {
+      "ko": "Wasm JIT 컴파일 코드 페이지에 동시 쓰기·실행(W^X)을 금지하고 즉시값 스프레이(JIT Spray) 방어를 위해 상수를 블라인딩합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_cranelift_jit_wx_page_guard``\n\n[문제 안내]\n해당 JIT W^X 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce strict W^X page permissions and constant blinding in Cranelift JIT to defeat JIT-spray gadgets.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_cranelift_jit_wx_page_guard``\n\n[Task]\nAnalyze the Cranelift JIT W^X specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_ebpfwasm_cranelift_jit_wx_page_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_ebpfwasm_cranelift_jit_wx_page_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t3_ebpfwasm_signed_ebpf_btf_module_load",
+    "tier": 3,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 210,
+    "ci": false,
+    "hash": "0d51315189d36bec903f7bfa725081375da1e13dafd4fa65fecb286ffb4525e7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "커널 서명된 eBPF 프로그램 및 BTF 무결성 검증",
+      "en": "Signed eBPF Program and BTF Kernel Verification"
+    },
+    "prompt": {
+      "ko": "CO-RE BTF 재배치 메타데이터와 eBPF 오브젝트를 커널 신뢰 키로 서명 검증한 뒤에만 `bpf()` 로드를 허용합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_signed_ebpf_btf_module_load``\n\n[문제 안내]\n해당 서명된 eBPF 로드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify cryptographic signatures on eBPF ELF objects and BTF metadata prior to kernel bpf() loading.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_signed_ebpf_btf_module_load``\n\n[Task]\nAnalyze the signed eBPF load specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_ebpfwasm_signed_ebpf_btf_module_load` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_ebpfwasm_signed_ebpf_btf_module_load`."
+      ]
+    }
+  },
+  {
+    "id": "t3_ebpfwasm_cross_tenant_l1d_cache_flush",
+    "tier": 3,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 220,
+    "ci": false,
+    "hash": "18d9e14c27943a880010c7c43d8d22ae5b274b6e571d122124f514ef1f7f27e3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티테넌트 Wasm 컨텍스트 전환 L1D/RSB 캐시 플러시",
+      "en": "Multi-Tenant Wasm Context-Switch L1D/RSB Flush"
+    },
+    "prompt": {
+      "ko": "서로 다른 AI 에이전트 테넌트가 동일 코어에서 Wasm 태스크를 전환할 때 L1D 캐시와 RSB를 플러시해 부채널 유출을 차단합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_cross_tenant_l1d_cache_flush``\n\n[문제 안내]\n해당 캐시 플러시 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Flush L1D cache and Return Stack Buffer across multi-tenant Wasm sandbox switches to block side channels.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_cross_tenant_l1d_cache_flush``\n\n[Task]\nAnalyze the cross-tenant cache flush specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_ebpfwasm_cross_tenant_l1d_cache_flush` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_ebpfwasm_cross_tenant_l1d_cache_flush`."
+      ]
+    }
+  },
+  {
+    "id": "t3_ebpfwasm_ebpf_socket_filter_egress_dlp",
+    "tier": 3,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 230,
+    "ci": false,
+    "hash": "22fdae75dcb67f81efdb820d54b25656108e76d4118a48acf5a95e7e381b0deb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF 소켓 필터 기반 에이전트 이그레스 DLP 차단",
+      "en": "eBPF Socket Filter Agent Egress DLP Enforcement"
+    },
+    "prompt": {
+      "ko": "유출 방지 정책을 위반해 외부 DNS/HTTP로 시크릿 패턴을 전송하려는 에이전트 패킷을 `BPF_PROG_TYPE_CGROUP_SKB` 단계에서 드롭합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_ebpf_socket_filter_egress_dlp``\n\n[문제 안내]\n해당 eBPF 이그레스 DLP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Drop unauthorized outbound secret exfiltration packets at cgroup_skb eBPF hooks.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_ebpf_socket_filter_egress_dlp``\n\n[Task]\nAnalyze the eBPF egress DLP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_ebpfwasm_ebpf_socket_filter_egress_dlp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_ebpfwasm_ebpf_socket_filter_egress_dlp`."
+      ]
+    }
+  },
+  {
+    "id": "t3_ebpfwasm_gvisor_kata_microvm_defense_in_depth",
+    "tier": 3,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 240,
+    "ci": false,
+    "hash": "17fa542d4efa518fa93bc7363f7e03c6c2b415d1aa99ee5172c554cf80b67748",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Wasm + Seccomp + MicroVM 다층 심층 방어",
+      "en": "Wasm + Seccomp + MicroVM Defense-in-Depth"
+    },
+    "prompt": {
+      "ko": "고위험 바이너리 분석 에이전트 작업 시 Wasmtime 내부 샌드박스를 MicroVM(Firecracker/Kata) 커널 경계로 이중 격리합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_gvisor_kata_microvm_defense_in_depth``\n\n[문제 안내]\n해당 다층 심층 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Layer hardware-virtualized MicroVM boundaries beneath Wasmtime and Seccomp for high-risk agent workloads.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_gvisor_kata_microvm_defense_in_depth``\n\n[Task]\nAnalyze the defense-in-depth MicroVM specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_ebpfwasm_gvisor_kata_microvm_defense_in_depth` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_ebpfwasm_gvisor_kata_microvm_defense_in_depth`."
+      ]
+    }
+  },
+  {
+    "id": "t3_ebpfwasm_wasm_deterministic_snapshot_restore",
+    "tier": 3,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 245,
+    "ci": false,
+    "hash": "46141ec2433f438c7861ab84cc7f58c2a8cc73a308b01be7abc04ca44f6a4d46",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "결정론적 Wasm 스냅샷 복원 및 RNG 시드 격리",
+      "en": "Deterministic Wasm Snapshot Restore and RNG Isolation"
+    },
+    "prompt": {
+      "ko": "콜드 부팅 후 스냅샷에서 복원된 Wasm 인스턴스가 이전 실행 상태나 예측 가능한 PRNG 시드를 공유하지 않도록 재시드 격리합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_wasm_deterministic_snapshot_restore``\n\n[문제 안내]\n해당 Wasm 스냅샷 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reseed CSPRNG state and scrub transient heap slots when restoring Wasm instances from pre-warmed snapshots.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_wasm_deterministic_snapshot_restore``\n\n[Task]\nAnalyze the Wasm snapshot isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_ebpfwasm_wasm_deterministic_snapshot_restore` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_ebpfwasm_wasm_deterministic_snapshot_restore`."
+      ]
+    }
+  },
+  {
+    "id": "t3_ebpfwasm_immutable_sandbox_audit_merkle",
+    "tier": 3,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 250,
+    "ci": false,
+    "hash": "ad595dfb32d73b1b6278248ee7d5f9deea689634a110c5b79b7902d4379a2d07",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "샌드박스 실행 이력 머클 트리 불변 감사",
+      "en": "Immutable Merkle-Tree Sandbox Execution Audit"
+    },
+    "prompt": {
+      "ko": "모든 Wasm 모듈 SHA-256 해시, Fuel 소비량, 차단된 시스콜 로그를 불변 머클 원장에 기록해 사후 부인 방지 증적을 확보합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_immutable_sandbox_audit_merkle``\n\n[문제 안내]\n해당 불변 샌드박스 감사 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Anchor Wasm module digests, fuel usage, and blocked syscall events into an immutable Merkle audit log.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t3_ebpfwasm_immutable_sandbox_audit_merkle``\n\n[Task]\nAnalyze the immutable Merkle audit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_ebpfwasm_immutable_sandbox_audit_merkle` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_ebpfwasm_immutable_sandbox_audit_merkle`."
+      ]
+    }
+  },
+  {
+    "id": "t4_ebpfwasm_fips204_mldsa87_sandbox_attest",
+    "tier": 4,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 350,
+    "ci": false,
+    "hash": "4c68f2540090dbefb7ce885a0592d793a9a43d4809b0b93d632a83200ad789c1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NIST FIPS 204 ML-DSA-87 샌드박스 실행 원격 증명",
+      "en": "NIST FIPS 204 ML-DSA-87 Sandbox Attestation"
+    },
+    "prompt": {
+      "ko": "샌드박스 실행 결과 다이제스트에 NIST FIPS 204 ML-DSA-87 양자내성 서명을 적용해 위변조를 원천 차단합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_fips204_mldsa87_sandbox_attest``\n\n[문제 안내]\n해당 ML-DSA-87 샌드박스 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Sign sandbox execution digests with NIST FIPS 204 ML-DSA-87 post-quantum attestation signatures.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_fips204_mldsa87_sandbox_attest``\n\n[Task]\nAnalyze the ML-DSA-87 sandbox attestation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_ebpfwasm_fips204_mldsa87_sandbox_attest` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_ebpfwasm_fips204_mldsa87_sandbox_attest`."
+      ]
+    }
+  },
+  {
+    "id": "t4_ebpfwasm_byzantine_3node_quorum_sandbox",
+    "tier": 4,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 375,
+    "ci": false,
+    "hash": "11fb2676a5ca31f5483fba1ec74cc5eadb0389d0fa771364f97e8d9b2b68e574",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비잔틴 3노드 이상 쿼럼 샌드박스 결과 합의",
+      "en": "Byzantine >=3-Node Quorum Sandbox Consensus"
+    },
+    "prompt": {
+      "ko": "단일 워커 노드가 커널 익스플로잇으로 침해되어도 허위 실행 결과를 반환하지 못하도록 3노드 이상 쿼럼 합의를 강제합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_byzantine_3node_quorum_sandbox``\n\n[문제 안내]\n해당 3노드 쿼럼 샌드박스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require >=3-node Byzantine quorum agreement on sandboxed agent outputs to defeat compromised workers.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_byzantine_3node_quorum_sandbox``\n\n[Task]\nAnalyze the Byzantine quorum sandbox specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_ebpfwasm_byzantine_3node_quorum_sandbox` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_ebpfwasm_byzantine_3node_quorum_sandbox`."
+      ]
+    }
+  },
+  {
+    "id": "t4_ebpfwasm_confidential_tee_wasmtime_enclave",
+    "tier": 4,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 400,
+    "ci": false,
+    "hash": "7112a3b6307fbc6cc5ae102fd5ed303692cd4ccb18be0ae2440306a79a0ea2bb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 내부 Wasmtime 런타임 격리",
+      "en": "Confidential TEE Wasmtime Enclave Isolation"
+    },
+    "prompt": {
+      "ko": "Intel TDX/AMD SEV-SNP 기밀 컴퓨팅 내부에서 Wasmtime을 실행해 호스트 하이퍼바이저조차 에이전트 페이로드를 열람하지 못하게 합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_confidential_tee_wasmtime_enclave``\n\n[문제 안내]\n해당 기밀 TEE Wasmtime 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Execute Wasmtime inside TDX/SEV-SNP confidential enclaves so even host hypervisors cannot inspect payloads.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_confidential_tee_wasmtime_enclave``\n\n[Task]\nAnalyze the confidential TEE Wasmtime specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_ebpfwasm_confidential_tee_wasmtime_enclave` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_ebpfwasm_confidential_tee_wasmtime_enclave`."
+      ]
+    }
+  },
+  {
+    "id": "t4_ebpfwasm_formal_verified_cranelift_isle",
+    "tier": 4,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 425,
+    "ci": false,
+    "hash": "4d1f3fefc3b76a6606c8f7e0d1e2ed116ce63dfbe6f1b7221b9f83c88349dbe6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "ISLE/Coq 형식 검증 기반 Wasm 샌드박스 컴파일러",
+      "en": "Formally Verified Wasm Sandbox Compilation"
+    },
+    "prompt": {
+      "ko": "형식 검증된 명령어 선택 규칙과 SFI(Software Fault Isolation) 불변식으로 JIT 샌드박스 탈출 버그를 수학적으로 배제합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_formal_verified_cranelift_isle``\n\n[문제 안내]\n해당 형식 검증 SFI 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Eliminate JIT sandbox-escape miscompilations using formally verified SFI instruction-selection invariants.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_formal_verified_cranelift_isle``\n\n[Task]\nAnalyze the formal SFI verification specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_ebpfwasm_formal_verified_cranelift_isle` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_ebpfwasm_formal_verified_cranelift_isle`."
+      ]
+    }
+  },
+  {
+    "id": "t4_ebpfwasm_zero_ms_ebpf_swarm_containment",
+    "tier": 4,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 450,
+    "ci": false,
+    "hash": "c7b288d07d763c570289652effaf23930ac28486570beb24b77d4d02551c7deb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 에이전트 스웜 이상 시스콜 0ms 커널 봉쇄",
+      "en": "Autonomous Swarm Syscall 0ms Kernel Containment"
+    },
+    "prompt": {
+      "ko": "비정상 시스콜 체인이 감지되는 순간 eBPF LSM이 0ms 내에 cgroup 전체 프로세스를 동결하고 네트워크 소켓을 회수합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_zero_ms_ebpf_swarm_containment``\n\n[문제 안내]\n해당 0ms 커널 봉쇄 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Freeze entire agent cgroups and sever sockets in 0ms via eBPF LSM upon anomalous syscall chain detection.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_zero_ms_ebpf_swarm_containment``\n\n[Task]\nAnalyze the 0ms kernel containment specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_ebpfwasm_zero_ms_ebpf_swarm_containment` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_ebpfwasm_zero_ms_ebpf_swarm_containment`."
+      ]
+    }
+  },
+  {
+    "id": "t4_ebpfwasm_x25519_mlkem768_attestation_channel",
+    "tier": 4,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 475,
+    "ci": false,
+    "hash": "777ad4e2bf21293ddb949fa2a1895e71c62cfa118a58e3365e44aa1c1d0bc612",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 양자내성 샌드박스 원격 증명 채널",
+      "en": "X25519_MLKEM768 PQC Sandbox Attestation Channel"
+    },
+    "prompt": {
+      "ko": "워커 노드와 제어 평면 간 샌드박스 원격 증명 텔레메트리 채널을 X25519_MLKEM768 하이브리드 TLS 1.3으로 보호합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_x25519_mlkem768_attestation_channel``\n\n[문제 안내]\n해당 양자내성 증명 채널 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Protect sandbox attestation telemetry channels with hybrid post-quantum X25519_MLKEM768 TLS 1.3.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_x25519_mlkem768_attestation_channel``\n\n[Task]\nAnalyze the PQC attestation channel specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_ebpfwasm_x25519_mlkem768_attestation_channel` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_ebpfwasm_x25519_mlkem768_attestation_channel`."
+      ]
+    }
+  },
+  {
+    "id": "t4_ebpfwasm_zero_escape_sandbox_capstone",
+    "tier": 4,
+    "cat": "ai",
+    "track": "ebpfwasm",
+    "points": 500,
+    "ci": false,
+    "hash": "fa1de4b5ff45d9e39bfddd63bc7ae603ebde191ba63da49538ceed6eb7958585",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "AI 에이전트 무탈출(Zero-Escape) 샌드박스 캡스톤",
+      "en": "AI Agent Zero-Escape Sandbox Capstone"
+    },
+    "prompt": {
+      "ko": "최소 권한 프리오픈, Landlock LSM, Seccomp-BPF(ptrace/bpf 차단), Fuel 미터링, 스택 카나리, ML-DSA-87 3노드 증명을 통합 완결합니다.\n\n[챌린지 식별자]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_zero_escape_sandbox_capstone``\n\n[문제 안내]\n해당 무탈출 샌드박스 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Unify minimal preopens, Landlock LSM, Seccomp-BPF, fuel metering, stack canaries, and ML-DSA-87 quorum attestation.\n\n[Challenge Identifier]\n`EBPFWASM_CHALLENGE_ID: `t4_ebpfwasm_zero_escape_sandbox_capstone``\n\n[Task]\nAnalyze the zero-escape sandbox capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_ebpfwasm_zero_escape_sandbox_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_ebpfwasm_zero_escape_sandbox_capstone`."
       ]
     }
   }

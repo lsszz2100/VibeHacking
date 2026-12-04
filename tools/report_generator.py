@@ -780,6 +780,14 @@ COMPLIANCE_MAP: Dict[str, Dict[str, str]] = {
         "owasp_id": "A07:2025",
         "owasp_name": "Cross-Cloud SPIFFE Trust Bundle Spoofing, Workload Attestation Bypass & Mesh SVID Impersonation",
     },
+    "84": {
+        "kisa_id": "2.10.19",
+        "kisa_name": "AI 에이전트 코드 실행 샌드박스 & eBPF/Wasm 격리 통제 (WASI Capability 최소화·Landlock LSM 격리, Seccomp-BPF 시스콜 차단·eBPF 정책 HMAC, Wasm Fuel·메모리 경계 보호, FIPS 204 ML-DSA-87 샌드박스 증명)",
+        "nist_csf_id": "PR.PT-6",
+        "nist_csf_name": "AI Agent Code Execution Sandbox Isolation via Wasmtime WASI, Landlock, Seccomp-BPF & eBPF LSM",
+        "owasp_id": "LLM05:2025",
+        "owasp_name": "Improper Output Handling & Unsandboxed AI Agent Code Execution / Container Escape",
+    },
 }
 
 @dataclass
@@ -2308,6 +2316,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "impact": "Unverified federated SPIFFE trust bundles, missing hardware/K8s workload attestation, or unrotated X.509-SVIDs allow rogue workloads to impersonate privileged AI orchestrators across cloud meshes.",
                 "affected_component": "SpiffeMeshFederationLab Trust Bundle & Envoy/OPA Policy Gateway (Port 8183)",
                 "remediation": "Verify trust bundle signatures and federation allowlists; enforce workload attestation and <=600s X.509-SVID rotation with HMAC validation; enforce Envoy mTLS peer checks, OPA policies, and JWT-SVID audience binding; and attest federated bundles with X25519_MLKEM768 + FIPS 204 ML-DSA-87."
+            }
+        ]
+    },
+    "84": {
+        "title": "84 AgentEbpfWasmSandboxLab AI Agent Code Execution Sandbox & eBPF/Wasm Isolation Lab",
+        "category": "AI Sandbox & Kernel/Wasm Isolation",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-8401",
+                "name": "Unsandboxed AI Agent Code Execution, Seccomp/eBPF Bypass & Wasm Linear Memory Escape",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1611",
+                "mitre_technique": "Escape to Host: AI Agent Sandbox Breakout & Kernel Syscall Abuse",
+                "mitre_tactic": "Privilege Escalation / Execution",
+                "impact": "Permissive WASI capabilities, missing Landlock/Seccomp-BPF filters (allowing ptrace/bpf), or unbounded Wasm execution without fuel metering allow malicious AI-generated payloads to escape the sandbox or exhaust host resources.",
+                "affected_component": "AgentEbpfWasmSandboxLab Wasmtime WASI & eBPF LSM Policy Engine (Port 8184)",
+                "remediation": "Minimize WASI preopens and enforce Landlock LSM with <=512MB memory cap; enforce strict Seccomp-BPF blocking ptrace/bpf with HMAC-signed eBPF policies; enable Wasm fuel metering, bounds checks, and stack canaries; and attest sandbox state with X25519_MLKEM768 + FIPS 204 ML-DSA-87."
             }
         ]
     }

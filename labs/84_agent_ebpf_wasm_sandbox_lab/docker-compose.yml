@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agent-ebpf-wasm-sandbox-lab:
+    build: .
+    container_name: vhack-lab84-agent-ebpf-wasm-sandbox
+    ports:
+      - "127.0.0.1:8184:8184"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

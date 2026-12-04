@@ -359,6 +359,13 @@ node wargame/scripts/solve-derivable.js
 
 ## 5. 주요 마일스톤 이력 (Milestone History)
 
+- **2026-12-04 (Enterprise Milestone v2.34.0: Lab 84 AgentEbpfWasmSandboxLab, Track 96 ebpfwasm 3,360문제 돌파, Simulator #50 & 4대 공방 아레나 확장)**:
+  - **Lab 84 AI 에이전트 코드 실행 샌드박스 & eBPF/Wasm 격리 보안 랩 구축 (`labs/84_agent_ebpf_wasm_sandbox_lab/`, 포트 `8184`)**:
+    - Stage 1 Wasmtime WASI Capability 최소화·Landlock LSM·호스트 네트워크 차단·`<=512MB` 메모리 캡, Stage 2 Seccomp-BPF(`ptrace`/`bpf` 차단)·eBPF LSM 정책 HMAC-SHA256 검증, Stage 3 Wasm Fuel 미터링·선형 메모리 경계·스택 카나리, Stage 4 `X25519_MLKEM768` + NIST FIPS 204 `ML-DSA-87` 3노드 쿼럼 샌드박스 증명 완비 (`vhack.py`, `solvers.py`, `report_generator.py`, `team_drill_runner.py`, 4대 공방 아레나 `wasm-sandbox-guard`/`ebpf-sandbox-escape`/`agent-wasm-ebpf-sandbox`/`sandbox` 튜터 통합).
+  - **워게임 96번째 트랙 (`ebpfwasm`) 35문제 확장 (총 3,360문제) 및 50호 시뮬레이터 (`wargame/simulators/agent_ebpf_wasm_sim.html`) 구축**:
+    - `verify.js` (3,360제, 96트랙, 5티어, 0 leaks), `solve-derivable.js` (2,362/3,360 도출), 전사 문서(`README*.md`, `USAGE.md`, `AI_LEARNING.md`, `portal/static/index.html`, `tools/promo_kit.py`, `tools/book_builder.py`, `reports/agent_eval_*`) 동기화.
+  - **오프라인 릴리즈 패키지 `v2.34.0` 완결 (`release/v2.34.0/vibe-hacking-v2.34.0-offline.tar.gz`, 11.69 MB, SHA-256 `728d994bbf468f79997526d9f6fadb9da4f8ee226795c94c3fa2d186204c8826`) & 7단계 스모크 테스트(`verify_offline_deployment.sh`) 100% 합격**.
+
 - **2026-12-04 (Enterprise Milestone v2.33.0: Deepdive #40, Portal 동적 아레나 UI, Lab 83 SpiffeMeshFederationLab, Track 95 spiffemesh 3,325문제 돌파 & Simulator #49)**:
   - **40호 심층 교재 챕터 추가 (`69_LLM_Security/09_agentic_commerce_and_delegated_payment_security_deepdive.md`)**:
     - OAuth 2.0 RAR(RFC 9396), DPoP(RFC 9449), `NaN`/`Inf` 한도 우회 방어, TOCTOU 가격 변조 차단, 웹훅 멱등성 및 `X25519_MLKEM768` + `ML-DSA-87` 원장 증명 심층 수록 및 `sync_section_readmes.py` 섹션 69 동기화 완료.

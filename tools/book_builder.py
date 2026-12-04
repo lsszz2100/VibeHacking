@@ -21,9 +21,9 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = REPO_ROOT / "build" / "books"
 
-VERSION = "v2.33.0"
+VERSION = "v2.34.0"
 TITLE = "VibeHacking: 실전 사이버보안 완전 정복 바이블"
-SUBTITLE = "75개 섹션 · 83개 핸즈온 랩 · 95개 트랙 3,325제 워게임 · 4대 공방 아레나 통합 마스터 교재"
+SUBTITLE = "75개 섹션 · 84개 핸즈온 랩 · 96개 트랙 3,360제 워게임 · 4대 공방 아레나 통합 마스터 교재"
 AUTHOR = "VibeHacking Research Lab & lsszz2100"
 
 def get_section_dirs() -> list[tuple[int, Path]]:

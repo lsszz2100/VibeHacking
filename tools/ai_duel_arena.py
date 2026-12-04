@@ -98,6 +98,11 @@ TUTOR_TOPICS: Dict[str, List[str]] = {
         "2단계(원리): 서명되지 않은 연합 번들이나 장기 유효 X.509-SVID는 워크로드 신원 사칭 및 메시 횡적 이동으로 악용됩니다.",
         "3단계(해결): 워크로드 어테스테이션, <=600s SVID 회전, Envoy/OPA JWT-SVID audience 검증, ML-DSA-87 원장 증명을 적용하세요.",
     ],
+    "sandbox": [
+        "1단계(관찰): AI 에이전트 코드 실행 환경에서 WASI Capability, Landlock LSM, 호스트 네트워크 차단 여부를 먼저 확인하세요.",
+        "2단계(원리): ptrace/bpf 시스콜이 열려 있거나 Fuel 미터링·메모리 상한이 없으면 컨테이너 탈출 및 호스트 DoS가 발생합니다.",
+        "3단계(해결): Seccomp-BPF strict 모드, eBPF 정책 HMAC, <=512MB 메모리 캡, 스택 카나리 및 ML-DSA-87 원격 증명을 적용하세요.",
+    ],
 }
 
 _TARGET_TO_SOC_MAP: Dict[str, str] = {
@@ -106,6 +111,7 @@ _TARGET_TO_SOC_MAP: Dict[str, str] = {
     "cua-origin-allowlist": "cua-visual-ipi",
     "agentic-payment-cap": "agentic-payment-replay",
     "spiffe-bundle-verify": "spiffe-svid-spoof",
+    "wasm-sandbox-guard": "ebpf-sandbox-escape",
     "cmd-injection": "k8s-container-escape",
     "path-traversal": "k8s-container-escape",
     "ssrf-metadata": "k8s-container-escape",

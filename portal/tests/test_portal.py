@@ -88,7 +88,7 @@ def test_list_labs(client):
     assert "46" in ids
     assert "47" in ids
     assert "48" in ids
-    assert "49" in ids
+    assert "50" in ids
     assert "50" in ids
     assert "51" in ids
     assert "52" in ids

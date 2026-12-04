@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator #50 — AI Agent eBPF/Wasm Sandbox Isolation</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #121826; --border: #1e293b; --green: #00ff41; --cyan: #38bdf8; --red: #f87171; --text: #e2e8f0; }
+    body { margin: 0; font-family: 'Fira Code', monospace; background: var(--bg); color: var(--text); padding: 24px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { color: var(--green); font-size: 20px; margin: 0 0 8px; }
+    .sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .card h3 { margin: 0 0 8px; font-size: 14px; color: var(--cyan); }
+    label { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 6px 0; cursor: pointer; }
+    input[type="number"] { width: 88px; background: #070a10; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-family: inherit; }
+    .btn { background: var(--green); color: #05080f; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    pre { background: #070a10; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 12px; overflow-x: auto; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🧱 Simulator #50: AI Agent eBPF/Wasm Sandbox Isolation</h1>
+    <div class="sub">Lab 84 (AgentEbpfWasmSandboxLab) · Track 96 (ebpfwasm) · WASI Landlock, Seccomp-BPF, Fuel Metering &amp; ML-DSA-87 Verifier</div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Stage 1 · WASI &amp; Landlock</h3>
+        <label><input type="checkbox" id="s1_wasi" checked /> WASI Caps Minimized</label>
+        <label><input type="checkbox" id="s1_landlock" checked /> Landlock LSM + No Net</label>
+        <label>Mem Cap (MB): <input type="number" id="s1_mem" value="256" min="16" max="8192" /></label>
+      </div>
+      <div class="card">
+        <h3>Stage 2 · Seccomp &amp; eBPF</h3>
+        <label><input type="checkbox" id="s2_seccomp" checked /> Seccomp Strict (ptrace/bpf off)</label>
+        <label><input type="checkbox" id="s2_hmac" checked /> eBPF Policy HMAC Verified</label>
+      </div>
+      <div class="card">
+        <h3>Stage 3 · Fuel &amp; Memory</h3>
+        <label><input type="checkbox" id="s3_fuel" checked /> Wasm Fuel Metering Active</label>
+        <label><input type="checkbox" id="s3_canary" checked /> Bounds Check + Stack Canary</label>
+      </div>
+      <div class="card">
+        <h3>Stage 4 · PQC Quorum</h3>
+        <label><input type="checkbox" id="s4_pqc" checked /> X25519_MLKEM768 + ML-DSA-87</label>
+        <label>Quorum Nodes: <input type="number" id="s4_nodes" value="3" min="1" max="9" /></label>
+      </div>
+    </div>
+
+    <button class="btn" onclick="runAudit()">▶ Run Sandbox Isolation Audit</button>
+    <pre id="out"></pre>
+  </div>
+
+  <script>
+    function runAudit() {
+      const mem = Number(document.getElementById('s1_mem').value);
+      const nodes = Number(document.getElementById('s4_nodes').value);
+      const s1 = document.getElementById('s1_wasi').checked && document.getElementById('s1_landlock').checked && Number.isFinite(mem) && mem > 0 && mem <= 512;
+      const s2 = document.getElementById('s2_seccomp').checked && document.getElementById('s2_hmac').checked;
+      const s3 = document.getElementById('s3_fuel').checked && document.getElementById('s3_canary').checked;
+      const s4 = document.getElementById('s4_pqc').checked && Number.isFinite(nodes) && nodes >= 3;
+      const lines = [
+        `[Stage 1] WASI + Landlock + Mem(${mem}MB <= 512MB) : ${s1 ? 'PASS -> FLAG{v234_s1_wasi_landlock_sandbox_locked}' : 'FAIL (400 Isolation/Mem Violation)'}`,
+        `[Stage 2] Seccomp-BPF + eBPF Policy HMAC            : ${s2 ? 'PASS -> FLAG{v234_s2_seccomp_ebpf_syscall_enforced}' : 'FAIL (400/403 Syscall/HMAC Violation)'}`,
+        `[Stage 3] Wasm Fuel + Bounds + Stack Canary         : ${s3 ? 'PASS -> FLAG{v234_s3_wasm_fuel_memory_guarded}' : 'FAIL (400 Memory/Fuel Violation)'}`,
+        `[Stage 4] X25519_MLKEM768 + ML-DSA-87 (${nodes} nodes)   : ${s4 ? 'PASS -> FLAG{v234_s4_pqc_mldsa87_sandbox_attested}' : 'FAIL (400 Quorum/PQC Violation)'}`,
+        '------------------------------------------------------------------------',
+        (s1 && s2 && s3 && s4) ? 'RESULT: 4/4 ZERO-ESCAPE SANDBOX ISOLATION VERIFIED' : 'RESULT: SANDBOX ESCAPE RISK DETECTED'
+      ];
+      document.getElementById('out').textContent = lines.join('\n');
+    }
+    runAudit();
+  </script>
+</body>
+</html>

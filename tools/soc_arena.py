@@ -185,6 +185,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("S04", "2026-12-04T01:05:14Z", "spire-server", "198.51.100.88", "ATTEST_ERR", "SVID_ATTESTATION_BYPASS node=rogue-worker-9", True, "T1552"),
         ],
     ),
+    "ebpf-sandbox-escape": SocScenario(
+        id="ebpf-sandbox-escape",
+        title="AI 에이전트 Wasm/eBPF 샌드박스 탈출 & Seccomp 시스콜 우회 탐지",
+        difficulty="Expert",
+        log_source="tetragon-lsm / wasmtime-audit.log",
+        description="정상 Wasmtime WASI 샌드박스 로그 속에서 ptrace/bpf 시스콜 탈출 시도와 Fuel 미터링 우회를 탐지합니다.",
+        recommended_hint="payload에서 'SECCOMP_PTRACE_ESCAPE' 또는 'WASM_FUEL_BYPASS' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(SECCOMP_PTRACE_ESCAPE|WASM_FUEL_BYPASS)/i",
+        events=[
+            TelemetryEvent("W01", "2026-12-04T22:50:01Z", "wasmtime-host", "10.95.1.10", "WASI_EXEC", "sess=wasm_sess_01 mem=256mb landlock=enforced", False),
+            TelemetryEvent("W02", "2026-12-04T22:50:05Z", "tetragon-lsm", "10.95.1.14", "SYSCALL_DENY", "SECCOMP_PTRACE_ESCAPE syscall=ptrace pid=4410", True, "T1611"),
+            TelemetryEvent("W03", "2026-12-04T22:50:09Z", "wasmtime-host", "10.95.1.10", "FUEL_OK", "fuel_consumed=12400 canary=valid", False),
+            TelemetryEvent("W04", "2026-12-04T22:50:14Z", "tetragon-lsm", "10.95.1.14", "WASM_FAULT", "WASM_FUEL_BYPASS linear_mem_oob=0x100000", True, "T1611"),
+        ],
+    ),
 }
 
 

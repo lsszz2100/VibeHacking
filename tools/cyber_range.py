@@ -154,6 +154,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "MESH-ROT", "83", "pqc-spiffe-quorum", "10.90.4.0/24", "10.90.4.40", None, "ML-DSA-87 Mesh Quorum", "T1552", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 SPIFFE 원장 원격 증명"),
         ],
     ),
+    "agent-wasm-ebpf-sandbox": RangeScenario(
+        id="agent-wasm-ebpf-sandbox",
+        title="AI 에이전트 Wasmtime WASI & eBPF/Seccomp 샌드박스 탈출 방어 킬체인",
+        difficulty="Expert",
+        description="Wasmtime WASI 런타임에서 시작해 Landlock LSM 경로 격리, Seccomp-BPF ptrace/bpf 차단, ML-DSA-87 샌드박스 원격 증명까지 검증합니다.",
+        jumpbox_port=18009,
+        hops=[
+            RangeHop(1, "WASI-EDGE", "84", "wasmtime-runner", "10.95.1.0/24", "10.95.1.10", 18009, "WASI & Landlock Probe", "T1611", "WASI Capability 최소화, Landlock LSM 및 <=512MB 메모리 상한 검증"),
+            RangeHop(2, "SECCOMP-BPF", "56", "ebpf-lsm-guard", "10.95.2.0/24", "10.95.2.20", None, "Syscall Filter Pivot", "T1611", "Seccomp-BPF ptrace/bpf 차단 및 eBPF 정책 HMAC 무결성 검증"),
+            RangeHop(3, "FUEL-MEM", "84", "wasm-linear-mem", "10.95.3.0/24", "10.95.3.30", None, "Fuel & Canary Guard", "T1499", "Wasm Fuel 미터링, 선형 메모리 경계 검사 및 스택 카나리 검증"),
+            RangeHop(4, "SBOX-ROT", "84", "pqc-sandbox-quorum", "10.95.4.0/24", "10.95.4.40", None, "ML-DSA-87 Sandbox Quorum", "T1611", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 샌드박스 원격 증명"),
+        ],
+    ),
 }
 
 

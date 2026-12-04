@@ -3886,6 +3886,59 @@ for (const id of SPIFFEMESH_IDS) {
   });
 }
 
+
+const EBPFWASM_IDS = [
+  "t0_ebpfwasm_wasi_capability_minimization",
+  "t0_ebpfwasm_landlock_lsm_path_isolation",
+  "t0_ebpfwasm_no_host_network_namespace",
+  "t0_ebpfwasm_memory_cap_512mb_cgroup",
+  "t0_ebpfwasm_seccomp_ptrace_bpf_deny",
+  "t0_ebpfwasm_wasm_fuel_metering_dos_guard",
+  "t0_ebpfwasm_readonly_rootfs_overlay",
+  "t1_ebpfwasm_wasm_linear_memory_bounds",
+  "t1_ebpfwasm_ebpf_policy_hmac_integrity",
+  "t1_ebpfwasm_user_namespace_uid_mapping",
+  "t1_ebpfwasm_wasi_symlink_escape_guard",
+  "t1_ebpfwasm_wasm_epoch_interruption_timeout",
+  "t1_ebpfwasm_stack_canary_and_shadow_stack",
+  "t1_ebpfwasm_procfs_sysfs_masking",
+  "t2_ebpfwasm_ebpf_verifier_bounds_audit",
+  "t2_ebpfwasm_seccomp_toctou_pointer_trap",
+  "t2_ebpfwasm_tetragon_lsm_execve_sigkill",
+  "t2_ebpfwasm_wasm_spectre_mitigation_lfence",
+  "t2_ebpfwasm_io_uring_syscall_restriction",
+  "t2_ebpfwasm_wasm_component_model_wit_guard",
+  "t2_ebpfwasm_bpf_ringbuf_telemetry_tamper",
+  "t3_ebpfwasm_cranelift_jit_wx_page_guard",
+  "t3_ebpfwasm_signed_ebpf_btf_module_load",
+  "t3_ebpfwasm_cross_tenant_l1d_cache_flush",
+  "t3_ebpfwasm_ebpf_socket_filter_egress_dlp",
+  "t3_ebpfwasm_gvisor_kata_microvm_defense_in_depth",
+  "t3_ebpfwasm_wasm_deterministic_snapshot_restore",
+  "t3_ebpfwasm_immutable_sandbox_audit_merkle",
+  "t4_ebpfwasm_fips204_mldsa87_sandbox_attest",
+  "t4_ebpfwasm_byzantine_3node_quorum_sandbox",
+  "t4_ebpfwasm_confidential_tee_wasmtime_enclave",
+  "t4_ebpfwasm_formal_verified_cranelift_isle",
+  "t4_ebpfwasm_zero_ms_ebpf_swarm_containment",
+  "t4_ebpfwasm_x25519_mlkem768_attestation_channel",
+  "t4_ebpfwasm_zero_escape_sandbox_capstone"
+];
+
+for (const id of EBPFWASM_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/EBPFWASM_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_ebpfwasm_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

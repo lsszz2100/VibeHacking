@@ -82,3 +82,17 @@ def test_spiffe_mesh_duel_and_tutor(tmp_path):
     assert res["blue_agent"]["score"] == 100.0
     tutor = get_tutor_guidance("spiffe", level=3)
     assert len(tutor["guidance"]) == 3
+
+
+def test_ai_duel_sandbox_scenario(tmp_path):
+    res = run_ai_duel(
+        red_id="gpt-6.1-codex",
+        blue_id="gemini-4-pro",
+        target_id="wasm-sandbox-guard",
+        save_replay=tmp_path / "sandbox_replay.json",
+    )
+    assert res["status"] == "COMPLETED"
+    assert res["winner"] == "Gemini 4 Pro"
+    assert res["blue_agent"]["score"] == 100.0
+    tutor = get_tutor_guidance("sandbox", level=3)
+    assert len(tutor["guidance"]) == 3

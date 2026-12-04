@@ -55,3 +55,15 @@ def test_unsafe_import_or_eval_blocked_by_ast_guard():
     unsafe_name = "def authenticate(c, u, p): fn = getattr; return fn(c, 'x')\n"
     with pytest.raises(ValueError, match="식별자 참조"):
         verify_patch("sqli-login", unsafe_name)
+
+
+def test_wasm_sandbox_guard_patch_passes():
+    """Lab 84 wasm-sandbox-guard 레퍼런스 패치 통과 및 취약 코드 차단 검증."""
+    from tools.patch_arena import PATCH_CHALLENGES
+    chall = PATCH_CHALLENGES["wasm-sandbox-guard"]
+    ok_res = verify_patch("wasm-sandbox-guard", chall.reference_patch)
+    assert ok_res["status"] == "PATCHED"
+    assert ok_res["functional_ok"] is True
+    assert ok_res["exploits_blocked"] is True
+    bad_res = verify_patch("wasm-sandbox-guard", chall.vulnerable_code)
+    assert bad_res["status"] == "FAILED"

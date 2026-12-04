@@ -2788,6 +2788,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ PQC ML-DSA-87 SPIFFE mesh attested -> FLAG{v233_s4_pqc_mldsa87_spiffe_mesh_attested}"
             }
         ]
+    },
+    "84": {
+        "title": "Lab 84: AI 에이전트 코드 실행 샌드박스 & eBPF/Wasm 격리 보안 랩 (AgentEbpfWasmSandboxLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "Wasmtime WASI Capability 최소화 및 Landlock LSM 파일시스템/네트워크 격리",
+                "target": "POST /api/stage1/eval",
+                "poc_explanation": "wasm_sess_* 세션, WASI Capability 최소화, Landlock LSM, 호스트 네트워크 차단 및 <=512MB 메모리 상한을 검증합니다.",
+                "exploit_payload": "{\"sandbox_session_id\": \"wasm_sess_2026_agent_01\", \"wasi_caps_minimized\": true, \"landlock_enforced\": true, \"no_host_network\": true, \"memory_limit_mb\": 256}",
+                "defense": "Wasmtime WASI 최소 권한 프리오픈, Landlock LSM 경로 격리 및 512MB 메모리 상한.",
+                "sample_output": "✓ WASI & Landlock sandbox locked -> FLAG{v234_s1_wasi_landlock_sandbox_locked}"
+            },
+            {
+                "step": 2,
+                "name": "Seccomp-BPF 시스콜 화이트리스트 & eBPF LSM 정책 HMAC 무결성 검증",
+                "target": "POST /api/stage2/eval",
+                "poc_explanation": "strict seccomp 모드, ptrace/bpf 시스콜 차단 목록 및 eBPF 정책 HMAC-SHA256 서명을 검증합니다.",
+                "exploit_payload": "{\"seccomp_strict_mode\": true, \"blocked_syscalls\": [\"ptrace\", \"bpf\", \"mount\"], \"policy_id\": \"ebpf_seccomp_policy_2026_84\", \"policy_hmac\": \"<policy_hmac>\"}",
+                "defense": "Seccomp-BPF ptrace/bpf 차단 및 도메인 분리 HMAC-SHA256 eBPF 정책 검증.",
+                "sample_output": "✓ Seccomp & eBPF LSM syscall guard enforced -> FLAG{v234_s2_seccomp_ebpf_syscall_enforced}"
+            },
+            {
+                "step": 3,
+                "name": "Wasm 선형 메모리 경계 검사, Fuel 미터링 & 스택 카나리 방어",
+                "target": "POST /api/stage3/eval",
+                "poc_explanation": "연산량 Fuel 미터링, 선형 메모리 경계 검사 및 canary_* 스택 카나리 토큰을 검증합니다.",
+                "exploit_payload": "{\"fuel_limit_ok\": true, \"bounds_check_enforced\": true, \"stack_canary_token\": \"canary_wasm_guard_2026\"}",
+                "defense": "Wasmtime Fuel 미터링, 가드 페이지 경계 검사 및 스택 카나리 무결성.",
+                "sample_output": "✓ Wasm fuel & memory guard verified -> FLAG{v234_s3_wasm_fuel_memory_guarded}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 샌드박스 원격 증명",
+                "target": "POST /api/stage4/eval",
+                "poc_explanation": "샌드박스 실행 다이제스트에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+                "exploit_payload": "{\"pqc_suite\": \"X25519_MLKEM768\", \"fips204_mldsa87_sandbox_attestation\": \"sig_sbox_mldsa87_quorum_attested\", \"quorum_nodes\": 3, \"attestation_digest\": \"<attestation_digest>\", \"attestation_hmac\": \"<attestation_hmac>\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 샌드박스 쿼럼 증명.",
+                "sample_output": "✓ PQC ML-DSA-87 sandbox attested -> FLAG{v234_s4_pqc_mldsa87_sandbox_attested}"
+            }
+        ]
     }
 }
 

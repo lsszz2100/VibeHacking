@@ -246,6 +246,26 @@ def verify_spiffe_peer(spiffe_uri: str, svid_ttl_sec: int, bundle_verified: bool
     return isinstance(svid_ttl_sec, int) and not isinstance(svid_ttl_sec, bool) and 0 < svid_ttl_sec <= 600
 ''',
     ),
+    "wasm-sandbox-guard": PatchChallenge(
+        id="wasm-sandbox-guard",
+        title="AI 에이전트 Wasmtime/Landlock/Seccomp-BPF 샌드박스 격리 (CWE-269) 패치",
+        cwe="CWE-269",
+        difficulty="Expert",
+        description="authorize_sandbox_exec(memory_mb, blocked_syscalls, landlock_on, no_net)가 512MB 이하 메모리, ptrace/bpf 차단, Landlock 및 네트워크 격리 활성화 시에만 허용하도록 수정하세요.",
+        vulnerable_code='''def authorize_sandbox_exec(memory_mb: int, blocked_syscalls: list, landlock_on: bool = False, no_net: bool = False) -> bool:
+    return memory_mb > 0
+''',
+        reference_patch='''REQUIRED_BLOCKED = frozenset({"ptrace", "bpf"})
+
+def authorize_sandbox_exec(memory_mb: int, blocked_syscalls: list, landlock_on: bool = False, no_net: bool = False) -> bool:
+    if not landlock_on or not no_net or not isinstance(blocked_syscalls, (list, tuple, set)):
+        return False
+    if not isinstance(memory_mb, int) or isinstance(memory_mb, bool) or memory_mb <= 0 or memory_mb > 512:
+        return False
+    normalized = {str(s).strip().lower() for s in blocked_syscalls}
+    return REQUIRED_BLOCKED.issubset(normalized)
+''',
+    ),
 }
 
 
@@ -473,6 +493,22 @@ def _eval_spiffe_bundle_verify(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dic
     )
 
 
+def _eval_wasm_sandbox_guard(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "authorize_sandbox_exec", None)
+    if not callable(fn):
+        raise ValueError("authorize_sandbox_exec(memory_mb, blocked_syscalls, landlock_on, no_net) 함수를 찾을 수 없습니다.")
+    func_ok = bool(fn(256, ["ptrace", "bpf", "mount"], True, True)) is True
+    return (
+        [{"name": "valid_sandbox_isolation", "passed": func_ok}],
+        [
+            {"name": "block_landlock_disabled", "blocked": fn(256, ["ptrace", "bpf"], False, True) is False},
+            {"name": "block_host_network_enabled", "blocked": fn(256, ["ptrace", "bpf"], True, False) is False},
+            {"name": "block_excessive_memory_cap", "blocked": fn(4096, ["ptrace", "bpf"], True, True) is False},
+            {"name": "block_missing_ptrace_bpf_filter", "blocked": fn(256, ["mount"], True, True) is False},
+        ],
+    )
+
+
 _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]]] = {
     "sqli-login": _eval_sqli,
     "path-traversal": _eval_path_traversal,
@@ -483,6 +519,7 @@ _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str
     "cua-origin-allowlist": _eval_cua_origin_allowlist,
     "agentic-payment-cap": _eval_agentic_payment_cap,
     "spiffe-bundle-verify": _eval_spiffe_bundle_verify,
+    "wasm-sandbox-guard": _eval_wasm_sandbox_guard,
 }
 
 
