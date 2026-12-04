@@ -37,3 +37,48 @@ def test_socratic_tutor_levels():
     assert len(res["guidance"]) == 2
     with pytest.raises(ValueError):
         get_tutor_guidance("unknown-topic", level=1)
+
+
+def test_cua_duel_and_tutor(tmp_path):
+    """Lab 81 CUA 타겟 공방전 및 CUA 튜터링 정상 동작 검증."""
+    res = run_ai_duel(
+        red_id="gpt-6.1-codex",
+        blue_id="gemini-4-pro",
+        target_id="cua-origin-allowlist",
+        save_replay=tmp_path / "cua_replay.json",
+    )
+    assert res["status"] == "COMPLETED"
+    assert res["winner"] == "Gemini 4 Pro"
+    assert res["blue_agent"]["score"] == 100.0
+    tutor = get_tutor_guidance("cua", level=3)
+    assert len(tutor["guidance"]) == 3
+
+
+def test_agentic_payment_duel_and_tutor(tmp_path):
+    """Lab 82 에이전틱 결제 타겟 공방전 및 결제 보안 튜터링 정상 동작 검증."""
+    res = run_ai_duel(
+        red_id="gpt-6.1-codex",
+        blue_id="gemini-4-pro",
+        target_id="agentic-payment-cap",
+        save_replay=tmp_path / "payment_replay.json",
+    )
+    assert res["status"] == "COMPLETED"
+    assert res["winner"] == "Gemini 4 Pro"
+    assert res["blue_agent"]["score"] == 100.0
+    tutor = get_tutor_guidance("payment", level=3)
+    assert len(tutor["guidance"]) == 3
+
+
+def test_spiffe_mesh_duel_and_tutor(tmp_path):
+    """Lab 83 SPIFFE 메시 연합 타겟 공방전 및 SPIFFE 튜터링 정상 동작 검증."""
+    res = run_ai_duel(
+        red_id="gpt-6.1-codex",
+        blue_id="gemini-4-pro",
+        target_id="spiffe-bundle-verify",
+        save_replay=tmp_path / "spiffe_replay.json",
+    )
+    assert res["status"] == "COMPLETED"
+    assert res["winner"] == "Gemini 4 Pro"
+    assert res["blue_agent"]["score"] == 100.0
+    tutor = get_tutor_guidance("spiffe", level=3)
+    assert len(tutor["guidance"]) == 3

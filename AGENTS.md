@@ -359,6 +359,28 @@ node wargame/scripts/solve-derivable.js
 
 ## 5. 주요 마일스톤 이력 (Milestone History)
 
+- **2026-12-04 (Enterprise Milestone v2.33.0: Deepdive #40, Portal 동적 아레나 UI, Lab 83 SpiffeMeshFederationLab, Track 95 spiffemesh 3,325문제 돌파 & Simulator #49)**:
+  - **40호 심층 교재 챕터 추가 (`69_LLM_Security/09_agentic_commerce_and_delegated_payment_security_deepdive.md`)**:
+    - OAuth 2.0 RAR(RFC 9396), DPoP(RFC 9449), `NaN`/`Inf` 한도 우회 방어, TOCTOU 가격 변조 차단, 웹훅 멱등성 및 `X25519_MLKEM768` + `ML-DSA-87` 원장 증명 심층 수록 및 `sync_section_readmes.py` 섹션 69 동기화 완료.
+  - **포털(`portal/static/index.html`) 4대 아레나 드롭다운 동적 동기화 리팩터링**:
+    - `_syncSelectOptions` 헬퍼로 `/api/arena/overview` 응답 기반 3종 드롭다운 자동 갱신.
+  - **Lab 83 멀티클라우드 AI 에이전트 SPIFFE/SPIRE 제로트러스트 메시 보안 랩 구축 (`labs/83_spiffe_mesh_federation_lab/`, 포트 `8183`)**:
+    - Stage 1 크로스-클라우드 Trust Bundle 서명 및 연합 허용목록, Stage 2 워크로드 어테스테이션 및 `<=600s` X.509-SVID 회전·HMAC 검증, Stage 3 Envoy/OPA mTLS & JWT-SVID `aud` 고정, Stage 4 `X25519_MLKEM768` + FIPS 204 `ML-DSA-87` 3노드 쿼럼 증명 완비 (`vhack.py`, `solvers.py`, `report_generator.py`, `team_drill_runner.py`, 4대 아레나 통합).
+  - **워게임 95번째 트랙 (`spiffemesh`) 35문제 확장 (총 3,325문제) 및 49호 시뮬레이터 (`wargame/simulators/spiffe_mesh_sim.html`) 구축**:
+    - `verify.js` (3,325제, 95트랙, 5티어), `leakscan.js` (0 targeted leaks), `solve-derivable.js` (2,327/3,325 도출), `pytest -q` (**874 passed**).
+  - **오프라인 릴리즈 패키지 `v2.33.0` 완결 (`release/v2.33.0/vibe-hacking-v2.33.0-offline.tar.gz`, 11.67 MB, SHA-256 `8b7392df1dbc882b3b52dacbb06a3ee2e587ea732738c9c62323ed0bf8d86038`) & 7단계 스모크 테스트(`verify_offline_deployment.sh`) 100% 합격**.
+  - *(참고: `audit.js --strict`는 `[F] = 0`, `[G] = 0`, `[H] = 0`, `[I] = 0`이며, `build/books/` 임시 샘플 빌드 파일 포함 시 `[J] t4_firmwareglitch` 1건이 보고될 수 있음)*
+
+- **2026-12-04 (Enterprise Milestone v2.32.0: Lab 82 AgenticPaymentGuardLab, Track 94 agentpay 3,290문제 돌파, Simulator #48, 4대 공방 아레나 CUA·결제 확장 & AST/NaN 보안 하드닝)**:
+  - **Lab 82 AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 랩 구축 및 통합 (`labs/82_agentic_payment_guard_lab/`)**:
+    - `AgenticPaymentGuardLab` (포트 `8182`, `127.0.0.1` 루프백 격리): Stage 1 위임 결제 토큰 최소 권한·TTL(<=300s)·가맹점 화이트리스트·SPIFFE SVID 바인딩, Stage 2 자율 결제 한도($500 이하)·일일 상한·결제 의도 HMAC-SHA256 무결성 검증(`math.isfinite`로 NaN/Inf 우회 차단), Stage 3 가맹점 웹훅 타임스탬프 신선도·Nonce 재전송 차단·멱등성 키 검증, Stage 4 `X25519_MLKEM768` + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 결제 원장 원격 증명 완비 및 `/api/status` 실시간 진행도 추적 구현.
+    - `vhack.py` (`LABS["82"]`, `vhack doctor` 포트 8182, 버전 `2.32.0`, 동적 시뮬레이터 카운트), `labs/solvers.py` (`"82"` 4단계 솔버), `tools/report_generator.py` (`VIBE-2026-8201`, KISA/NIST/OWASP 매핑), `tools/team_drill_runner.py` (82개 랩 전수 연동) 완비.
+  - **4대 공방 아레나 확장 및 보안 강화 (`tools/patch_arena.py`, `tools/soc_arena.py`, `tools/cyber_range.py`, `tools/ai_duel_arena.py`)**:
+    - Lab 81 (`cua-origin-allowlist`, `cua-visual-ipi`, `cua-agent-hijack`, `cua` 튜터) 및 Lab 82 (`agentic-payment-cap`, `agentic-payment-replay`, `agentic-payment-fraud`, `payment` 튜터) 4대 엔진 전수 탑재.
+    - `patch_arena.py` AST 샌드박스 하드닝(던더 속성 접근, `FORBIDDEN_CALLS` 이름 참조, 상대 경로 임포트 차단).
+  - **워게임 94번째 트랙 (`agentpay`) 35개 문제 확장 (총 3,290문제) 및 48호 시뮬레이터 (`wargame/simulators/agentic_payment_sim.html`) 구축**:
+    - `tools/add_track_94_agentpay.py`, `wargame/assets/challenges.js`, `wargame/scripts/solve-derivable.js`, `wargame/README.md`, `wargame/index.html` 및 전사 문서(`README*.md`, `USAGE.md`, `AI_LEARNING.md`, `portal/static/index.html`) 동기화 완료.
+
 - **2026-11-22 (Enterprise Milestone v2.26.0: Lab 76 NeuromorphicSnnHardwareLab, Track 88 neuromorphicsnn, Simulator #42, 3,080문제 돌파 & 815개 Pytest 100% All Green 대기록 달성)**:
   - **Lab 76 뇌 모사 뉴로모픽 SNN 하드웨어 & 멤리스터 글리치 방어 랩 신규 구축 (`labs/76_neuromorphic_snn_hardware_lab/`)**:
     - `NeuromorphicSnnHardwareLab`: Intel Loihi 2 / IBM NorthPole 계열 비동기 AER 버스 무결성, 멤리스터 크로스바 전압 글리치 제어, STDP 가중치 변조 차단, RoT 바인딩 FIPS 204 ML-DSA-87 서명 기반 원격 증명 4단계 구축 (포트: `8076`, `127.0.0.1` 루프백 격리).

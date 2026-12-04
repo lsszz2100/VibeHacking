@@ -115,6 +115,45 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "FABRIC-ROT", "80", "cxl-tdisp-core", "10.60.4.0/24", "10.60.4.40", None, "ML-DSA-87 Quorum", "T1552", "NIST FIPS 204 ML-DSA-87 패브릭 쿼럼 원격 증명 및 최종 플래그 탈취"),
         ],
     ),
+    "cua-agent-hijack": RangeScenario(
+        id="cua-agent-hijack",
+        title="CUA 브라우저 에이전트 시각적 IPI & DOM 오버레이 탈취 킬체인",
+        difficulty="Expert",
+        description="CUA 브라우저 격리 게이트웨이에서 시작해 시각적 IPI OCR 정제 우회, HITL 승인 게이트, ML-DSA-87 궤적 증명 코어까지 검증합니다.",
+        jumpbox_port=18006,
+        hops=[
+            RangeHop(1, "CUA-BROWSER", "81", "cua-origin-proxy", "10.70.1.0/24", "10.70.1.10", 18006, "Origin Allowlist Probe", "AML.T0051", "비인가 오리진 리다이렉트 및 SPIFFE SVID 세션 바인딩 감사"),
+            RangeHop(2, "VISUAL-GUARD", "69", "visual-ocr-sanitizer", "10.70.2.0/24", "10.70.2.20", None, "Visual IPI & DOM Overlay", "AML.T0048", "숨겨진 DOM 오버레이 및 1px 시각적 프롬프트 인젝션 정제 우회"),
+            RangeHop(3, "HITL-GATE", "66", "cua-hitl-enforcer", "10.70.3.0/24", "10.70.3.30", None, "HITL Rate-Limit Pivot", "T1078", "고위험 액션(결제/자격증명) HITL 승인 게이트 및 분당 30회 제한 검증"),
+            RangeHop(4, "CUA-ATTEST", "81", "cua-trajectory-rot", "10.70.4.0/24", "10.70.4.40", None, "ML-DSA-87 Trajectory Proof", "T1552", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 궤적 원격 증명 및 최종 플래그 탈취"),
+        ],
+    ),
+    "agentic-payment-fraud": RangeScenario(
+        id="agentic-payment-fraud",
+        title="AI 에이전틱 자율 결제 위임 토큰 & 웹훅 재전송 탈취 킬체인",
+        difficulty="Expert",
+        description="위임 결제 게이트웨이에서 시작해 자율 결제 한도 우회, 가맹점 웹훅 재전송, ML-DSA-87 쿼럼 결제 원장 코어까지 검증합니다.",
+        jumpbox_port=18007,
+        hops=[
+            RangeHop(1, "PAY-DELEGATE", "82", "pay-token-broker", "10.80.1.0/24", "10.80.1.10", 18007, "Scope & TTL Probe", "T1550", "위임 결제 토큰 최소 권한·TTL(<=300s)·SPIFFE SVID 바인딩 감사"),
+            RangeHop(2, "SPEND-CAP", "22", "pay-intent-signer", "10.80.2.0/24", "10.80.2.20", None, "Spend Cap & Intent HMAC", "T1565", "$500 자율 결제 한도·일일 상한 및 결제 의도 HMAC 무결성 검증"),
+            RangeHop(3, "WEBHOOK-HUB", "52", "merchant-callback", "10.80.3.0/24", "10.80.3.30", None, "Webhook Replay Pivot", "T1550", "가맹점 웹훅 타임스탬프 신선도·Nonce 재전송 차단·멱등성 키 검증"),
+            RangeHop(4, "LEDGER-ROT", "82", "pqc-payment-ledger", "10.80.4.0/24", "10.80.4.40", None, "ML-DSA-87 Ledger Quorum", "T1552", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 결제 원장 원격 증명"),
+        ],
+    ),
+    "spiffe-mesh-federation": RangeScenario(
+        id="spiffe-mesh-federation",
+        title="멀티클라우드 SPIFFE/SPIRE 제로트러스트 메시 연합 탈취 킬체인",
+        difficulty="Expert",
+        description="SPIFFE Trust Bundle 게이트웨이에서 시작해 워크로드 어테스테이션 우회, Envoy/OPA JWT-SVID, ML-DSA-87 연합 원장 코어까지 검증합니다.",
+        jumpbox_port=18008,
+        hops=[
+            RangeHop(1, "BUNDLE-GW", "83", "spiffe-bundle-sync", "10.90.1.0/24", "10.90.1.10", 18008, "Trust Bundle Probe", "T1552", "크로스-클라우드 SPIFFE Trust Bundle 서명 및 트러스트 도메인 연합 감사"),
+            RangeHop(2, "ATTEST-NODE", "10", "spire-agent-tpm", "10.90.2.0/24", "10.90.2.20", None, "Workload Attestation", "T1078", "K8s/TPM 워크로드 어테스테이션 및 <=600s X.509-SVID 회전 검증"),
+            RangeHop(3, "ENVOY-OPA", "38", "envoy-mtls-proxy", "10.90.3.0/24", "10.90.3.30", None, "OPA & JWT-SVID Pivot", "T1550", "Envoy mTLS 피어 SPIFFE ID 검증 및 OPA JWT-SVID audience 인가"),
+            RangeHop(4, "MESH-ROT", "83", "pqc-spiffe-quorum", "10.90.4.0/24", "10.90.4.40", None, "ML-DSA-87 Mesh Quorum", "T1552", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 SPIFFE 원장 원격 증명"),
+        ],
+    ),
 }
 
 

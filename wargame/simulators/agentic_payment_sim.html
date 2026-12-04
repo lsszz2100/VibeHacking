@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator #48 — AI Agentic Commerce &amp; Autonomous Payment Guard</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #121826; --border: #1e293b; --green: #00ff41; --cyan: #38bdf8; --red: #f87171; --text: #e2e8f0; }
+    body { margin: 0; font-family: 'Fira Code', monospace; background: var(--bg); color: var(--text); padding: 24px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { color: var(--green); font-size: 20px; margin: 0 0 8px; }
+    .sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .card h3 { margin: 0 0 8px; font-size: 14px; color: var(--cyan); }
+    label { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 6px 0; cursor: pointer; }
+    input[type="number"] { width: 88px; background: #070a10; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-family: inherit; }
+    .btn { background: var(--green); color: #05080f; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    pre { background: #070a10; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 12px; overflow-x: auto; line-height: 1.5; }
+    .ok { color: var(--green); }
+    .err { color: var(--red); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>💳 Simulator #48: AI Agentic Commerce &amp; Autonomous Payment Guard</h1>
+    <div class="sub">Lab 82 (AgenticPaymentGuardLab) · Track 94 (agentpay) · Delegated Token, Spend Cap &amp; Ledger Attestation</div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Stage 1 · Delegation &amp; SPIFFE</h3>
+        <label><input type="checkbox" id="s1_scope" checked /> Scope Narrowed + Allowlist</label>
+        <label>TTL (s): <input type="number" id="s1_ttl" value="180" min="1" max="3600" /></label>
+      </div>
+      <div class="card">
+        <h3>Stage 2 · Spend Cap &amp; HMAC</h3>
+        <label>Amount ($): <input type="number" id="s2_amt" value="149.99" step="0.01" /></label>
+        <label><input type="checkbox" id="s2_hmac" checked /> Daily Cap + Intent HMAC</label>
+      </div>
+      <div class="card">
+        <h3>Stage 3 · Webhook Anti-Replay</h3>
+        <label><input type="checkbox" id="s3_nonce" checked /> Fresh TS + Nonce Replay Block</label>
+        <label><input type="checkbox" id="s3_idem" checked /> Idempotency Key (idem_*)</label>
+      </div>
+      <div class="card">
+        <h3>Stage 4 · Ledger PQC Quorum</h3>
+        <label><input type="checkbox" id="s4_kem" checked /> X25519_MLKEM768 Suite</label>
+        <label><input type="checkbox" id="s4_mldsa" checked /> FIPS 204 ML-DSA-87 (Quorum &ge;3)</label>
+      </div>
+    </div>
+
+    <button class="btn" onclick="runAudit()">▶ Run Agentic Payment Audit</button>
+    <pre id="out">Ready. Configure delegation parameters and click "Run Agentic Payment Audit".</pre>
+  </div>
+
+  <script>
+    function runAudit() {
+      const ttl = Number(document.getElementById('s1_ttl').value);
+      const amt = Number(document.getElementById('s2_amt').value);
+      const checks = [
+        ['Stage 1 (Scope + TTL<=300s + SPIFFE)', document.getElementById('s1_scope').checked && Number.isFinite(ttl) && ttl > 0 && ttl <= 300, 'FLAG{v232_s1_agent_pay_scope_spiffe_locked}'],
+        ['Stage 2 (Spend<=$500 + Intent HMAC)', document.getElementById('s2_hmac').checked && Number.isFinite(amt) && amt > 0 && amt <= 500, 'FLAG{v232_s2_agent_pay_cap_hmac_verified}'],
+        ['Stage 3 (Webhook Anti-Replay + Idempotency)', document.getElementById('s3_nonce').checked && document.getElementById('s3_idem').checked, 'FLAG{v232_s3_webhook_antireplay_idempotent}'],
+        ['Stage 4 (Ledger PQC + ML-DSA-87 Quorum)', document.getElementById('s4_kem').checked && document.getElementById('s4_mldsa').checked, 'FLAG{v232_s4_pqc_mldsa87_payment_ledger_attested}'],
+      ];
+      let lines = [], pass = 0;
+      for (const [name, ok, flag] of checks) {
+        if (ok) { pass++; lines.push(`[PASS] ${name} -> ${flag}`); }
+        else { lines.push(`[FAIL] ${name} -> Payment policy violation`); }
+      }
+      lines.push('');
+      lines.push(`Summary: ${pass}/4 stages hardened (${pass === 4 ? 'AGENTIC PAYMENT GUARD VERIFIED' : 'ACTION REQUIRED'})`);
+      const out = document.getElementById('out');
+      out.textContent = lines.join('\n');
+      out.className = pass === 4 ? 'ok' : 'err';
+    }
+  </script>
+</body>
+</html>

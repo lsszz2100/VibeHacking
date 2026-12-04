@@ -2706,6 +2706,88 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ CUA trajectory and FIPS 204 ML-DSA-87 attested -> FLAG{v231_s4_cua_trajectory_mldsa87_attested}"
             }
         ]
+    },
+    "82": {
+        "title": "Lab 82: AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 랩 (AgenticPaymentGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "위임 결제 토큰 최소 권한·짧은 TTL·가맹점 화이트리스트 & SPIFFE SVID 검증",
+                "target": "POST /api/stage1/eval",
+                "poc_explanation": "에이전트 위임 결제 토큰의 권한 축소(scope_narrowed), 300초 이하 TTL, 신뢰 가맹점 화이트리스트, spiffe://pay.vibe.local/ SVID 바인딩을 검증합니다.",
+                "exploit_payload": "{\"payment_session_id\": \"pay_sess_2026_alpha\", \"agent_spiffe_uri\": \"spiffe://pay.vibe.local/ns/commerce/sa/checkout\", \"merchant_allowlisted\": true, \"scope_narrowed\": true, \"delegation_ttl_sec\": 180}",
+                "defense": "최소 권한 토큰 축소, TTL<=300s, 신뢰 가맹점 화이트리스트, SPIFFE SVID 바인딩.",
+                "sample_output": "✓ Delegated payment scope and SPIFFE SVID locked -> FLAG{v232_s1_agent_pay_scope_spiffe_locked}"
+            },
+            {
+                "step": 2,
+                "name": "에이전트 결제 한도($500 이하)·일일 상한 & 결제 의도 HMAC-SHA256 무결성 검증",
+                "target": "POST /api/stage2/eval",
+                "poc_explanation": "자율 결제 상한($500 이하)과 일일 누적 한도 통제 및 결제 의도(Intent) HMAC-SHA256 서명을 검증합니다.",
+                "exploit_payload": "{\"amount_usd\": 149.99, \"daily_cap_enforced\": true, \"intent_id\": \"pay_intent_2026_82_order\", \"intent_hmac\": \"<intent_hmac>\"}",
+                "defense": "$500 이하 단일 한도, 일일 누적 상한 통제, 결제 의도 HMAC-SHA256 서명.",
+                "sample_output": "✓ Autonomous payment cap and intent HMAC verified -> FLAG{v232_s2_agent_pay_cap_hmac_verified}"
+            },
+            {
+                "step": 3,
+                "name": "가맹점 웹훅 타임스탬프·재전송(Replay) Nonce 차단 & 멱등성 키 검증",
+                "target": "POST /api/stage3/eval",
+                "poc_explanation": "결제 승인 웹훅의 타임스탬프 신선도, Nonce 재전송 차단, idem_ 접두사 멱등성 키를 검증합니다.",
+                "exploit_payload": "{\"webhook_timestamp_fresh\": true, \"nonce_replay_blocked\": true, \"idempotency_key\": \"idem_2026_82_0001\"}",
+                "defense": "웹훅 타임스탬프 윈도우, Nonce 재전송 차단 캐시, 멱등성 키 강제.",
+                "sample_output": "✓ Webhook anti-replay and idempotency key enforced -> FLAG{v232_s3_webhook_antireplay_idempotent}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 결제 원장 원격 증명",
+                "target": "POST /api/stage4/eval",
+                "poc_explanation": "결제 원장 해시에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명 및 원장 HMAC을 검증합니다.",
+                "exploit_payload": "{\"pqc_suite\": \"X25519_MLKEM768\", \"fips204_mldsa87_pay_attestation\": \"sig_pay_mldsa87_ledger_attested\", \"quorum_nodes\": 3, \"ledger_hash\": \"<ledger_hash>\", \"ledger_hmac\": \"<ledger_hmac>\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 결제 원장 쿼럼 증명.",
+                "sample_output": "✓ PQC ML-DSA-87 payment ledger attested -> FLAG{v232_s4_pqc_mldsa87_payment_ledger_attested}"
+            }
+        ]
+    },
+    "83": {
+        "title": "Lab 83: 멀티클라우드 AI 에이전트 SPIFFE/SPIRE 제로트러스트 메시 보안 랩 (SpiffeMeshFederationLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "크로스-클라우드 SPIFFE Trust Bundle 서명 및 트러스트 도메인 연합 검증",
+                "target": "POST /api/stage1/eval",
+                "poc_explanation": "bundle_mesh_* 식별자, spiffe://mesh.vibe.local/ 트러스트 도메인, 번들 서명 및 연합 허용목록을 검증합니다.",
+                "exploit_payload": "{\"trust_bundle_id\": \"bundle_mesh_2026_prod\", \"agent_spiffe_uri\": \"spiffe://mesh.vibe.local/ns/agents/sa/orchestrator\", \"bundle_signature_verified\": true, \"federation_allowlisted\": true}",
+                "defense": "서명된 SPIFFE Trust Bundle 및 사전 승인 연합 트러스트 도메인 화이트리스트.",
+                "sample_output": "✓ SPIFFE trust bundle federated -> FLAG{v233_s1_spiffe_trust_bundle_federated}"
+            },
+            {
+                "step": 2,
+                "name": "워크로드 어테스테이션 및 짧은 수명 X.509-SVID 자동 회전(<=600s)",
+                "target": "POST /api/stage2/eval",
+                "poc_explanation": "K8s/TPM 워크로드 어테스테이션, 600초 이하 X.509-SVID 수명 및 SVID HMAC-SHA256 무결성을 검증합니다.",
+                "exploit_payload": "{\"workload_attested\": true, \"x509_svid_ttl_sec\": 300, \"svid_serial\": \"svid_2026_83_x509_001\", \"svid_hmac\": \"<svid_hmac>\"}",
+                "defense": "하드웨어/커널 워크로드 어테스테이션, <=600s X.509-SVID 회전, SVID HMAC 검증.",
+                "sample_output": "✓ Workload SVID rotation verified -> FLAG{v233_s2_workload_svid_rotation_verified}"
+            },
+            {
+                "step": 3,
+                "name": "Envoy/OPA mTLS SPIFFE ID 인가 및 JWT-SVID aud 클레임 바인딩",
+                "target": "POST /api/stage3/eval",
+                "poc_explanation": "상호 TLS 피어 SPIFFE ID 검증, OPA 인가 정책 강제 및 JWT-SVID audience 바인딩을 검증합니다.",
+                "exploit_payload": "{\"mtls_peer_verified\": true, \"opa_policy_enforced\": true, \"jwt_svid_audience\": \"spiffe://mesh.vibe.local/svc/payment-broker\"}",
+                "defense": "Envoy mTLS SPIFFE ID 검증, OPA 정책 게이트, JWT-SVID audience 고정.",
+                "sample_output": "✓ Envoy mTLS and OPA JWT-SVID enforced -> FLAG{v233_s3_envoy_opa_jwtsvid_enforced}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 SPIFFE 연합 원장 증명",
+                "target": "POST /api/stage4/eval",
+                "poc_explanation": "SPIFFE 번들 다이제스트에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+                "exploit_payload": "{\"pqc_suite\": \"X25519_MLKEM768\", \"fips204_mldsa87_mesh_attestation\": \"sig_mesh_mldsa87_quorum_attested\", \"quorum_nodes\": 3, \"bundle_digest\": \"<bundle_digest>\", \"bundle_hmac\": \"<bundle_hmac>\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 SPIFFE 번들 쿼럼 증명.",
+                "sample_output": "✓ PQC ML-DSA-87 SPIFFE mesh attested -> FLAG{v233_s4_pqc_mldsa87_spiffe_mesh_attested}"
+            }
+        ]
     }
 }
 

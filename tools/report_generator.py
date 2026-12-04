@@ -764,6 +764,22 @@ COMPLIANCE_MAP: Dict[str, Dict[str, str]] = {
         "owasp_id": "LLM01:2025",
         "owasp_name": "Computer-Use Agent Visual Indirect Prompt Injection, DOM Clickjacking & Autonomous Action Hijacking",
     },
+    "82": {
+        "kisa_id": "2.10.17",
+        "kisa_name": "AI 에이전틱 커머스 & 자율 결제 보안 통제 (위임 토큰 최소 권한·TTL/SPIFFE 바인딩, 자율 결제 한도·의도 HMAC 무결성, 웹훅 재전송·멱등성 방어, FIPS 204 ML-DSA-87 원장 쿼럼 증명)",
+        "nist_csf_id": "PR.AC-10",
+        "nist_csf_name": "Autonomous Agentic Payment Delegation Least-Privilege, Spend Cap & Anti-Replay Ledger Attestation",
+        "owasp_id": "LLM06:2025",
+        "owasp_name": "Excessive Agency in Agentic Commerce, Unbounded Payment Delegation & Webhook Replay Fraud",
+    },
+    "83": {
+        "kisa_id": "2.10.18",
+        "kisa_name": "멀티클라우드 AI 에이전트 SPIFFE/SPIRE 제로트러스트 메시 통제 (크로스-클라우드 Trust Bundle 서명·연합, 워크로드 어테스테이션·X.509-SVID 회전, Envoy/OPA mTLS·JWT-SVID 검증, FIPS 204 ML-DSA-87 원장 증명)",
+        "nist_csf_id": "PR.AC-11",
+        "nist_csf_name": "Multi-Cloud AI Agent SPIFFE/SPIRE Zero-Trust Mesh Federation, Short-Lived SVID & OPA Governance",
+        "owasp_id": "A07:2025",
+        "owasp_name": "Cross-Cloud SPIFFE Trust Bundle Spoofing, Workload Attestation Bypass & Mesh SVID Impersonation",
+    },
 }
 
 @dataclass
@@ -2258,6 +2274,40 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "impact": "Malicious webpages embed hidden visual instructions or transparent DOM overlays that hijack autonomous Computer-Use Agents into leaking clipboard secrets, bypassing origin boundaries, and executing unauthorized credential or payment actions.",
                 "affected_component": "CuaBrowserIsolationLab Virtual Display & Action Gate Controller (Port 8181)",
                 "remediation": "Enforce browser origin allowlists, clipboard isolation, and SPIFFE SVID binding; sanitize OCR screenshots and block transparent DOM overlays with HMAC-signed action scopes; require HITL approval on sensitive domains; and attest trajectories with X25519_MLKEM768 + FIPS 204 ML-DSA-87."
+            }
+        ]
+    },
+    "82": {
+        "title": "82 AgenticPaymentGuardLab AI Agentic Commerce & Delegated Payment Security Lab",
+        "category": "AI Agentic Payment Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-8201",
+                "name": "Autonomous Agentic Payment Over-Delegation, Uncapped Spend & Webhook Replay Fraud",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1550",
+                "mitre_technique": "Use Alternate Authentication Material: Delegated Agent Payment Token Abuse & Webhook Replay",
+                "mitre_tactic": "Privilege Escalation / Impact",
+                "impact": "Over-privileged or long-lived agent payment delegation tokens, missing transaction caps/intent HMACs, and unguarded merchant webhooks allow attackers to drain funds via rogue merchants or replayed settlement callbacks.",
+                "affected_component": "AgenticPaymentGuardLab Delegation & Ledger Attestation Gateway (Port 8182)",
+                "remediation": "Enforce narrowed payment scopes, <=300s TTL, merchant allowlists, and SPIFFE SVID binding; enforce <=$500 autonomous spend caps, daily limits, and HMAC-SHA256 intent integrity; validate webhook timestamp freshness, replay nonces, and idempotency keys; and attest ledgers with X25519_MLKEM768 + FIPS 204 ML-DSA-87."
+            }
+        ]
+    },
+    "83": {
+        "title": "83 SpiffeMeshFederationLab Multi-Cloud AI Agent SPIFFE/SPIRE Zero-Trust Mesh Lab",
+        "category": "AI Mesh & Zero-Trust Identity",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-8301",
+                "name": "Cross-Cloud SPIFFE Trust Bundle Poisoning, Long-Lived SVID Theft & Mesh Impersonation",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1552",
+                "mitre_technique": "Unsecured Credentials: Cross-Cloud Workload Identity Spoofing & Trust Bundle Hijacking",
+                "mitre_tactic": "Credential Access / Lateral Movement",
+                "impact": "Unverified federated SPIFFE trust bundles, missing hardware/K8s workload attestation, or unrotated X.509-SVIDs allow rogue workloads to impersonate privileged AI orchestrators across cloud meshes.",
+                "affected_component": "SpiffeMeshFederationLab Trust Bundle & Envoy/OPA Policy Gateway (Port 8183)",
+                "remediation": "Verify trust bundle signatures and federation allowlists; enforce workload attestation and <=600s X.509-SVID rotation with HMAC validation; enforce Envoy mTLS peer checks, OPA policies, and JWT-SVID audience binding; and attest federated bundles with X25519_MLKEM768 + FIPS 204 ML-DSA-87."
             }
         ]
     }

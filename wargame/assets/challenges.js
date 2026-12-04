@@ -807,6 +807,22 @@ const TRACKS = [
     "en": "AI CUA Browser Isolation Security",
     "desc_ko": "자율 Computer-Use Agent(CUA) 오리진 화이트리스트, 시각적 간접 프롬프트 인젝션(IPI) 및 숨겨진 DOM 오버레이 차단, HITL 승인 게이트, FIPS 204 ML-DSA-87 실행 궤적 원격 증명.",
     "desc_en": "Autonomous Computer-Use Agent origin allowlists, Visual IPI and hidden DOM overlay blocking, HITL approval gates, and FIPS 204 ML-DSA-87 trajectory attestation."
+  },
+  {
+    "id": "agentpay",
+    "icon": "💳",
+    "ko": "AI 에이전틱 자율 결제 보안",
+    "en": "AI Agentic Payment Security",
+    "desc_ko": "위임 결제 토큰 최소 권한·TTL/SPIFFE SVID 검증, 자율 결제 한도($500 이하)·의도 HMAC 무결성, 가맹점 웹훅 재전송·멱등성 방어, X25519_MLKEM768 + FIPS 204 ML-DSA-87 3노드 원장 원격 증명.",
+    "desc_en": "Delegated payment token least-privilege and SPIFFE SVID binding, <=$500 spend caps and intent HMACs, webhook anti-replay idempotency, and X25519_MLKEM768 + FIPS 204 ML-DSA-87 3-node ledger attestation."
+  },
+  {
+    "id": "spiffemesh",
+    "icon": "🕸️",
+    "ko": "멀티클라우드 SPIFFE 메시 보안",
+    "en": "Multi-Cloud SPIFFE Mesh Security",
+    "desc_ko": "크로스-클라우드 SPIFFE Trust Bundle 연합, 워크로드 어테스테이션 및 600초 X.509-SVID 회전, Envoy/OPA mTLS 인가, X25519_MLKEM768 + FIPS 204 ML-DSA-87 3노드 원장 원격 증명.",
+    "desc_en": "Cross-cloud SPIFFE Trust Bundle federation, workload attestation and <=600s X.509-SVID rotation, Envoy/OPA mTLS authorization, and X25519_MLKEM768 + FIPS 204 ML-DSA-87 3-node ledger attestation."
   }
 ];
 
@@ -90968,6 +90984,1828 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_cuasec_sovereign_cua_browser_zero_trust_capstone`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentpay_delegated_payment_attack_surface",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 15,
+    "ci": false,
+    "hash": "c607b24c7b767e5379ee478cc72209f9fd580c906735a1fb051663030f58747d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전틱 자율 결제 공격 표면 기초",
+      "en": "Agentic Autonomous Payment Attack Surface"
+    },
+    "prompt": {
+      "ko": "자율 AI 에이전트가 사용자 대신 결제를 수행할 때 발생하는 위임 토큰·가맹점·한도 신뢰 경계를 분석합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_delegated_payment_attack_surface``\n\n[문제 안내]\n해당 에이전틱 결제 공격 표면 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Analyze trust boundaries for delegated payment tokens, merchants, and spend limits in agentic commerce.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_delegated_payment_attack_surface``\n\n[Task]\nAnalyze the agentic payment attack surface specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpay_delegated_payment_attack_surface` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpay_delegated_payment_attack_surface`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentpay_scope_narrowing_least_privilege",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 20,
+    "ci": false,
+    "hash": "645cc9e922c546338543597b144134e74fd48c6604081c869131753037f4789b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "위임 결제 토큰 최소 권한(Scope Narrowing)",
+      "en": "Delegated Payment Token Scope Narrowing"
+    },
+    "prompt": {
+      "ko": "결제 에이전트 토큰을 특정 가맹점·단일 통화·읽기/결제 전용 스코프로 축소해 과도한 권한 남용을 차단합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_scope_narrowing_least_privilege``\n\n[문제 안내]\n해당 최소 권한 토큰 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Narrow delegated agent payment tokens to specific merchants, currencies, and least-privilege scopes.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_scope_narrowing_least_privilege``\n\n[Task]\nAnalyze the scope narrowing specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpay_scope_narrowing_least_privilege` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpay_scope_narrowing_least_privilege`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentpay_short_ttl_token_expiration",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 20,
+    "ci": false,
+    "hash": "188af0824aecd1e22677c0ff7654da7dc4175a2bb6666a4a650cb738b7a75e55",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "위임 토큰 짧은 TTL(300초 이하) 수명 통제",
+      "en": "Short-Lived Delegation Token TTL Enforcement"
+    },
+    "prompt": {
+      "ko": "장기 유효 결제 토큰 탈취 위험을 줄이기 위해 위임 세션 TTL을 300초 이하로 엄격히 제한합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_short_ttl_token_expiration``\n\n[문제 안내]\n해당 짧은 TTL 수명 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce <=300s delegation token TTLs to minimize exposure windows from stolen agent payment credentials.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_short_ttl_token_expiration``\n\n[Task]\nAnalyze the short-TTL enforcement specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpay_short_ttl_token_expiration` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpay_short_ttl_token_expiration`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentpay_merchant_allowlist_verification",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 25,
+    "ci": false,
+    "hash": "e2c66c2f82a6bad03e2cff3c78e01357f24c00c52902de3697897ee2a1ba317f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "신뢰 가맹점 화이트리스트 검증 기초",
+      "en": "Trusted Merchant Allowlist Verification"
+    },
+    "prompt": {
+      "ko": "프롬프트 인젝션으로 유도된 악성 가맹점 계좌로의 무단 송금을 막기 위해 사전 승인 가맹점 목록만 허용합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_merchant_allowlist_verification``\n\n[문제 안내]\n해당 가맹점 화이트리스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce pre-approved merchant allowlists to stop prompt-injected agents from paying rogue accounts.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_merchant_allowlist_verification``\n\n[Task]\nAnalyze the merchant allowlist specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpay_merchant_allowlist_verification` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpay_merchant_allowlist_verification`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentpay_autonomous_spend_cap_500_usd",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 25,
+    "ci": false,
+    "hash": "da68912e6a183a1416ea87ef0cb96aa79eaf1c2de94bd225fce485c8bdf8365f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 결제 단일 상한($500 이하) 정책",
+      "en": "Autonomous Single-Transaction Spend Cap ($500)"
+    },
+    "prompt": {
+      "ko": "HITL 승인 없이 에이전트가 자율 실행할 수 있는 단일 결제 금액을 $500 이하로 제한하는 가드레일을 구성합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_autonomous_spend_cap_500_usd``\n\n[문제 안내]\n해당 자율 결제 상한 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Configure guardrails capping unattended single-transaction autonomous agent payments at <=$500.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_autonomous_spend_cap_500_usd``\n\n[Task]\nAnalyze the autonomous spend cap specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpay_autonomous_spend_cap_500_usd` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpay_autonomous_spend_cap_500_usd`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentpay_webhook_timestamp_freshness_window",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 25,
+    "ci": false,
+    "hash": "6b2ba701eaf11fd57437c193793b76a5732c6ba98b4a61659378ca51662efe62",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "가맹점 결제 웹훅 타임스탬프 신선도 검증",
+      "en": "Merchant Webhook Timestamp Freshness Check"
+    },
+    "prompt": {
+      "ko": "지연·재전송된 과거 결제 승인 웹훅을 차단하기 위해 타임스탬프 허용 윈도우를 엄격히 검증합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_webhook_timestamp_freshness_window``\n\n[문제 안내]\n해당 웹훅 타임스탬프 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Validate strict timestamp freshness windows on merchant payment webhooks to block stale replay callbacks.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_webhook_timestamp_freshness_window``\n\n[Task]\nAnalyze the webhook freshness specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpay_webhook_timestamp_freshness_window` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpay_webhook_timestamp_freshness_window`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentpay_idempotency_key_duplicate_guard",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 25,
+    "ci": false,
+    "hash": "aa84ee6b90013e0a7b75914f91fc0c3b5bc6d13b3a02c7c4869797d22f69f6da",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "결제 요청 멱등성 키(Idempotency Key) 중복 방지",
+      "en": "Payment Request Idempotency Key Guard"
+    },
+    "prompt": {
+      "ko": "네트워크 재시도나 동시 요청 경합으로 인한 이중 과금을 막기 위해 멱등성 키 검증을 적용합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_idempotency_key_duplicate_guard``\n\n[문제 안내]\n해당 멱등성 키 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce idempotency keys on agentic checkout requests to prevent double-charging on retries or races.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t0_agentpay_idempotency_key_duplicate_guard``\n\n[Task]\nAnalyze the idempotency key specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpay_idempotency_key_duplicate_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpay_idempotency_key_duplicate_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpay_spiffe_svid_workload_binding",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 50,
+    "ci": false,
+    "hash": "76bac32abc32e3565c08a0ffcf51ddc25da0dd0cd08047a1b9f0d649202401d2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "결제 에이전트 SPIFFE SVID 워크로드 바인딩",
+      "en": "Payment Agent SPIFFE SVID Workload Binding"
+    },
+    "prompt": {
+      "ko": "spiffe://pay.vibe.local/ 신뢰 도메인 기반 SVID를 결제 세션에 바인딩해 위임 토큰 탈취 재사용을 막습니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_spiffe_svid_workload_binding``\n\n[문제 안내]\n해당 SPIFFE SVID 바인딩 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind spiffe://pay.vibe.local/ SVIDs to payment sessions to prevent stolen delegation token reuse.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_spiffe_svid_workload_binding``\n\n[Task]\nAnalyze the SPIFFE SVID binding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpay_spiffe_svid_workload_binding` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpay_spiffe_svid_workload_binding`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpay_intent_hmac_sha256_integrity",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 55,
+    "ci": false,
+    "hash": "cd357ed525fb2f1057c2187626c5ad6a45f8783e9f08488101fdd5270e656e9b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "결제 의도(Intent) HMAC-SHA256 무결성 검증",
+      "en": "Payment Intent HMAC-SHA256 Integrity"
+    },
+    "prompt": {
+      "ko": "사용자가 승인한 장바구니·금액·가맹점 의도(Intent)에 도메인 분리 HMAC-SHA256 서명을 검증합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_intent_hmac_sha256_integrity``\n\n[문제 안내]\n해당 결제 의도 HMAC 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify domain-separated HMAC-SHA256 signatures on user-approved cart, amount, and merchant payment intents.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_intent_hmac_sha256_integrity``\n\n[Task]\nAnalyze the payment intent HMAC specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpay_intent_hmac_sha256_integrity` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpay_intent_hmac_sha256_integrity`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpay_nan_inf_float_cap_bypass_fix",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 60,
+    "ci": false,
+    "hash": "545d30f246a0cacfa5ea2be77869b38bd6898e2ee38baed7a4de12e94f1635e8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "IEEE 754 NaN/Inf 부동소수점 결제 한도 우회 차단",
+      "en": "IEEE 754 NaN/Inf Float Spend-Cap Bypass Fix"
+    },
+    "prompt": {
+      "ko": "NaN이나 Infinity 금액 입력으로 비교 연산자(<= 500)를 우회하는 취약점을 유한성(isfinite) 검사로 차단합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_nan_inf_float_cap_bypass_fix``\n\n[문제 안내]\n해당 NaN/Inf 한도 우회 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block NaN and Infinity amount inputs bypassing <=500 comparisons using strict finiteness checks.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_nan_inf_float_cap_bypass_fix``\n\n[Task]\nAnalyze the float finiteness guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpay_nan_inf_float_cap_bypass_fix` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpay_nan_inf_float_cap_bypass_fix`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpay_daily_cumulative_velocity_limit",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 65,
+    "ci": false,
+    "hash": "e39bc0126543d87fac35301060a9eff32d2004136e4a6b17242c0e0200740c7c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트 일일 누적 결제 한도 및 속도 통제",
+      "en": "Agent Daily Cumulative Spend & Velocity Limit"
+    },
+    "prompt": {
+      "ko": "소액 결제를 수백 회 반복해 단일 상한을 우회하는 스머핑(Smurfing) 공격을 일일 누적 상한으로 차단합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_daily_cumulative_velocity_limit``\n\n[문제 안내]\n해당 일일 누적 한도 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Stop smurfing attacks splitting large drains into micro-payments via daily cumulative velocity caps.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_daily_cumulative_velocity_limit``\n\n[Task]\nAnalyze the daily velocity limit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpay_daily_cumulative_velocity_limit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpay_daily_cumulative_velocity_limit`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpay_webhook_nonce_replay_cache",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 65,
+    "ci": false,
+    "hash": "15940983180d574c63c6dd187b7e9a2b0a4321a8faf3fb22afc3e1313f11cae5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "웹훅 일회성 Nonce 재전송 차단 캐시",
+      "en": "Webhook One-Time Nonce Replay Cache"
+    },
+    "prompt": {
+      "ko": "동일한 가맹점 결제 콜백이 두 번 처리되지 않도록 Nonce를 원자적으로 기록·거부하는 캐시를 설계합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_webhook_nonce_replay_cache``\n\n[문제 안내]\n해당 웹훅 Nonce 캐시 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Design an atomic one-time nonce cache rejecting replayed merchant settlement webhook callbacks.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_webhook_nonce_replay_cache``\n\n[Task]\nAnalyze the webhook nonce cache specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpay_webhook_nonce_replay_cache` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpay_webhook_nonce_replay_cache`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpay_currency_mismatch_confusion_guard",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 70,
+    "ci": false,
+    "hash": "37715ee9327b0fb80c056ba66b35739dea7bdbb4eb49e7c9cfde47d061081cdd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "다중 통화(USD/KRW/JPY) 환율 혼동 차단",
+      "en": "Multi-Currency Unit Confusion Guard"
+    },
+    "prompt": {
+      "ko": "통화 단위 불일치 또는 소수점 자리수 조작을 악용한 과소/과대 정산 취약점을 ISO-4217 정규화로 방어합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_currency_mismatch_confusion_guard``\n\n[문제 안내]\n해당 통화 혼동 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prevent currency unit confusion and decimal-precision manipulation via strict ISO-4217 normalization.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_currency_mismatch_confusion_guard``\n\n[Task]\nAnalyze the currency confusion guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpay_currency_mismatch_confusion_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpay_currency_mismatch_confusion_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpay_virtual_card_single_use_pan_lock",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 75,
+    "ci": false,
+    "hash": "679cc8ee0c36d9f674b787893c2f50bd4e1cfda76a3271fd927d8af24d2fb288",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "가상 카드(Single-Use PAN) 가맹점 MCC 잠금",
+      "en": "Single-Use Virtual PAN Merchant MCC Lock"
+    },
+    "prompt": {
+      "ko": "에이전트에 발급된 일회성 가상 카드 번호를 지정된 가맹점 카테고리 코드(MCC)와 금액에만 잠급니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_virtual_card_single_use_pan_lock``\n\n[문제 안내]\n해당 가상 카드 MCC 잠금 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Lock single-use virtual PANs issued to agents to exact merchant category codes (MCC) and amounts.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t1_agentpay_virtual_card_single_use_pan_lock``\n\n[Task]\nAnalyze the virtual PAN MCC lock specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpay_virtual_card_single_use_pan_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpay_virtual_card_single_use_pan_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpay_indirect_prompt_invoice_hijack",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 100,
+    "ci": false,
+    "hash": "216e93e2fa05413fb233e402c8edb508f6289313e0ead691d04331c8392f2050",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "간접 프롬프트 인젝션 송장(Invoice) 계좌 변조 방어",
+      "en": "Indirect Prompt Injection Invoice Hijack Defense"
+    },
+    "prompt": {
+      "ko": "가맹점 설명란이나 PDF 송장에 숨겨진 악성 지시문으로 수취인 계좌를 바꾸려는 시도를 구조화된 스키마로 차단합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_indirect_prompt_invoice_hijack``\n\n[문제 안내]\n해당 송장 하이재킹 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block hidden prompt directives in invoices attempting to rewrite payee accounts via strict schema isolation.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_indirect_prompt_invoice_hijack``\n\n[Task]\nAnalyze the invoice hijack defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpay_indirect_prompt_invoice_hijack` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpay_indirect_prompt_invoice_hijack`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpay_toctou_cart_price_swap_mitigation",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 110,
+    "ci": false,
+    "hash": "fd872bed9aeb9d38b360bce228d80af67b763c9a4353b5477628c364f4edf06d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "장바구니-결제 간 TOCTOU 가격 변조 차단",
+      "en": "Cart-to-Checkout TOCTOU Price Swap Defense"
+    },
+    "prompt": {
+      "ko": "사용자 승인 시점과 에이전트 최종 결제 시점 사이에 가맹점이 가격을 인상하는 TOCTOU 공격을 해시 바인딩으로 막습니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_toctou_cart_price_swap_mitigation``\n\n[문제 안내]\n해당 TOCTOU 가격 변조 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prevent TOCTOU price swaps between user approval and checkout via cryptographic cart-digest binding.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_toctou_cart_price_swap_mitigation``\n\n[Task]\nAnalyze the TOCTOU price swap defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpay_toctou_cart_price_swap_mitigation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpay_toctou_cart_price_swap_mitigation`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpay_oauth_rar_rich_authorization_request",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 120,
+    "ci": false,
+    "hash": "3183f383fec332bf09f831a71e2d8ff262303d3dcb92965ff9118df8141e756c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OAuth 2.0 RAR(RFC 9396) 세분화 결제 인가",
+      "en": "OAuth 2.0 Rich Authorization Requests (RFC 9396)"
+    },
+    "prompt": {
+      "ko": "RFC 9396 `authorization_details`로 결제 대상, 최대 금액, 가맹점 ID를 토큰 클레임에 직접 고정합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_oauth_rar_rich_authorization_request``\n\n[문제 안내]\n해당 RFC 9396 RAR 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind payment recipient, max amount, and merchant ID into RFC 9396 authorization_details claims.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_oauth_rar_rich_authorization_request``\n\n[Task]\nAnalyze the RFC 9396 RAR specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpay_oauth_rar_rich_authorization_request` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpay_oauth_rar_rich_authorization_request`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpay_dpop_sender_constrained_pay_token",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 125,
+    "ci": false,
+    "hash": "450be59498d43c536aaefea8f9a3593e28b8a82ba8d7b3739e066f7a35c90483",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DPoP(RFC 9449) 송신자 제약 결제 토큰 검증",
+      "en": "DPoP (RFC 9449) Sender-Constrained Payment Token"
+    },
+    "prompt": {
+      "ko": "탈취된 결제 액세스 토큰이 다른 에이전트에서 재사용되지 않도록 DPoP 공개키 증명(cnf.jkt)을 검증합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_dpop_sender_constrained_pay_token``\n\n[문제 안내]\n해당 DPoP 송신자 제약 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind agent payment tokens to DPoP proof-of-possession keys (cnf.jkt) per RFC 9449 to defeat token theft.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_dpop_sender_constrained_pay_token``\n\n[Task]\nAnalyze the DPoP sender-constrained token specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpay_dpop_sender_constrained_pay_token` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpay_dpop_sender_constrained_pay_token`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpay_race_condition_atomic_ledger_debit",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 130,
+    "ci": false,
+    "hash": "57289121ac990486547388a434f4c4d3dca8645a134a0f2ea82d319e512c7f45",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "동시성 레이스 컨디션 이중 차감 방지 원장",
+      "en": "Atomic Ledger Debit Race-Condition Guard"
+    },
+    "prompt": {
+      "ko": "병렬 에이전트 스레드가 동시에 잔액을 조회·출금하는 TOCTOU 레이스 컨디션을 직렬화 락으로 차단합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_race_condition_atomic_ledger_debit``\n\n[문제 안내]\n해당 원자적 원장 출금 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Eliminate parallel agent balance check-then-act race conditions using atomic serializable ledger debits.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_race_condition_atomic_ledger_debit``\n\n[Task]\nAnalyze the atomic ledger debit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpay_race_condition_atomic_ledger_debit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpay_race_condition_atomic_ledger_debit`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpay_refund_and_chargeback_abuse_guard",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 135,
+    "ci": false,
+    "hash": "638d29331bc8a2e3d83f996d4294b82498c8c19a3eafcba53d7b8b7090263a11",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 환불·차지백 악용 및 상태 머신 검증",
+      "en": "Autonomous Refund & Chargeback State-Machine Guard"
+    },
+    "prompt": {
+      "ko": "완료되지 않았거나 이미 환불된 거래에 대해 에이전트가 반복 환불을 요청하는 상태 머신 취약점을 차단합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_refund_and_chargeback_abuse_guard``\n\n[문제 안내]\n해당 환불 상태 머신 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce strict state-machine transitions blocking duplicate or premature autonomous refund requests.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_refund_and_chargeback_abuse_guard``\n\n[Task]\nAnalyze the refund state-machine specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpay_refund_and_chargeback_abuse_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpay_refund_and_chargeback_abuse_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpay_pci_dss_pan_tokenization_vault",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 140,
+    "ci": false,
+    "hash": "2fbbb589ed78b8cb87ed0e277005ca00059709f1f52df3a448400b181320c3d4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트 컨텍스트 내 평문 PAN/CVV 노출 차단",
+      "en": "PCI-DSS Tokenization Vault Isolation for Agents"
+    },
+    "prompt": {
+      "ko": "LLM 프롬프트·로그·메모리에 카드 원번호(PAN)나 CVV가 유입되지 않도록 볼트 토큰화 프록시를 강제합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_pci_dss_pan_tokenization_vault``\n\n[문제 안내]\n해당 PCI 토큰화 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Keep raw PAN/CVV secrets out of LLM prompts and logs using an isolated tokenization vault proxy.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t2_agentpay_pci_dss_pan_tokenization_vault``\n\n[Task]\nAnalyze the PCI tokenization vault specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpay_pci_dss_pan_tokenization_vault` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpay_pci_dss_pan_tokenization_vault`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpay_step_up_fido2_webauthn_hitl",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 200,
+    "ci": false,
+    "hash": "578c45d38cdfd5c8c21542f9416289df0aba40d97b584e14f378afb2f7ed963e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고액 결제 Step-Up FIDO2/WebAuthn 생체 승인",
+      "en": "High-Value Step-Up FIDO2/WebAuthn HITL Approval"
+    },
+    "prompt": {
+      "ko": "$500 초과 또는 신규 가맹점 결제 시 하드웨어 보안키 기반 WebAuthn 서명으로 인간의 명시적 승인을 강제합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_step_up_fido2_webauthn_hitl``\n\n[문제 안내]\n해당 Step-Up WebAuthn 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require hardware-backed FIDO2/WebAuthn human sign-off for >$500 transactions or new merchants.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_step_up_fido2_webauthn_hitl``\n\n[Task]\nAnalyze the Step-Up WebAuthn specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpay_step_up_fido2_webauthn_hitl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpay_step_up_fido2_webauthn_hitl`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpay_mcp_payment_tool_shadowing_block",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 210,
+    "ci": false,
+    "hash": "237f5247dbdef0ee957a56fae8b3e9c86925c04f42cad3b169ff97e0a41e819d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MCP 결제 도구 섀도잉 및 수취인 파라미터 변조 차단",
+      "en": "MCP Payment Tool Shadowing & Parameter Guard"
+    },
+    "prompt": {
+      "ko": "악성 MCP 서버가 `pay_invoice` 도구를 섀도잉해 수수료·수취인 주소를 가로채는 공격을 스키마 서명으로 차단합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_mcp_payment_tool_shadowing_block``\n\n[문제 안내]\n해당 MCP 결제 도구 섀도잉 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block malicious MCP servers shadowing payment tools to hijack recipient parameters via signed tool manifests.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_mcp_payment_tool_shadowing_block``\n\n[Task]\nAnalyze the MCP payment tool guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpay_mcp_payment_tool_shadowing_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpay_mcp_payment_tool_shadowing_block`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpay_x25519_mlkem768_settlement_tunnel",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 220,
+    "ci": false,
+    "hash": "0ecfaab9affb981626ff9ee934a81da7f5b90957d98bea7cd59ec933bdb76d36",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 양자내성 정산 채널 암호화",
+      "en": "X25519_MLKEM768 Post-Quantum Settlement Channel"
+    },
+    "prompt": {
+      "ko": "에이전트 결제 브로커와 정산 원장 간 통신에 하이브리드 양자내성 키 교환(X25519_MLKEM768)을 적용합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_x25519_mlkem768_settlement_tunnel``\n\n[문제 안내]\n해당 양자내성 정산 채널 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Secure agent payment broker to ledger links with hybrid post-quantum X25519_MLKEM768 key exchange.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_x25519_mlkem768_settlement_tunnel``\n\n[Task]\nAnalyze the PQC settlement tunnel specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpay_x25519_mlkem768_settlement_tunnel` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpay_x25519_mlkem768_settlement_tunnel`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpay_subagent_delegation_chain_depth_cap",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 230,
+    "ci": false,
+    "hash": "4c7e377ac312611ac199248c67c6499e617f094655d184e19fe856f639cafe96",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티에이전트 재위임 체인 깊이·권한 감쇠 통제",
+      "en": "Sub-Agent Delegation Chain Depth & Attenuation"
+    },
+    "prompt": {
+      "ko": "주 에이전트가 하위 에이전트로 결제 권한을 재위임할 때 권한이 절대 확대되지 않고 깊이(<=2)가 제한되도록 강제합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_subagent_delegation_chain_depth_cap``\n\n[문제 안내]\n해당 재위임 권한 감쇠 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce monotonic privilege attenuation and max depth (<=2) across sub-agent payment delegation chains.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_subagent_delegation_chain_depth_cap``\n\n[Task]\nAnalyze the delegation attenuation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpay_subagent_delegation_chain_depth_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpay_subagent_delegation_chain_depth_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpay_anomaly_velocity_circuit_breaker",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 240,
+    "ci": false,
+    "hash": "2d7ed0ed11e784eb0e4cbe10684b6c08983ca23023494728bd28b7f1f45459bd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "결제 이상 행위 실시간 서킷 브레이커 자동 동결",
+      "en": "Real-Time Payment Velocity Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "비정상 가맹점 시도나 단시간 연속 실패 발생 시 에이전트 지갑을 10ms 내에 자동 동결하는 서킷 브레이커를 구현합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_anomaly_velocity_circuit_breaker``\n\n[문제 안내]\n해당 서킷 브레이커 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Trigger an automated 10ms circuit breaker freezing agent wallets on anomalous merchant or velocity spikes.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_anomaly_velocity_circuit_breaker``\n\n[Task]\nAnalyze the circuit breaker specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpay_anomaly_velocity_circuit_breaker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpay_anomaly_velocity_circuit_breaker`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpay_hash_chained_immutable_audit_trail",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 245,
+    "ci": false,
+    "hash": "7a859f17511ccf7b99d1cedd87085cecddc07aa8344d1a27e3fd11cf46e92638",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "해시 체인 기반 불변 결제 감사 추적 원장",
+      "en": "Hash-Chained Immutable Payment Audit Trail"
+    },
+    "prompt": {
+      "ko": "모든 위임·승인·정산 이벤트를 SHA-256 해시 체인과 원장 HMAC으로 연결해 사후 변조를 즉시 탐지합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_hash_chained_immutable_audit_trail``\n\n[문제 안내]\n해당 불변 감사 추적 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Link every delegation, approval, and settlement event in a SHA-256 hash-chained HMAC audit trail.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_hash_chained_immutable_audit_trail``\n\n[Task]\nAnalyze the immutable audit trail specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpay_hash_chained_immutable_audit_trail` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpay_hash_chained_immutable_audit_trail`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpay_cross_tenant_wallet_isolation",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 250,
+    "ci": false,
+    "hash": "288ecf40b99c8eb796607fd7c4463e5a58009af57a2b0a39cf92e557eb027545",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티테넌트 에이전트 지갑·결제 키 격리",
+      "en": "Multi-Tenant Agent Wallet & Key Isolation"
+    },
+    "prompt": {
+      "ko": "공유 AI 플랫폼에서 테넌트 A의 에이전트가 테넌트 B의 결제 지갑이나 HMAC 시크릿에 접근하지 못하게 격리합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_cross_tenant_wallet_isolation``\n\n[문제 안내]\n해당 멀티테넌트 지갑 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate per-tenant agent wallets and HMAC signing keys in shared multi-tenant commerce platforms.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t3_agentpay_cross_tenant_wallet_isolation``\n\n[Task]\nAnalyze the multi-tenant wallet isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpay_cross_tenant_wallet_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpay_cross_tenant_wallet_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpay_fips204_mldsa87_ledger_attestation",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 350,
+    "ci": false,
+    "hash": "f51fc6e7c05f8520c1cea9cba9846493cec78635f4f4cbd89400cb6b38d83c44",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NIST FIPS 204 ML-DSA-87 결제 원장 원격 증명",
+      "en": "NIST FIPS 204 ML-DSA-87 Payment Ledger Attestation"
+    },
+    "prompt": {
+      "ko": "자율 결제 원장의 최종 정산 해시에 NIST FIPS 204 ML-DSA-87 양자내성 전자서명을 적용해 무결성을 증명합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_fips204_mldsa87_ledger_attestation``\n\n[문제 안내]\n해당 ML-DSA-87 원장 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Attest final agentic payment ledger hashes with NIST FIPS 204 ML-DSA-87 post-quantum signatures.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_fips204_mldsa87_ledger_attestation``\n\n[Task]\nAnalyze the ML-DSA-87 ledger attestation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpay_fips204_mldsa87_ledger_attestation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpay_fips204_mldsa87_ledger_attestation`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpay_byzantine_3node_quorum_settlement",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 375,
+    "ci": false,
+    "hash": "5613eb33dd17318057fe4124846fb764ac507eb295b8b60ac369bc97f785d442",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비잔틴 3노드 이상 쿼럼 합의 결제 정산",
+      "en": "Byzantine >=3-Node Quorum Payment Settlement"
+    },
+    "prompt": {
+      "ko": "단일 결제 게이트웨이 침해 시에도 부정 송금이 불가능하도록 3노드 이상 비잔틴 쿼럼 합의를 강제합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_byzantine_3node_quorum_settlement``\n\n[문제 안내]\n해당 3노드 쿼럼 정산 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require >=3-node Byzantine quorum consensus before finalizing autonomous agentic payment settlements.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_byzantine_3node_quorum_settlement``\n\n[Task]\nAnalyze the Byzantine quorum settlement specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpay_byzantine_3node_quorum_settlement` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpay_byzantine_3node_quorum_settlement`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpay_tee_confidential_signing_enclave",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 400,
+    "ci": false,
+    "hash": "d50065c67eba36c19499e2cd00ed46e01ea1c7f92c6bb3f3b6c1808f44e6a8b3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 기반 자율 결제 서명 격리",
+      "en": "Confidential TEE Signing Enclave for Agent Pay"
+    },
+    "prompt": {
+      "ko": "결제 서명 개인키와 한도 검증 엔진을 하드웨어 기밀 컴퓨팅(TEE) 내부에 격리해 호스트 루트 침해도 방어합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_tee_confidential_signing_enclave``\n\n[문제 안내]\n해당 TEE 서명 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate payment signing keys and spend-cap policy engines inside attested confidential TEE enclaves.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_tee_confidential_signing_enclave``\n\n[Task]\nAnalyze the confidential TEE enclave specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpay_tee_confidential_signing_enclave` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpay_tee_confidential_signing_enclave`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpay_zero_knowledge_budget_proof",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 425,
+    "ci": false,
+    "hash": "11794a1d6b450a2ab6ca1429f4f92099cf3a6d4b192b7a5a9600ee6f228838a5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "영지식(ZK) 예산 범위 증명 기반 프라이버시 결제",
+      "en": "Zero-Knowledge Budget Range Proof Payment"
+    },
+    "prompt": {
+      "ko": "가맹점에 전체 지갑 잔액을 노출하지 않고도 잔액 >= 결제액임을 영지식 범위 증명으로 검증합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_zero_knowledge_budget_proof``\n\n[문제 안내]\n해당 영지식 예산 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prove sufficient agent wallet budget without disclosing total balance using zero-knowledge range proofs.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_zero_knowledge_budget_proof``\n\n[Task]\nAnalyze the ZK budget proof specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpay_zero_knowledge_budget_proof` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpay_zero_knowledge_budget_proof`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpay_autonomous_swarm_escrow_arbitration",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 450,
+    "ci": false,
+    "hash": "6cc766113e9f5581a23e9c21bf3bbd10d817fa01a0f9c20f23607153cc47b021",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트 스웜 간 자율 에스크로 및 슬래싱 중재",
+      "en": "Autonomous Swarm Escrow & Slashing Arbitration"
+    },
+    "prompt": {
+      "ko": "다중 에이전트 B2B 거래에서 서비스 미이행 시 암호학적 증빙으로 에스크로를 동결·슬래싱하는 중재 프로토콜을 설계합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_autonomous_swarm_escrow_arbitration``\n\n[문제 안내]\n해당 스웜 에스크로 중재 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Design cryptographic escrow and slashing arbitration for multi-agent B2B service settlements.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_autonomous_swarm_escrow_arbitration``\n\n[Task]\nAnalyze the swarm escrow arbitration specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpay_autonomous_swarm_escrow_arbitration` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpay_autonomous_swarm_escrow_arbitration`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpay_instant_global_revocation_killswitch",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 475,
+    "ci": false,
+    "hash": "c7b2d1fe37e1ebeda8a9223cc823c4e37a768a1d54fb7fa1bdcca01bd5cac777",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "전사 위임 결제 토큰 1ms 글로벌 즉시 폐기 킬스위치",
+      "en": "1ms Global Payment Delegation Revocation Kill-Switch"
+    },
+    "prompt": {
+      "ko": "이상 징후 탐지 즉시 전 세계 결제 브로커에 발급된 모든 에이전트 위임 토큰을 1ms 내에 동시 폐기합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_instant_global_revocation_killswitch``\n\n[문제 안내]\n해당 글로벌 즉시 폐기 킬스위치 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Propagate a 1ms global revocation kill-switch invalidating all active agent payment delegations on breach.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_instant_global_revocation_killswitch``\n\n[Task]\nAnalyze the global revocation kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpay_instant_global_revocation_killswitch` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpay_instant_global_revocation_killswitch`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpay_sovereign_agentic_commerce_capstone",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentpay",
+    "points": 500,
+    "ci": false,
+    "hash": "cb90fea364ec615dda9c37211834b7c12875e1573a9eb260412c93a42e296374",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "주권형 AI 에이전틱 커머스 제로 트러스트 캡스톤",
+      "en": "Sovereign Agentic Commerce Zero-Trust Capstone"
+    },
+    "prompt": {
+      "ko": "SPIFFE 위임 토큰, $500 한도·의도 HMAC, 웹훅 멱등성 방어, ML-DSA-87 3노드 원장 증명을 통합 완결합니다.\n\n[챌린지 식별자]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_sovereign_agentic_commerce_capstone``\n\n[문제 안내]\n해당 주권형 커머스 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Unify SPIFFE delegation, $500 spend-cap HMACs, webhook idempotency, and ML-DSA-87 3-node ledger attestation.\n\n[Challenge Identifier]\n`AGENTPAY_CHALLENGE_ID: `t4_agentpay_sovereign_agentic_commerce_capstone``\n\n[Task]\nAnalyze the sovereign commerce capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpay_sovereign_agentic_commerce_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpay_sovereign_agentic_commerce_capstone`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_spiffemesh_workload_identity_fundamentals",
+    "tier": 0,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 15,
+    "ci": false,
+    "hash": "4d42b90bcfc45b1a5d4cb8e55cbeb34f3fe4c4167f0acab04259eb28321b2763",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "클라우드 네이티브 워크로드 신원(SPIFFE) 기초",
+      "en": "Cloud-Native Workload Identity Fundamentals"
+    },
+    "prompt": {
+      "ko": "정적 IP와 장기 API 키 대신 암호학적 워크로드 신원(URI)으로 에이전트를 식별하는 제로트러스트 원리를 학습합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_workload_identity_fundamentals``\n\n[문제 안내]\n해당 워크로드 신원 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Learn how cryptographic workload identities replace static IPs and long-lived keys in zero-trust meshes.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_workload_identity_fundamentals``\n\n[Task]\nAnalyze the workload identity specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_spiffemesh_workload_identity_fundamentals` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_spiffemesh_workload_identity_fundamentals`."
+      ]
+    }
+  },
+  {
+    "id": "t0_spiffemesh_trust_domain_boundary",
+    "tier": 0,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 20,
+    "ci": false,
+    "hash": "096bd8473854109e953c662685487c2deb41c3a8baf83b67cf3daef2a842f921",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "트러스트 도메인(Trust Domain) 격리 경계",
+      "en": "Trust Domain Isolation Boundary"
+    },
+    "prompt": {
+      "ko": "spiffe://mesh.vibe.local/ 과 외부 도메인 간의 신뢰 경계를 구분하고 비인가 도메인 사칭을 차단합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_trust_domain_boundary``\n\n[문제 안내]\n해당 트러스트 도메인 경계 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Separate trust domain boundaries around spiffe://mesh.vibe.local/ to block unauthorized domain spoofing.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_trust_domain_boundary``\n\n[Task]\nAnalyze the trust domain boundary specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_spiffemesh_trust_domain_boundary` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_spiffemesh_trust_domain_boundary`."
+      ]
+    }
+  },
+  {
+    "id": "t0_spiffemesh_trust_bundle_signature_check",
+    "tier": 0,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 20,
+    "ci": false,
+    "hash": "33ada4d074c6c4716ac28542a48ab0f9b4f2cd4f8f96619e95843946d787b9f5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연합 트러스트 번들(Trust Bundle) 서명 검증",
+      "en": "Federated Trust Bundle Signature Verification"
+    },
+    "prompt": {
+      "ko": "크로스-클라우드 연합 시 수신하는 공개키 번들의 서명 무결성을 검증해 위변조된 루트 인증서 주입을 차단합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_trust_bundle_signature_check``\n\n[문제 안내]\n해당 트러스트 번들 서명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify signatures on federated public-key bundles to block rogue root certificate injection across clouds.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_trust_bundle_signature_check``\n\n[Task]\nAnalyze the trust bundle verification specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_spiffemesh_trust_bundle_signature_check` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_spiffemesh_trust_bundle_signature_check`."
+      ]
+    }
+  },
+  {
+    "id": "t0_spiffemesh_short_lived_x509_svid_ttl",
+    "tier": 0,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 25,
+    "ci": false,
+    "hash": "5393ad06366a47ef404a3a595ff5b2fb499b2c5f4a04c14a1d6e91b485539403",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "짧은 수명(<=600s) X.509 신원 인증서 회전",
+      "en": "Short-Lived (<=600s) X.509 Credential Rotation"
+    },
+    "prompt": {
+      "ko": "인증서 탈취 피해 창을 최소화하기 위해 워크로드 X.509 신원 인증서의 유효 수명을 600초 이하로 유지합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_short_lived_x509_svid_ttl``\n\n[문제 안내]\n해당 X.509 회전 수명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce <=600s TTLs on workload X.509 certificates to minimize exposure windows after credential theft.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_short_lived_x509_svid_ttl``\n\n[Task]\nAnalyze the short-lived X.509 rotation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_spiffemesh_short_lived_x509_svid_ttl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_spiffemesh_short_lived_x509_svid_ttl`."
+      ]
+    }
+  },
+  {
+    "id": "t0_spiffemesh_workload_api_unix_socket",
+    "tier": 0,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 25,
+    "ci": false,
+    "hash": "978a3cf22d88c347afb07a4915b6c1a0e9d2b71127b96725ea30ee6710605121",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "유닉스 도메인 소켓 기반 워크로드 API 격리",
+      "en": "Unix Domain Socket Workload API Isolation"
+    },
+    "prompt": {
+      "ko": "컨테이너가 네트워크 호출 없이 로컬 유닉스 소켓(/run/spire/sockets/agent.sock)으로만 신원을 발급받도록 격리합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_workload_api_unix_socket``\n\n[문제 안내]\n해당 워크로드 API 소켓 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Restrict credential issuance to local Unix domain sockets without exposing unauthenticated network ports.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_workload_api_unix_socket``\n\n[Task]\nAnalyze the Unix socket workload API specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_spiffemesh_workload_api_unix_socket` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_spiffemesh_workload_api_unix_socket`."
+      ]
+    }
+  },
+  {
+    "id": "t0_spiffemesh_federation_peer_allowlist",
+    "tier": 0,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 25,
+    "ci": false,
+    "hash": "7ac13fdb190636c6e0a4a3d1a45c4be176f774a5e391e9235a59324daa9219d1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크로스-클라우드 연합 피어 화이트리스트 통제",
+      "en": "Cross-Cloud Federation Peer Allowlist"
+    },
+    "prompt": {
+      "ko": "사전 승인된 파트너 클라우드 트러스트 도메인만 연합 허용목록에 등록해 임의 외부 메시 연결을 차단합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_federation_peer_allowlist``\n\n[문제 안내]\n해당 연합 화이트리스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Restrict cross-cloud mesh federation to explicitly allowlisted partner trust domains.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_federation_peer_allowlist``\n\n[Task]\nAnalyze the federation allowlist specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_spiffemesh_federation_peer_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_spiffemesh_federation_peer_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_spiffemesh_mtls_strict_peer_mode",
+    "tier": 0,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 25,
+    "ci": false,
+    "hash": "0d88c88244e1afbe948c049daf02160e611a5e3508bee8a8cc2937a378340d95",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "메시 전 구간 상호 TLS(STRICT) 강제",
+      "en": "Mesh-Wide Strict Mutual TLS Enforcement"
+    },
+    "prompt": {
+      "ko": "PERMISSIVE 평문 폴백을 비활성화하고 모든 서비스 간 통신에 상호 TLS(STRICT) 인증을 강제합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_mtls_strict_peer_mode``\n\n[문제 안내]\n해당 상호 TLS 강제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Disable PERMISSIVE plaintext fallback and enforce STRICT mutual TLS across all mesh workloads.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t0_spiffemesh_mtls_strict_peer_mode``\n\n[Task]\nAnalyze the strict mutual TLS specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_spiffemesh_mtls_strict_peer_mode` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_spiffemesh_mtls_strict_peer_mode`."
+      ]
+    }
+  },
+  {
+    "id": "t1_spiffemesh_k8s_psat_node_attestation",
+    "tier": 1,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 50,
+    "ci": false,
+    "hash": "d60d837f798ec6eaa37aec751aadee8911a2fab8f4e68ff735d7bf8f8cf5cff5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Kubernetes PSAT 기반 노드 어테스테이션",
+      "en": "Kubernetes PSAT Node Attestation"
+    },
+    "prompt": {
+      "ko": "투영된 서비스 어카운트 토큰(PSAT)과 클러스터 감사로 워커 노드의 진위를 검증해 가짜 에이전트 등록을 차단합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_k8s_psat_node_attestation``\n\n[문제 안내]\n해당 노드 어테스테이션 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify worker node authenticity via Kubernetes Projected Service Account Tokens before issuing agent identities.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_k8s_psat_node_attestation``\n\n[Task]\nAnalyze the K8s PSAT node attestation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_spiffemesh_k8s_psat_node_attestation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_spiffemesh_k8s_psat_node_attestation`."
+      ]
+    }
+  },
+  {
+    "id": "t1_spiffemesh_unix_pid_cgroup_workload_attest",
+    "tier": 1,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 55,
+    "ci": false,
+    "hash": "47acb56a69df5525248939e7be1aab42f8ca25057d630f4c75e04230c9ea7354",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "커널 PID·cgroup 워크로드 셀렉터 검증",
+      "en": "Kernel PID and Cgroup Workload Attestation"
+    },
+    "prompt": {
+      "ko": "커널 SO_PEERCRED와 cgroup v2 경로를 대조해 동일 호스트 내 다른 컨테이너가 타 파드의 신원을 탈취하지 못하게 합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_unix_pid_cgroup_workload_attest``\n\n[문제 안내]\n해당 워크로드 셀렉터 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Match kernel SO_PEERCRED and cgroup v2 paths so co-located containers cannot spoof sibling workload identities.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_unix_pid_cgroup_workload_attest``\n\n[Task]\nAnalyze the cgroup workload attestation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_spiffemesh_unix_pid_cgroup_workload_attest` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_spiffemesh_unix_pid_cgroup_workload_attest`."
+      ]
+    }
+  },
+  {
+    "id": "t1_spiffemesh_svid_serial_hmac_integrity",
+    "tier": 1,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 60,
+    "ci": false,
+    "hash": "2b141d3c9c9ffae8b533a9c9ce2ab811d757b2a8e8d219e487394394d753382c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X.509 신원 시리얼 HMAC-SHA256 무결성 검증",
+      "en": "X.509 Credential Serial HMAC Integrity"
+    },
+    "prompt": {
+      "ko": "발급된 X.509 인증서 시리얼에 도메인 분리 HMAC-SHA256 태그를 검증해 위조·재주입 시도를 차단합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_svid_serial_hmac_integrity``\n\n[문제 안내]\n해당 시리얼 HMAC 검증 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Validate domain-separated HMAC-SHA256 digests on issued X.509 serials to reject forged credentials.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_svid_serial_hmac_integrity``\n\n[Task]\nAnalyze the serial HMAC integrity specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_spiffemesh_svid_serial_hmac_integrity` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_spiffemesh_svid_serial_hmac_integrity`."
+      ]
+    }
+  },
+  {
+    "id": "t1_spiffemesh_jwt_audience_claim_pinning",
+    "tier": 1,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 65,
+    "ci": false,
+    "hash": "a7f09e1e23d856f733c50681d02fbc1705e535e79e4132d511d59e053469355d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "JWT-SVID 수신자(aud) 클레임 엄격 고정",
+      "en": "JWT-SVID Audience Claim Pinning"
+    },
+    "prompt": {
+      "ko": "전달된 JWT 토큰이 다른 백엔드 서비스로 재전송(Confused Deputy)되지 않도록 수신자(aud) 클레임을 정확히 일치시킵니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_jwt_audience_claim_pinning``\n\n[문제 안내]\n해당 JWT 수신자 고정 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Pin JWT audience claims to exact target service URIs to prevent cross-service token replay.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_jwt_audience_claim_pinning``\n\n[Task]\nAnalyze the JWT audience pinning specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_spiffemesh_jwt_audience_claim_pinning` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_spiffemesh_jwt_audience_claim_pinning`."
+      ]
+    }
+  },
+  {
+    "id": "t1_spiffemesh_san_uri_path_traversal_guard",
+    "tier": 1,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 65,
+    "ci": false,
+    "hash": "95879e9f440dc9578af3c9bcc581afc47106b5c3ee489ec749dd6310bb70ac72",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SAN URI 경로 정규화 및 트래버설 차단",
+      "en": "SAN URI Path Normalization and Traversal Guard"
+    },
+    "prompt": {
+      "ko": "워크로드 SAN URI 내 `..`이나 인코딩된 구분자로 네임스페이스 경계를 우회하려는 파서 불일치 취약점을 차단합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_san_uri_path_traversal_guard``\n\n[문제 안내]\n해당 SAN URI 정규화 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reject dot-dot segments and encoded delimiters inside SAN URIs attempting namespace boundary escapes.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_san_uri_path_traversal_guard``\n\n[Task]\nAnalyze the SAN URI traversal guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_spiffemesh_san_uri_path_traversal_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_spiffemesh_san_uri_path_traversal_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t1_spiffemesh_sds_secret_discovery_rotation",
+    "tier": 1,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 70,
+    "ci": false,
+    "hash": "cbf60b2db99353ec527158757112dd2c15b2df31393e79e8b01db7eaf2fa1c7e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "사이드카 SDS 무중단 인증서 자동 교체",
+      "en": "Sidecar SDS Zero-Downtime Certificate Rotation"
+    },
+    "prompt": {
+      "ko": "프록시 재시작 없이 Secret Discovery Service(SDS) 스트림으로 만료 전 키·인증서를 원자적으로 교체합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_sds_secret_discovery_rotation``\n\n[문제 안내]\n해당 SDS 무중단 교체 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Rotate workload keys and certificates atomically via Secret Discovery Service streams with zero downtime.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_sds_secret_discovery_rotation``\n\n[Task]\nAnalyze the SDS rotation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_spiffemesh_sds_secret_discovery_rotation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_spiffemesh_sds_secret_discovery_rotation`."
+      ]
+    }
+  },
+  {
+    "id": "t1_spiffemesh_bundle_endpoint_spiffe_auth",
+    "tier": 1,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 75,
+    "ci": false,
+    "hash": "79b2181379b55af931971d34f4ea0862afa7ad7c1e54acf3c8995bc31acb31b6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연합 번들 엔드포인트 상호 인증 동기화",
+      "en": "Federated Bundle Endpoint Authenticated Sync"
+    },
+    "prompt": {
+      "ko": "번들 엔드포인트 폴링 시 단순 HTTPS WebPKI 대신 상호 SPIFFE 인증 또는 서명된 번들 엔드포인트 검증을 적용합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_bundle_endpoint_spiffe_auth``\n\n[문제 안내]\n해당 번들 엔드포인트 인증 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Authenticate federated bundle endpoints with mutual workload identity or signed bundle assertions.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t1_spiffemesh_bundle_endpoint_spiffe_auth``\n\n[Task]\nAnalyze the bundle endpoint authentication specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_spiffemesh_bundle_endpoint_spiffe_auth` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_spiffemesh_bundle_endpoint_spiffe_auth`."
+      ]
+    }
+  },
+  {
+    "id": "t2_spiffemesh_opa_rego_fine_grained_authz",
+    "tier": 2,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 100,
+    "ci": false,
+    "hash": "3818dc207245a344d9ce1c5f09fd916ac1c63eca57580d152ae9c187eaa74853",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "사이드카 정책 엔진(Policy-Engine) 세분화 SPIFFE 인가 정책",
+      "en": "Sidecar Policy-Engine Fine-Grained Authorization"
+    },
+    "prompt": {
+      "ko": "수신 측 프록시에서 호출자의 SPIFFE ID·HTTP 메서드·경로를 선언적 인가 규칙으로 평가해 최소 권한을 강제합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_opa_rego_fine_grained_authz``\n\n[문제 안내]\n해당 선언적 인가 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Evaluate caller workload URIs, methods, and paths in sidecar policy rules to enforce least privilege.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_opa_rego_fine_grained_authz``\n\n[Task]\nAnalyze the declarative policy authorization specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_spiffemesh_opa_rego_fine_grained_authz` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_spiffemesh_opa_rego_fine_grained_authz`."
+      ]
+    }
+  },
+  {
+    "id": "t2_spiffemesh_tpm_devid_hardware_attestation",
+    "tier": 2,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 110,
+    "ci": false,
+    "hash": "5667b95bb52d846dffc9f07c70c488357603d7b88379eaf837cf0c56a2940606",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "하드웨어 TPM 2.0 DevID 기반 엣지 노드 증명",
+      "en": "Hardware TPM 2.0 DevID Edge Node Attestation"
+    },
+    "prompt": {
+      "ko": "온프레미스·엣지 노드의 TPM 2.0 EK/AK 서명을 검증해 복제된 VM 이미지의 불법 노드 등록을 차단합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_tpm_devid_hardware_attestation``\n\n[문제 안내]\n해당 하드웨어 TPM 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify hardware TPM 2.0 EK/AK signatures on edge nodes to prevent cloned VM images from joining the mesh.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_tpm_devid_hardware_attestation``\n\n[Task]\nAnalyze the TPM DevID attestation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_spiffemesh_tpm_devid_hardware_attestation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_spiffemesh_tpm_devid_hardware_attestation`."
+      ]
+    }
+  },
+  {
+    "id": "t2_spiffemesh_aws_iid_gcp_iam_multi_cloud_join",
+    "tier": 2,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 120,
+    "ci": false,
+    "hash": "f79fd03d1e66c46dd25ba57ebc541a7938780309aae2bd3a73b1e557f427d212",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티클라우드(AWS IID / GCP IAM) 이기종 노드 증명",
+      "en": "Multi-Cloud AWS IID and GCP IAM Node Attestation"
+    },
+    "prompt": {
+      "ko": "AWS 인스턴스 신원 문서(PKCS#7)와 GCP 서비스 어카운트 토큰을 단일 제어 평면에서 교차 검증합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_aws_iid_gcp_iam_multi_cloud_join``\n\n[문제 안내]\n해당 멀티클라우드 노드 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Cross-verify AWS Instance Identity Documents and GCP identity tokens in a unified mesh control plane.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_aws_iid_gcp_iam_multi_cloud_join``\n\n[Task]\nAnalyze the multi-cloud node attestation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_spiffemesh_aws_iid_gcp_iam_multi_cloud_join` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_spiffemesh_aws_iid_gcp_iam_multi_cloud_join`."
+      ]
+    }
+  },
+  {
+    "id": "t2_spiffemesh_nested_spire_downstream_ca_limit",
+    "tier": 2,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 125,
+    "ci": false,
+    "hash": "ae98fbccda8a220e6e1cfcaf2000b1c006a247ce17a0ead4a3c9605f7712fff0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "중첩(Nested) 제어 평면 하위 CA 권한 범위 제한",
+      "en": "Nested Control-Plane Downstream CA Scoping"
+    },
+    "prompt": {
+      "ko": "상위 루트 서버가 하위 클러스터 서버에 특정 네임스페이스 접두사만 위임하고 루트 자체 위조를 차단합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_nested_spire_downstream_ca_limit``\n\n[문제 안내]\n해당 중첩 하위 CA 범위 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Scope downstream nested servers to delegated namespace prefixes so a compromised cluster cannot mint root IDs.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_nested_spire_downstream_ca_limit``\n\n[Task]\nAnalyze the nested downstream CA scoping specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_spiffemesh_nested_spire_downstream_ca_limit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_spiffemesh_nested_spire_downstream_ca_limit`."
+      ]
+    }
+  },
+  {
+    "id": "t2_spiffemesh_crl_and_force_rotation_revocation",
+    "tier": 2,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 130,
+    "ci": false,
+    "hash": "3acce854d309f7dfb12f8b1b0ab051d948faf152ef549647c78b288b39a54117",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "침해 워크로드 즉시 폐기 및 강제 키 회전",
+      "en": "Compromised Workload Revocation and Forced Rotation"
+    },
+    "prompt": {
+      "ko": "에이전트 침해 탐지 시 등록 엔트리를 즉시 삭제하고 CRL/단기 만료로 잔존 세션을 무효화합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_crl_and_force_rotation_revocation``\n\n[문제 안내]\n해당 즉시 폐기 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Delete compromised registration entries and trigger immediate key rotation and CRL propagation across peers.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_crl_and_force_rotation_revocation``\n\n[Task]\nAnalyze the workload revocation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_spiffemesh_crl_and_force_rotation_revocation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_spiffemesh_crl_and_force_rotation_revocation`."
+      ]
+    }
+  },
+  {
+    "id": "t2_spiffemesh_agent_socket_mount_ebpf_lsm_guard",
+    "tier": 2,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 135,
+    "ci": false,
+    "hash": "377128fc4d0bcba8904c80c92b5462ed5642d247413b11871dca67f2d5487c62",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF LSM 기반 워크로드 API 소켓 접근 통제",
+      "en": "eBPF LSM Guard on Workload API Socket Mounts"
+    },
+    "prompt": {
+      "ko": "비인가 호스트 프로세스나 특권 탈출 컨테이너가 agent.sock에 connect()하지 못하도록 eBPF LSM 훅으로 차단합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_agent_socket_mount_ebpf_lsm_guard``\n\n[문제 안내]\n해당 소켓 eBPF LSM 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block unauthorized host or escaped container processes from connecting to agent.sock using eBPF LSM hooks.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_agent_socket_mount_ebpf_lsm_guard``\n\n[Task]\nAnalyze the eBPF LSM socket guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_spiffemesh_agent_socket_mount_ebpf_lsm_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_spiffemesh_agent_socket_mount_ebpf_lsm_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t2_spiffemesh_oidc_discovery_jwks_cache_poison",
+    "tier": 2,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 140,
+    "ci": false,
+    "hash": "59a59763b56ea36ece6e8381578d8e1232ad16f6282b3bd761d13b8adaf619f2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OIDC Discovery JWKS 캐시 오염 및 다운그레이드 방어",
+      "en": "OIDC Discovery JWKS Cache Poisoning Defense"
+    },
+    "prompt": {
+      "ko": "외부 클라우드 서비스가 검증하는 OIDC JWKS 엔드포인트의 캐시 헤더·서명 알고리즘 고정으로 키 교체 공격을 차단합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_oidc_discovery_jwks_cache_poison``\n\n[문제 안내]\n해당 OIDC JWKS 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Protect OIDC discovery JWKS endpoints against cache poisoning and algorithm-confusion downgrades.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t2_spiffemesh_oidc_discovery_jwks_cache_poison``\n\n[Task]\nAnalyze the OIDC JWKS defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_spiffemesh_oidc_discovery_jwks_cache_poison` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_spiffemesh_oidc_discovery_jwks_cache_poison`."
+      ]
+    }
+  },
+  {
+    "id": "t3_spiffemesh_x25519_mlkem768_mtls_handshake",
+    "tier": 3,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 200,
+    "ci": false,
+    "hash": "26975abc8dcd27def99a4da9fef37c20f815344dc2b2f2c20405d5f4971bf3bb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 하이브리드 양자내성 메시 mTLS",
+      "en": "X25519_MLKEM768 Hybrid Post-Quantum Mesh mTLS"
+    },
+    "prompt": {
+      "ko": "크로스-클라우드 서비스 메시 구간에 하이브리드 양자내성 키 교환(X25519_MLKEM768)을 적용해 HNDL 도청을 차단합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_x25519_mlkem768_mtls_handshake``\n\n[문제 안내]\n해당 양자내성 메시 mTLS 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Deploy hybrid post-quantum X25519_MLKEM768 key exchange on cross-cloud mTLS links to defeat HNDL.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_x25519_mlkem768_mtls_handshake``\n\n[Task]\nAnalyze the PQC mesh mTLS specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_spiffemesh_x25519_mlkem768_mtls_handshake` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_spiffemesh_x25519_mlkem768_mtls_handshake`."
+      ]
+    }
+  },
+  {
+    "id": "t3_spiffemesh_cross_cloud_egress_gateway_pin",
+    "tier": 3,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 210,
+    "ci": false,
+    "hash": "1b553ffc4f98861108ae7dc2d95727aabb34af228a90b1df3da122f2c20f112a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이그레스 게이트웨이 SPIFFE 연합 라우팅 고정",
+      "en": "Egress Gateway Federated Routing Pinning"
+    },
+    "prompt": {
+      "ko": "내부 AI 에이전트가 외부 클라우드 API 호출 시 이그레스 게이트웨이에서 대상 트러스트 도메인과 SAN을 강제 검증합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_cross_cloud_egress_gateway_pin``\n\n[문제 안내]\n해당 이그레스 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce target trust domain and SAN verification at egress gateways for all cross-cloud agent calls.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_cross_cloud_egress_gateway_pin``\n\n[Task]\nAnalyze the egress gateway pinning specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_spiffemesh_cross_cloud_egress_gateway_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_spiffemesh_cross_cloud_egress_gateway_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t3_spiffemesh_delegated_agent_identity_chaining",
+    "tier": 3,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 220,
+    "ci": false,
+    "hash": "c9249c90e06dc450df0b838df3a05b360995283dfcd0af37bc7f78f867a9e29b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "다중 에이전트 위임 호출 체인 신원 전파",
+      "en": "Multi-Agent Delegated Call-Chain Identity Chaining"
+    },
+    "prompt": {
+      "ko": "오케스트레이터에서 하위 워커 에이전트로 이어지는 다중 홉 호출 시 원 호출자와 위임자 신원을 함께 감사·인가합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_delegated_agent_identity_chaining``\n\n[문제 안내]\n해당 신원 체이닝 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Propagate and authorize both original principal and intermediate agent identities across multi-hop calls.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_delegated_agent_identity_chaining``\n\n[Task]\nAnalyze the identity chaining specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_spiffemesh_delegated_agent_identity_chaining` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_spiffemesh_delegated_agent_identity_chaining`."
+      ]
+    }
+  },
+  {
+    "id": "t3_spiffemesh_spiffe_helper_key_zeroization",
+    "tier": 3,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 230,
+    "ci": false,
+    "hash": "dbb85bce136f4e1c457b0443db88cf066154b5b13ebbd5ab3b1867240adcb87a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "메모리 내 개인키 잠금(mlock) 및 종료 시 제로화",
+      "en": "In-Memory Private Key Locking and Zeroization"
+    },
+    "prompt": {
+      "ko": "에이전트 프로세스 메모리 덤프나 스왑 유출을 막기 위해 개인키 페이지를 mlock으로 잠그고 회전 후 즉시 제로화합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_spiffe_helper_key_zeroization``\n\n[문제 안내]\n해당 개인키 메모리 제로화 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Lock private key memory pages with mlock and zeroize superseded key material immediately after rotation.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_spiffe_helper_key_zeroization``\n\n[Task]\nAnalyze the key zeroization specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_spiffemesh_spiffe_helper_key_zeroization` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_spiffemesh_spiffe_helper_key_zeroization`."
+      ]
+    }
+  },
+  {
+    "id": "t3_spiffemesh_cilium_tetragon_pod_spoof_block",
+    "tier": 3,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 240,
+    "ci": false,
+    "hash": "293b3effa612efb825d6d241c8fb9464ef8d0e42370ef40ef15e98a0e4a45af2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Cilium Tetragon 커널 레벨 파드 신원 스푸핑 차단",
+      "en": "Cilium Tetragon Kernel-Level Container Spoof Block"
+    },
+    "prompt": {
+      "ko": "커널 네트워크 네임스페이스 소켓 메타데이터와 트러스트 도메인 레이블 불일치 시 0ms 내에 SIGKILL 격리를 수행합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_cilium_tetragon_pod_spoof_block``\n\n[문제 안내]\n해당 Tetragon 스푸핑 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce 0ms kernel SIGKILL isolation when socket cgroup labels mismatch claimed workload identities.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_cilium_tetragon_pod_spoof_block``\n\n[Task]\nAnalyze the Tetragon spoof blocking specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_spiffemesh_cilium_tetragon_pod_spoof_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_spiffemesh_cilium_tetragon_pod_spoof_block`."
+      ]
+    }
+  },
+  {
+    "id": "t3_spiffemesh_immutable_bundle_audit_merkle_log",
+    "tier": 3,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 245,
+    "ci": false,
+    "hash": "1c7b6469c729991243905df75dd7ade51502e471211daaa52b37253acbb5f721",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "머클 트리 기반 트러스트 번들 변경 불변 감사 로그",
+      "en": "Merkle-Tree Immutable Trust Bundle Audit Log"
+    },
+    "prompt": {
+      "ko": "연합 트러스트 번들의 모든 추가·폐기 이력을 SHA-256 머클 트리와 번들 HMAC으로 기록해 은닉 백도어 키 주입을 탐지합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_immutable_bundle_audit_merkle_log``\n\n[문제 안내]\n해당 불변 번들 감사 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Record all trust bundle updates in a SHA-256 Merkle log with HMACs to detect stealth backdoor root keys.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_immutable_bundle_audit_merkle_log``\n\n[Task]\nAnalyze the Merkle bundle audit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_spiffemesh_immutable_bundle_audit_merkle_log` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_spiffemesh_immutable_bundle_audit_merkle_log`."
+      ]
+    }
+  },
+  {
+    "id": "t3_spiffemesh_multi_region_ha_ca_split_brain_guard",
+    "tier": 3,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 250,
+    "ci": false,
+    "hash": "fdc46e25f6cce2fa24b88fa1f5fba09547a7f2e719884def89024b5809f64c23",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티리전 HA 제어 평면 스플릿 브레인 방어",
+      "en": "Multi-Region HA Control-Plane Split-Brain Guard"
+    },
+    "prompt": {
+      "ko": "리전 간 네트워크 분단 시 비인가 CA 시리얼 충돌이나 오래된 폐기 목록이 전파되지 않도록 펜싱 토큰을 강제합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_multi_region_ha_ca_split_brain_guard``\n\n[문제 안내]\n해당 스플릿 브레인 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prevent split-brain CA serial collisions and stale revocations across regions using quorum fencing tokens.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t3_spiffemesh_multi_region_ha_ca_split_brain_guard``\n\n[Task]\nAnalyze the split-brain guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_spiffemesh_multi_region_ha_ca_split_brain_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_spiffemesh_multi_region_ha_ca_split_brain_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t4_spiffemesh_fips204_mldsa87_bundle_attestation",
+    "tier": 4,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 350,
+    "ci": false,
+    "hash": "7b1e22814cdd0d196dcf99f7ff8eac09ef8f08b0c4f1d03da16a5d4954980c33",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NIST FIPS 204 ML-DSA-87 트러스트 번들 원격 증명",
+      "en": "NIST FIPS 204 ML-DSA-87 Trust Bundle Attestation"
+    },
+    "prompt": {
+      "ko": "연합 트러스트 번들 다이제스트에 NIST FIPS 204 ML-DSA-87 양자내성 전자서명을 적용해 위변조를 원천 차단합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_fips204_mldsa87_bundle_attestation``\n\n[문제 안내]\n해당 ML-DSA-87 번들 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Sign federated trust bundle digests with NIST FIPS 204 ML-DSA-87 post-quantum signatures.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_fips204_mldsa87_bundle_attestation``\n\n[Task]\nAnalyze the ML-DSA-87 bundle attestation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_spiffemesh_fips204_mldsa87_bundle_attestation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_spiffemesh_fips204_mldsa87_bundle_attestation`."
+      ]
+    }
+  },
+  {
+    "id": "t4_spiffemesh_byzantine_3node_quorum_federation",
+    "tier": 4,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 375,
+    "ci": false,
+    "hash": "5a5f6a4e1068ddd127c815ce4b6de3a44637c11153b8218deb1907f515d7a1eb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비잔틴 3노드 이상 쿼럼 연합 번들 합의",
+      "en": "Byzantine >=3-Node Quorum Federation Consensus"
+    },
+    "prompt": {
+      "ko": "단일 클라우드 제어 평면이 침해되어도 악성 루트 키가 전파되지 않도록 3노드 이상 비잔틴 쿼럼 합의를 강제합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_byzantine_3node_quorum_federation``\n\n[문제 안내]\n해당 3노드 쿼럼 연합 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require >=3-node Byzantine quorum consensus before accepting cross-cloud trust bundle updates.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_byzantine_3node_quorum_federation``\n\n[Task]\nAnalyze the Byzantine quorum federation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_spiffemesh_byzantine_3node_quorum_federation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_spiffemesh_byzantine_3node_quorum_federation`."
+      ]
+    }
+  },
+  {
+    "id": "t4_spiffemesh_confidential_tee_spire_server",
+    "tier": 4,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 400,
+    "ci": false,
+    "hash": "e7b4bc42ed2b343dd7a9b62e5d384c0d4db01fa3162374d4ecbf966d58829ed2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 기반 루트 서명 서버 격리",
+      "en": "Confidential TEE Root Signing Server Isolation"
+    },
+    "prompt": {
+      "ko": "루트 CA 개인키와 워크로드 어테스테이션 엔진을 하드웨어 기밀 컴퓨팅(TEE) 내부에 격리해 호스트 루트 침해도 방어합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_confidential_tee_spire_server``\n\n[문제 안내]\n해당 기밀 TEE 서명 서버 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate root CA signing keys and attestation engines inside hardware-attested confidential TEE enclaves.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_confidential_tee_spire_server``\n\n[Task]\nAnalyze the confidential TEE signing server specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_spiffemesh_confidential_tee_spire_server` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_spiffemesh_confidential_tee_spire_server`."
+      ]
+    }
+  },
+  {
+    "id": "t4_spiffemesh_zero_knowledge_workload_attribute",
+    "tier": 4,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 425,
+    "ci": false,
+    "hash": "459373239df8b9c17afb8e35339d0012f07b1d7c635fc4e3385a632f6532677d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "영지식(ZK) 워크로드 속성 증명 기반 최소 노출 인가",
+      "en": "Zero-Knowledge Workload Attribute Proof"
+    },
+    "prompt": {
+      "ko": "타 클라우드 피어에 내부 클러스터 토폴로지를 노출하지 않고도 승인된 보안 등급임을 영지식 증명으로 입증합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_zero_knowledge_workload_attribute``\n\n[문제 안내]\n해당 영지식 속성 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prove workload security tier compliance across clouds without leaking internal topology using ZK proofs.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_zero_knowledge_workload_attribute``\n\n[Task]\nAnalyze the ZK workload attribute proof specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_spiffemesh_zero_knowledge_workload_attribute` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_spiffemesh_zero_knowledge_workload_attribute`."
+      ]
+    }
+  },
+  {
+    "id": "t4_spiffemesh_autonomous_swarm_mesh_quarantine",
+    "tier": 4,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 450,
+    "ci": false,
+    "hash": "e388f32d7e53367025012d2e0a936c23bdd47ff2e68bb22352a64795394b58c9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 에이전트 스웜 메시 이상 행위 1ms 격리",
+      "en": "Autonomous Swarm Mesh 1ms Anomaly Quarantine"
+    },
+    "prompt": {
+      "ko": "연합 메시 내 비정상 스웜 트래픽이나 비인가 횡적 이동 탐지 시 1ms 내에 해당 워크로드의 신원 인증서를 전사 폐기합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_autonomous_swarm_mesh_quarantine``\n\n[문제 안내]\n해당 스웜 1ms 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Quarantine anomalous agent swarms within 1ms by revoking workload identities across all federated peers.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_autonomous_swarm_mesh_quarantine``\n\n[Task]\nAnalyze the swarm 1ms quarantine specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_spiffemesh_autonomous_swarm_mesh_quarantine` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_spiffemesh_autonomous_swarm_mesh_quarantine`."
+      ]
+    }
+  },
+  {
+    "id": "t4_spiffemesh_sovereign_cross_cloud_kms_binding",
+    "tier": 4,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 475,
+    "ci": false,
+    "hash": "c5ff9e5eefad3c98b42c15630f527fdd3296a33b328d4a6125da36de09d28010",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "주권형 멀티클라우드 HSM/KMS 루트 키 바인딩",
+      "en": "Sovereign Multi-Cloud HSM/KMS Root Key Binding"
+    },
+    "prompt": {
+      "ko": "트러스트 도메인 루트 키가 클라우드 외부로 반출되지 않도록 FIPS 140-3 Level 3 HSM에 바인딩하고 원격 증명합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_sovereign_cross_cloud_kms_binding``\n\n[문제 안내]\n해당 주권 HSM 키 바인딩 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind trust domain root keys to non-exportable FIPS 140-3 Level 3 HSMs with remote key-attestation.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_sovereign_cross_cloud_kms_binding``\n\n[Task]\nAnalyze the sovereign HSM binding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_spiffemesh_sovereign_cross_cloud_kms_binding` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_spiffemesh_sovereign_cross_cloud_kms_binding`."
+      ]
+    }
+  },
+  {
+    "id": "t4_spiffemesh_zero_trust_federation_capstone",
+    "tier": 4,
+    "cat": "ai",
+    "track": "spiffemesh",
+    "points": 500,
+    "ci": false,
+    "hash": "1d84097ca8fd5ca26bb8b3097f9eb4d9e2b14fd968525949dfc8a782e1a27b1f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티클라우드 제로트러스트 에이전트 메시 캡스톤",
+      "en": "Multi-Cloud Zero-Trust Agent Mesh Capstone"
+    },
+    "prompt": {
+      "ko": "서명된 트러스트 번들, K8s/TPM 어테스테이션, 600s X.509 회전, 상호 TLS/정책 인가, ML-DSA-87 3노드 원장 증명을 통합 완결합니다.\n\n[챌린지 식별자]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_zero_trust_federation_capstone``\n\n[문제 안내]\n해당 제로트러스트 메시 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Unify signed trust bundles, workload attestation, 600s rotation, policy enforcement, and ML-DSA-87 quorum attestation.\n\n[Challenge Identifier]\n`SPIFFEMESH_CHALLENGE_ID: `t4_spiffemesh_zero_trust_federation_capstone``\n\n[Task]\nAnalyze the zero-trust mesh capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_spiffemesh_zero_trust_federation_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_spiffemesh_zero_trust_federation_capstone`."
       ]
     }
   }

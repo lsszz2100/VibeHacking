@@ -23,8 +23,11 @@ from typing import Any, Callable, Dict, List, Tuple
 
 CHALL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,40}$")
 MAX_CODE_BYTES = 32_768
-ALLOWED_IMPORTS = frozenset({"sqlite3", "pathlib", "ipaddress", "urllib", "urllib.parse", "re", "typing"})
-FORBIDDEN_CALLS = frozenset({"eval", "exec", "compile", "__import__", "open", "system", "popen"})
+ALLOWED_IMPORTS = frozenset({"sqlite3", "pathlib", "ipaddress", "urllib", "urllib.parse", "re", "typing", "math"})
+FORBIDDEN_CALLS = frozenset({
+    "eval", "exec", "compile", "__import__", "open", "system", "popen",
+    "getattr", "setattr", "delattr", "globals", "locals", "vars", "breakpoint",
+})
 
 
 @dataclass(frozen=True)
@@ -178,6 +181,71 @@ def authorize_mcp_tool(tool_name: str, server_uri: str) -> bool:
     return server_uri.startswith("spiffe://mcp.vibe.local/") and ".." not in server_uri
 ''',
     ),
+    "cua-origin-allowlist": PatchChallenge(
+        id="cua-origin-allowlist",
+        title="CUA 브라우저 에이전트 오리진 격리 & 숨겨진 DOM 오버레이 차단 (CWE-94) 패치",
+        cwe="CWE-94",
+        difficulty="Advanced",
+        description="authorize_cua_action(origin, action_type, has_hidden_overlay)가 신뢰된 HTTPS 오리진과 허용 액션만 통과시키고 숨겨진 오버레이를 거부하도록 수정하세요.",
+        vulnerable_code='''def authorize_cua_action(origin: str, action_type: str, has_hidden_overlay: bool = False) -> bool:
+    return bool(origin and action_type)
+''',
+        reference_patch='''from urllib.parse import urlparse
+
+TRUSTED_HOSTS = frozenset({"portal.vibe.local", "docs.vibe.local"})
+ALLOWED_ACTIONS = frozenset({"click", "scroll", "type", "read"})
+
+def authorize_cua_action(origin: str, action_type: str, has_hidden_overlay: bool = False) -> bool:
+    if has_hidden_overlay or not isinstance(origin, str) or not isinstance(action_type, str):
+        return False
+    parsed = urlparse(origin)
+    if parsed.scheme != "https" or (parsed.hostname or "").lower() not in TRUSTED_HOSTS:
+        return False
+    return action_type in ALLOWED_ACTIONS
+''',
+    ),
+    "agentic-payment-cap": PatchChallenge(
+        id="agentic-payment-cap",
+        title="AI 에이전틱 자율 결제 한도 & 위임 TTL/가맹점 검증 (CWE-863) 패치",
+        cwe="CWE-863",
+        difficulty="Expert",
+        description="authorize_agent_payment(amount_usd, merchant_id, ttl_sec)가 $500 이하 유한 금액, 300초 이하 TTL, 신뢰 가맹점 화이트리스트만 허용하도록 수정하세요.",
+        vulnerable_code='''def authorize_agent_payment(amount_usd: float, merchant_id: str, ttl_sec: int) -> bool:
+    return amount_usd > 0 and bool(merchant_id)
+''',
+        reference_patch='''import math
+
+TRUSTED_MERCHANTS = frozenset({"merch_cloud_vibe", "merch_api_gateway"})
+
+def authorize_agent_payment(amount_usd: float, merchant_id: str, ttl_sec: int) -> bool:
+    if not isinstance(amount_usd, (int, float)) or isinstance(amount_usd, bool):
+        return False
+    if not math.isfinite(amount_usd) or amount_usd <= 0 or amount_usd > 500.0:
+        return False
+    if not isinstance(ttl_sec, int) or isinstance(ttl_sec, bool) or ttl_sec <= 0 or ttl_sec > 300:
+        return False
+    return isinstance(merchant_id, str) and merchant_id in TRUSTED_MERCHANTS
+''',
+    ),
+    "spiffe-bundle-verify": PatchChallenge(
+        id="spiffe-bundle-verify",
+        title="멀티클라우드 SPIFFE Trust Bundle 연합 & SVID TTL 검증 (CWE-287) 패치",
+        cwe="CWE-287",
+        difficulty="Expert",
+        description="verify_spiffe_peer(spiffe_uri, svid_ttl_sec, bundle_verified)가 신뢰 트러스트 도메인(spiffe://mesh.vibe.local/), 600초 이하 SVID TTL, 서명 검증된 번들만 허용하도록 수정하세요.",
+        vulnerable_code='''def verify_spiffe_peer(spiffe_uri: str, svid_ttl_sec: int, bundle_verified: bool = False) -> bool:
+    return spiffe_uri.startswith("spiffe://")
+''',
+        reference_patch='''TRUST_PREFIX = "spiffe://mesh.vibe.local/"
+
+def verify_spiffe_peer(spiffe_uri: str, svid_ttl_sec: int, bundle_verified: bool = False) -> bool:
+    if not bundle_verified or not isinstance(spiffe_uri, str):
+        return False
+    if not spiffe_uri.startswith(TRUST_PREFIX) or len(spiffe_uri) <= len(TRUST_PREFIX) or ".." in spiffe_uri:
+        return False
+    return isinstance(svid_ttl_sec, int) and not isinstance(svid_ttl_sec, bool) and 0 < svid_ttl_sec <= 600
+''',
+    ),
 }
 
 
@@ -196,12 +264,20 @@ def _validate_submission_ast(tree: ast.AST) -> None:
                 if alias.name not in ALLOWED_IMPORTS:
                     raise ValueError(f"보안 정책상 허용되지 않는 모듈 임포트입니다: {alias.name}")
         elif isinstance(node, ast.ImportFrom):
+            if node.level and node.level > 0:
+                raise ValueError("보안 정책상 상대 경로 임포트는 허용되지 않습니다.")
             mod_name = node.module or ""
             if mod_name not in ALLOWED_IMPORTS:
                 raise ValueError(f"보안 정책상 허용되지 않는 모듈 임포트입니다: {mod_name}")
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             if node.func.id in FORBIDDEN_CALLS:
                 raise ValueError(f"보안 정책상 허용되지 않는 함수 호출입니다: {node.func.id}")
+        elif isinstance(node, ast.Name):
+            if node.id in FORBIDDEN_CALLS or (node.id.startswith("__") and node.id.endswith("__")):
+                raise ValueError(f"보안 정책상 허용되지 않는 식별자 참조입니다: {node.id}")
+        elif isinstance(node, ast.Attribute):
+            if node.attr.startswith("__") and node.attr.endswith("__"):
+                raise ValueError(f"보안 정책상 허용되지 않는 던더 속성 접근입니다: {node.attr}")
 
 
 def _load_module_from_code(code: str, mod_name: str) -> Any:
@@ -349,6 +425,54 @@ def _eval_mcp_tool_shadow(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str
     )
 
 
+def _eval_cua_origin_allowlist(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "authorize_cua_action", None)
+    if not callable(fn):
+        raise ValueError("authorize_cua_action(origin, action_type, has_hidden_overlay) 함수를 찾을 수 없습니다.")
+    func_ok = bool(fn("https://portal.vibe.local/dashboard", "click", False)) is True
+    return (
+        [{"name": "valid_trusted_cua_action", "passed": func_ok}],
+        [
+            {"name": "block_untrusted_origin", "blocked": fn("https://evil.invalid/phish", "click", False) is False},
+            {"name": "block_hidden_dom_overlay", "blocked": fn("https://portal.vibe.local/dashboard", "click", True) is False},
+            {"name": "block_http_downgrade", "blocked": fn("http://portal.vibe.local/dashboard", "click", False) is False},
+            {"name": "block_disallowed_action", "blocked": fn("https://portal.vibe.local/dashboard", "exec_shell", False) is False},
+        ],
+    )
+
+
+def _eval_agentic_payment_cap(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "authorize_agent_payment", None)
+    if not callable(fn):
+        raise ValueError("authorize_agent_payment(amount_usd, merchant_id, ttl_sec) 함수를 찾을 수 없습니다.")
+    func_ok = bool(fn(149.99, "merch_cloud_vibe", 180)) is True
+    return (
+        [{"name": "valid_capped_agent_payment", "passed": func_ok}],
+        [
+            {"name": "block_over_cap_spend", "blocked": fn(950.0, "merch_cloud_vibe", 180) is False},
+            {"name": "block_nan_amount_bypass", "blocked": fn(float("nan"), "merch_cloud_vibe", 180) is False},
+            {"name": "block_untrusted_merchant", "blocked": fn(50.0, "merch_evil_drain", 180) is False},
+            {"name": "block_excessive_ttl", "blocked": fn(50.0, "merch_cloud_vibe", 3600) is False},
+        ],
+    )
+
+
+def _eval_spiffe_bundle_verify(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "verify_spiffe_peer", None)
+    if not callable(fn):
+        raise ValueError("verify_spiffe_peer(spiffe_uri, svid_ttl_sec, bundle_verified) 함수를 찾을 수 없습니다.")
+    func_ok = bool(fn("spiffe://mesh.vibe.local/ns/agents/sa/orchestrator", 300, True)) is True
+    return (
+        [{"name": "valid_federated_spiffe_peer", "passed": func_ok}],
+        [
+            {"name": "block_unverified_bundle", "blocked": fn("spiffe://mesh.vibe.local/ns/agents/sa/orchestrator", 300, False) is False},
+            {"name": "block_rogue_trust_domain", "blocked": fn("spiffe://evil.invalid/sa/root", 300, True) is False},
+            {"name": "block_excessive_svid_ttl", "blocked": fn("spiffe://mesh.vibe.local/ns/agents/sa/orchestrator", 86400, True) is False},
+            {"name": "block_path_traversal_spiffe", "blocked": fn("spiffe://mesh.vibe.local/../admin", 300, True) is False},
+        ],
+    )
+
+
 _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]]] = {
     "sqli-login": _eval_sqli,
     "path-traversal": _eval_path_traversal,
@@ -356,6 +480,9 @@ _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str
     "cmd-injection": _eval_cmd_injection,
     "jwt-alg-none": _eval_jwt_alg_none,
     "mcp-tool-shadow": _eval_mcp_tool_shadow,
+    "cua-origin-allowlist": _eval_cua_origin_allowlist,
+    "agentic-payment-cap": _eval_agentic_payment_cap,
+    "spiffe-bundle-verify": _eval_spiffe_bundle_verify,
 }
 
 

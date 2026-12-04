@@ -365,9 +365,9 @@ def test_portal_arena_overview_and_duel_api(client):
     assert res.status_code == 200
     data = res.json()
     assert data["status"] == "success"
-    assert len(data["ranges"]) == 5
-    assert len(data["soc_scenarios"]) == 6
-    assert len(data["patch_challenges"]) == 6
+    assert len(data["ranges"]) >= 7
+    assert len(data["soc_scenarios"]) >= 8
+    assert len(data["patch_challenges"]) >= 8
     assert data["latest_duel"] is not None
     assert len(data["latest_duel"]["timeline"]) == 3
 

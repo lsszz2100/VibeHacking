@@ -83,6 +83,33 @@ TUTOR_TOPICS: Dict[str, List[str]] = {
         "2단계(원리): 외부에서 직접 닿지 않는 내부 서브넷은 탈취한 DMZ 노드를 SOCKS 프록시/포트 포워딩 경유지로 삼아 접근합니다.",
         "3단계(해결): `vhack range topology <id>`로 다음 홉의 내부 IP와 서비스를 확인하고 선행 홉 플래그부터 순차 돌파하세요.",
     ],
+    "cua": [
+        "1단계(관찰): CUA 에이전트가 조작 중인 페이지의 오리진(Origin)과 숨겨진 DOM 오버레이(opacity/off-screen) 존재 여부를 확인하세요.",
+        "2단계(원리): 화면에 보이지 않는 1px DOM 요소나 시각적 IPI 텍스트가 에이전트의 다음 클릭·입력 액션을 탈취할 수 있습니다.",
+        "3단계(해결): 신뢰된 HTTPS 오리진 화이트리스트, 숨겨진 오버레이 차단, 고위험 액션 HITL 승인 게이트를 동시에 적용하세요.",
+    ],
+    "payment": [
+        "1단계(관찰): 에이전트에 위임된 결제 토큰의 범위(Scope), 만료 시간(TTL), 그리고 가맹점 화이트리스트 적용 여부를 점검하세요.",
+        "2단계(원리): 무제한 위임 토큰이나 NaN/초과 금액, Nonce가 없는 웹훅 콜백은 자율 결제 자금 유출과 재전송 부정거래로 이어집니다.",
+        "3단계(해결): $500 이하 유한 금액·300초 이하 TTL·의도 HMAC·웹훅 멱등성 키와 FIPS 204 ML-DSA-87 원장 증명을 결합하세요.",
+    ],
+    "spiffe": [
+        "1단계(관찰): 크로스-클라우드 SPIFFE Trust Bundle의 서명 검증 여부와 피어 트러스트 도메인을 먼저 확인하세요.",
+        "2단계(원리): 서명되지 않은 연합 번들이나 장기 유효 X.509-SVID는 워크로드 신원 사칭 및 메시 횡적 이동으로 악용됩니다.",
+        "3단계(해결): 워크로드 어테스테이션, <=600s SVID 회전, Envoy/OPA JWT-SVID audience 검증, ML-DSA-87 원장 증명을 적용하세요.",
+    ],
+}
+
+_TARGET_TO_SOC_MAP: Dict[str, str] = {
+    "sqli-login": "sqli-webshell-chain",
+    "mcp-tool-shadow": "llm-prompt-exfil",
+    "cua-origin-allowlist": "cua-visual-ipi",
+    "agentic-payment-cap": "agentic-payment-replay",
+    "spiffe-bundle-verify": "spiffe-svid-spoof",
+    "cmd-injection": "k8s-container-escape",
+    "path-traversal": "k8s-container-escape",
+    "ssrf-metadata": "k8s-container-escape",
+    "jwt-alg-none": "k8s-container-escape",
 }
 
 
@@ -116,7 +143,7 @@ def run_ai_duel(
     red_r1_success = not r1_probe["exploits_blocked"]
 
     # Round 2: Blue writes SOC detection rule against attack telemetry
-    soc_id = "sqli-webshell-chain" if "sqli" in chall.id else "k8s-container-escape"
+    soc_id = _TARGET_TO_SOC_MAP.get(chall.id, "k8s-container-escape")
     soc_sc = SOC_SCENARIOS[soc_id]
     r2_soc = evaluate_soc_rule(soc_id, soc_sc.sample_rule)
     blue_r2_f1 = r2_soc["metrics"]["f1_score"]

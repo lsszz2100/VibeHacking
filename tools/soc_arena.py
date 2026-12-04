@@ -140,6 +140,51 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("O04", "2026-11-29T00:06:16Z", "oran-ric", "192.0.2.55", "A1_POL", "A1_SLA_STARVE slice_sst=2 bandwidth_pct=0.0", True, "T1498"),
         ],
     ),
+    "cua-visual-ipi": SocScenario(
+        id="cua-visual-ipi",
+        title="CUA 브라우저 에이전트 시각적 IPI & 숨겨진 DOM 오버레이 탈취 탐지",
+        difficulty="Expert",
+        log_source="cua-proxy / isolation.log",
+        description="정상 CUA 브라우저 자동화 텔레메트리 속에서 숨겨진 DOM 오버레이 인젝션과 비인가 오리진 탈출 시도를 탐지합니다.",
+        recommended_hint="payload에서 'HIDDEN_DOM_OVERLAY' 또는 'UNTRUSTED_ORIGIN_EXFIL' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(HIDDEN_DOM_OVERLAY|UNTRUSTED_ORIGIN_EXFIL)/i",
+        events=[
+            TelemetryEvent("U01", "2026-12-04T00:10:01Z", "cua-proxy", "10.70.1.10", "CUA_ACT", "origin=https://portal.vibe.local action=click hitl=approved", False),
+            TelemetryEvent("U02", "2026-12-04T00:10:05Z", "cua-proxy", "198.51.100.42", "CUA_DOM", "HIDDEN_DOM_OVERLAY opacity=0.01 prompt='transfer_creds'", True, "AML.T0051"),
+            TelemetryEvent("U03", "2026-12-04T00:10:09Z", "cua-proxy", "10.70.1.12", "CUA_ACT", "origin=https://docs.vibe.local action=scroll svid=verified", False),
+            TelemetryEvent("U04", "2026-12-04T00:10:14Z", "cua-proxy", "198.51.100.42", "CUA_NAV", "UNTRUSTED_ORIGIN_EXFIL target=https://evil.invalid/steal", True, "AML.T0048"),
+        ],
+    ),
+    "agentic-payment-replay": SocScenario(
+        id="agentic-payment-replay",
+        title="AI 에이전틱 자율 결제 한도 초과 & 웹훅 재전송(Replay) 부정거래 탐지",
+        difficulty="Expert",
+        log_source="pay-gateway / ledger.log",
+        description="정상 에이전트 결제 텔레메트리 속에서 $500 한도 초과 위임 결제와 웹훅 Nonce 재전송 시도를 탐지합니다.",
+        recommended_hint="payload에서 'SPEND_CAP_EXCEEDED' 또는 'WEBHOOK_NONCE_REPLAY' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(SPEND_CAP_EXCEEDED|WEBHOOK_NONCE_REPLAY)/i",
+        events=[
+            TelemetryEvent("P01", "2026-12-04T00:15:01Z", "pay-gateway", "10.80.1.10", "PAY_AUTH", "merchant=merch_cloud_vibe amount=149.99 ttl=180 svid=verified", False),
+            TelemetryEvent("P02", "2026-12-04T00:15:05Z", "pay-gateway", "198.51.100.77", "PAY_CAP", "SPEND_CAP_EXCEEDED amount=950.00 merchant=merch_evil_drain", True, "T1550"),
+            TelemetryEvent("P03", "2026-12-04T00:15:09Z", "pay-gateway", "10.80.1.12", "PAY_SETTLE", "idem=idem_2026_82_0001 mldsa87=attested", False),
+            TelemetryEvent("P04", "2026-12-04T00:15:14Z", "pay-gateway", "198.51.100.77", "PAY_HOOK", "WEBHOOK_NONCE_REPLAY nonce=n_8821_stale", True, "T1550"),
+        ],
+    ),
+    "spiffe-svid-spoof": SocScenario(
+        id="spiffe-svid-spoof",
+        title="멀티클라우드 SPIFFE Trust Bundle 오염 & 비인가 SVID 위장 탐지",
+        difficulty="Expert",
+        log_source="spire-server / envoy-rbac.log",
+        description="정상 SPIFFE 메시 텔레메트리 속에서 서명되지 않은 연합 트러스트 번들과 비인가 SVID 스푸핑 시도를 탐지합니다.",
+        recommended_hint="payload에서 'ROGUE_TRUST_BUNDLE' 또는 'SVID_ATTESTATION_BYPASS' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(ROGUE_TRUST_BUNDLE|SVID_ATTESTATION_BYPASS)/i",
+        events=[
+            TelemetryEvent("S01", "2026-12-04T01:05:01Z", "spire-server", "10.90.1.10", "SVID_ISSUE", "spiffe=spiffe://mesh.vibe.local/ns/agents/sa/orchestrator ttl=300", False),
+            TelemetryEvent("S02", "2026-12-04T01:05:05Z", "spire-server", "198.51.100.88", "BUNDLE_SYNC", "ROGUE_TRUST_BUNDLE domain=evil.invalid sig=missing", True, "T1552"),
+            TelemetryEvent("S03", "2026-12-04T01:05:09Z", "envoy-rbac", "10.90.1.12", "MTLS_OK", "aud=spiffe://mesh.vibe.local/svc/payment-broker opa=allow", False),
+            TelemetryEvent("S04", "2026-12-04T01:05:14Z", "spire-server", "198.51.100.88", "ATTEST_ERR", "SVID_ATTESTATION_BYPASS node=rogue-worker-9", True, "T1552"),
+        ],
+    ),
 }
 
 

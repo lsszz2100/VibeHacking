@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agentic-payment-guard-lab:
+    build: .
+    container_name: vhack-lab82-agentic-payment-guard
+    ports:
+      - "127.0.0.1:8182:8182"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

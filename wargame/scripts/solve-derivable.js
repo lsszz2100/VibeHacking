@@ -3780,6 +3780,112 @@ for (const id of CUASEC_IDS) {
   });
 }
 
+
+const AGENTPAY_IDS = [
+  "t0_agentpay_delegated_payment_attack_surface",
+  "t0_agentpay_scope_narrowing_least_privilege",
+  "t0_agentpay_short_ttl_token_expiration",
+  "t0_agentpay_merchant_allowlist_verification",
+  "t0_agentpay_autonomous_spend_cap_500_usd",
+  "t0_agentpay_webhook_timestamp_freshness_window",
+  "t0_agentpay_idempotency_key_duplicate_guard",
+  "t1_agentpay_spiffe_svid_workload_binding",
+  "t1_agentpay_intent_hmac_sha256_integrity",
+  "t1_agentpay_nan_inf_float_cap_bypass_fix",
+  "t1_agentpay_daily_cumulative_velocity_limit",
+  "t1_agentpay_webhook_nonce_replay_cache",
+  "t1_agentpay_currency_mismatch_confusion_guard",
+  "t1_agentpay_virtual_card_single_use_pan_lock",
+  "t2_agentpay_indirect_prompt_invoice_hijack",
+  "t2_agentpay_toctou_cart_price_swap_mitigation",
+  "t2_agentpay_oauth_rar_rich_authorization_request",
+  "t2_agentpay_dpop_sender_constrained_pay_token",
+  "t2_agentpay_race_condition_atomic_ledger_debit",
+  "t2_agentpay_refund_and_chargeback_abuse_guard",
+  "t2_agentpay_pci_dss_pan_tokenization_vault",
+  "t3_agentpay_step_up_fido2_webauthn_hitl",
+  "t3_agentpay_mcp_payment_tool_shadowing_block",
+  "t3_agentpay_x25519_mlkem768_settlement_tunnel",
+  "t3_agentpay_subagent_delegation_chain_depth_cap",
+  "t3_agentpay_anomaly_velocity_circuit_breaker",
+  "t3_agentpay_hash_chained_immutable_audit_trail",
+  "t3_agentpay_cross_tenant_wallet_isolation",
+  "t4_agentpay_fips204_mldsa87_ledger_attestation",
+  "t4_agentpay_byzantine_3node_quorum_settlement",
+  "t4_agentpay_tee_confidential_signing_enclave",
+  "t4_agentpay_zero_knowledge_budget_proof",
+  "t4_agentpay_autonomous_swarm_escrow_arbitration",
+  "t4_agentpay_instant_global_revocation_killswitch",
+  "t4_agentpay_sovereign_agentic_commerce_capstone"
+];
+
+for (const id of AGENTPAY_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTPAY_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentpay_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
+
+const SPIFFEMESH_IDS = [
+  "t0_spiffemesh_workload_identity_fundamentals",
+  "t0_spiffemesh_trust_domain_boundary",
+  "t0_spiffemesh_trust_bundle_signature_check",
+  "t0_spiffemesh_short_lived_x509_svid_ttl",
+  "t0_spiffemesh_workload_api_unix_socket",
+  "t0_spiffemesh_federation_peer_allowlist",
+  "t0_spiffemesh_mtls_strict_peer_mode",
+  "t1_spiffemesh_k8s_psat_node_attestation",
+  "t1_spiffemesh_unix_pid_cgroup_workload_attest",
+  "t1_spiffemesh_svid_serial_hmac_integrity",
+  "t1_spiffemesh_jwt_audience_claim_pinning",
+  "t1_spiffemesh_san_uri_path_traversal_guard",
+  "t1_spiffemesh_sds_secret_discovery_rotation",
+  "t1_spiffemesh_bundle_endpoint_spiffe_auth",
+  "t2_spiffemesh_opa_rego_fine_grained_authz",
+  "t2_spiffemesh_tpm_devid_hardware_attestation",
+  "t2_spiffemesh_aws_iid_gcp_iam_multi_cloud_join",
+  "t2_spiffemesh_nested_spire_downstream_ca_limit",
+  "t2_spiffemesh_crl_and_force_rotation_revocation",
+  "t2_spiffemesh_agent_socket_mount_ebpf_lsm_guard",
+  "t2_spiffemesh_oidc_discovery_jwks_cache_poison",
+  "t3_spiffemesh_x25519_mlkem768_mtls_handshake",
+  "t3_spiffemesh_cross_cloud_egress_gateway_pin",
+  "t3_spiffemesh_delegated_agent_identity_chaining",
+  "t3_spiffemesh_spiffe_helper_key_zeroization",
+  "t3_spiffemesh_cilium_tetragon_pod_spoof_block",
+  "t3_spiffemesh_immutable_bundle_audit_merkle_log",
+  "t3_spiffemesh_multi_region_ha_ca_split_brain_guard",
+  "t4_spiffemesh_fips204_mldsa87_bundle_attestation",
+  "t4_spiffemesh_byzantine_3node_quorum_federation",
+  "t4_spiffemesh_confidential_tee_spire_server",
+  "t4_spiffemesh_zero_knowledge_workload_attribute",
+  "t4_spiffemesh_autonomous_swarm_mesh_quarantine",
+  "t4_spiffemesh_sovereign_cross_cloud_kms_binding",
+  "t4_spiffemesh_zero_trust_federation_capstone"
+];
+
+for (const id of SPIFFEMESH_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/SPIFFEMESH_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_spiffemesh_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

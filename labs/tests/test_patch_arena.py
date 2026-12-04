@@ -47,3 +47,11 @@ def test_unsafe_import_or_eval_blocked_by_ast_guard():
     unsafe_eval = "def authenticate(c, u, p): return eval('True')\n"
     with pytest.raises(ValueError, match="허용되지 않는 함수"):
         verify_patch("sqli-login", unsafe_eval)
+
+    unsafe_dunder = "def authenticate(c, u, p): return ().__class__.__name__ == 'tuple'\n"
+    with pytest.raises(ValueError, match="던더 속성"):
+        verify_patch("sqli-login", unsafe_dunder)
+
+    unsafe_name = "def authenticate(c, u, p): fn = getattr; return fn(c, 'x')\n"
+    with pytest.raises(ValueError, match="식별자 참조"):
+        verify_patch("sqli-login", unsafe_name)
