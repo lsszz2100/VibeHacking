@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  sovereign-zero-trust-mesh-capstone-lab:
+    build: .
+    container_name: vhack-lab88-sovereign-zero-trust-capstone
+    ports:
+      - "127.0.0.1:8188:8188"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

@@ -3,7 +3,7 @@
 tools/team_drill_runner.py — 10대 보안 기술팀 공방전 자동 훈련 엔진 (Team Drill Runner)
 
 HumanAPI_Lab/Security/Technical_Team/Technical_Team.md의 10대 팀 매트릭스와
-VibeHacking 85개 랩 및 97개 워게임 트랙을 연계하여
+VibeHacking 88개 랩 및 100개 워게임 트랙을 연계하여
 Red Team(공격 재현) vs Blue Team(탐지 및 차단) 공방전 시뮬레이션을 수행하고
 Purple Team 탐지율 및 보안 점수를 정량 산출합니다.
 """
@@ -35,7 +35,7 @@ TEAMS: Dict[str, Dict[str, Any]] = {
         "name": "레드팀",
         "name_en": "Red Team",
         "mission": "실전 모의 침투, APT 공격 체인 재현, C2 터널링, EDR 우회, 익스플로잇 실증",
-        "labs": ["03", "05", "20", "25", "29", "38", "52", "54", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85"],
+        "labs": ["03", "05", "20", "25", "29", "38", "52", "54", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88"],
         "tactics": ["Initial Access", "Privilege Escalation", "Defense Evasion", "Credential Access", "Command and Control"],
         "tools": ["Sliver", "Havoc", "Metasploit", "Mimikatz", "SharpHound", "Custom PoC"],
     },
@@ -44,7 +44,7 @@ TEAMS: Dict[str, Dict[str, Any]] = {
         "name": "블루팀",
         "name_en": "Blue Team",
         "mission": "SIEM/XDR 이벤트 수집, 네트워크 IDS/IPS, 엔드포인트 포렌식, eBPF 커널 실시간 차단",
-        "labs": ["07", "13", "23", "26", "40", "50", "51", "56", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85"],
+        "labs": ["07", "13", "23", "26", "40", "50", "51", "56", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88"],
         "tactics": ["Threat Detection", "Log Ingestion", "Kernel Tracing", "Incident Response", "Forensic Carving"],
         "tools": ["Wazuh", "Suricata", "Tetragon", "Sigma Rules", "Volatility 3", "Zeek"],
     },
@@ -62,7 +62,7 @@ TEAMS: Dict[str, Dict[str, Any]] = {
         "name": "화이트팀",
         "name_en": "White Team",
         "mission": "훈련 환경·범위·규칙 통제, 127.0.0.1 루프백 샌드박스 격리 통제, 킬스위치 즉시 가동",
-        "labs": ["02", "10", "39", "49", "54", "58", "59", "60", "61", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85"],
+        "labs": ["02", "10", "39", "49", "54", "58", "59", "60", "61", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88"],
         "tactics": ["Safety Bounds", "Isolation Enforcement", "Exercise Adjudication", "Audit Logging"],
         "tools": ["Docker Guard", "Landlock LSM", "Cgroup Confinement", "Port Sentinel"],
     },
@@ -311,6 +311,24 @@ BLUE_DETECTIONS: Dict[str, Dict[str, str]] = {
         "rule_id": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501",
         "action": "HALT_UNSIGNED_FIRMWARE_AND_LOCK_BMC_DEBUG_PORTS",
         "technique": "T1542 / Pre-OS Boot: Firmware Implant & Anti-Rollback Bypass",
+    },
+    "86": {
+        "engine": "Confidential GPU TEE, PCIe SPDM/TDISP & HBM3 AES-GCM-256 Sentinel",
+        "rule_id": "GPU-TEE-HBM3-MIG-MLDSA87-8601",
+        "action": "ZEROIZE_HBM3_BOUNCE_BUFFER_AND_ISOLATE_MIG_SLICE",
+        "technique": "T1005 / Data from Local System: GPU VRAM & MIG Side-Channel",
+    },
+    "87": {
+        "engine": "SLSA v1.0, Sigstore Cosign/Rekor & CycloneDX MCP Schema Guard",
+        "rule_id": "SLSA-COSIGN-REKOR-MCP-8701",
+        "action": "REJECT_UNATTESTED_ARTIFACT_AND_PIN_MCP_SCHEMA",
+        "technique": "T1195 / Supply Chain Compromise: Agentic Package & MCP Poisoning",
+    },
+    "88": {
+        "engine": "Sovereign Zero-Trust Full-Stack Mesh Sentinel (100-Track Capstone)",
+        "rule_id": "SOVEREIGN-MESH-DICE-EBPF-DPOP-8801",
+        "action": "ENFORCE_SILICON_TO_AGENT_ZERO_TRUST_QUORUM",
+        "technique": "T1190 / Cross-Layer Zero-Trust Mesh Compromise",
     },
 }
 
@@ -567,7 +585,7 @@ def main() -> None:
     )
     parser.add_argument("--team", type=str, help="특정 팀 선택 (red, blue, purple, white, yellow, green, orange, gold, re, antire)")
     parser.add_argument("--lab", type=str, help="특정 랩 ID 선택 (예: 57, 56, 01)")
-    parser.add_argument("--all", action="store_true", help="전체 10대 보안팀 및 85개 랩 종합 공방전 실행")
+    parser.add_argument("--all", action="store_true", help="전체 10대 보안팀 및 88개 랩 종합 공방전 실행")
     parser.add_argument("--json", action="store_true", help="JSON 포맷으로 출력")
     parser.add_argument("--report", action="store_true", help="결과 리포트 파일(reports/team_drill_latest.json) 자동 저장")
     parser.add_argument("--verbose", "-v", action="store_true", help="단계별 상세 페이로드 및 룰 출력")

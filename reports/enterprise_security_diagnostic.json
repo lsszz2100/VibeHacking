@@ -1,11 +1,11 @@
 {
   "report_title": "VibeHacking Enterprise Security Diagnostic & Threat Assessment Report",
   "metadata": {
-    "total_labs": 85,
-    "total_findings": 85,
+    "total_labs": 88,
+    "total_findings": 88,
     "average_cvss": 8.8,
     "severity_counts": {
-      "Critical": 44,
+      "Critical": 47,
       "High": 35,
       "Medium": 6,
       "Low": 0,
@@ -47,7 +47,10 @@
       "Privilege Escalation / Impact": 1,
       "Credential Access / Lateral Movement": 1,
       "Privilege Escalation / Execution": 1,
-      "Persistence / Defense Evasion": 1
+      "Persistence / Defense Evasion": 1,
+      "Collection / Credential Access": 1,
+      "Initial Access / Execution": 1,
+      "Initial Access / Privilege Escalation / Impact": 1
     },
     "category_counts": {
       "Web Security": 3,
@@ -120,7 +123,10 @@
       "AI Agentic Payment Security": 1,
       "AI Mesh & Zero-Trust Identity": 1,
       "AI Sandbox & Kernel/Wasm Isolation": 1,
-      "Hardware Root-of-Trust & Post-Quantum Firmware": 1
+      "Hardware Root-of-Trust & Post-Quantum Firmware": 1,
+      "Confidential AI & GPU Hardware Security": 1,
+      "AI Supply Chain & Provenance Security": 1,
+      "Sovereign Zero-Trust Architecture": 1
     },
     "kisa_counts": {
       "2.8.2 소프트웨어 개발 보안 (입력데이터 검증 및 표현)": 1,
@@ -207,7 +213,10 @@
       "2.10.17 AI 에이전틱 커머스 & 자율 결제 보안 통제 (위임 토큰 최소 권한·TTL/SPIFFE 바인딩, 자율 결제 한도·의도 HMAC 무결성, 웹훅 재전송·멱등성 방어, FIPS 204 ML-DSA-87 원장 쿼럼 증명)": 1,
       "2.10.18 멀티클라우드 AI 에이전트 SPIFFE/SPIRE 제로트러스트 메시 통제 (크로스-클라우드 Trust Bundle 서명·연합, 워크로드 어테스테이션·X.509-SVID 회전, Envoy/OPA mTLS·JWT-SVID 검증, FIPS 204 ML-DSA-87 원장 증명)": 1,
       "2.10.19 AI 에이전트 코드 실행 샌드박스 & eBPF/Wasm 격리 통제 (WASI Capability 최소화·Landlock LSM 격리, Seccomp-BPF 시스콜 차단·eBPF 정책 HMAC, Wasm Fuel·메모리 경계 보호, FIPS 204 ML-DSA-87 샌드박스 증명)": 1,
-      "2.10.20 포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 무결성 통제 (DICE UDI·FIPS 204 ML-DSA-87 부트 검증, 단조 카운터 안티 롤백·PCR HMAC 봉인, BMC JTAG/UART 디버그 봉쇄·Redfish SPIFFE mTLS, X25519_MLKEM768 + ML-DSA-87 RoT 쿼럼 증명)": 1
+      "2.10.20 포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 무결성 통제 (DICE UDI·FIPS 204 ML-DSA-87 부트 검증, 단조 카운터 안티 롤백·PCR HMAC 봉인, BMC JTAG/UART 디버그 봉쇄·Redfish SPIFFE mTLS, X25519_MLKEM768 + ML-DSA-87 RoT 쿼럼 증명)": 1,
+      "2.10.21 기밀 GPU TEE & HBM3 메모리 암호화 통제 (CC 모드·TDISP/SPDM 잠금, HBM3 AES-GCM-256 바운스 버퍼·VRAM 제로화, MIG 멀티테넌트 격리, PQC 3노드 GPU TEE 증명)": 1,
+      "2.10.22 AI 에이전트 공급망 SLSA v1.0 & Sigstore Cosign 통제 (SHA-256 락파일·Typosquatting 차단, Cosign/Rekor 검증, CycloneDX 1.6 SBOM/VEX & MCP 스키마 핀닝, PQC 출처 쿼럼 증명)": 1,
+      "2.10.23 소버린 제로 트러스트 메시 통합 거버넌스 (DICE RoT+SPIFFE 신원, eBPF LSM/Wasm 0ms 봉쇄, Dual-LLM+DPoP 통제, X25519_MLKEM768+ML-DSA-87 최종 쿼럼 증명)": 1
     },
     "nist_csf_counts": {
       "PR.PS-01 Platform Security / PR.DS-01 Data Security": 2,
@@ -292,7 +301,10 @@
       "PR.AC-10 Autonomous Agentic Payment Delegation Least-Privilege, Spend Cap & Anti-Replay Ledger Attestation": 1,
       "PR.AC-11 Multi-Cloud AI Agent SPIFFE/SPIRE Zero-Trust Mesh Federation, Short-Lived SVID & OPA Governance": 1,
       "PR.PT-6 AI Agent Code Execution Sandbox Isolation via Wasmtime WASI, Landlock, Seccomp-BPF & eBPF LSM": 1,
-      "PR.DS-12 Post-Quantum Firmware Root-of-Trust via DICE, Anti-Rollback Monotonic Counters & FIPS 204 ML-DSA-87": 1
+      "PR.DS-12 Post-Quantum Firmware Root-of-Trust via DICE, Anti-Rollback Monotonic Counters & FIPS 204 ML-DSA-87": 1,
+      "PR.DS-13 Confidential GPU TEE & HBM3 Memory Encryption via TDISP/SPDM & MIG Isolation": 1,
+      "ID.SC-6 Agentic Software Supply Chain Integrity via SLSA v1.0, Sigstore Cosign & CycloneDX SBOM": 1,
+      "GV.OC-6 Sovereign Zero-Trust Mesh Capstone Governance Across Silicon, Kernel, Agent & PQC Layers": 1
     },
     "owasp_counts": {
       "A03:2021 Injection": 4,
@@ -342,10 +354,13 @@
       "LLM06:2025 Excessive Agency in Agentic Commerce, Unbounded Payment Delegation & Webhook Replay Fraud": 1,
       "A07:2025 Cross-Cloud SPIFFE Trust Bundle Spoofing, Workload Attestation Bypass & Mesh SVID Impersonation": 1,
       "LLM05:2025 Improper Output Handling & Unsandboxed AI Agent Code Execution / Container Escape": 1,
-      "A08:2025 Hardware/Firmware Software Integrity Failure, Quantum-Vulnerable Boot Signing & Anti-Rollback Bypass": 1
+      "A08:2025 Hardware/Firmware Software Integrity Failure, Quantum-Vulnerable Boot Signing & Anti-Rollback Bypass": 1,
+      "LLM06:2025 Confidential AI Accelerator Memory Leakage, Unencrypted GPU DMA & Multi-Tenant MIG Side-Channel": 1,
+      "LLM03:2025 AI Agent Supply Chain Compromise, Dependency Confusion & Poisoned MCP Tool Schemas": 1,
+      "A01:2025 Cross-Layer Zero-Trust Mesh Breakdown & Sovereign Attestation Bypass": 1
     },
     "live_active_labs": 0,
-    "generated_at": "2026-12-05 12:00:56"
+    "generated_at": "2026-12-05 12:19:43"
   },
   "findings": [
     {
@@ -2387,6 +2402,78 @@
       "nist_csf_name": "Post-Quantum Firmware Root-of-Trust via DICE, Anti-Rollback Monotonic Counters & FIPS 204 ML-DSA-87",
       "owasp_id": "A08:2025",
       "owasp_name": "Hardware/Firmware Software Integrity Failure, Quantum-Vulnerable Boot Signing & Anti-Rollback Bypass"
+    },
+    {
+      "vuln_id": "VIBE-2026-8601",
+      "lab_id": "86",
+      "lab_title": "86 ConfidentialGpuTeeLab Confidential GPU TEE & HBM3 Memory Encryption Lab",
+      "name": "Unencrypted GPU HBM3 DMA Transfers & Multi-Tenant MIG Cache Side-Channel Leakage",
+      "category": "Confidential AI & GPU Hardware Security",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+      "mitre_id": "T1005",
+      "mitre_technique": "Data from Local System: Confidential GPU VRAM Extraction",
+      "mitre_tactic": "Collection / Credential Access",
+      "impact": "Disabled GPU Confidential Computing mode, missing PCIe SPDM/TDISP binding, or unzeroized HBM3 bounce buffers allow co-resident tenants or physical bus probes to extract proprietary LLM weights and inference prompts.",
+      "description": "Disabled GPU Confidential Computing mode, missing PCIe SPDM/TDISP binding, or unzeroized HBM3 bounce buffers allow co-resident tenants or physical bus probes to extract proprietary LLM weights and inference prompts.",
+      "affected_component": "ConfidentialGpuTeeLab HBM3 & MIG Isolation Engine (Port 8186)",
+      "remediation": "Enable GPU CC mode with PCIe SPDM/TDISP lock, enforce AES-GCM-256 HBM3 bounce buffers with VRAM zeroization, isolate MIG partitions with SPIFFE SVID binding, and attest with X25519_MLKEM768 + ML-DSA-87.",
+      "calculated_score": 9.6,
+      "severity": "Critical",
+      "live_active": false,
+      "kisa_id": "2.10.21",
+      "kisa_name": "기밀 GPU TEE & HBM3 메모리 암호화 통제 (CC 모드·TDISP/SPDM 잠금, HBM3 AES-GCM-256 바운스 버퍼·VRAM 제로화, MIG 멀티테넌트 격리, PQC 3노드 GPU TEE 증명)",
+      "nist_csf_id": "PR.DS-13",
+      "nist_csf_name": "Confidential GPU TEE & HBM3 Memory Encryption via TDISP/SPDM & MIG Isolation",
+      "owasp_id": "LLM06:2025",
+      "owasp_name": "Confidential AI Accelerator Memory Leakage, Unencrypted GPU DMA & Multi-Tenant MIG Side-Channel"
+    },
+    {
+      "vuln_id": "VIBE-2026-8701",
+      "lab_id": "87",
+      "lab_title": "87 AgenticSupplyChainSbomLab Agentic Supply Chain, SLSA v1.0 & Sigstore Cosign Lab",
+      "name": "AI Agent Dependency Typosquatting, Unverified Artifacts & Poisoned MCP Tool Schemas",
+      "category": "AI Supply Chain & Provenance Security",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "mitre_id": "T1195",
+      "mitre_technique": "Supply Chain Compromise: Agentic Package & MCP Schema Poisoning",
+      "mitre_tactic": "Initial Access / Execution",
+      "impact": "Missing SHA-256 lockfile verification, unverified Cosign/Rekor provenance, or mutable MCP tool schemas allow attackers to inject malicious code into autonomous AI agent pipelines.",
+      "description": "Missing SHA-256 lockfile verification, unverified Cosign/Rekor provenance, or mutable MCP tool schemas allow attackers to inject malicious code into autonomous AI agent pipelines.",
+      "affected_component": "AgenticSupplyChainSbomLab SLSA/Cosign Verifier (Port 8187)",
+      "remediation": "Enforce SHA-256 lockfiles, Sigstore Cosign OIDC + Rekor verification, signed CycloneDX 1.6 SBOM/VEX with pinned MCP schemas, and PQC 3-node provenance attestation.",
+      "calculated_score": 10.0,
+      "severity": "Critical",
+      "live_active": false,
+      "kisa_id": "2.10.22",
+      "kisa_name": "AI 에이전트 공급망 SLSA v1.0 & Sigstore Cosign 통제 (SHA-256 락파일·Typosquatting 차단, Cosign/Rekor 검증, CycloneDX 1.6 SBOM/VEX & MCP 스키마 핀닝, PQC 출처 쿼럼 증명)",
+      "nist_csf_id": "ID.SC-6",
+      "nist_csf_name": "Agentic Software Supply Chain Integrity via SLSA v1.0, Sigstore Cosign & CycloneDX SBOM",
+      "owasp_id": "LLM03:2025",
+      "owasp_name": "AI Agent Supply Chain Compromise, Dependency Confusion & Poisoned MCP Tool Schemas"
+    },
+    {
+      "vuln_id": "VIBE-2026-8801",
+      "lab_id": "88",
+      "lab_title": "88 SovereignZeroTrustMeshCapstoneLab Sovereign Zero-Trust Mesh Capstone Lab",
+      "name": "Cross-Layer Silicon-to-Agent Zero-Trust Mesh Breakdown",
+      "category": "Sovereign Zero-Trust Architecture",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "mitre_id": "T1190",
+      "mitre_technique": "Exploit Public-Facing Application: Multi-Layer Mesh Compromise",
+      "mitre_tactic": "Initial Access / Privilege Escalation / Impact",
+      "impact": "Gaps between hardware RoT, kernel eBPF/Wasm containment, and agentic DPoP authorization allow adversaries to pivot from prompt injection to host compromise.",
+      "description": "Gaps between hardware RoT, kernel eBPF/Wasm containment, and agentic DPoP authorization allow adversaries to pivot from prompt injection to host compromise.",
+      "affected_component": "SovereignZeroTrustMeshCapstoneLab Full-Stack Control Plane (Port 8188)",
+      "remediation": "Unify DICE RoT + SPIFFE SVID, eBPF LSM + Landlock/WASI 0ms containment, Dual-LLM + RFC 9449 DPoP enforcement, and X25519_MLKEM768 + ML-DSA-87 quorum attestation.",
+      "calculated_score": 10.0,
+      "severity": "Critical",
+      "live_active": false,
+      "kisa_id": "2.10.23",
+      "kisa_name": "소버린 제로 트러스트 메시 통합 거버넌스 (DICE RoT+SPIFFE 신원, eBPF LSM/Wasm 0ms 봉쇄, Dual-LLM+DPoP 통제, X25519_MLKEM768+ML-DSA-87 최종 쿼럼 증명)",
+      "nist_csf_id": "GV.OC-6",
+      "nist_csf_name": "Sovereign Zero-Trust Mesh Capstone Governance Across Silicon, Kernel, Agent & PQC Layers",
+      "owasp_id": "A01:2025",
+      "owasp_name": "Cross-Layer Zero-Trust Mesh Breakdown & Sovereign Attestation Bypass"
     }
   ]
 }

@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  confidential-gpu-tee-lab:
+    build: .
+    container_name: vhack-lab86-confidential-gpu-tee
+    ports:
+      - "127.0.0.1:8186:8186"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

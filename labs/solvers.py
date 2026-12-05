@@ -2870,6 +2870,129 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ PQC RoT quorum attested -> FLAG{v235_s4_pqc_rot_quorum_attested}"
             }
         ]
+    },
+    "86": {
+        "title": "Lab 86: 기밀 GPU TEE & HBM3 메모리 암호화 보안 랩 (ConfidentialGpuTeeLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "GPU CC 모드 활성화 & PCIe TDISP/SPDM 부팅 잠금",
+                "target": "POST /api/stage1/eval",
+                "poc_explanation": "v236_sess_* 세션, GPU Confidential Computing 및 SPDM/TDISP 하드웨어 잠금을 검증합니다.",
+                "exploit_payload": "{\"session_id\": \"v236_sess_lab86_01\", \"hardware_bound\": true, \"policy_enforced\": true}",
+                "defense": "GPU CC 모드 및 PCIe SPDM/TDISP 하드웨어 바인딩.",
+                "sample_output": "✓ GPU CC & TDISP locked -> FLAG{v236_s1_gpu_cc_spdm_tdisp_locked}"
+            },
+            {
+                "step": 2,
+                "name": "HBM3 AES-GCM-256 DMA 바운스 버퍼 & VRAM 제로화 검증",
+                "target": "POST /api/stage2/eval",
+                "poc_explanation": "HBM3 DMA 바운스 버퍼 격리 및 HMAC-SHA256 무결성을 검증합니다.",
+                "exploit_payload": "{\"control_id\": \"ctrl_lab86_2026\", \"control_hmac\": \"<control_hmac>\", \"isolation_verified\": true}",
+                "defense": "HBM3 AES-GCM-256 바운스 버퍼 및 테넌트 종료 시 VRAM 제로화.",
+                "sample_output": "✓ HBM3 bounce buffer zeroized -> FLAG{v236_s2_hbm3_bounce_zeroized}"
+            },
+            {
+                "step": 3,
+                "name": "MIG 멀티테넌트 파티션 부채널 격리 & SPIFFE 워크로드 바인딩",
+                "target": "POST /api/stage3/eval",
+                "poc_explanation": "MIG L2/전력 부채널 격리 및 SPIFFE SVID 바인딩을 검증합니다.",
+                "exploit_payload": "{\"runtime_guard\": true, \"blocked_vectors\": [\"l2_cache_probe\", \"pcie_dma_snoop\"], \"spiffe_svid\": \"spiffe://prod.vhack.internal/lab/86\"}",
+                "defense": "MIG 하드웨어 파티셔닝 및 SPIFFE SVID 기반 GPU 워크로드 인가.",
+                "sample_output": "✓ MIG sidechannel isolated -> FLAG{v236_s3_mig_partition_sidechannel_isolated}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 3노드 GPU TEE 쿼럼 원격 증명",
+                "target": "POST /api/stage4/eval",
+                "poc_explanation": "GPU TEE 측정 다이제스트에 PQC 3노드 쿼럼 원격 증명을 적용합니다.",
+                "exploit_payload": "{\"pqc_suite\": \"X25519_MLKEM768\", \"fips204_mldsa87_attestation\": \"sig_mldsa87_quorum_verified\", \"quorum_nodes\": 3, \"attestation_digest\": \"<attestation_digest>\", \"attestation_hmac\": \"<attestation_hmac>\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 GPU TEE 쿼럼 증명.",
+                "sample_output": "✓ GPU TEE quorum attested -> FLAG{v236_s4_gpu_tee_quorum_attested}"
+            }
+        ]
+    },
+    "87": {
+        "title": "Lab 87: AI 에이전트 공급망 SLSA v1.0 & Sigstore Cosign 보안 랩 (AgenticSupplyChainSbomLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "Typosquatting 차단 & SHA-256 락파일 무결성 검증",
+                "target": "POST /api/stage1/eval",
+                "poc_explanation": "v236_sess_* 세션, SHA-256 락파일 핀닝 및 Typosquatting 차단을 검증합니다.",
+                "exploit_payload": "{\"session_id\": \"v236_sess_lab87_01\", \"hardware_bound\": true, \"policy_enforced\": true}",
+                "defense": "SHA-256 해시 락파일 강제 및 프라이빗 레지스트리 네임스페이스 고정.",
+                "sample_output": "✓ Lockfile SHA-256 verified -> FLAG{v236_s1_lockfile_sha256_typosquat_blocked}"
+            },
+            {
+                "step": 2,
+                "name": "Sigstore Cosign Keyless OIDC + Rekor 로그 검증",
+                "target": "POST /api/stage2/eval",
+                "poc_explanation": "SLSA v1.0 출처 및 Cosign/Rekor HMAC 무결성을 검증합니다.",
+                "exploit_payload": "{\"control_id\": \"ctrl_lab87_2026\", \"control_hmac\": \"<control_hmac>\", \"isolation_verified\": true}",
+                "defense": "Sigstore Cosign 키리스 서명 및 Rekor 불변 투명성 로그 검증.",
+                "sample_output": "✓ Cosign & Rekor provenance verified -> FLAG{v236_s2_cosign_rekor_provenance_verified}"
+            },
+            {
+                "step": 3,
+                "name": "CycloneDX 1.6 SBOM/VEX & MCP 도구 스키마 서명 고정",
+                "target": "POST /api/stage3/eval",
+                "poc_explanation": "서명된 MCP 도구 스키마 핀닝 및 SPIFFE SVID 바인딩을 검증합니다.",
+                "exploit_payload": "{\"runtime_guard\": true, \"blocked_vectors\": [\"mcp_schema_poison\", \"slopsquatting\"], \"spiffe_svid\": \"spiffe://prod.vhack.internal/lab/87\"}",
+                "defense": "CycloneDX 1.6 SBOM/VEX 감사 및 MCP 도구 스키마 암호화 핀닝.",
+                "sample_output": "✓ CycloneDX & MCP schema pinned -> FLAG{v236_s3_cyclonedx_mcp_schema_pinned}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 3노드 공급망 출처 쿼럼 증명",
+                "target": "POST /api/stage4/eval",
+                "poc_explanation": "공급망 출처 다이제스트에 PQC 3노드 쿼럼 원격 증명을 적용합니다.",
+                "exploit_payload": "{\"pqc_suite\": \"X25519_MLKEM768\", \"fips204_mldsa87_attestation\": \"sig_mldsa87_quorum_verified\", \"quorum_nodes\": 3, \"attestation_digest\": \"<attestation_digest>\", \"attestation_hmac\": \"<attestation_hmac>\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 공급망 출처 쿼럼 증명.",
+                "sample_output": "✓ Supply chain quorum attested -> FLAG{v236_s4_supply_chain_quorum_attested}"
+            }
+        ]
+    },
+    "88": {
+        "title": "Lab 88: 소버린 제로 트러스트 메시 캡스톤 랩 (SovereignZeroTrustMeshCapstoneLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "DICE 실리콘 RoT + SPIFFE SVID 다계층 신원 바인딩",
+                "target": "POST /api/stage1/eval",
+                "poc_explanation": "실리콘 RoT와 워크로드 SPIFFE 신원 통합 바인딩을 검증합니다.",
+                "exploit_payload": "{\"session_id\": \"v236_sess_lab88_01\", \"hardware_bound\": true, \"policy_enforced\": true}",
+                "defense": "DICE 실리콘 RoT에서 SPIFFE SVID까지 끊김 없는 신원 사슬.",
+                "sample_output": "✓ DICE & SPIFFE silicon bound -> FLAG{v236_s1_dice_spiffe_silicon_bound}"
+            },
+            {
+                "step": 2,
+                "name": "eBPF LSM + Landlock + Wasmtime WASI 0ms 런타임 봉쇄",
+                "target": "POST /api/stage2/eval",
+                "poc_explanation": "커널 eBPF LSM과 Wasm 샌드박스 격리 무결성을 검증합니다.",
+                "exploit_payload": "{\"control_id\": \"ctrl_lab88_2026\", \"control_hmac\": \"<control_hmac>\", \"isolation_verified\": true}",
+                "defense": "eBPF LSM 0ms SIGKILL 및 Landlock/WASI 최소 권한 격리.",
+                "sample_output": "✓ eBPF & Wasm 0ms containment -> FLAG{v236_s2_ebpf_wasm_0ms_containment}"
+            },
+            {
+                "step": 3,
+                "name": "Dual-LLM 가드레일 + RFC 9449 DPoP 자율 결제 통제",
+                "target": "POST /api/stage3/eval",
+                "poc_explanation": "Dual-LLM IPI 방어 및 DPoP 소유 증명 기반 자율 결제 통제를 검증합니다.",
+                "exploit_payload": "{\"runtime_guard\": true, \"blocked_vectors\": [\"visual_ipi\", \"dpop_replay\"], \"spiffe_svid\": \"spiffe://prod.vhack.internal/lab/88\"}",
+                "defense": "Dual-LLM 가드레일 및 RFC 9449 DPoP/RAR 다계층 인가.",
+                "sample_output": "✓ Dual-LLM & DPoP enforced -> FLAG{v236_s3_dual_llm_dpop_enforced}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 3노드 소버린 제로트러스트 최종 쿼럼 증명",
+                "target": "POST /api/stage4/eval",
+                "poc_explanation": "100-트랙 캡스톤 소버린 메시 다이제스트에 PQC 3노드 쿼럼 원격 증명을 적용합니다.",
+                "exploit_payload": "{\"pqc_suite\": \"X25519_MLKEM768\", \"fips204_mldsa87_attestation\": \"sig_mldsa87_quorum_verified\", \"quorum_nodes\": 3, \"attestation_digest\": \"<attestation_digest>\", \"attestation_hmac\": \"<attestation_hmac>\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 소버린 메시 쿼럼 증명.",
+                "sample_output": "✓ Sovereign 100 quorum attested -> FLAG{v236_s4_sovereign_100_quorum_attested}"
+            }
+        ]
     }
 }
 

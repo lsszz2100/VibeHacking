@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agentic-supply-chain-sbom-lab:
+    build: .
+    container_name: vhack-lab87-agentic-supply-chain-sbom
+    ports:
+      - "127.0.0.1:8187:8187"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

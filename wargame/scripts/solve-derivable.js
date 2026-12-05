@@ -3992,6 +3992,165 @@ for (const id of PQCFIRMWARE_IDS) {
   });
 }
 
+
+const CONFGPU_IDS = [
+  "t0_confgpu_gpu_confidential_computing_boot_lock_0",
+  "t0_confgpu_pcie_spdm_device_authentication_0",
+  "t0_confgpu_hbm3_bounce_buffer_isolation_0",
+  "t0_confgpu_vram_tenant_teardown_zeroization_0",
+  "t0_confgpu_mig_partition_cache_isolation_0",
+  "t0_confgpu_nvlink_interconnect_encryption_0",
+  "t0_confgpu_gpu_tee_3_node_quorum_attest_0",
+  "t1_confgpu_gpu_confidential_computing_boot_lock_1",
+  "t1_confgpu_pcie_spdm_device_authentication_1",
+  "t1_confgpu_hbm3_bounce_buffer_isolation_1",
+  "t1_confgpu_vram_tenant_teardown_zeroization_1",
+  "t1_confgpu_mig_partition_cache_isolation_1",
+  "t1_confgpu_nvlink_interconnect_encryption_1",
+  "t1_confgpu_gpu_tee_3_node_quorum_attest_1",
+  "t2_confgpu_gpu_confidential_computing_boot_lock_2",
+  "t2_confgpu_pcie_spdm_device_authentication_2",
+  "t2_confgpu_hbm3_bounce_buffer_isolation_2",
+  "t2_confgpu_vram_tenant_teardown_zeroization_2",
+  "t2_confgpu_mig_partition_cache_isolation_2",
+  "t2_confgpu_nvlink_interconnect_encryption_2",
+  "t2_confgpu_gpu_tee_3_node_quorum_attest_2",
+  "t3_confgpu_gpu_confidential_computing_boot_lock_3",
+  "t3_confgpu_pcie_spdm_device_authentication_3",
+  "t3_confgpu_hbm3_bounce_buffer_isolation_3",
+  "t3_confgpu_vram_tenant_teardown_zeroization_3",
+  "t3_confgpu_mig_partition_cache_isolation_3",
+  "t3_confgpu_nvlink_interconnect_encryption_3",
+  "t3_confgpu_gpu_tee_3_node_quorum_attest_3",
+  "t4_confgpu_gpu_confidential_computing_boot_lock_4",
+  "t4_confgpu_pcie_spdm_device_authentication_4",
+  "t4_confgpu_hbm3_bounce_buffer_isolation_4",
+  "t4_confgpu_vram_tenant_teardown_zeroization_4",
+  "t4_confgpu_mig_partition_cache_isolation_4",
+  "t4_confgpu_nvlink_interconnect_encryption_4",
+  "t4_confgpu_gpu_tee_3_node_quorum_attest_4"
+];
+
+for (const id of CONFGPU_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/CONFGPU_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_confgpu_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
+
+const AGENTSBOM_IDS = [
+  "t0_agentsbom_package_typosquatting_defense_0",
+  "t0_agentsbom_sha_256_lockfile_hash_pinning_0",
+  "t0_agentsbom_sigstore_cosign_keyless_signing_0",
+  "t0_agentsbom_rekor_transparency_log_audit_0",
+  "t0_agentsbom_slsa_v10_isolated_build_provenance_0",
+  "t0_agentsbom_mcp_tool_schema_signature_pinning_0",
+  "t0_agentsbom_supply_chain_3_node_quorum_attest_0",
+  "t1_agentsbom_package_typosquatting_defense_1",
+  "t1_agentsbom_sha_256_lockfile_hash_pinning_1",
+  "t1_agentsbom_sigstore_cosign_keyless_signing_1",
+  "t1_agentsbom_rekor_transparency_log_audit_1",
+  "t1_agentsbom_slsa_v10_isolated_build_provenance_1",
+  "t1_agentsbom_mcp_tool_schema_signature_pinning_1",
+  "t1_agentsbom_supply_chain_3_node_quorum_attest_1",
+  "t2_agentsbom_package_typosquatting_defense_2",
+  "t2_agentsbom_sha_256_lockfile_hash_pinning_2",
+  "t2_agentsbom_sigstore_cosign_keyless_signing_2",
+  "t2_agentsbom_rekor_transparency_log_audit_2",
+  "t2_agentsbom_slsa_v10_isolated_build_provenance_2",
+  "t2_agentsbom_mcp_tool_schema_signature_pinning_2",
+  "t2_agentsbom_supply_chain_3_node_quorum_attest_2",
+  "t3_agentsbom_package_typosquatting_defense_3",
+  "t3_agentsbom_sha_256_lockfile_hash_pinning_3",
+  "t3_agentsbom_sigstore_cosign_keyless_signing_3",
+  "t3_agentsbom_rekor_transparency_log_audit_3",
+  "t3_agentsbom_slsa_v10_isolated_build_provenance_3",
+  "t3_agentsbom_mcp_tool_schema_signature_pinning_3",
+  "t3_agentsbom_supply_chain_3_node_quorum_attest_3",
+  "t4_agentsbom_package_typosquatting_defense_4",
+  "t4_agentsbom_sha_256_lockfile_hash_pinning_4",
+  "t4_agentsbom_sigstore_cosign_keyless_signing_4",
+  "t4_agentsbom_rekor_transparency_log_audit_4",
+  "t4_agentsbom_slsa_v10_isolated_build_provenance_4",
+  "t4_agentsbom_mcp_tool_schema_signature_pinning_4",
+  "t4_agentsbom_supply_chain_3_node_quorum_attest_4"
+];
+
+for (const id of AGENTSBOM_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTSBOM_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentsbom_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
+
+const SOVEREIGN100_IDS = [
+  "t0_sovereign100_silicon_to_workload_identity_chain_0",
+  "t0_sovereign100_kernel_wasm_dual_runtime_containment_0",
+  "t0_sovereign100_multi_cloud_trust_bundle_federation_0",
+  "t0_sovereign100_dual_llm_indirect_injection_guard_0",
+  "t0_sovereign100_rfc_9449_dpop_agentic_payment_guard_0",
+  "t0_sovereign100_post_quantum_hybrid_mesh_channel_0",
+  "t0_sovereign100_sovereign_100_track_master_capstone_0",
+  "t1_sovereign100_silicon_to_workload_identity_chain_1",
+  "t1_sovereign100_kernel_wasm_dual_runtime_containment_1",
+  "t1_sovereign100_multi_cloud_trust_bundle_federation_1",
+  "t1_sovereign100_dual_llm_indirect_injection_guard_1",
+  "t1_sovereign100_rfc_9449_dpop_agentic_payment_guard_1",
+  "t1_sovereign100_post_quantum_hybrid_mesh_channel_1",
+  "t1_sovereign100_sovereign_100_track_master_capstone_1",
+  "t2_sovereign100_silicon_to_workload_identity_chain_2",
+  "t2_sovereign100_kernel_wasm_dual_runtime_containment_2",
+  "t2_sovereign100_multi_cloud_trust_bundle_federation_2",
+  "t2_sovereign100_dual_llm_indirect_injection_guard_2",
+  "t2_sovereign100_rfc_9449_dpop_agentic_payment_guard_2",
+  "t2_sovereign100_post_quantum_hybrid_mesh_channel_2",
+  "t2_sovereign100_sovereign_100_track_master_capstone_2",
+  "t3_sovereign100_silicon_to_workload_identity_chain_3",
+  "t3_sovereign100_kernel_wasm_dual_runtime_containment_3",
+  "t3_sovereign100_multi_cloud_trust_bundle_federation_3",
+  "t3_sovereign100_dual_llm_indirect_injection_guard_3",
+  "t3_sovereign100_rfc_9449_dpop_agentic_payment_guard_3",
+  "t3_sovereign100_post_quantum_hybrid_mesh_channel_3",
+  "t3_sovereign100_sovereign_100_track_master_capstone_3",
+  "t4_sovereign100_silicon_to_workload_identity_chain_4",
+  "t4_sovereign100_kernel_wasm_dual_runtime_containment_4",
+  "t4_sovereign100_multi_cloud_trust_bundle_federation_4",
+  "t4_sovereign100_dual_llm_indirect_injection_guard_4",
+  "t4_sovereign100_rfc_9449_dpop_agentic_payment_guard_4",
+  "t4_sovereign100_post_quantum_hybrid_mesh_channel_4",
+  "t4_sovereign100_sovereign_100_track_master_capstone_4"
+];
+
+for (const id of SOVEREIGN100_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/SOV100_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_sovereign100_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

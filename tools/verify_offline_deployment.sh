@@ -1,89 +1,32 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# VibeHacking v2.17.0 Offline Deployment Verification & Smoke Test
+# VibeHacking Offline Deployment Verification & Smoke Test
 # ==============================================================================
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+VERSION="$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); from vhack import VERSION; print(VERSION)' "${ROOT_DIR}" 2>/dev/null || echo "2.36.0")"
 
 echo "=================================================================="
-echo " VibeHacking v2.34.0 Offline Deployment Verification & Smoke Test"
+echo " VibeHacking v${VERSION} Offline Deployment Verification & Smoke Test"
 echo "=================================================================="
 echo "[+] Target Root: ${ROOT_DIR}"
 
-# 1. Check SHA256SUMS if release archive exists
-if [ -f "${ROOT_DIR}/release/v2.34.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.34.0)..."
-    (cd "${ROOT_DIR}/release/v2.34.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.28.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.28.0)..."
-    (cd "${ROOT_DIR}/release/v2.28.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.27.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.27.0)..."
-    (cd "${ROOT_DIR}/release/v2.27.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.26.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.26.0)..."
-    (cd "${ROOT_DIR}/release/v2.26.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.25.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.25.0)..."
-    (cd "${ROOT_DIR}/release/v2.25.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.24.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.24.0)..."
-    (cd "${ROOT_DIR}/release/v2.24.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.23.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.23.0)..."
-    (cd "${ROOT_DIR}/release/v2.23.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.22.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.22.0)..."
-    (cd "${ROOT_DIR}/release/v2.22.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.21.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.21.0)..."
-    (cd "${ROOT_DIR}/release/v2.21.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.20.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.20.0)..."
-    (cd "${ROOT_DIR}/release/v2.20.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.19.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.19.0)..."
-    (cd "${ROOT_DIR}/release/v2.19.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.18.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.18.0)..."
-    (cd "${ROOT_DIR}/release/v2.18.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.17.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.17.0)..."
-    (cd "${ROOT_DIR}/release/v2.17.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.16.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.16.0)..."
-    (cd "${ROOT_DIR}/release/v2.16.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.15.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.15.0)..."
-    (cd "${ROOT_DIR}/release/v2.15.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.14.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.14.0)..."
-    (cd "${ROOT_DIR}/release/v2.14.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/v2.13.0/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release/v2.13.0)..."
-    (cd "${ROOT_DIR}/release/v2.13.0" && sha256sum -c SHA256SUMS)
-    echo "  ✓ Checksum verified."
-elif [ -f "${ROOT_DIR}/release/SHA256SUMS" ]; then
-    echo "[1/7] Verifying release package SHA256 checksums (release)..."
-    (cd "${ROOT_DIR}/release" && sha256sum -c SHA256SUMS)
+# 1. Check SHA256SUMS for current release or latest available release
+TARGET_RELEASE_DIR=""
+if [ -f "${ROOT_DIR}/release/v${VERSION}/SHA256SUMS" ]; then
+    TARGET_RELEASE_DIR="${ROOT_DIR}/release/v${VERSION}"
+else
+    LATEST_SUMS="$(ls -1t "${ROOT_DIR}"/release/v*/SHA256SUMS "${ROOT_DIR}/release/SHA256SUMS" 2>/dev/null | head -n 1 || true)"
+    if [ -n "${LATEST_SUMS}" ]; then
+        TARGET_RELEASE_DIR="$(dirname "${LATEST_SUMS}")"
+    fi
+fi
+
+if [ -n "${TARGET_RELEASE_DIR}" ]; then
+    echo "[1/7] Verifying release package SHA256 checksums (${TARGET_RELEASE_DIR#${ROOT_DIR}/})..."
+    (cd "${TARGET_RELEASE_DIR}" && sha256sum -c SHA256SUMS)
     echo "  ✓ Checksum verified."
 else
     echo "[1/7] No release checksums found, skipping archive checksum (run bundle_offline.py --tar first)."
@@ -148,5 +91,5 @@ echo "  ✓ CLI smoke test passed."
 
 echo ""
 echo "=================================================================="
-echo " 🎉 ALL CHECKS PASSED: VibeHacking v2.34.0 is 100% Offline Ready!"
+echo " 🎉 ALL CHECKS PASSED: VibeHacking v${VERSION} is 100% Offline Ready!"
 echo "=================================================================="

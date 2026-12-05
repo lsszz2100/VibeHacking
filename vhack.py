@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.35.0"
+VERSION = "2.36.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -834,6 +834,30 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & PQC 펌웨어 RoT 보안 관제기: http://localhost:8185",
         "difficulty": "★★★★★",
         "related": [6, 39, 45, 48, 49, 55, 60, 65, 80],
+    },
+    "86": {
+        "name": "기밀 GPU TEE & HBM3 메모리 암호화 보안 랩",
+        "dir":  "86_confidential_gpu_tee_lab",
+        "desc": "ConfidentialGpuTeeLab: NVIDIA H100/B200 CC 모드 & PCIe TDISP/SPDM 부팅 잠금 · HBM3 AES-GCM-256 DMA 바운스 버퍼 & VRAM 제로화 · MIG 멀티테넌트 부채널 격리 · X25519_MLKEM768 + ML-DSA-87 3노드 GPU TEE 쿼럼 원격 증명",
+        "url":  "웹 콘솔 & 기밀 GPU TEE 보안 관제기: http://localhost:8186",
+        "difficulty": "★★★★★",
+        "related": [59, 67, 71, 80, 84, 85],
+    },
+    "87": {
+        "name": "AI 에이전트 공급망 SLSA v1.0 & Sigstore Cosign 보안 랩",
+        "dir":  "87_agentic_supply_chain_sbom_lab",
+        "desc": "AgenticSupplyChainSbomLab: Typosquatting 차단 & SHA-256 락파일 무결성 · Sigstore Cosign Keyless OIDC + Rekor 로그 검증 · CycloneDX 1.6 SBOM/VEX & MCP 도구 스키마 서명 고정 · X25519_MLKEM768 + ML-DSA-87 3노드 출처 쿼럼 원격 증명",
+        "url":  "웹 콘솔 & AI 공급망 SLSA/Cosign 관제기: http://localhost:8187",
+        "difficulty": "★★★★★",
+        "related": [12, 41, 62, 66, 69, 84],
+    },
+    "88": {
+        "name": "소버린 제로 트러스트 메시 캡스톤 랩 (100-Track Edition)",
+        "dir":  "88_sovereign_zero_trust_mesh_capstone_lab",
+        "desc": "SovereignZeroTrustMeshCapstoneLab: DICE 실리콘 RoT + SPIFFE SVID 다계층 신원 바인딩 · eBPF LSM + Landlock + Wasmtime WASI 0ms 런타임 봉쇄 · Dual-LLM 가드레일 + RFC 9449 DPoP 결제 통제 · X25519_MLKEM768 + ML-DSA-87 3노드 소버린 제로트러스트 최종 쿼럼 증명",
+        "url":  "웹 콘솔 & 소버린 제로트러스트 캡스톤 관제기: http://localhost:8188",
+        "difficulty": "★★★★★",
+        "related": [61, 81, 82, 83, 84, 85, 86, 87],
     },
 }
 
@@ -1899,6 +1923,9 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8183, "Lab 83 (SpiffeMeshFederationLab Multi-Cloud SPIFFE/SPIRE Zero-Trust Mesh Lab)"),
         (8184, "Lab 84 (AgentEbpfWasmSandboxLab AI Agent eBPF/Wasm Sandbox Isolation Lab)"),
         (8185, "Lab 85 (PqcFirmwareRotLab Post-Quantum Firmware & Hardware RoT Lab)"),
+        (8186, "Lab 86 (ConfidentialGpuTeeLab Confidential GPU TEE & HBM3 Lab)"),
+        (8187, "Lab 87 (AgenticSupplyChainSbomLab AI Supply Chain & Cosign Lab)"),
+        (8188, "Lab 88 (SovereignZeroTrustMeshCapstoneLab 100-Track Capstone Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

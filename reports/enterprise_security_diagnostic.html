@@ -68,9 +68,9 @@
         <header>
             <h1>🛡️ VibeHacking Enterprise Security Diagnostic Report</h1>
             <div class="header-meta">
-                <span><b>Generated:</b> 2026-12-05 12:00:55</span>
-                <span><b>Assessment Scope:</b> 85 Labs</span>
-                <span><b>Total Vulnerabilities:</b> 85 Findings</span>
+                <span><b>Generated:</b> 2026-12-05 12:19:43</span>
+                <span><b>Assessment Scope:</b> 88 Labs</span>
+                <span><b>Total Vulnerabilities:</b> 88 Findings</span>
                 <span><b>Standard:</b> CVSS 3.1, MITRE ATT&amp;CK, KISA ISMS-P, NIST CSF 2.0 &amp; OWASP Top 10</span>
             </div>
         </header>
@@ -80,7 +80,7 @@
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">Assessed Labs</div>
-                    <div class="stat-value">85</div>
+                    <div class="stat-value">88</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">Average CVSS</div>
@@ -88,7 +88,7 @@
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">Critical Findings</div>
-                    <div class="stat-value" style="color: var(--crit-color)">44</div>
+                    <div class="stat-value" style="color: var(--crit-color)">47</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">High Findings</div>
@@ -102,21 +102,21 @@
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">KISA ISMS-P Controls</div>
-                    <div class="stat-value" style="color: #34d399">85</div>
+                    <div class="stat-value" style="color: #34d399">88</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">NIST CSF 2.0 Categories</div>
-                    <div class="stat-value" style="color: var(--accent-blue)">83</div>
+                    <div class="stat-value" style="color: var(--accent-blue)">86</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">OWASP Top 10 Categories</div>
-                    <div class="stat-value" style="color: var(--med-color)">48</div>
+                    <div class="stat-value" style="color: var(--med-color)">51</div>
                 </div>
             </div>
         </section>
 
         <section>
-            <h2 class="section-title">3. Detailed Findings (85 Findings)</h2>
+            <h2 class="section-title">3. Detailed Findings (88 Findings)</h2>
             
             <div class="finding-card critical">
                 <div class="finding-header">
@@ -2495,6 +2495,90 @@
                 <div class="remediation-box">
                     <b>🛡️ 대응 권고사항 (Remediation):</b>
                     <pre>Enforce DICE UDI binding with FIPS 204 ML-DSA-87 boot verification and SPI flash write protection; enforce hardware monotonic counter anti-rollback with HMAC-sealed TPM 2.0 PCR quotes; lock JTAG/UART debug ports and require SPIFFE mTLS for Redfish; and attest firmware state with X25519_MLKEM768 + ML-DSA-87.</pre>
+                </div>
+            </div>
+            
+            <div class="finding-card critical">
+                <div class="finding-header">
+                    <div class="finding-title-group">
+                        <span class="finding-num">#86</span>
+                        <span class="badge critical">CRITICAL 9.6</span>
+                        
+                        <h3 class="finding-title">Unencrypted GPU HBM3 DMA Transfers &amp; Multi-Tenant MIG Cache Side-Channel Leakage</h3>
+                    </div>
+                    <span class="vuln-id">VIBE-2026-8601</span>
+                </div>
+                <div class="finding-meta">
+                    <span class="meta-item"><b>Target:</b> 86 ConfidentialGpuTeeLab Confidential GPU TEE &amp; HBM3 Memory Encryption Lab</span>
+                    <span class="meta-item"><b>Category:</b> Confidential AI &amp; GPU Hardware Security</span>
+                    <span class="meta-item"><b>MITRE:</b> <span class="tag">T1005</span> Data from Local System: Confidential GPU VRAM Extraction (Collection / Credential Access)</span>
+                    <span class="meta-item"><b>Compliance:</b> <span class="tag comp-kisa">ISMS-P 2.10.21</span> <span class="tag comp-nist">NIST PR.DS-13</span> <span class="tag comp-owasp">LLM06:2025</span></span>
+                </div>
+                <div class="vector-box"><code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N</code></div>
+                <div class="finding-body">
+                    <p><b>🔍 취약점 분석:</b> Disabled GPU Confidential Computing mode, missing PCIe SPDM/TDISP binding, or unzeroized HBM3 bounce buffers allow co-resident tenants or physical bus probes to extract proprietary LLM weights and inference prompts.</p>
+                    <p><b>💥 영향도:</b> Disabled GPU Confidential Computing mode, missing PCIe SPDM/TDISP binding, or unzeroized HBM3 bounce buffers allow co-resident tenants or physical bus probes to extract proprietary LLM weights and inference prompts.</p>
+                    <p><b>🎯 영향 컴포넌트:</b> <code>ConfidentialGpuTeeLab HBM3 &amp; MIG Isolation Engine (Port 8186)</code></p>
+                </div>
+                <div class="remediation-box">
+                    <b>🛡️ 대응 권고사항 (Remediation):</b>
+                    <pre>Enable GPU CC mode with PCIe SPDM/TDISP lock, enforce AES-GCM-256 HBM3 bounce buffers with VRAM zeroization, isolate MIG partitions with SPIFFE SVID binding, and attest with X25519_MLKEM768 + ML-DSA-87.</pre>
+                </div>
+            </div>
+            
+            <div class="finding-card critical">
+                <div class="finding-header">
+                    <div class="finding-title-group">
+                        <span class="finding-num">#87</span>
+                        <span class="badge critical">CRITICAL 10.0</span>
+                        
+                        <h3 class="finding-title">AI Agent Dependency Typosquatting, Unverified Artifacts &amp; Poisoned MCP Tool Schemas</h3>
+                    </div>
+                    <span class="vuln-id">VIBE-2026-8701</span>
+                </div>
+                <div class="finding-meta">
+                    <span class="meta-item"><b>Target:</b> 87 AgenticSupplyChainSbomLab Agentic Supply Chain, SLSA v1.0 &amp; Sigstore Cosign Lab</span>
+                    <span class="meta-item"><b>Category:</b> AI Supply Chain &amp; Provenance Security</span>
+                    <span class="meta-item"><b>MITRE:</b> <span class="tag">T1195</span> Supply Chain Compromise: Agentic Package &amp; MCP Schema Poisoning (Initial Access / Execution)</span>
+                    <span class="meta-item"><b>Compliance:</b> <span class="tag comp-kisa">ISMS-P 2.10.22</span> <span class="tag comp-nist">NIST ID.SC-6</span> <span class="tag comp-owasp">LLM03:2025</span></span>
+                </div>
+                <div class="vector-box"><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></div>
+                <div class="finding-body">
+                    <p><b>🔍 취약점 분석:</b> Missing SHA-256 lockfile verification, unverified Cosign/Rekor provenance, or mutable MCP tool schemas allow attackers to inject malicious code into autonomous AI agent pipelines.</p>
+                    <p><b>💥 영향도:</b> Missing SHA-256 lockfile verification, unverified Cosign/Rekor provenance, or mutable MCP tool schemas allow attackers to inject malicious code into autonomous AI agent pipelines.</p>
+                    <p><b>🎯 영향 컴포넌트:</b> <code>AgenticSupplyChainSbomLab SLSA/Cosign Verifier (Port 8187)</code></p>
+                </div>
+                <div class="remediation-box">
+                    <b>🛡️ 대응 권고사항 (Remediation):</b>
+                    <pre>Enforce SHA-256 lockfiles, Sigstore Cosign OIDC + Rekor verification, signed CycloneDX 1.6 SBOM/VEX with pinned MCP schemas, and PQC 3-node provenance attestation.</pre>
+                </div>
+            </div>
+            
+            <div class="finding-card critical">
+                <div class="finding-header">
+                    <div class="finding-title-group">
+                        <span class="finding-num">#88</span>
+                        <span class="badge critical">CRITICAL 10.0</span>
+                        
+                        <h3 class="finding-title">Cross-Layer Silicon-to-Agent Zero-Trust Mesh Breakdown</h3>
+                    </div>
+                    <span class="vuln-id">VIBE-2026-8801</span>
+                </div>
+                <div class="finding-meta">
+                    <span class="meta-item"><b>Target:</b> 88 SovereignZeroTrustMeshCapstoneLab Sovereign Zero-Trust Mesh Capstone Lab</span>
+                    <span class="meta-item"><b>Category:</b> Sovereign Zero-Trust Architecture</span>
+                    <span class="meta-item"><b>MITRE:</b> <span class="tag">T1190</span> Exploit Public-Facing Application: Multi-Layer Mesh Compromise (Initial Access / Privilege Escalation / Impact)</span>
+                    <span class="meta-item"><b>Compliance:</b> <span class="tag comp-kisa">ISMS-P 2.10.23</span> <span class="tag comp-nist">NIST GV.OC-6</span> <span class="tag comp-owasp">A01:2025</span></span>
+                </div>
+                <div class="vector-box"><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></div>
+                <div class="finding-body">
+                    <p><b>🔍 취약점 분석:</b> Gaps between hardware RoT, kernel eBPF/Wasm containment, and agentic DPoP authorization allow adversaries to pivot from prompt injection to host compromise.</p>
+                    <p><b>💥 영향도:</b> Gaps between hardware RoT, kernel eBPF/Wasm containment, and agentic DPoP authorization allow adversaries to pivot from prompt injection to host compromise.</p>
+                    <p><b>🎯 영향 컴포넌트:</b> <code>SovereignZeroTrustMeshCapstoneLab Full-Stack Control Plane (Port 8188)</code></p>
+                </div>
+                <div class="remediation-box">
+                    <b>🛡️ 대응 권고사항 (Remediation):</b>
+                    <pre>Unify DICE RoT + SPIFFE SVID, eBPF LSM + Landlock/WASI 0ms containment, Dual-LLM + RFC 9449 DPoP enforcement, and X25519_MLKEM768 + ML-DSA-87 quorum attestation.</pre>
                 </div>
             </div>
             

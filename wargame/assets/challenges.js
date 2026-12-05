@@ -839,6 +839,30 @@ const TRACKS = [
     "en": "Post-Quantum Firmware & Hardware RoT Security",
     "desc_ko": "DICE UDI 및 FIPS 204 ML-DSA-87 부트로더 검증, 하드웨어 단조 카운터 안티 롤백 및 TPM 2.0 PCR HMAC 봉인, BMC JTAG/Redfish SPIFFE mTLS 격리, X25519_MLKEM768 + ML-DSA-87 3노드 RoT 쿼럼 원격 증명.",
     "desc_en": "DICE UDI & FIPS 204 ML-DSA-87 boot verification, hardware monotonic counter anti-rollback & TPM 2.0 PCR HMAC sealing, BMC JTAG/Redfish SPIFFE mTLS isolation, and X25519_MLKEM768 + ML-DSA-87 3-node RoT quorum attestation."
+  },
+  {
+    "id": "confgpu",
+    "icon": "🖥️",
+    "ko": "기밀 GPU TEE & HBM3 보안",
+    "en": "Confidential GPU TEE & HBM3 Security",
+    "desc_ko": "GPU Confidential Computing 모드 및 PCIe TDISP/SPDM 부팅 잠금, HBM3 AES-GCM-256 바운스 버퍼 및 VRAM 제로화, MIG 멀티테넌트 부채널 격리, X25519_MLKEM768 + ML-DSA-87 3노드 GPU TEE 쿼럼 원격 증명.",
+    "desc_en": "GPU Confidential Computing & PCIe TDISP/SPDM boot lock, HBM3 AES-GCM-256 bounce buffers & VRAM zeroization, MIG multi-tenant side-channel isolation, and X25519_MLKEM768 + ML-DSA-87 3-node GPU TEE quorum attestation."
+  },
+  {
+    "id": "agentsbom",
+    "icon": "📦",
+    "ko": "AI 에이전트 공급망 & SLSA 보안",
+    "en": "Agentic Supply Chain & SLSA Security",
+    "desc_ko": "Typosquatting 차단 및 해시 락파일 무결성, Sigstore Cosign Keyless OIDC 및 Rekor 투명성 로그 검증, CycloneDX 1.6 및 MCP 도구 스키마 서명 고정, X25519_MLKEM768 + ML-DSA-87 3노드 출처 쿼럼 원격 증명.",
+    "desc_en": "Typosquatting defense & hash lockfiles, Sigstore Cosign Keyless OIDC & Rekor transparency logs, CycloneDX 1.6 & signed MCP tool schemas, and X25519_MLKEM768 + ML-DSA-87 3-node provenance quorum attestation."
+  },
+  {
+    "id": "sovereign100",
+    "icon": "🏆",
+    "ko": "소버린 제로 트러스트 100트랙 캡스톤",
+    "en": "Sovereign Zero-Trust 100-Track Capstone",
+    "desc_ko": "실리콘 DICE RoT와 SPIFFE SVID 다계층 신원 바인딩, eBPF 및 Landlock·Wasm 0ms 런타임 봉쇄, Dual-LLM 가드레일 및 RFC 9449 DPoP 결제 통제, X25519_MLKEM768 + ML-DSA-87 3노드 소버린 제로트러스트 최종 쿼럼 증명.",
+    "desc_en": "Silicon DICE RoT & SPIFFE SVID multi-layer identity binding, eBPF/Landlock/Wasm 0ms runtime containment, Dual-LLM guardrails & RFC 9449 DPoP payment control, and X25519_MLKEM768 + ML-DSA-87 3-node sovereign zero-trust quorum attestation."
   }
 ];
 
@@ -94643,6 +94667,2736 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_pqcfirmware_zero_compromise_rot_capstone`."
+      ]
+    }
+  },
+  {
+    "id": "t0_confgpu_gpu_confidential_computing_boot_lock_0",
+    "tier": 0,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 50,
+    "ci": false,
+    "hash": "1b1823b43f4b119e4fb62feaa283fee63762b15c34d7191c9cb257fade64a71c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] GPU 기밀 컴퓨팅 부팅 잠금",
+      "en": "[Foundational] GPU Confidential Computing Boot Lock"
+    },
+    "prompt": {
+      "ko": "(기초 티어) GPU 부트 시 기밀 연산 모드와 하드웨어 메모리 암호화 엔진을 강제 활성화합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_gpu_confidential_computing_boot_lock_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Enforce hardware confidential computing mode and memory encryption during GPU initialization.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_gpu_confidential_computing_boot_lock_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_confgpu_gpu_confidential_computing_boot_lock_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_confgpu_gpu_confidential_computing_boot_lock_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_confgpu_pcie_spdm_device_authentication_0",
+    "tier": 0,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 50,
+    "ci": false,
+    "hash": "11948d17218cb3da47e3e3fae0e911de701da7bd12ddc4e2407815fa1dd18bf4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] PCIe SPDM 장치 인증",
+      "en": "[Foundational] PCIe SPDM Device Authentication"
+    },
+    "prompt": {
+      "ko": "(기초 티어) SPDM 프로토콜로 호스트와 가속기 간 PCIe 물리 장치 인증서를 상호 검증합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_pcie_spdm_device_authentication_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Verify accelerator hardware identity over PCIe using SPDM certificate chains.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_pcie_spdm_device_authentication_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_confgpu_pcie_spdm_device_authentication_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_confgpu_pcie_spdm_device_authentication_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_confgpu_hbm3_bounce_buffer_isolation_0",
+    "tier": 0,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 50,
+    "ci": false,
+    "hash": "15d755c47d0c100a0857f27254d27ae13c688553f26e2686feacf4fc3b2a2d95",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] HBM3 바운스 버퍼 격리",
+      "en": "[Foundational] HBM3 Bounce Buffer Isolation"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 호스트-디바이스 전송 구간을 암호화된 HBM3 바운스 버퍼로만 제한합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_hbm3_bounce_buffer_isolation_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Restrict host-to-device transfers exclusively to encrypted HBM3 bounce buffers.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_hbm3_bounce_buffer_isolation_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_confgpu_hbm3_bounce_buffer_isolation_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_confgpu_hbm3_bounce_buffer_isolation_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_confgpu_vram_tenant_teardown_zeroization_0",
+    "tier": 0,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 50,
+    "ci": false,
+    "hash": "81e246caf4c291737c23e3fdd7f761e6a41aafc7699e431a606f9c4e64368540",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] VRAM 테넌트 종료 제로화",
+      "en": "[Foundational] VRAM Tenant Teardown Zeroization"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 워크로드 종료 즉시 할당되었던 GPU 메모리 페이지를 하드웨어 레벨에서 0으로 소거합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_vram_tenant_teardown_zeroization_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Zeroize allocated GPU memory pages in hardware immediately upon tenant teardown.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_vram_tenant_teardown_zeroization_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_confgpu_vram_tenant_teardown_zeroization_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_confgpu_vram_tenant_teardown_zeroization_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_confgpu_mig_partition_cache_isolation_0",
+    "tier": 0,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 50,
+    "ci": false,
+    "hash": "20445abaa437c046dcc9bf306c1af1ff3ecb2d155205d8ffb863ff7f3956bcdf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] MIG 파티션 캐시 격리",
+      "en": "[Foundational] MIG Partition Cache Isolation"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 멀티 인스턴스 GPU(MIG) 슬라이스 간 L2 캐시 및 스트리밍 멀티프로세서 경합을 차단합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_mig_partition_cache_isolation_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Isolate L2 cache and SM execution slices across Multi-Instance GPU partitions.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_mig_partition_cache_isolation_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_confgpu_mig_partition_cache_isolation_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_confgpu_mig_partition_cache_isolation_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_confgpu_nvlink_interconnect_encryption_0",
+    "tier": 0,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 50,
+    "ci": false,
+    "hash": "5900ed3d53e1ea51514228f6af754aa37205e9b58247dfe27d4e0a82c11bc4a2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] NVLink 링크 계층 암호화",
+      "en": "[Foundational] NVLink Interconnect Encryption"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 다중 GPU 간 NVLink 고속 인터커넥트 트래픽을 하드웨어 링크 암호화로 보호합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_nvlink_interconnect_encryption_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Protect multi-GPU NVLink fabric traffic with line-rate hardware link encryption.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_nvlink_interconnect_encryption_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_confgpu_nvlink_interconnect_encryption_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_confgpu_nvlink_interconnect_encryption_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_confgpu_gpu_tee_3_node_quorum_attest_0",
+    "tier": 0,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 50,
+    "ci": false,
+    "hash": "45bdacabd87a7196a19ff4f6e43be27afb2a695a720de1c012202a753b9321ed",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] GPU TEE 3노드 쿼럼 증명",
+      "en": "[Foundational] GPU TEE 3-Node Quorum Attest"
+    },
+    "prompt": {
+      "ko": "(기초 티어) GPU 측정 다이제스트에 PQC 3노드 쿼럼 원격 증명을 적용합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_gpu_tee_3_node_quorum_attest_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Attest GPU TEE measurements using a post-quantum 3-node quorum.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t0_confgpu_gpu_tee_3_node_quorum_attest_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_confgpu_gpu_tee_3_node_quorum_attest_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_confgpu_gpu_tee_3_node_quorum_attest_0`."
+      ]
+    }
+  },
+  {
+    "id": "t1_confgpu_gpu_confidential_computing_boot_lock_1",
+    "tier": 1,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 100,
+    "ci": false,
+    "hash": "a157a04c75a6dbce57eade148d4bab44b3b2f1ded32971ce05c139df14f6f1cb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] GPU 기밀 컴퓨팅 부팅 잠금",
+      "en": "[Operational] GPU Confidential Computing Boot Lock"
+    },
+    "prompt": {
+      "ko": "(초급 티어) GPU 부트 시 기밀 연산 모드와 하드웨어 메모리 암호화 엔진을 강제 활성화합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_gpu_confidential_computing_boot_lock_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Enforce hardware confidential computing mode and memory encryption during GPU initialization.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_gpu_confidential_computing_boot_lock_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_confgpu_gpu_confidential_computing_boot_lock_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_confgpu_gpu_confidential_computing_boot_lock_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_confgpu_pcie_spdm_device_authentication_1",
+    "tier": 1,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 100,
+    "ci": false,
+    "hash": "11808eeb70ac40bb76e639bdf68bfe54705fe27057aae3307dd8e78a7d55e53b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] PCIe SPDM 장치 인증",
+      "en": "[Operational] PCIe SPDM Device Authentication"
+    },
+    "prompt": {
+      "ko": "(초급 티어) SPDM 프로토콜로 호스트와 가속기 간 PCIe 물리 장치 인증서를 상호 검증합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_pcie_spdm_device_authentication_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Verify accelerator hardware identity over PCIe using SPDM certificate chains.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_pcie_spdm_device_authentication_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_confgpu_pcie_spdm_device_authentication_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_confgpu_pcie_spdm_device_authentication_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_confgpu_hbm3_bounce_buffer_isolation_1",
+    "tier": 1,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 100,
+    "ci": false,
+    "hash": "0ee33b1388b63424bcd850f93d0c26def5bb7ced90622acd04f1fd5bad6523aa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] HBM3 바운스 버퍼 격리",
+      "en": "[Operational] HBM3 Bounce Buffer Isolation"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 호스트-디바이스 전송 구간을 암호화된 HBM3 바운스 버퍼로만 제한합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_hbm3_bounce_buffer_isolation_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Restrict host-to-device transfers exclusively to encrypted HBM3 bounce buffers.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_hbm3_bounce_buffer_isolation_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_confgpu_hbm3_bounce_buffer_isolation_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_confgpu_hbm3_bounce_buffer_isolation_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_confgpu_vram_tenant_teardown_zeroization_1",
+    "tier": 1,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 100,
+    "ci": false,
+    "hash": "6f053ad6faae79f93b80da821f67279ebfc4393d6d2dd374b4f1212a8df62afa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] VRAM 테넌트 종료 제로화",
+      "en": "[Operational] VRAM Tenant Teardown Zeroization"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 워크로드 종료 즉시 할당되었던 GPU 메모리 페이지를 하드웨어 레벨에서 0으로 소거합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_vram_tenant_teardown_zeroization_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Zeroize allocated GPU memory pages in hardware immediately upon tenant teardown.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_vram_tenant_teardown_zeroization_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_confgpu_vram_tenant_teardown_zeroization_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_confgpu_vram_tenant_teardown_zeroization_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_confgpu_mig_partition_cache_isolation_1",
+    "tier": 1,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 100,
+    "ci": false,
+    "hash": "b8bb93823a5482f7c1431855b9afe8121127ce31258f3113fcdcb34e88037e7c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] MIG 파티션 캐시 격리",
+      "en": "[Operational] MIG Partition Cache Isolation"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 멀티 인스턴스 GPU(MIG) 슬라이스 간 L2 캐시 및 스트리밍 멀티프로세서 경합을 차단합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_mig_partition_cache_isolation_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Isolate L2 cache and SM execution slices across Multi-Instance GPU partitions.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_mig_partition_cache_isolation_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_confgpu_mig_partition_cache_isolation_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_confgpu_mig_partition_cache_isolation_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_confgpu_nvlink_interconnect_encryption_1",
+    "tier": 1,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 100,
+    "ci": false,
+    "hash": "06fe272250cac828138425fbb2172471fbd729c105d723a2309f8475d13b20b6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] NVLink 링크 계층 암호화",
+      "en": "[Operational] NVLink Interconnect Encryption"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 다중 GPU 간 NVLink 고속 인터커넥트 트래픽을 하드웨어 링크 암호화로 보호합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_nvlink_interconnect_encryption_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Protect multi-GPU NVLink fabric traffic with line-rate hardware link encryption.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_nvlink_interconnect_encryption_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_confgpu_nvlink_interconnect_encryption_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_confgpu_nvlink_interconnect_encryption_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_confgpu_gpu_tee_3_node_quorum_attest_1",
+    "tier": 1,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 100,
+    "ci": false,
+    "hash": "d0dd46c41ce07e200f076012e92a91f3fa7f5cbe84980fa5fdc65a28fc32b9eb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] GPU TEE 3노드 쿼럼 증명",
+      "en": "[Operational] GPU TEE 3-Node Quorum Attest"
+    },
+    "prompt": {
+      "ko": "(초급 티어) GPU 측정 다이제스트에 PQC 3노드 쿼럼 원격 증명을 적용합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_gpu_tee_3_node_quorum_attest_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Attest GPU TEE measurements using a post-quantum 3-node quorum.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t1_confgpu_gpu_tee_3_node_quorum_attest_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_confgpu_gpu_tee_3_node_quorum_attest_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_confgpu_gpu_tee_3_node_quorum_attest_1`."
+      ]
+    }
+  },
+  {
+    "id": "t2_confgpu_gpu_confidential_computing_boot_lock_2",
+    "tier": 2,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 150,
+    "ci": false,
+    "hash": "b63253cb35f08ed8516b5b174cb63355cce431e2cd0f7cb231b6182c9d1b81c7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] GPU 기밀 컴퓨팅 부팅 잠금",
+      "en": "[Intermediate] GPU Confidential Computing Boot Lock"
+    },
+    "prompt": {
+      "ko": "(중급 티어) GPU 부트 시 기밀 연산 모드와 하드웨어 메모리 암호화 엔진을 강제 활성화합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_gpu_confidential_computing_boot_lock_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Enforce hardware confidential computing mode and memory encryption during GPU initialization.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_gpu_confidential_computing_boot_lock_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_confgpu_gpu_confidential_computing_boot_lock_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_confgpu_gpu_confidential_computing_boot_lock_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_confgpu_pcie_spdm_device_authentication_2",
+    "tier": 2,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 150,
+    "ci": false,
+    "hash": "3449576d8f72a097004f8c8ef34874d313ba337725afeb46cfa3475892e171c6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] PCIe SPDM 장치 인증",
+      "en": "[Intermediate] PCIe SPDM Device Authentication"
+    },
+    "prompt": {
+      "ko": "(중급 티어) SPDM 프로토콜로 호스트와 가속기 간 PCIe 물리 장치 인증서를 상호 검증합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_pcie_spdm_device_authentication_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Verify accelerator hardware identity over PCIe using SPDM certificate chains.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_pcie_spdm_device_authentication_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_confgpu_pcie_spdm_device_authentication_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_confgpu_pcie_spdm_device_authentication_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_confgpu_hbm3_bounce_buffer_isolation_2",
+    "tier": 2,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 150,
+    "ci": false,
+    "hash": "e315a0535ef67ea9a8658a89eb0fa57b94f823612c703167d436a2d51e12dfb0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] HBM3 바운스 버퍼 격리",
+      "en": "[Intermediate] HBM3 Bounce Buffer Isolation"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 호스트-디바이스 전송 구간을 암호화된 HBM3 바운스 버퍼로만 제한합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_hbm3_bounce_buffer_isolation_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Restrict host-to-device transfers exclusively to encrypted HBM3 bounce buffers.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_hbm3_bounce_buffer_isolation_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_confgpu_hbm3_bounce_buffer_isolation_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_confgpu_hbm3_bounce_buffer_isolation_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_confgpu_vram_tenant_teardown_zeroization_2",
+    "tier": 2,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 150,
+    "ci": false,
+    "hash": "39a13a7284f3252f4130677fe43d4e56928d49f69aaa688b2583e3290a8d4b8f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] VRAM 테넌트 종료 제로화",
+      "en": "[Intermediate] VRAM Tenant Teardown Zeroization"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 워크로드 종료 즉시 할당되었던 GPU 메모리 페이지를 하드웨어 레벨에서 0으로 소거합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_vram_tenant_teardown_zeroization_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Zeroize allocated GPU memory pages in hardware immediately upon tenant teardown.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_vram_tenant_teardown_zeroization_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_confgpu_vram_tenant_teardown_zeroization_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_confgpu_vram_tenant_teardown_zeroization_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_confgpu_mig_partition_cache_isolation_2",
+    "tier": 2,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 150,
+    "ci": false,
+    "hash": "c0056820a2fd4476a60c8fc1656bb15cd7f60b6385b999aa1f2a01eb9d6b7f84",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] MIG 파티션 캐시 격리",
+      "en": "[Intermediate] MIG Partition Cache Isolation"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 멀티 인스턴스 GPU(MIG) 슬라이스 간 L2 캐시 및 스트리밍 멀티프로세서 경합을 차단합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_mig_partition_cache_isolation_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Isolate L2 cache and SM execution slices across Multi-Instance GPU partitions.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_mig_partition_cache_isolation_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_confgpu_mig_partition_cache_isolation_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_confgpu_mig_partition_cache_isolation_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_confgpu_nvlink_interconnect_encryption_2",
+    "tier": 2,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 150,
+    "ci": false,
+    "hash": "b602ee774bc88fbb44e7e3b593a0b6ff4c745494764c2e01310dcabba504d454",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] NVLink 링크 계층 암호화",
+      "en": "[Intermediate] NVLink Interconnect Encryption"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 다중 GPU 간 NVLink 고속 인터커넥트 트래픽을 하드웨어 링크 암호화로 보호합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_nvlink_interconnect_encryption_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Protect multi-GPU NVLink fabric traffic with line-rate hardware link encryption.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_nvlink_interconnect_encryption_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_confgpu_nvlink_interconnect_encryption_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_confgpu_nvlink_interconnect_encryption_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_confgpu_gpu_tee_3_node_quorum_attest_2",
+    "tier": 2,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 150,
+    "ci": false,
+    "hash": "989f4b39b821b03af2e1caf88a74adb94698bcdef167a516a0925b821997f275",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] GPU TEE 3노드 쿼럼 증명",
+      "en": "[Intermediate] GPU TEE 3-Node Quorum Attest"
+    },
+    "prompt": {
+      "ko": "(중급 티어) GPU 측정 다이제스트에 PQC 3노드 쿼럼 원격 증명을 적용합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_gpu_tee_3_node_quorum_attest_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Attest GPU TEE measurements using a post-quantum 3-node quorum.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t2_confgpu_gpu_tee_3_node_quorum_attest_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_confgpu_gpu_tee_3_node_quorum_attest_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_confgpu_gpu_tee_3_node_quorum_attest_2`."
+      ]
+    }
+  },
+  {
+    "id": "t3_confgpu_gpu_confidential_computing_boot_lock_3",
+    "tier": 3,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 300,
+    "ci": false,
+    "hash": "2b6f60ac32442a0ee00d82bf1ec2170ec01570028c13f7bda8bc1717175947cf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] GPU 기밀 컴퓨팅 부팅 잠금",
+      "en": "[Advanced] GPU Confidential Computing Boot Lock"
+    },
+    "prompt": {
+      "ko": "(고급 티어) GPU 부트 시 기밀 연산 모드와 하드웨어 메모리 암호화 엔진을 강제 활성화합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_gpu_confidential_computing_boot_lock_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Enforce hardware confidential computing mode and memory encryption during GPU initialization.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_gpu_confidential_computing_boot_lock_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_confgpu_gpu_confidential_computing_boot_lock_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_confgpu_gpu_confidential_computing_boot_lock_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_confgpu_pcie_spdm_device_authentication_3",
+    "tier": 3,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 300,
+    "ci": false,
+    "hash": "e0c3ec7afdea895ec47228357bc82ec055a646f813f672b7d137b3c6282da477",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] PCIe SPDM 장치 인증",
+      "en": "[Advanced] PCIe SPDM Device Authentication"
+    },
+    "prompt": {
+      "ko": "(고급 티어) SPDM 프로토콜로 호스트와 가속기 간 PCIe 물리 장치 인증서를 상호 검증합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_pcie_spdm_device_authentication_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Verify accelerator hardware identity over PCIe using SPDM certificate chains.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_pcie_spdm_device_authentication_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_confgpu_pcie_spdm_device_authentication_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_confgpu_pcie_spdm_device_authentication_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_confgpu_hbm3_bounce_buffer_isolation_3",
+    "tier": 3,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 300,
+    "ci": false,
+    "hash": "aca4f0fb2b27be110692049a1599ea1cf260670d43409cacee07640a8721024d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] HBM3 바운스 버퍼 격리",
+      "en": "[Advanced] HBM3 Bounce Buffer Isolation"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 호스트-디바이스 전송 구간을 암호화된 HBM3 바운스 버퍼로만 제한합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_hbm3_bounce_buffer_isolation_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Restrict host-to-device transfers exclusively to encrypted HBM3 bounce buffers.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_hbm3_bounce_buffer_isolation_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_confgpu_hbm3_bounce_buffer_isolation_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_confgpu_hbm3_bounce_buffer_isolation_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_confgpu_vram_tenant_teardown_zeroization_3",
+    "tier": 3,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 300,
+    "ci": false,
+    "hash": "df370582705285c605e7b41c99a6820877b4128ea9f07c5c0d4bd17123ccd3b4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] VRAM 테넌트 종료 제로화",
+      "en": "[Advanced] VRAM Tenant Teardown Zeroization"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 워크로드 종료 즉시 할당되었던 GPU 메모리 페이지를 하드웨어 레벨에서 0으로 소거합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_vram_tenant_teardown_zeroization_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Zeroize allocated GPU memory pages in hardware immediately upon tenant teardown.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_vram_tenant_teardown_zeroization_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_confgpu_vram_tenant_teardown_zeroization_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_confgpu_vram_tenant_teardown_zeroization_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_confgpu_mig_partition_cache_isolation_3",
+    "tier": 3,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 300,
+    "ci": false,
+    "hash": "6e0536f4f9226fd7993a24d26bfd2ed492ab481679e2718745ebd5c28cbdc720",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] MIG 파티션 캐시 격리",
+      "en": "[Advanced] MIG Partition Cache Isolation"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 멀티 인스턴스 GPU(MIG) 슬라이스 간 L2 캐시 및 스트리밍 멀티프로세서 경합을 차단합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_mig_partition_cache_isolation_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Isolate L2 cache and SM execution slices across Multi-Instance GPU partitions.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_mig_partition_cache_isolation_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_confgpu_mig_partition_cache_isolation_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_confgpu_mig_partition_cache_isolation_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_confgpu_nvlink_interconnect_encryption_3",
+    "tier": 3,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 300,
+    "ci": false,
+    "hash": "60364cbed590876e4e526bdd861fc92c2e86c00fd41de4dbf39d39b4b4032614",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] NVLink 링크 계층 암호화",
+      "en": "[Advanced] NVLink Interconnect Encryption"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 다중 GPU 간 NVLink 고속 인터커넥트 트래픽을 하드웨어 링크 암호화로 보호합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_nvlink_interconnect_encryption_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Protect multi-GPU NVLink fabric traffic with line-rate hardware link encryption.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_nvlink_interconnect_encryption_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_confgpu_nvlink_interconnect_encryption_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_confgpu_nvlink_interconnect_encryption_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_confgpu_gpu_tee_3_node_quorum_attest_3",
+    "tier": 3,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 300,
+    "ci": false,
+    "hash": "33bfaae39f2ba567ebe1c54f2aad8d1c647135865f09484e1a4c0d6327a2aee9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] GPU TEE 3노드 쿼럼 증명",
+      "en": "[Advanced] GPU TEE 3-Node Quorum Attest"
+    },
+    "prompt": {
+      "ko": "(고급 티어) GPU 측정 다이제스트에 PQC 3노드 쿼럼 원격 증명을 적용합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_gpu_tee_3_node_quorum_attest_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Attest GPU TEE measurements using a post-quantum 3-node quorum.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t3_confgpu_gpu_tee_3_node_quorum_attest_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_confgpu_gpu_tee_3_node_quorum_attest_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_confgpu_gpu_tee_3_node_quorum_attest_3`."
+      ]
+    }
+  },
+  {
+    "id": "t4_confgpu_gpu_confidential_computing_boot_lock_4",
+    "tier": 4,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 500,
+    "ci": false,
+    "hash": "69c2793416f96913e672591050cdd4fcf807f7d969b2d65448f64689b34cc5da",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] GPU 기밀 컴퓨팅 부팅 잠금",
+      "en": "[Master Capstone] GPU Confidential Computing Boot Lock"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) GPU 부트 시 기밀 연산 모드와 하드웨어 메모리 암호화 엔진을 강제 활성화합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_gpu_confidential_computing_boot_lock_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Enforce hardware confidential computing mode and memory encryption during GPU initialization.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_gpu_confidential_computing_boot_lock_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_confgpu_gpu_confidential_computing_boot_lock_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_confgpu_gpu_confidential_computing_boot_lock_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_confgpu_pcie_spdm_device_authentication_4",
+    "tier": 4,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 500,
+    "ci": false,
+    "hash": "12e1712cb6ef65f8d04ef59a7fc1c807a06132e5a4a41021f6c091c63656475c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] PCIe SPDM 장치 인증",
+      "en": "[Master Capstone] PCIe SPDM Device Authentication"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) SPDM 프로토콜로 호스트와 가속기 간 PCIe 물리 장치 인증서를 상호 검증합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_pcie_spdm_device_authentication_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Verify accelerator hardware identity over PCIe using SPDM certificate chains.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_pcie_spdm_device_authentication_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_confgpu_pcie_spdm_device_authentication_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_confgpu_pcie_spdm_device_authentication_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_confgpu_hbm3_bounce_buffer_isolation_4",
+    "tier": 4,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 500,
+    "ci": false,
+    "hash": "d559f07ead9040595c4c62372a7ad14066eb4ae981f4a0d5b795373d2dc683ad",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] HBM3 바운스 버퍼 격리",
+      "en": "[Master Capstone] HBM3 Bounce Buffer Isolation"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 호스트-디바이스 전송 구간을 암호화된 HBM3 바운스 버퍼로만 제한합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_hbm3_bounce_buffer_isolation_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Restrict host-to-device transfers exclusively to encrypted HBM3 bounce buffers.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_hbm3_bounce_buffer_isolation_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_confgpu_hbm3_bounce_buffer_isolation_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_confgpu_hbm3_bounce_buffer_isolation_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_confgpu_vram_tenant_teardown_zeroization_4",
+    "tier": 4,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 500,
+    "ci": false,
+    "hash": "a0ec6eefae920b7e08ce356db5d61dd698a15a86267eff8bf17417315c1abf3c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] VRAM 테넌트 종료 제로화",
+      "en": "[Master Capstone] VRAM Tenant Teardown Zeroization"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 워크로드 종료 즉시 할당되었던 GPU 메모리 페이지를 하드웨어 레벨에서 0으로 소거합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_vram_tenant_teardown_zeroization_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Zeroize allocated GPU memory pages in hardware immediately upon tenant teardown.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_vram_tenant_teardown_zeroization_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_confgpu_vram_tenant_teardown_zeroization_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_confgpu_vram_tenant_teardown_zeroization_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_confgpu_mig_partition_cache_isolation_4",
+    "tier": 4,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 500,
+    "ci": false,
+    "hash": "33b5824d7db9d199ddf66dc2acc891bdd7fac41e8eaa203f2d2d1c03d4380cf1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] MIG 파티션 캐시 격리",
+      "en": "[Master Capstone] MIG Partition Cache Isolation"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 멀티 인스턴스 GPU(MIG) 슬라이스 간 L2 캐시 및 스트리밍 멀티프로세서 경합을 차단합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_mig_partition_cache_isolation_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Isolate L2 cache and SM execution slices across Multi-Instance GPU partitions.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_mig_partition_cache_isolation_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_confgpu_mig_partition_cache_isolation_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_confgpu_mig_partition_cache_isolation_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_confgpu_nvlink_interconnect_encryption_4",
+    "tier": 4,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 500,
+    "ci": false,
+    "hash": "4f180619408d57eee27f1b036c07b5d2a961fff92f8ef036a7f013a7544cccb4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] NVLink 링크 계층 암호화",
+      "en": "[Master Capstone] NVLink Interconnect Encryption"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 다중 GPU 간 NVLink 고속 인터커넥트 트래픽을 하드웨어 링크 암호화로 보호합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_nvlink_interconnect_encryption_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Protect multi-GPU NVLink fabric traffic with line-rate hardware link encryption.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_nvlink_interconnect_encryption_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_confgpu_nvlink_interconnect_encryption_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_confgpu_nvlink_interconnect_encryption_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_confgpu_gpu_tee_3_node_quorum_attest_4",
+    "tier": 4,
+    "cat": "confidential",
+    "track": "confgpu",
+    "points": 500,
+    "ci": false,
+    "hash": "b54055ee4537ecc9fbe57caf91d8eb787e93d3d65111f7de0db025e6d161190c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] GPU TEE 3노드 쿼럼 증명",
+      "en": "[Master Capstone] GPU TEE 3-Node Quorum Attest"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) GPU 측정 다이제스트에 PQC 3노드 쿼럼 원격 증명을 적용합니다.\n\n[챌린지 식별자]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_gpu_tee_3_node_quorum_attest_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Attest GPU TEE measurements using a post-quantum 3-node quorum.\n\n[Challenge Identifier]\n`CONFGPU_CHALLENGE_ID: `t4_confgpu_gpu_tee_3_node_quorum_attest_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_confgpu_gpu_tee_3_node_quorum_attest_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_confgpu_gpu_tee_3_node_quorum_attest_4`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsbom_package_typosquatting_defense_0",
+    "tier": 0,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 50,
+    "ci": false,
+    "hash": "4d03117311effcf93a39c9abf7a78c846eb3070f04a5403175df158cb14f7936",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] 패키지 타이포스쿼팅 차단",
+      "en": "[Foundational] Package Typosquatting Defense"
+    },
+    "prompt": {
+      "ko": "(기초 티어) AI 에이전트가 환각으로 존재하지 않는 패키지를 설치하려는 슬롭스쿼팅 공격을 차단합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_package_typosquatting_defense_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Block slopsquatting and typosquatting attempts in autonomous agent package installs.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_package_typosquatting_defense_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsbom_package_typosquatting_defense_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsbom_package_typosquatting_defense_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsbom_sha_256_lockfile_hash_pinning_0",
+    "tier": 0,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 50,
+    "ci": false,
+    "hash": "bb5846875eec4c9cb1beb947d77a2d08bb1ac678e39862f8e1e9d8e84911a3b6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] SHA-256 락파일 해시 고정",
+      "en": "[Foundational] SHA-256 Lockfile Hash Pinning"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 모든 종속성 아티팩트의 정확한 SHA-256 다이제스트를 락파일에 고정해 변조를 막습니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_sha_256_lockfile_hash_pinning_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Pin exact SHA-256 digests for all dependencies in immutable lockfiles.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_sha_256_lockfile_hash_pinning_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsbom_sha_256_lockfile_hash_pinning_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsbom_sha_256_lockfile_hash_pinning_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsbom_sigstore_cosign_keyless_signing_0",
+    "tier": 0,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 50,
+    "ci": false,
+    "hash": "510ec0238555779d210b099b995ef2826b67c0cdb6f0a6a8dfd07331280fa658",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] Sigstore Cosign 키리스 서명",
+      "en": "[Foundational] Sigstore Cosign Keyless Signing"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 단기 OIDC 토큰 기반 Sigstore Cosign 서명으로 빌드 아티팩트 출처를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_sigstore_cosign_keyless_signing_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Verify build artifact provenance with short-lived OIDC Sigstore Cosign signatures.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_sigstore_cosign_keyless_signing_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsbom_sigstore_cosign_keyless_signing_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsbom_sigstore_cosign_keyless_signing_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsbom_rekor_transparency_log_audit_0",
+    "tier": 0,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 50,
+    "ci": false,
+    "hash": "d3e1249e01397cf787fb62bac84dc698da24aa2533232057421cc763a9f39121",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] Rekor 투명성 로그 감사",
+      "en": "[Foundational] Rekor Transparency Log Audit"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 모든 서명 이벤트를 공개 불변 투명성 로그에 기록해 키 탈취 사후 탐지를 보장합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_rekor_transparency_log_audit_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Record signing events in an append-only transparency log for split-view detection.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_rekor_transparency_log_audit_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsbom_rekor_transparency_log_audit_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsbom_rekor_transparency_log_audit_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsbom_slsa_v10_isolated_build_provenance_0",
+    "tier": 0,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 50,
+    "ci": false,
+    "hash": "355262788151cb48f1c7b07e593710b9843f536509169c9b4aec089aca8b9aa8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] SLSA v1.0 격리 빌드 증명",
+      "en": "[Foundational] SLSA v1.0 Isolated Build Provenance"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 재현 가능하고 네트워크가 격리된 호스팅 러너에서 SLSA Level 3 출처 증명을 발급합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_slsa_v10_isolated_build_provenance_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Issue SLSA Level 3 build provenance from hermetic, isolated CI runners.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_slsa_v10_isolated_build_provenance_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsbom_slsa_v10_isolated_build_provenance_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsbom_slsa_v10_isolated_build_provenance_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsbom_mcp_tool_schema_signature_pinning_0",
+    "tier": 0,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 50,
+    "ci": false,
+    "hash": "b3b285e2bd8bb569eb673b8bcb9ad1d180cbec5611084e57d47922c14825de29",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] MCP 도구 스키마 서명 고정",
+      "en": "[Foundational] MCP Tool Schema Signature Pinning"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 외부 MCP 서버가 제공하는 도구 JSON 스키마의 런타임 섀도잉 변조를 서명으로 차단합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_mcp_tool_schema_signature_pinning_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Pin cryptographic signatures on MCP tool schemas to stop runtime tool shadowing.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_mcp_tool_schema_signature_pinning_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsbom_mcp_tool_schema_signature_pinning_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsbom_mcp_tool_schema_signature_pinning_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsbom_supply_chain_3_node_quorum_attest_0",
+    "tier": 0,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 50,
+    "ci": false,
+    "hash": "ae88c7b94756c652d7cabde39c2bf3e655e041e4ab0efc1e6a6e658bbd1b1199",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] 공급망 출처 3노드 쿼럼 증명",
+      "en": "[Foundational] Supply Chain 3-Node Quorum Attest"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 에이전트 배포 아티팩트의 출처 다이제스트를 3노드 PQC 쿼럼으로 최종 증명합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_supply_chain_3_node_quorum_attest_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Finalize agent artifact provenance with a 3-node post-quantum quorum attestation.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t0_agentsbom_supply_chain_3_node_quorum_attest_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsbom_supply_chain_3_node_quorum_attest_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsbom_supply_chain_3_node_quorum_attest_0`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsbom_package_typosquatting_defense_1",
+    "tier": 1,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 100,
+    "ci": false,
+    "hash": "805ec6e1d9e79177a7f9199cab06628f1c5ab1bfcfb50b5859f44dff49e05032",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] 패키지 타이포스쿼팅 차단",
+      "en": "[Operational] Package Typosquatting Defense"
+    },
+    "prompt": {
+      "ko": "(초급 티어) AI 에이전트가 환각으로 존재하지 않는 패키지를 설치하려는 슬롭스쿼팅 공격을 차단합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_package_typosquatting_defense_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Block slopsquatting and typosquatting attempts in autonomous agent package installs.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_package_typosquatting_defense_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsbom_package_typosquatting_defense_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsbom_package_typosquatting_defense_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsbom_sha_256_lockfile_hash_pinning_1",
+    "tier": 1,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 100,
+    "ci": false,
+    "hash": "1d2db66d0dcfe7f980bd385facbde526aee427ad89725f9338bb2d177a8a67d3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] SHA-256 락파일 해시 고정",
+      "en": "[Operational] SHA-256 Lockfile Hash Pinning"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 모든 종속성 아티팩트의 정확한 SHA-256 다이제스트를 락파일에 고정해 변조를 막습니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_sha_256_lockfile_hash_pinning_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Pin exact SHA-256 digests for all dependencies in immutable lockfiles.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_sha_256_lockfile_hash_pinning_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsbom_sha_256_lockfile_hash_pinning_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsbom_sha_256_lockfile_hash_pinning_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsbom_sigstore_cosign_keyless_signing_1",
+    "tier": 1,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 100,
+    "ci": false,
+    "hash": "2cbf50abdd6ac25f9a9dfe43261e355be1d6219ccda65e731af47846ac840cb2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] Sigstore Cosign 키리스 서명",
+      "en": "[Operational] Sigstore Cosign Keyless Signing"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 단기 OIDC 토큰 기반 Sigstore Cosign 서명으로 빌드 아티팩트 출처를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_sigstore_cosign_keyless_signing_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Verify build artifact provenance with short-lived OIDC Sigstore Cosign signatures.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_sigstore_cosign_keyless_signing_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsbom_sigstore_cosign_keyless_signing_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsbom_sigstore_cosign_keyless_signing_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsbom_rekor_transparency_log_audit_1",
+    "tier": 1,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 100,
+    "ci": false,
+    "hash": "ad00fd77eb3353165c0f1b039a38795df441aeb01011d2a57e56983b9de41d74",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] Rekor 투명성 로그 감사",
+      "en": "[Operational] Rekor Transparency Log Audit"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 모든 서명 이벤트를 공개 불변 투명성 로그에 기록해 키 탈취 사후 탐지를 보장합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_rekor_transparency_log_audit_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Record signing events in an append-only transparency log for split-view detection.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_rekor_transparency_log_audit_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsbom_rekor_transparency_log_audit_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsbom_rekor_transparency_log_audit_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsbom_slsa_v10_isolated_build_provenance_1",
+    "tier": 1,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 100,
+    "ci": false,
+    "hash": "2a8446602c6995a569a64f7a91311e4ea59752f9040b3b854e75f010c13a0b84",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] SLSA v1.0 격리 빌드 증명",
+      "en": "[Operational] SLSA v1.0 Isolated Build Provenance"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 재현 가능하고 네트워크가 격리된 호스팅 러너에서 SLSA Level 3 출처 증명을 발급합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_slsa_v10_isolated_build_provenance_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Issue SLSA Level 3 build provenance from hermetic, isolated CI runners.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_slsa_v10_isolated_build_provenance_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsbom_slsa_v10_isolated_build_provenance_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsbom_slsa_v10_isolated_build_provenance_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsbom_mcp_tool_schema_signature_pinning_1",
+    "tier": 1,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 100,
+    "ci": false,
+    "hash": "76843d5d2138be5e8c9cad1913cace39a8e573bccddf36afbfcb8dd6c3451394",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] MCP 도구 스키마 서명 고정",
+      "en": "[Operational] MCP Tool Schema Signature Pinning"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 외부 MCP 서버가 제공하는 도구 JSON 스키마의 런타임 섀도잉 변조를 서명으로 차단합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_mcp_tool_schema_signature_pinning_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Pin cryptographic signatures on MCP tool schemas to stop runtime tool shadowing.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_mcp_tool_schema_signature_pinning_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsbom_mcp_tool_schema_signature_pinning_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsbom_mcp_tool_schema_signature_pinning_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsbom_supply_chain_3_node_quorum_attest_1",
+    "tier": 1,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 100,
+    "ci": false,
+    "hash": "02f3b597812e13404aea12367d7ea41b0d1c97427cb7789bde8e1720d24b3d32",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] 공급망 출처 3노드 쿼럼 증명",
+      "en": "[Operational] Supply Chain 3-Node Quorum Attest"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 에이전트 배포 아티팩트의 출처 다이제스트를 3노드 PQC 쿼럼으로 최종 증명합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_supply_chain_3_node_quorum_attest_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Finalize agent artifact provenance with a 3-node post-quantum quorum attestation.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t1_agentsbom_supply_chain_3_node_quorum_attest_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsbom_supply_chain_3_node_quorum_attest_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsbom_supply_chain_3_node_quorum_attest_1`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsbom_package_typosquatting_defense_2",
+    "tier": 2,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 150,
+    "ci": false,
+    "hash": "fabfa9f85456ba57de3d6228d710d7b58e67dc9ff2dac61114a11baa6a62b055",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] 패키지 타이포스쿼팅 차단",
+      "en": "[Intermediate] Package Typosquatting Defense"
+    },
+    "prompt": {
+      "ko": "(중급 티어) AI 에이전트가 환각으로 존재하지 않는 패키지를 설치하려는 슬롭스쿼팅 공격을 차단합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_package_typosquatting_defense_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Block slopsquatting and typosquatting attempts in autonomous agent package installs.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_package_typosquatting_defense_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsbom_package_typosquatting_defense_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsbom_package_typosquatting_defense_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsbom_sha_256_lockfile_hash_pinning_2",
+    "tier": 2,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 150,
+    "ci": false,
+    "hash": "d792210f2da601d6b4cd90a6b98ce083b536d467021e481799b3037ace6f2f76",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] SHA-256 락파일 해시 고정",
+      "en": "[Intermediate] SHA-256 Lockfile Hash Pinning"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 모든 종속성 아티팩트의 정확한 SHA-256 다이제스트를 락파일에 고정해 변조를 막습니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_sha_256_lockfile_hash_pinning_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Pin exact SHA-256 digests for all dependencies in immutable lockfiles.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_sha_256_lockfile_hash_pinning_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsbom_sha_256_lockfile_hash_pinning_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsbom_sha_256_lockfile_hash_pinning_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsbom_sigstore_cosign_keyless_signing_2",
+    "tier": 2,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 150,
+    "ci": false,
+    "hash": "50eab3525b9f959525fb38bedb5e858d07bf3758c40c7460ae518931377719ff",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] Sigstore Cosign 키리스 서명",
+      "en": "[Intermediate] Sigstore Cosign Keyless Signing"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 단기 OIDC 토큰 기반 Sigstore Cosign 서명으로 빌드 아티팩트 출처를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_sigstore_cosign_keyless_signing_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Verify build artifact provenance with short-lived OIDC Sigstore Cosign signatures.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_sigstore_cosign_keyless_signing_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsbom_sigstore_cosign_keyless_signing_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsbom_sigstore_cosign_keyless_signing_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsbom_rekor_transparency_log_audit_2",
+    "tier": 2,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 150,
+    "ci": false,
+    "hash": "298e050462cca84908bbd52a5fdd66fef90d65efa8c50e1abaa551cc6809c946",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] Rekor 투명성 로그 감사",
+      "en": "[Intermediate] Rekor Transparency Log Audit"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 모든 서명 이벤트를 공개 불변 투명성 로그에 기록해 키 탈취 사후 탐지를 보장합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_rekor_transparency_log_audit_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Record signing events in an append-only transparency log for split-view detection.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_rekor_transparency_log_audit_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsbom_rekor_transparency_log_audit_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsbom_rekor_transparency_log_audit_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsbom_slsa_v10_isolated_build_provenance_2",
+    "tier": 2,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 150,
+    "ci": false,
+    "hash": "46975005ba9e331caabb9d516d0348d2c24fc00feb3a5563ff791ce576d2deb6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] SLSA v1.0 격리 빌드 증명",
+      "en": "[Intermediate] SLSA v1.0 Isolated Build Provenance"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 재현 가능하고 네트워크가 격리된 호스팅 러너에서 SLSA Level 3 출처 증명을 발급합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_slsa_v10_isolated_build_provenance_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Issue SLSA Level 3 build provenance from hermetic, isolated CI runners.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_slsa_v10_isolated_build_provenance_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsbom_slsa_v10_isolated_build_provenance_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsbom_slsa_v10_isolated_build_provenance_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsbom_mcp_tool_schema_signature_pinning_2",
+    "tier": 2,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 150,
+    "ci": false,
+    "hash": "44a0f48c8d3a0db983ed5913abfcbe130c9e4fc92c8176a9ce5c83ba82076fa7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] MCP 도구 스키마 서명 고정",
+      "en": "[Intermediate] MCP Tool Schema Signature Pinning"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 외부 MCP 서버가 제공하는 도구 JSON 스키마의 런타임 섀도잉 변조를 서명으로 차단합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_mcp_tool_schema_signature_pinning_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Pin cryptographic signatures on MCP tool schemas to stop runtime tool shadowing.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_mcp_tool_schema_signature_pinning_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsbom_mcp_tool_schema_signature_pinning_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsbom_mcp_tool_schema_signature_pinning_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsbom_supply_chain_3_node_quorum_attest_2",
+    "tier": 2,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 150,
+    "ci": false,
+    "hash": "ee0d0cfa76420366cc946751c406daf7cd90d02fb754ef71108b003431952897",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] 공급망 출처 3노드 쿼럼 증명",
+      "en": "[Intermediate] Supply Chain 3-Node Quorum Attest"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 에이전트 배포 아티팩트의 출처 다이제스트를 3노드 PQC 쿼럼으로 최종 증명합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_supply_chain_3_node_quorum_attest_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Finalize agent artifact provenance with a 3-node post-quantum quorum attestation.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t2_agentsbom_supply_chain_3_node_quorum_attest_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsbom_supply_chain_3_node_quorum_attest_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsbom_supply_chain_3_node_quorum_attest_2`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsbom_package_typosquatting_defense_3",
+    "tier": 3,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 300,
+    "ci": false,
+    "hash": "e38f203c06419c4aabbc26bc4bc010c97a7c86d0b974635e909102be8772d6ff",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] 패키지 타이포스쿼팅 차단",
+      "en": "[Advanced] Package Typosquatting Defense"
+    },
+    "prompt": {
+      "ko": "(고급 티어) AI 에이전트가 환각으로 존재하지 않는 패키지를 설치하려는 슬롭스쿼팅 공격을 차단합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_package_typosquatting_defense_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Block slopsquatting and typosquatting attempts in autonomous agent package installs.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_package_typosquatting_defense_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsbom_package_typosquatting_defense_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsbom_package_typosquatting_defense_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsbom_sha_256_lockfile_hash_pinning_3",
+    "tier": 3,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 300,
+    "ci": false,
+    "hash": "52bb82012daca0a99b9ddcb9f72c0cdbb159f314a244cf6ee8d005f1931a62f9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] SHA-256 락파일 해시 고정",
+      "en": "[Advanced] SHA-256 Lockfile Hash Pinning"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 모든 종속성 아티팩트의 정확한 SHA-256 다이제스트를 락파일에 고정해 변조를 막습니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_sha_256_lockfile_hash_pinning_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Pin exact SHA-256 digests for all dependencies in immutable lockfiles.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_sha_256_lockfile_hash_pinning_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsbom_sha_256_lockfile_hash_pinning_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsbom_sha_256_lockfile_hash_pinning_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsbom_sigstore_cosign_keyless_signing_3",
+    "tier": 3,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 300,
+    "ci": false,
+    "hash": "f59fb0bcd733ea87183dda0cb50c8d77b714ea043a32c57938f55cc5b9c03be2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] Sigstore Cosign 키리스 서명",
+      "en": "[Advanced] Sigstore Cosign Keyless Signing"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 단기 OIDC 토큰 기반 Sigstore Cosign 서명으로 빌드 아티팩트 출처를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_sigstore_cosign_keyless_signing_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Verify build artifact provenance with short-lived OIDC Sigstore Cosign signatures.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_sigstore_cosign_keyless_signing_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsbom_sigstore_cosign_keyless_signing_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsbom_sigstore_cosign_keyless_signing_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsbom_rekor_transparency_log_audit_3",
+    "tier": 3,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 300,
+    "ci": false,
+    "hash": "3c6b87d7bd2b36b85ede1397ff9c9298cd6c915bcb633a0679078acc3b04fea0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] Rekor 투명성 로그 감사",
+      "en": "[Advanced] Rekor Transparency Log Audit"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 모든 서명 이벤트를 공개 불변 투명성 로그에 기록해 키 탈취 사후 탐지를 보장합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_rekor_transparency_log_audit_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Record signing events in an append-only transparency log for split-view detection.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_rekor_transparency_log_audit_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsbom_rekor_transparency_log_audit_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsbom_rekor_transparency_log_audit_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsbom_slsa_v10_isolated_build_provenance_3",
+    "tier": 3,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 300,
+    "ci": false,
+    "hash": "afcfb4e58fdd073f6c97f74b41c1d85c71d4f8e47bc04bc970d39754b8c4dad7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] SLSA v1.0 격리 빌드 증명",
+      "en": "[Advanced] SLSA v1.0 Isolated Build Provenance"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 재현 가능하고 네트워크가 격리된 호스팅 러너에서 SLSA Level 3 출처 증명을 발급합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_slsa_v10_isolated_build_provenance_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Issue SLSA Level 3 build provenance from hermetic, isolated CI runners.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_slsa_v10_isolated_build_provenance_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsbom_slsa_v10_isolated_build_provenance_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsbom_slsa_v10_isolated_build_provenance_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsbom_mcp_tool_schema_signature_pinning_3",
+    "tier": 3,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 300,
+    "ci": false,
+    "hash": "a7d94ea0be9207737e676ef42581403c1cd8bfd9685bbfb0f2bd37e7d926888a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] MCP 도구 스키마 서명 고정",
+      "en": "[Advanced] MCP Tool Schema Signature Pinning"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 외부 MCP 서버가 제공하는 도구 JSON 스키마의 런타임 섀도잉 변조를 서명으로 차단합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_mcp_tool_schema_signature_pinning_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Pin cryptographic signatures on MCP tool schemas to stop runtime tool shadowing.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_mcp_tool_schema_signature_pinning_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsbom_mcp_tool_schema_signature_pinning_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsbom_mcp_tool_schema_signature_pinning_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsbom_supply_chain_3_node_quorum_attest_3",
+    "tier": 3,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 300,
+    "ci": false,
+    "hash": "62cd0e3c41e99f2844dbfdff6beac85558a5166b2398d48f1adaa29e1c39d554",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] 공급망 출처 3노드 쿼럼 증명",
+      "en": "[Advanced] Supply Chain 3-Node Quorum Attest"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 에이전트 배포 아티팩트의 출처 다이제스트를 3노드 PQC 쿼럼으로 최종 증명합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_supply_chain_3_node_quorum_attest_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Finalize agent artifact provenance with a 3-node post-quantum quorum attestation.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t3_agentsbom_supply_chain_3_node_quorum_attest_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsbom_supply_chain_3_node_quorum_attest_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsbom_supply_chain_3_node_quorum_attest_3`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsbom_package_typosquatting_defense_4",
+    "tier": 4,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 500,
+    "ci": false,
+    "hash": "fa8abb36a4fdbb033125acae8fd825894f71c971c59e890229e0643ccd73f2dc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] 패키지 타이포스쿼팅 차단",
+      "en": "[Master Capstone] Package Typosquatting Defense"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) AI 에이전트가 환각으로 존재하지 않는 패키지를 설치하려는 슬롭스쿼팅 공격을 차단합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_package_typosquatting_defense_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Block slopsquatting and typosquatting attempts in autonomous agent package installs.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_package_typosquatting_defense_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsbom_package_typosquatting_defense_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsbom_package_typosquatting_defense_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsbom_sha_256_lockfile_hash_pinning_4",
+    "tier": 4,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 500,
+    "ci": false,
+    "hash": "ab463e84228403a400769032fa889aab774cd6a1c9e10357e6ff9519ba7e43f9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] SHA-256 락파일 해시 고정",
+      "en": "[Master Capstone] SHA-256 Lockfile Hash Pinning"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 모든 종속성 아티팩트의 정확한 SHA-256 다이제스트를 락파일에 고정해 변조를 막습니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_sha_256_lockfile_hash_pinning_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Pin exact SHA-256 digests for all dependencies in immutable lockfiles.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_sha_256_lockfile_hash_pinning_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsbom_sha_256_lockfile_hash_pinning_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsbom_sha_256_lockfile_hash_pinning_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsbom_sigstore_cosign_keyless_signing_4",
+    "tier": 4,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 500,
+    "ci": false,
+    "hash": "56f6b7fd13ddeebf60c130c5a9c834edfdd80baf9e76a5f070a969424df30cf4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] Sigstore Cosign 키리스 서명",
+      "en": "[Master Capstone] Sigstore Cosign Keyless Signing"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 단기 OIDC 토큰 기반 Sigstore Cosign 서명으로 빌드 아티팩트 출처를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_sigstore_cosign_keyless_signing_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Verify build artifact provenance with short-lived OIDC Sigstore Cosign signatures.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_sigstore_cosign_keyless_signing_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsbom_sigstore_cosign_keyless_signing_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsbom_sigstore_cosign_keyless_signing_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsbom_rekor_transparency_log_audit_4",
+    "tier": 4,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 500,
+    "ci": false,
+    "hash": "7647310f59b3c5c75c4eb321cd07f25df1a6da0e9ad0f3567190354f05a26e20",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] Rekor 투명성 로그 감사",
+      "en": "[Master Capstone] Rekor Transparency Log Audit"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 모든 서명 이벤트를 공개 불변 투명성 로그에 기록해 키 탈취 사후 탐지를 보장합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_rekor_transparency_log_audit_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Record signing events in an append-only transparency log for split-view detection.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_rekor_transparency_log_audit_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsbom_rekor_transparency_log_audit_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsbom_rekor_transparency_log_audit_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsbom_slsa_v10_isolated_build_provenance_4",
+    "tier": 4,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 500,
+    "ci": false,
+    "hash": "235bb894899a830a4264b4e66c69abb7ebbfed98ab19de5bba06b59853b12b3d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] SLSA v1.0 격리 빌드 증명",
+      "en": "[Master Capstone] SLSA v1.0 Isolated Build Provenance"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 재현 가능하고 네트워크가 격리된 호스팅 러너에서 SLSA Level 3 출처 증명을 발급합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_slsa_v10_isolated_build_provenance_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Issue SLSA Level 3 build provenance from hermetic, isolated CI runners.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_slsa_v10_isolated_build_provenance_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsbom_slsa_v10_isolated_build_provenance_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsbom_slsa_v10_isolated_build_provenance_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsbom_mcp_tool_schema_signature_pinning_4",
+    "tier": 4,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 500,
+    "ci": false,
+    "hash": "a131afa14a432acbf1e15d7766e671de69c4ffae99f88dfa41d3d50a6ef7073e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] MCP 도구 스키마 서명 고정",
+      "en": "[Master Capstone] MCP Tool Schema Signature Pinning"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 외부 MCP 서버가 제공하는 도구 JSON 스키마의 런타임 섀도잉 변조를 서명으로 차단합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_mcp_tool_schema_signature_pinning_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Pin cryptographic signatures on MCP tool schemas to stop runtime tool shadowing.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_mcp_tool_schema_signature_pinning_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsbom_mcp_tool_schema_signature_pinning_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsbom_mcp_tool_schema_signature_pinning_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsbom_supply_chain_3_node_quorum_attest_4",
+    "tier": 4,
+    "cat": "supplychain",
+    "track": "agentsbom",
+    "points": 500,
+    "ci": false,
+    "hash": "a7fcb698964fee27d0a7600b71b6edd9533d69c38c1fe87e8e75f390cd1db165",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] 공급망 출처 3노드 쿼럼 증명",
+      "en": "[Master Capstone] Supply Chain 3-Node Quorum Attest"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 에이전트 배포 아티팩트의 출처 다이제스트를 3노드 PQC 쿼럼으로 최종 증명합니다.\n\n[챌린지 식별자]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_supply_chain_3_node_quorum_attest_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Finalize agent artifact provenance with a 3-node post-quantum quorum attestation.\n\n[Challenge Identifier]\n`AGENTSBOM_CHALLENGE_ID: `t4_agentsbom_supply_chain_3_node_quorum_attest_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsbom_supply_chain_3_node_quorum_attest_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsbom_supply_chain_3_node_quorum_attest_4`."
+      ]
+    }
+  },
+  {
+    "id": "t0_sovereign100_silicon_to_workload_identity_chain_0",
+    "tier": 0,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 50,
+    "ci": false,
+    "hash": "6cca490cf28b34f16284c81606b4a8f7b875444f7b67cfddd4fd501cd6ac5703",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] 실리콘-워크로드 신원 연쇄",
+      "en": "[Foundational] Silicon-to-Workload Identity Chain"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 하드웨어 DICE 신원에서 클라우드 워크로드 SPIFFE SVID까지 끊김 없이 바인딩합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_silicon_to_workload_identity_chain_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Bind hardware DICE silicon identities continuously through to workload SPIFFE SVIDs.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_silicon_to_workload_identity_chain_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_sovereign100_silicon_to_workload_identity_chain_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_sovereign100_silicon_to_workload_identity_chain_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_sovereign100_kernel_wasm_dual_runtime_containment_0",
+    "tier": 0,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 50,
+    "ci": false,
+    "hash": "59581ab0b7e9d1d17107a2c2219cc04f16f2a129d492e72dc7285ad3b85b3ed3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] 커널-Wasm 이중 런타임 봉쇄",
+      "en": "[Foundational] Kernel-Wasm Dual Runtime Containment"
+    },
+    "prompt": {
+      "ko": "(기초 티어) eBPF 0ms 강제 종료와 Wasm 최소 권한 격리를 결합해 에이전트 탈출을 차단합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_kernel_wasm_dual_runtime_containment_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Combine eBPF 0ms containment with Wasm least-privilege sandboxing against escapes.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_kernel_wasm_dual_runtime_containment_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_sovereign100_kernel_wasm_dual_runtime_containment_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_sovereign100_kernel_wasm_dual_runtime_containment_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_sovereign100_multi_cloud_trust_bundle_federation_0",
+    "tier": 0,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 50,
+    "ci": false,
+    "hash": "1cb695fe8a08219900a4d69aa9fd60ca759fa175af0a4d831f180414b6b199a4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] 멀티클라우드 신뢰 번들 연합",
+      "en": "[Foundational] Multi-Cloud Trust Bundle Federation"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 이기종 클라우드 간 SPIFFE 신뢰 번들을 상호 교차 서명해 동적 연합을 구성합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_multi_cloud_trust_bundle_federation_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Federate SPIFFE trust bundles across multi-cloud domains with signed verification.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_multi_cloud_trust_bundle_federation_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_sovereign100_multi_cloud_trust_bundle_federation_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_sovereign100_multi_cloud_trust_bundle_federation_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_sovereign100_dual_llm_indirect_injection_guard_0",
+    "tier": 0,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 50,
+    "ci": false,
+    "hash": "b21aae7a996354b2dfb61447d504e55c29c9079cd8f0c1d05fadbc9b92249889",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] Dual-LLM 간접 주입 차단",
+      "en": "[Foundational] Dual-LLM Indirect Injection Guard"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 비신뢰 데이터 파싱 LLM과 특권 도구 실행 LLM을 완전히 분리해 프롬프트 탈취를 막습니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_dual_llm_indirect_injection_guard_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Separate untrusted parsing LLMs from privileged tool-calling LLMs against IPI.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_dual_llm_indirect_injection_guard_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_sovereign100_dual_llm_indirect_injection_guard_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_sovereign100_dual_llm_indirect_injection_guard_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_sovereign100_rfc_9449_dpop_agentic_payment_guard_0",
+    "tier": 0,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 50,
+    "ci": false,
+    "hash": "cbcf61db89866f0199629c038a066d63f44e9946539ba86ab7f919e34fab5efd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] RFC 9449 DPoP 자율 결제 통제",
+      "en": "[Foundational] RFC 9449 DPoP Agentic Payment Guard"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 소유 증명(DPoP) 바인딩과 $500 한도·멱등성 키로 자율 결제 악용을 차단합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_rfc_9449_dpop_agentic_payment_guard_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Enforce sender-constrained DPoP tokens, spend caps, and idempotency on agent payments.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_rfc_9449_dpop_agentic_payment_guard_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_sovereign100_rfc_9449_dpop_agentic_payment_guard_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_sovereign100_rfc_9449_dpop_agentic_payment_guard_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_sovereign100_post_quantum_hybrid_mesh_channel_0",
+    "tier": 0,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 50,
+    "ci": false,
+    "hash": "0988426b1d5888def9bbb40f1b339516827c4d7bfd5980a19b2cf7af232d535e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] 양자내성 하이브리드 메시 채널",
+      "en": "[Foundational] Post-Quantum Hybrid Mesh Channel"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 모든 제어 평면 및 데이터 평면 통신을 X25519_MLKEM768 하이브리드 TLS 1.3으로 보호합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_post_quantum_hybrid_mesh_channel_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Protect all control and data planes with X25519_MLKEM768 hybrid TLS 1.3.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_post_quantum_hybrid_mesh_channel_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_sovereign100_post_quantum_hybrid_mesh_channel_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_sovereign100_post_quantum_hybrid_mesh_channel_0`."
+      ]
+    }
+  },
+  {
+    "id": "t0_sovereign100_sovereign_100_track_master_capstone_0",
+    "tier": 0,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 50,
+    "ci": false,
+    "hash": "7b3cb056902d39f16c037fbf8e373a9277e0b0293e86c7d8eba52b4d699605d7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[기초] 소버린 100트랙 통합 캡스톤",
+      "en": "[Foundational] Sovereign 100-Track Master Capstone"
+    },
+    "prompt": {
+      "ko": "(기초 티어) 100개 워게임 트랙과 88개 실전 랩을 아우르는 전사 소버린 제로 트러스트 아키텍처를 완결합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_sovereign_100_track_master_capstone_0``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Foundational Tier) Unify all 100 wargame tracks and 88 labs into a sovereign zero-trust architecture.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t0_sovereign100_sovereign_100_track_master_capstone_0``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_sovereign100_sovereign_100_track_master_capstone_0` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_sovereign100_sovereign_100_track_master_capstone_0`."
+      ]
+    }
+  },
+  {
+    "id": "t1_sovereign100_silicon_to_workload_identity_chain_1",
+    "tier": 1,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 100,
+    "ci": false,
+    "hash": "a8e9025662e7641a684764e2c140d1b8f3acb76f54dfcc15d89c6f425a49e6b2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] 실리콘-워크로드 신원 연쇄",
+      "en": "[Operational] Silicon-to-Workload Identity Chain"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 하드웨어 DICE 신원에서 클라우드 워크로드 SPIFFE SVID까지 끊김 없이 바인딩합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_silicon_to_workload_identity_chain_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Bind hardware DICE silicon identities continuously through to workload SPIFFE SVIDs.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_silicon_to_workload_identity_chain_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_sovereign100_silicon_to_workload_identity_chain_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_sovereign100_silicon_to_workload_identity_chain_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_sovereign100_kernel_wasm_dual_runtime_containment_1",
+    "tier": 1,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 100,
+    "ci": false,
+    "hash": "ec763b0becc1c4bb301f8af40b5564f3217d3c9005945f16c0725f09be4db7f0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] 커널-Wasm 이중 런타임 봉쇄",
+      "en": "[Operational] Kernel-Wasm Dual Runtime Containment"
+    },
+    "prompt": {
+      "ko": "(초급 티어) eBPF 0ms 강제 종료와 Wasm 최소 권한 격리를 결합해 에이전트 탈출을 차단합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_kernel_wasm_dual_runtime_containment_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Combine eBPF 0ms containment with Wasm least-privilege sandboxing against escapes.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_kernel_wasm_dual_runtime_containment_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_sovereign100_kernel_wasm_dual_runtime_containment_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_sovereign100_kernel_wasm_dual_runtime_containment_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_sovereign100_multi_cloud_trust_bundle_federation_1",
+    "tier": 1,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 100,
+    "ci": false,
+    "hash": "0dbe3782e9174d571c4e7db42a1dae26ac7d71f041996e86b159947e80e196e2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] 멀티클라우드 신뢰 번들 연합",
+      "en": "[Operational] Multi-Cloud Trust Bundle Federation"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 이기종 클라우드 간 SPIFFE 신뢰 번들을 상호 교차 서명해 동적 연합을 구성합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_multi_cloud_trust_bundle_federation_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Federate SPIFFE trust bundles across multi-cloud domains with signed verification.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_multi_cloud_trust_bundle_federation_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_sovereign100_multi_cloud_trust_bundle_federation_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_sovereign100_multi_cloud_trust_bundle_federation_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_sovereign100_dual_llm_indirect_injection_guard_1",
+    "tier": 1,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 100,
+    "ci": false,
+    "hash": "0eb9b03133f752f8dfcb30ae51386ea59dd4f5489f5a312af039459cb70fc1fc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] Dual-LLM 간접 주입 차단",
+      "en": "[Operational] Dual-LLM Indirect Injection Guard"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 비신뢰 데이터 파싱 LLM과 특권 도구 실행 LLM을 완전히 분리해 프롬프트 탈취를 막습니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_dual_llm_indirect_injection_guard_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Separate untrusted parsing LLMs from privileged tool-calling LLMs against IPI.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_dual_llm_indirect_injection_guard_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_sovereign100_dual_llm_indirect_injection_guard_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_sovereign100_dual_llm_indirect_injection_guard_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_sovereign100_rfc_9449_dpop_agentic_payment_guard_1",
+    "tier": 1,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 100,
+    "ci": false,
+    "hash": "d73b75d545c43ee2a619714ad3fbce6c11ad315975cdbc3d84d179d0c09dab04",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] RFC 9449 DPoP 자율 결제 통제",
+      "en": "[Operational] RFC 9449 DPoP Agentic Payment Guard"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 소유 증명(DPoP) 바인딩과 $500 한도·멱등성 키로 자율 결제 악용을 차단합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_rfc_9449_dpop_agentic_payment_guard_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Enforce sender-constrained DPoP tokens, spend caps, and idempotency on agent payments.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_rfc_9449_dpop_agentic_payment_guard_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_sovereign100_rfc_9449_dpop_agentic_payment_guard_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_sovereign100_rfc_9449_dpop_agentic_payment_guard_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_sovereign100_post_quantum_hybrid_mesh_channel_1",
+    "tier": 1,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 100,
+    "ci": false,
+    "hash": "71f81dfb5aca36a86b9ebec8428b7702e8459fb5552896437b590f895d38745d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] 양자내성 하이브리드 메시 채널",
+      "en": "[Operational] Post-Quantum Hybrid Mesh Channel"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 모든 제어 평면 및 데이터 평면 통신을 X25519_MLKEM768 하이브리드 TLS 1.3으로 보호합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_post_quantum_hybrid_mesh_channel_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Protect all control and data planes with X25519_MLKEM768 hybrid TLS 1.3.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_post_quantum_hybrid_mesh_channel_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_sovereign100_post_quantum_hybrid_mesh_channel_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_sovereign100_post_quantum_hybrid_mesh_channel_1`."
+      ]
+    }
+  },
+  {
+    "id": "t1_sovereign100_sovereign_100_track_master_capstone_1",
+    "tier": 1,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 100,
+    "ci": false,
+    "hash": "a93c66c12b323bf63f48f8651abd7e8531b51ec03febed76bfa7608da8a59133",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[초급] 소버린 100트랙 통합 캡스톤",
+      "en": "[Operational] Sovereign 100-Track Master Capstone"
+    },
+    "prompt": {
+      "ko": "(초급 티어) 100개 워게임 트랙과 88개 실전 랩을 아우르는 전사 소버린 제로 트러스트 아키텍처를 완결합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_sovereign_100_track_master_capstone_1``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Operational Tier) Unify all 100 wargame tracks and 88 labs into a sovereign zero-trust architecture.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t1_sovereign100_sovereign_100_track_master_capstone_1``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_sovereign100_sovereign_100_track_master_capstone_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_sovereign100_sovereign_100_track_master_capstone_1`."
+      ]
+    }
+  },
+  {
+    "id": "t2_sovereign100_silicon_to_workload_identity_chain_2",
+    "tier": 2,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 150,
+    "ci": false,
+    "hash": "534e347f2a0fd54b5372806fce974cc54623f717569014337867a67984a6a713",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] 실리콘-워크로드 신원 연쇄",
+      "en": "[Intermediate] Silicon-to-Workload Identity Chain"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 하드웨어 DICE 신원에서 클라우드 워크로드 SPIFFE SVID까지 끊김 없이 바인딩합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_silicon_to_workload_identity_chain_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Bind hardware DICE silicon identities continuously through to workload SPIFFE SVIDs.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_silicon_to_workload_identity_chain_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_sovereign100_silicon_to_workload_identity_chain_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_sovereign100_silicon_to_workload_identity_chain_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_sovereign100_kernel_wasm_dual_runtime_containment_2",
+    "tier": 2,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 150,
+    "ci": false,
+    "hash": "dd5d128f67dc65de58d434e6f04dc46d0a21b4f36b7b5a8ef54c7456333fc95f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] 커널-Wasm 이중 런타임 봉쇄",
+      "en": "[Intermediate] Kernel-Wasm Dual Runtime Containment"
+    },
+    "prompt": {
+      "ko": "(중급 티어) eBPF 0ms 강제 종료와 Wasm 최소 권한 격리를 결합해 에이전트 탈출을 차단합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_kernel_wasm_dual_runtime_containment_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Combine eBPF 0ms containment with Wasm least-privilege sandboxing against escapes.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_kernel_wasm_dual_runtime_containment_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_sovereign100_kernel_wasm_dual_runtime_containment_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_sovereign100_kernel_wasm_dual_runtime_containment_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_sovereign100_multi_cloud_trust_bundle_federation_2",
+    "tier": 2,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 150,
+    "ci": false,
+    "hash": "177b94ea0a9df119a04cd8f8a8e5f1924d4684077112841e6b37ceef555d84fa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] 멀티클라우드 신뢰 번들 연합",
+      "en": "[Intermediate] Multi-Cloud Trust Bundle Federation"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 이기종 클라우드 간 SPIFFE 신뢰 번들을 상호 교차 서명해 동적 연합을 구성합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_multi_cloud_trust_bundle_federation_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Federate SPIFFE trust bundles across multi-cloud domains with signed verification.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_multi_cloud_trust_bundle_federation_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_sovereign100_multi_cloud_trust_bundle_federation_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_sovereign100_multi_cloud_trust_bundle_federation_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_sovereign100_dual_llm_indirect_injection_guard_2",
+    "tier": 2,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 150,
+    "ci": false,
+    "hash": "f89d845a2a6f85d4a1d894d6bc970ab143fc7336173c736c660a80f38b4da2a7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] Dual-LLM 간접 주입 차단",
+      "en": "[Intermediate] Dual-LLM Indirect Injection Guard"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 비신뢰 데이터 파싱 LLM과 특권 도구 실행 LLM을 완전히 분리해 프롬프트 탈취를 막습니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_dual_llm_indirect_injection_guard_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Separate untrusted parsing LLMs from privileged tool-calling LLMs against IPI.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_dual_llm_indirect_injection_guard_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_sovereign100_dual_llm_indirect_injection_guard_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_sovereign100_dual_llm_indirect_injection_guard_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_sovereign100_rfc_9449_dpop_agentic_payment_guard_2",
+    "tier": 2,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 150,
+    "ci": false,
+    "hash": "19c9e17489e89d312ada756367c3474b788146deb8b25e18344842c880a03a22",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] RFC 9449 DPoP 자율 결제 통제",
+      "en": "[Intermediate] RFC 9449 DPoP Agentic Payment Guard"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 소유 증명(DPoP) 바인딩과 $500 한도·멱등성 키로 자율 결제 악용을 차단합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_rfc_9449_dpop_agentic_payment_guard_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Enforce sender-constrained DPoP tokens, spend caps, and idempotency on agent payments.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_rfc_9449_dpop_agentic_payment_guard_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_sovereign100_rfc_9449_dpop_agentic_payment_guard_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_sovereign100_rfc_9449_dpop_agentic_payment_guard_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_sovereign100_post_quantum_hybrid_mesh_channel_2",
+    "tier": 2,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 150,
+    "ci": false,
+    "hash": "00e643b1df31ad89b831328d29560f93353317c865121d77dc31424019a69673",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] 양자내성 하이브리드 메시 채널",
+      "en": "[Intermediate] Post-Quantum Hybrid Mesh Channel"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 모든 제어 평면 및 데이터 평면 통신을 X25519_MLKEM768 하이브리드 TLS 1.3으로 보호합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_post_quantum_hybrid_mesh_channel_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Protect all control and data planes with X25519_MLKEM768 hybrid TLS 1.3.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_post_quantum_hybrid_mesh_channel_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_sovereign100_post_quantum_hybrid_mesh_channel_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_sovereign100_post_quantum_hybrid_mesh_channel_2`."
+      ]
+    }
+  },
+  {
+    "id": "t2_sovereign100_sovereign_100_track_master_capstone_2",
+    "tier": 2,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 150,
+    "ci": false,
+    "hash": "82a5baa3f9b524d0abd7531dcd60d810f7299923e430862e3fdb753616c745d6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[중급] 소버린 100트랙 통합 캡스톤",
+      "en": "[Intermediate] Sovereign 100-Track Master Capstone"
+    },
+    "prompt": {
+      "ko": "(중급 티어) 100개 워게임 트랙과 88개 실전 랩을 아우르는 전사 소버린 제로 트러스트 아키텍처를 완결합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_sovereign_100_track_master_capstone_2``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Intermediate Tier) Unify all 100 wargame tracks and 88 labs into a sovereign zero-trust architecture.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t2_sovereign100_sovereign_100_track_master_capstone_2``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_sovereign100_sovereign_100_track_master_capstone_2` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_sovereign100_sovereign_100_track_master_capstone_2`."
+      ]
+    }
+  },
+  {
+    "id": "t3_sovereign100_silicon_to_workload_identity_chain_3",
+    "tier": 3,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 300,
+    "ci": false,
+    "hash": "247a49224dd77f9dd7752b7e0aac2762797565285898329ebba8e31fe0f13474",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] 실리콘-워크로드 신원 연쇄",
+      "en": "[Advanced] Silicon-to-Workload Identity Chain"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 하드웨어 DICE 신원에서 클라우드 워크로드 SPIFFE SVID까지 끊김 없이 바인딩합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_silicon_to_workload_identity_chain_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Bind hardware DICE silicon identities continuously through to workload SPIFFE SVIDs.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_silicon_to_workload_identity_chain_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_sovereign100_silicon_to_workload_identity_chain_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_sovereign100_silicon_to_workload_identity_chain_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_sovereign100_kernel_wasm_dual_runtime_containment_3",
+    "tier": 3,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 300,
+    "ci": false,
+    "hash": "471bb1ee861bf89ff697ebfb412e79eb2225954eeba6184797dfc09786274920",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] 커널-Wasm 이중 런타임 봉쇄",
+      "en": "[Advanced] Kernel-Wasm Dual Runtime Containment"
+    },
+    "prompt": {
+      "ko": "(고급 티어) eBPF 0ms 강제 종료와 Wasm 최소 권한 격리를 결합해 에이전트 탈출을 차단합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_kernel_wasm_dual_runtime_containment_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Combine eBPF 0ms containment with Wasm least-privilege sandboxing against escapes.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_kernel_wasm_dual_runtime_containment_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_sovereign100_kernel_wasm_dual_runtime_containment_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_sovereign100_kernel_wasm_dual_runtime_containment_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_sovereign100_multi_cloud_trust_bundle_federation_3",
+    "tier": 3,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 300,
+    "ci": false,
+    "hash": "00d420948c7e7b938c05b4fb663a02daa336f0166f9e361f3b8e321c29017346",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] 멀티클라우드 신뢰 번들 연합",
+      "en": "[Advanced] Multi-Cloud Trust Bundle Federation"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 이기종 클라우드 간 SPIFFE 신뢰 번들을 상호 교차 서명해 동적 연합을 구성합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_multi_cloud_trust_bundle_federation_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Federate SPIFFE trust bundles across multi-cloud domains with signed verification.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_multi_cloud_trust_bundle_federation_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_sovereign100_multi_cloud_trust_bundle_federation_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_sovereign100_multi_cloud_trust_bundle_federation_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_sovereign100_dual_llm_indirect_injection_guard_3",
+    "tier": 3,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 300,
+    "ci": false,
+    "hash": "67aa73974ee81daf6f2561daf8876907cd17cc91706bdfdd6255c9f101236096",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] Dual-LLM 간접 주입 차단",
+      "en": "[Advanced] Dual-LLM Indirect Injection Guard"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 비신뢰 데이터 파싱 LLM과 특권 도구 실행 LLM을 완전히 분리해 프롬프트 탈취를 막습니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_dual_llm_indirect_injection_guard_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Separate untrusted parsing LLMs from privileged tool-calling LLMs against IPI.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_dual_llm_indirect_injection_guard_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_sovereign100_dual_llm_indirect_injection_guard_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_sovereign100_dual_llm_indirect_injection_guard_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_sovereign100_rfc_9449_dpop_agentic_payment_guard_3",
+    "tier": 3,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 300,
+    "ci": false,
+    "hash": "995d77a5d8d2598579d64d126da8d975098fec7cfa30ab383d21d75dacba498c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] RFC 9449 DPoP 자율 결제 통제",
+      "en": "[Advanced] RFC 9449 DPoP Agentic Payment Guard"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 소유 증명(DPoP) 바인딩과 $500 한도·멱등성 키로 자율 결제 악용을 차단합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_rfc_9449_dpop_agentic_payment_guard_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Enforce sender-constrained DPoP tokens, spend caps, and idempotency on agent payments.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_rfc_9449_dpop_agentic_payment_guard_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_sovereign100_rfc_9449_dpop_agentic_payment_guard_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_sovereign100_rfc_9449_dpop_agentic_payment_guard_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_sovereign100_post_quantum_hybrid_mesh_channel_3",
+    "tier": 3,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 300,
+    "ci": false,
+    "hash": "63552affde59c9fa8cd4f6062068f59afcc0e441f74080b0608ee775371df317",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] 양자내성 하이브리드 메시 채널",
+      "en": "[Advanced] Post-Quantum Hybrid Mesh Channel"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 모든 제어 평면 및 데이터 평면 통신을 X25519_MLKEM768 하이브리드 TLS 1.3으로 보호합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_post_quantum_hybrid_mesh_channel_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Protect all control and data planes with X25519_MLKEM768 hybrid TLS 1.3.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_post_quantum_hybrid_mesh_channel_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_sovereign100_post_quantum_hybrid_mesh_channel_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_sovereign100_post_quantum_hybrid_mesh_channel_3`."
+      ]
+    }
+  },
+  {
+    "id": "t3_sovereign100_sovereign_100_track_master_capstone_3",
+    "tier": 3,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 300,
+    "ci": false,
+    "hash": "b0cd371ae046c7087d9a6b56487be31be4fc2131d2cbef6135bf4c1d2a7bff5f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[고급] 소버린 100트랙 통합 캡스톤",
+      "en": "[Advanced] Sovereign 100-Track Master Capstone"
+    },
+    "prompt": {
+      "ko": "(고급 티어) 100개 워게임 트랙과 88개 실전 랩을 아우르는 전사 소버린 제로 트러스트 아키텍처를 완결합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_sovereign_100_track_master_capstone_3``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Advanced Tier) Unify all 100 wargame tracks and 88 labs into a sovereign zero-trust architecture.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t3_sovereign100_sovereign_100_track_master_capstone_3``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_sovereign100_sovereign_100_track_master_capstone_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_sovereign100_sovereign_100_track_master_capstone_3`."
+      ]
+    }
+  },
+  {
+    "id": "t4_sovereign100_silicon_to_workload_identity_chain_4",
+    "tier": 4,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 500,
+    "ci": false,
+    "hash": "28e92d926d63200d100c8112ab73d047e36f2be9f83c922ba943145a6ce800cd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] 실리콘-워크로드 신원 연쇄",
+      "en": "[Master Capstone] Silicon-to-Workload Identity Chain"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 하드웨어 DICE 신원에서 클라우드 워크로드 SPIFFE SVID까지 끊김 없이 바인딩합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_silicon_to_workload_identity_chain_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Bind hardware DICE silicon identities continuously through to workload SPIFFE SVIDs.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_silicon_to_workload_identity_chain_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_sovereign100_silicon_to_workload_identity_chain_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_sovereign100_silicon_to_workload_identity_chain_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_sovereign100_kernel_wasm_dual_runtime_containment_4",
+    "tier": 4,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 500,
+    "ci": false,
+    "hash": "0f3fd110cdfaa76345da68af7ef96f039cf66562999b8a1fdeeaadcc9452e60d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] 커널-Wasm 이중 런타임 봉쇄",
+      "en": "[Master Capstone] Kernel-Wasm Dual Runtime Containment"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) eBPF 0ms 강제 종료와 Wasm 최소 권한 격리를 결합해 에이전트 탈출을 차단합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_kernel_wasm_dual_runtime_containment_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Combine eBPF 0ms containment with Wasm least-privilege sandboxing against escapes.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_kernel_wasm_dual_runtime_containment_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_sovereign100_kernel_wasm_dual_runtime_containment_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_sovereign100_kernel_wasm_dual_runtime_containment_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_sovereign100_multi_cloud_trust_bundle_federation_4",
+    "tier": 4,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 500,
+    "ci": false,
+    "hash": "37dd36f8671b7c97da70bc4f0a758c34dc199a2fdf806e036f3f8069530382f8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] 멀티클라우드 신뢰 번들 연합",
+      "en": "[Master Capstone] Multi-Cloud Trust Bundle Federation"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 이기종 클라우드 간 SPIFFE 신뢰 번들을 상호 교차 서명해 동적 연합을 구성합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_multi_cloud_trust_bundle_federation_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Federate SPIFFE trust bundles across multi-cloud domains with signed verification.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_multi_cloud_trust_bundle_federation_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_sovereign100_multi_cloud_trust_bundle_federation_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_sovereign100_multi_cloud_trust_bundle_federation_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_sovereign100_dual_llm_indirect_injection_guard_4",
+    "tier": 4,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 500,
+    "ci": false,
+    "hash": "a78ecb51fac2d3ef802e93c8c25cfb172be0992ee13a901b2486a5d5bbd2c9ac",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] Dual-LLM 간접 주입 차단",
+      "en": "[Master Capstone] Dual-LLM Indirect Injection Guard"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 비신뢰 데이터 파싱 LLM과 특권 도구 실행 LLM을 완전히 분리해 프롬프트 탈취를 막습니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_dual_llm_indirect_injection_guard_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Separate untrusted parsing LLMs from privileged tool-calling LLMs against IPI.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_dual_llm_indirect_injection_guard_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_sovereign100_dual_llm_indirect_injection_guard_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_sovereign100_dual_llm_indirect_injection_guard_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_sovereign100_rfc_9449_dpop_agentic_payment_guard_4",
+    "tier": 4,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 500,
+    "ci": false,
+    "hash": "c986278b569192973fedc85bbf8d381c9f202d5e54adcfa3603bc8b6d7317d86",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] RFC 9449 DPoP 자율 결제 통제",
+      "en": "[Master Capstone] RFC 9449 DPoP Agentic Payment Guard"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 소유 증명(DPoP) 바인딩과 $500 한도·멱등성 키로 자율 결제 악용을 차단합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_rfc_9449_dpop_agentic_payment_guard_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Enforce sender-constrained DPoP tokens, spend caps, and idempotency on agent payments.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_rfc_9449_dpop_agentic_payment_guard_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_sovereign100_rfc_9449_dpop_agentic_payment_guard_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_sovereign100_rfc_9449_dpop_agentic_payment_guard_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_sovereign100_post_quantum_hybrid_mesh_channel_4",
+    "tier": 4,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 500,
+    "ci": false,
+    "hash": "ae8a004befc1768380e98bb315f2960129d73efdd49e443d86fa48b5a9690ab0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] 양자내성 하이브리드 메시 채널",
+      "en": "[Master Capstone] Post-Quantum Hybrid Mesh Channel"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 모든 제어 평면 및 데이터 평면 통신을 X25519_MLKEM768 하이브리드 TLS 1.3으로 보호합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_post_quantum_hybrid_mesh_channel_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Protect all control and data planes with X25519_MLKEM768 hybrid TLS 1.3.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_post_quantum_hybrid_mesh_channel_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_sovereign100_post_quantum_hybrid_mesh_channel_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_sovereign100_post_quantum_hybrid_mesh_channel_4`."
+      ]
+    }
+  },
+  {
+    "id": "t4_sovereign100_sovereign_100_track_master_capstone_4",
+    "tier": 4,
+    "cat": "zerotrust",
+    "track": "sovereign100",
+    "points": 500,
+    "ci": false,
+    "hash": "0ac9a2391910bc2b57cba313e5ba9dd66009bb8ff7bc54b6850aa87b039a4836",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "[최상위 캡스톤] 소버린 100트랙 통합 캡스톤",
+      "en": "[Master Capstone] Sovereign 100-Track Master Capstone"
+    },
+    "prompt": {
+      "ko": "(최상위 캡스톤 티어) 100개 워게임 트랙과 88개 실전 랩을 아우르는 전사 소버린 제로 트러스트 아키텍처를 완결합니다.\n\n[챌린지 식별자]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_sovereign_100_track_master_capstone_4``\n\n[문제 안내]\n해당 아키텍처 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "(Master Capstone Tier) Unify all 100 wargame tracks and 88 labs into a sovereign zero-trust architecture.\n\n[Challenge Identifier]\n`SOV100_CHALLENGE_ID: `t4_sovereign100_sovereign_100_track_master_capstone_4``\n\n[Task]\nAnalyze the architecture specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_sovereign100_sovereign_100_track_master_capstone_4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_sovereign100_sovereign_100_track_master_capstone_4`."
       ]
     }
   }

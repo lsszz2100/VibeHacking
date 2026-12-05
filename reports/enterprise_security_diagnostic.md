@@ -1,61 +1,64 @@
 # 🛡️ VibeHacking Enterprise Security Diagnostic & Threat Assessment Report
-> **Generated at**: `2026-12-05 12:00:54` &nbsp;|&nbsp; **Target Scope**: `85 Labs` &nbsp;|&nbsp; **Standard**: `CVSS 3.1, MITRE ATT&CK, KISA ISMS-P, NIST CSF 2.0 & OWASP Top 10`
+> **Generated at**: `2026-12-05 12:19:43` &nbsp;|&nbsp; **Target Scope**: `88 Labs` &nbsp;|&nbsp; **Standard**: `CVSS 3.1, MITRE ATT&CK, KISA ISMS-P, NIST CSF 2.0 & OWASP Top 10`
 
 ---
 
 ## 1. Executive Summary (경영진 요약)
 
-본 진단 보고서는 VibeHacking 플랫폼 내 총 **85개 실습 랩** 전반에 걸쳐 식별된 **85개 핵심 취약점**에 대한 보안 태세를 종합 진단한 결과입니다.
+본 진단 보고서는 VibeHacking 플랫폼 내 총 **88개 실습 랩** 전반에 걸쳐 식별된 **88개 핵심 취약점**에 대한 보안 태세를 종합 진단한 결과입니다.
 - **평균 CVSS 3.1 Base Score**: **`8.8 / 10.0`**
-- **취약점 심각도 분포**: 🚨 Critical: `44` &nbsp;|&nbsp; ⚠️ High: `35` &nbsp;|&nbsp; 🟡 Medium: `6` &nbsp;|&nbsp; 🟢 Low: `0`
+- **취약점 심각도 분포**: 🚨 Critical: `47` &nbsp;|&nbsp; ⚠️ High: `35` &nbsp;|&nbsp; 🟡 Medium: `6` &nbsp;|&nbsp; 🟢 Low: `0`
 
 ### 📊 취약점 심각도 매트릭스 (Severity Matrix)
 | 심각도 (Severity) | 식별 건수 | 비율 | 대응 우선순위 |
 |---|---|---|---|
-| 🚨 **Critical** (9.0~10.0) | 44 | 51.8% | **P0 (즉시 긴급 패치 필요)** |
-| ⚠️ **High** (7.0~8.9) | 35 | 41.2% | **P1 (차기 스프린트 내 교정)** |
-| 🟡 **Medium** (4.0~6.9) | 6 | 7.1% | **P2 (정기 패치 주기 반영)** |
+| 🚨 **Critical** (9.0~10.0) | 47 | 53.4% | **P0 (즉시 긴급 패치 필요)** |
+| ⚠️ **High** (7.0~8.9) | 35 | 39.8% | **P1 (차기 스프린트 내 교정)** |
+| 🟡 **Medium** (4.0~6.9) | 6 | 6.8% | **P2 (정기 패치 주기 반영)** |
 | 🟢 **Low** (0.1~3.9) | 0 | 0.0% | **P3 (모니터링 및 하드닝 권고)** |
 
 ### 🎯 MITRE ATT&CK 전술 분포 (Tactics Distribution)
 | MITRE 전술 (Tactic) | 매핑된 취약점 수 | 비중 |
 |---|---|---|
-| `Credential Access` | 11 | 12.9% |
-| `Execution` | 10 | 11.8% |
-| `Defense Evasion` | 10 | 11.8% |
-| `Privilege Escalation` | 9 | 10.6% |
-| `Initial Access` | 7 | 8.2% |
-| `Initial Access / Impact / Defense Evasion` | 3 | 3.5% |
-| `Lateral Movement` | 2 | 2.4% |
-| `Command and Control` | 2 | 2.4% |
-| `Credential Access / Collection` | 2 | 2.4% |
-| `Privilege Escalation / Defense Evasion` | 2 | 2.4% |
-| `Initial Access / Privilege Escalation` | 2 | 2.4% |
-| `Resource Development` | 1 | 1.2% |
-| `Impact` | 1 | 1.2% |
-| `Persistence` | 1 | 1.2% |
-| `Execution / Privilege Escalation` | 1 | 1.2% |
-| `Defense Evasion / Privilege Escalation` | 1 | 1.2% |
-| `Discovery / Defense Evasion` | 1 | 1.2% |
-| `Credential Access / Defense Evasion` | 1 | 1.2% |
-| `Execution / Defense Evasion / Exfiltration` | 1 | 1.2% |
-| `Defense Evasion / Impact` | 1 | 1.2% |
-| `Defense Evasion / Credential Access` | 1 | 1.2% |
-| `Initial Access / Lateral Movement / Impact` | 1 | 1.2% |
-| `Initial Access / Defense Evasion / Persistence` | 1 | 1.2% |
-| `Privilege Escalation / Defense Evasion / Persistence` | 1 | 1.2% |
-| `Exfiltration / Privilege Escalation / Impact` | 1 | 1.2% |
-| `Persistence / Privilege Escalation / Impact` | 1 | 1.2% |
-| `Collection / Initial Access / Impact` | 1 | 1.2% |
-| `Defense Evasion / Impact / Initial Access` | 1 | 1.2% |
-| `Initial Access / Collection / Defense Evasion` | 1 | 1.2% |
-| `Initial Access / Impact / Credential Access` | 1 | 1.2% |
-| `Collection / Credential Access / Impact` | 1 | 1.2% |
-| `Execution / Collection / Exfiltration` | 1 | 1.2% |
-| `Privilege Escalation / Impact` | 1 | 1.2% |
-| `Credential Access / Lateral Movement` | 1 | 1.2% |
-| `Privilege Escalation / Execution` | 1 | 1.2% |
-| `Persistence / Defense Evasion` | 1 | 1.2% |
+| `Credential Access` | 11 | 12.5% |
+| `Execution` | 10 | 11.4% |
+| `Defense Evasion` | 10 | 11.4% |
+| `Privilege Escalation` | 9 | 10.2% |
+| `Initial Access` | 7 | 8.0% |
+| `Initial Access / Impact / Defense Evasion` | 3 | 3.4% |
+| `Lateral Movement` | 2 | 2.3% |
+| `Command and Control` | 2 | 2.3% |
+| `Credential Access / Collection` | 2 | 2.3% |
+| `Privilege Escalation / Defense Evasion` | 2 | 2.3% |
+| `Initial Access / Privilege Escalation` | 2 | 2.3% |
+| `Resource Development` | 1 | 1.1% |
+| `Impact` | 1 | 1.1% |
+| `Persistence` | 1 | 1.1% |
+| `Execution / Privilege Escalation` | 1 | 1.1% |
+| `Defense Evasion / Privilege Escalation` | 1 | 1.1% |
+| `Discovery / Defense Evasion` | 1 | 1.1% |
+| `Credential Access / Defense Evasion` | 1 | 1.1% |
+| `Execution / Defense Evasion / Exfiltration` | 1 | 1.1% |
+| `Defense Evasion / Impact` | 1 | 1.1% |
+| `Defense Evasion / Credential Access` | 1 | 1.1% |
+| `Initial Access / Lateral Movement / Impact` | 1 | 1.1% |
+| `Initial Access / Defense Evasion / Persistence` | 1 | 1.1% |
+| `Privilege Escalation / Defense Evasion / Persistence` | 1 | 1.1% |
+| `Exfiltration / Privilege Escalation / Impact` | 1 | 1.1% |
+| `Persistence / Privilege Escalation / Impact` | 1 | 1.1% |
+| `Collection / Initial Access / Impact` | 1 | 1.1% |
+| `Defense Evasion / Impact / Initial Access` | 1 | 1.1% |
+| `Initial Access / Collection / Defense Evasion` | 1 | 1.1% |
+| `Initial Access / Impact / Credential Access` | 1 | 1.1% |
+| `Collection / Credential Access / Impact` | 1 | 1.1% |
+| `Execution / Collection / Exfiltration` | 1 | 1.1% |
+| `Privilege Escalation / Impact` | 1 | 1.1% |
+| `Credential Access / Lateral Movement` | 1 | 1.1% |
+| `Privilege Escalation / Execution` | 1 | 1.1% |
+| `Persistence / Defense Evasion` | 1 | 1.1% |
+| `Collection / Credential Access` | 1 | 1.1% |
+| `Initial Access / Execution` | 1 | 1.1% |
+| `Initial Access / Privilege Escalation / Impact` | 1 | 1.1% |
 
 ### 📋 컴플라이언스 표준 매핑 현황 (Compliance Frameworks)
 
@@ -147,6 +150,9 @@
 | `2.10.18 멀티클라우드 AI 에이전트 SPIFFE/SPIRE 제로트러스트 메시 통제 (크로스-클라우드 Trust Bundle 서명·연합, 워크로드 어테스테이션·X.509-SVID 회전, Envoy/OPA mTLS·JWT-SVID 검증, FIPS 204 ML-DSA-87 원장 증명)` | 1건 |
 | `2.10.19 AI 에이전트 코드 실행 샌드박스 & eBPF/Wasm 격리 통제 (WASI Capability 최소화·Landlock LSM 격리, Seccomp-BPF 시스콜 차단·eBPF 정책 HMAC, Wasm Fuel·메모리 경계 보호, FIPS 204 ML-DSA-87 샌드박스 증명)` | 1건 |
 | `2.10.20 포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 무결성 통제 (DICE UDI·FIPS 204 ML-DSA-87 부트 검증, 단조 카운터 안티 롤백·PCR HMAC 봉인, BMC JTAG/UART 디버그 봉쇄·Redfish SPIFFE mTLS, X25519_MLKEM768 + ML-DSA-87 RoT 쿼럼 증명)` | 1건 |
+| `2.10.21 기밀 GPU TEE & HBM3 메모리 암호화 통제 (CC 모드·TDISP/SPDM 잠금, HBM3 AES-GCM-256 바운스 버퍼·VRAM 제로화, MIG 멀티테넌트 격리, PQC 3노드 GPU TEE 증명)` | 1건 |
+| `2.10.22 AI 에이전트 공급망 SLSA v1.0 & Sigstore Cosign 통제 (SHA-256 락파일·Typosquatting 차단, Cosign/Rekor 검증, CycloneDX 1.6 SBOM/VEX & MCP 스키마 핀닝, PQC 출처 쿼럼 증명)` | 1건 |
+| `2.10.23 소버린 제로 트러스트 메시 통합 거버넌스 (DICE RoT+SPIFFE 신원, eBPF LSM/Wasm 0ms 봉쇄, Dual-LLM+DPoP 통제, X25519_MLKEM768+ML-DSA-87 최종 쿼럼 증명)` | 1건 |
 
 #### 🏛️ NIST CSF 2.0 프레임워크 카테고리
 | NIST CSF 2.0 카테고리 | 해당 취약점 수 |
@@ -234,6 +240,9 @@
 | `PR.AC-11 Multi-Cloud AI Agent SPIFFE/SPIRE Zero-Trust Mesh Federation, Short-Lived SVID & OPA Governance` | 1건 |
 | `PR.PT-6 AI Agent Code Execution Sandbox Isolation via Wasmtime WASI, Landlock, Seccomp-BPF & eBPF LSM` | 1건 |
 | `PR.DS-12 Post-Quantum Firmware Root-of-Trust via DICE, Anti-Rollback Monotonic Counters & FIPS 204 ML-DSA-87` | 1건 |
+| `PR.DS-13 Confidential GPU TEE & HBM3 Memory Encryption via TDISP/SPDM & MIG Isolation` | 1건 |
+| `ID.SC-6 Agentic Software Supply Chain Integrity via SLSA v1.0, Sigstore Cosign & CycloneDX SBOM` | 1건 |
+| `GV.OC-6 Sovereign Zero-Trust Mesh Capstone Governance Across Silicon, Kernel, Agent & PQC Layers` | 1건 |
 
 #### 🌐 OWASP Top 10 (2021) 취약점 분류
 | OWASP 분류 | 해당 취약점 수 |
@@ -286,6 +295,9 @@
 | `A07:2025 Cross-Cloud SPIFFE Trust Bundle Spoofing, Workload Attestation Bypass & Mesh SVID Impersonation` | 1건 |
 | `LLM05:2025 Improper Output Handling & Unsandboxed AI Agent Code Execution / Container Escape` | 1건 |
 | `A08:2025 Hardware/Firmware Software Integrity Failure, Quantum-Vulnerable Boot Signing & Anti-Rollback Bypass` | 1건 |
+| `LLM06:2025 Confidential AI Accelerator Memory Leakage, Unencrypted GPU DMA & Multi-Tenant MIG Side-Channel` | 1건 |
+| `LLM03:2025 AI Agent Supply Chain Compromise, Dependency Confusion & Poisoned MCP Tool Schemas` | 1건 |
+| `A01:2025 Cross-Layer Zero-Trust Mesh Breakdown & Sovereign Attestation Bypass` | 1건 |
 
 ---
 
@@ -2157,6 +2169,72 @@ Minimize WASI preopens and enforce Landlock LSM with <=512MB memory cap; enforce
 **🛡️ 권고 교정 방안 (Remediation)**:
 ```text
 Enforce DICE UDI binding with FIPS 204 ML-DSA-87 boot verification and SPI flash write protection; enforce hardware monotonic counter anti-rollback with HMAC-sealed TPM 2.0 PCR quotes; lock JTAG/UART debug ports and require SPIFFE mTLS for Redfish; and attest firmware state with X25519_MLKEM768 + ML-DSA-87.
+```
+
+---
+
+### 86. [VIBE-2026-8601] Unencrypted GPU HBM3 DMA Transfers & Multi-Tenant MIG Cache Side-Channel Leakage
+- **대상 랩 / 환경**: `86 ConfidentialGpuTeeLab Confidential GPU TEE & HBM3 Memory Encryption Lab` (`Lab 86`)
+- **보안 분류**: `Confidential AI & GPU Hardware Security`
+- **심각도**: **🚨 CRITICAL** (CVSS 3.1 Base Score: **`9.6`**)
+- **CVSS 3.1 Vector**: `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N`
+- **MITRE ATT&CK 매핑**: `T1005` — **Data from Local System: Confidential GPU VRAM Extraction** (전술: `Collection / Credential Access`)
+- **컴플라이언스 매핑**: 🇰🇷 KISA ISMS-P: `2.10.21 기밀 GPU TEE & HBM3 메모리 암호화 통제 (CC 모드·TDISP/SPDM 잠금, HBM3 AES-GCM-256 바운스 버퍼·VRAM 제로화, MIG 멀티테넌트 격리, PQC 3노드 GPU TEE 증명)` | 🏛️ NIST CSF 2.0: `PR.DS-13` | 🌐 OWASP Top 10: `LLM06:2025`
+- **영향을 받는 컴포넌트**: `ConfidentialGpuTeeLab HBM3 & MIG Isolation Engine (Port 8186)`
+
+**🔍 상세 취약점 분석 (Description)**:
+> Disabled GPU Confidential Computing mode, missing PCIe SPDM/TDISP binding, or unzeroized HBM3 bounce buffers allow co-resident tenants or physical bus probes to extract proprietary LLM weights and inference prompts.
+
+**💥 잠재적 보안 영향도 (Impact)**:
+> Disabled GPU Confidential Computing mode, missing PCIe SPDM/TDISP binding, or unzeroized HBM3 bounce buffers allow co-resident tenants or physical bus probes to extract proprietary LLM weights and inference prompts.
+
+**🛡️ 권고 교정 방안 (Remediation)**:
+```text
+Enable GPU CC mode with PCIe SPDM/TDISP lock, enforce AES-GCM-256 HBM3 bounce buffers with VRAM zeroization, isolate MIG partitions with SPIFFE SVID binding, and attest with X25519_MLKEM768 + ML-DSA-87.
+```
+
+---
+
+### 87. [VIBE-2026-8701] AI Agent Dependency Typosquatting, Unverified Artifacts & Poisoned MCP Tool Schemas
+- **대상 랩 / 환경**: `87 AgenticSupplyChainSbomLab Agentic Supply Chain, SLSA v1.0 & Sigstore Cosign Lab` (`Lab 87`)
+- **보안 분류**: `AI Supply Chain & Provenance Security`
+- **심각도**: **🚨 CRITICAL** (CVSS 3.1 Base Score: **`10.0`**)
+- **CVSS 3.1 Vector**: `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H`
+- **MITRE ATT&CK 매핑**: `T1195` — **Supply Chain Compromise: Agentic Package & MCP Schema Poisoning** (전술: `Initial Access / Execution`)
+- **컴플라이언스 매핑**: 🇰🇷 KISA ISMS-P: `2.10.22 AI 에이전트 공급망 SLSA v1.0 & Sigstore Cosign 통제 (SHA-256 락파일·Typosquatting 차단, Cosign/Rekor 검증, CycloneDX 1.6 SBOM/VEX & MCP 스키마 핀닝, PQC 출처 쿼럼 증명)` | 🏛️ NIST CSF 2.0: `ID.SC-6` | 🌐 OWASP Top 10: `LLM03:2025`
+- **영향을 받는 컴포넌트**: `AgenticSupplyChainSbomLab SLSA/Cosign Verifier (Port 8187)`
+
+**🔍 상세 취약점 분석 (Description)**:
+> Missing SHA-256 lockfile verification, unverified Cosign/Rekor provenance, or mutable MCP tool schemas allow attackers to inject malicious code into autonomous AI agent pipelines.
+
+**💥 잠재적 보안 영향도 (Impact)**:
+> Missing SHA-256 lockfile verification, unverified Cosign/Rekor provenance, or mutable MCP tool schemas allow attackers to inject malicious code into autonomous AI agent pipelines.
+
+**🛡️ 권고 교정 방안 (Remediation)**:
+```text
+Enforce SHA-256 lockfiles, Sigstore Cosign OIDC + Rekor verification, signed CycloneDX 1.6 SBOM/VEX with pinned MCP schemas, and PQC 3-node provenance attestation.
+```
+
+---
+
+### 88. [VIBE-2026-8801] Cross-Layer Silicon-to-Agent Zero-Trust Mesh Breakdown
+- **대상 랩 / 환경**: `88 SovereignZeroTrustMeshCapstoneLab Sovereign Zero-Trust Mesh Capstone Lab` (`Lab 88`)
+- **보안 분류**: `Sovereign Zero-Trust Architecture`
+- **심각도**: **🚨 CRITICAL** (CVSS 3.1 Base Score: **`10.0`**)
+- **CVSS 3.1 Vector**: `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H`
+- **MITRE ATT&CK 매핑**: `T1190` — **Exploit Public-Facing Application: Multi-Layer Mesh Compromise** (전술: `Initial Access / Privilege Escalation / Impact`)
+- **컴플라이언스 매핑**: 🇰🇷 KISA ISMS-P: `2.10.23 소버린 제로 트러스트 메시 통합 거버넌스 (DICE RoT+SPIFFE 신원, eBPF LSM/Wasm 0ms 봉쇄, Dual-LLM+DPoP 통제, X25519_MLKEM768+ML-DSA-87 최종 쿼럼 증명)` | 🏛️ NIST CSF 2.0: `GV.OC-6` | 🌐 OWASP Top 10: `A01:2025`
+- **영향을 받는 컴포넌트**: `SovereignZeroTrustMeshCapstoneLab Full-Stack Control Plane (Port 8188)`
+
+**🔍 상세 취약점 분석 (Description)**:
+> Gaps between hardware RoT, kernel eBPF/Wasm containment, and agentic DPoP authorization allow adversaries to pivot from prompt injection to host compromise.
+
+**💥 잠재적 보안 영향도 (Impact)**:
+> Gaps between hardware RoT, kernel eBPF/Wasm containment, and agentic DPoP authorization allow adversaries to pivot from prompt injection to host compromise.
+
+**🛡️ 권고 교정 방안 (Remediation)**:
+```text
+Unify DICE RoT + SPIFFE SVID, eBPF LSM + Landlock/WASI 0ms containment, Dual-LLM + RFC 9449 DPoP enforcement, and X25519_MLKEM768 + ML-DSA-87 quorum attestation.
 ```
 
 ---

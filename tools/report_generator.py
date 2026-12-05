@@ -796,6 +796,30 @@ COMPLIANCE_MAP: Dict[str, Dict[str, str]] = {
         "owasp_id": "A08:2025",
         "owasp_name": "Hardware/Firmware Software Integrity Failure, Quantum-Vulnerable Boot Signing & Anti-Rollback Bypass",
     },
+    "86": {
+        "kisa_id": "2.10.21",
+        "kisa_name": "기밀 GPU TEE & HBM3 메모리 암호화 통제 (CC 모드·TDISP/SPDM 잠금, HBM3 AES-GCM-256 바운스 버퍼·VRAM 제로화, MIG 멀티테넌트 격리, PQC 3노드 GPU TEE 증명)",
+        "nist_csf_id": "PR.DS-13",
+        "nist_csf_name": "Confidential GPU TEE & HBM3 Memory Encryption via TDISP/SPDM & MIG Isolation",
+        "owasp_id": "LLM06:2025",
+        "owasp_name": "Confidential AI Accelerator Memory Leakage, Unencrypted GPU DMA & Multi-Tenant MIG Side-Channel",
+    },
+    "87": {
+        "kisa_id": "2.10.22",
+        "kisa_name": "AI 에이전트 공급망 SLSA v1.0 & Sigstore Cosign 통제 (SHA-256 락파일·Typosquatting 차단, Cosign/Rekor 검증, CycloneDX 1.6 SBOM/VEX & MCP 스키마 핀닝, PQC 출처 쿼럼 증명)",
+        "nist_csf_id": "ID.SC-6",
+        "nist_csf_name": "Agentic Software Supply Chain Integrity via SLSA v1.0, Sigstore Cosign & CycloneDX SBOM",
+        "owasp_id": "LLM03:2025",
+        "owasp_name": "AI Agent Supply Chain Compromise, Dependency Confusion & Poisoned MCP Tool Schemas",
+    },
+    "88": {
+        "kisa_id": "2.10.23",
+        "kisa_name": "소버린 제로 트러스트 메시 통합 거버넌스 (DICE RoT+SPIFFE 신원, eBPF LSM/Wasm 0ms 봉쇄, Dual-LLM+DPoP 통제, X25519_MLKEM768+ML-DSA-87 최종 쿼럼 증명)",
+        "nist_csf_id": "GV.OC-6",
+        "nist_csf_name": "Sovereign Zero-Trust Mesh Capstone Governance Across Silicon, Kernel, Agent & PQC Layers",
+        "owasp_id": "A01:2025",
+        "owasp_name": "Cross-Layer Zero-Trust Mesh Breakdown & Sovereign Attestation Bypass",
+    },
 }
 
 @dataclass
@@ -2358,6 +2382,57 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "impact": "Legacy RSA-2048 firmware signatures, unprotected SPI flash, missing monotonic counter anti-rollback enforcement, or unlocked BMC JTAG/UART debug ports allow persistent pre-OS bootkits and quantum-era signature forgery.",
                 "affected_component": "PqcFirmwareRotLab DICE/TPM2 RoT & Redfish BMC Controller (Port 8185)",
                 "remediation": "Enforce DICE UDI binding with FIPS 204 ML-DSA-87 boot verification and SPI flash write protection; enforce hardware monotonic counter anti-rollback with HMAC-sealed TPM 2.0 PCR quotes; lock JTAG/UART debug ports and require SPIFFE mTLS for Redfish; and attest firmware state with X25519_MLKEM768 + ML-DSA-87."
+            }
+        ]
+    },
+    "86": {
+        "title": "86 ConfidentialGpuTeeLab Confidential GPU TEE & HBM3 Memory Encryption Lab",
+        "category": "Confidential AI & GPU Hardware Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-8601",
+                "name": "Unencrypted GPU HBM3 DMA Transfers & Multi-Tenant MIG Cache Side-Channel Leakage",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+                "mitre_id": "T1005",
+                "mitre_technique": "Data from Local System: Confidential GPU VRAM Extraction",
+                "mitre_tactic": "Collection / Credential Access",
+                "impact": "Disabled GPU Confidential Computing mode, missing PCIe SPDM/TDISP binding, or unzeroized HBM3 bounce buffers allow co-resident tenants or physical bus probes to extract proprietary LLM weights and inference prompts.",
+                "affected_component": "ConfidentialGpuTeeLab HBM3 & MIG Isolation Engine (Port 8186)",
+                "remediation": "Enable GPU CC mode with PCIe SPDM/TDISP lock, enforce AES-GCM-256 HBM3 bounce buffers with VRAM zeroization, isolate MIG partitions with SPIFFE SVID binding, and attest with X25519_MLKEM768 + ML-DSA-87."
+            }
+        ]
+    },
+    "87": {
+        "title": "87 AgenticSupplyChainSbomLab Agentic Supply Chain, SLSA v1.0 & Sigstore Cosign Lab",
+        "category": "AI Supply Chain & Provenance Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-8701",
+                "name": "AI Agent Dependency Typosquatting, Unverified Artifacts & Poisoned MCP Tool Schemas",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1195",
+                "mitre_technique": "Supply Chain Compromise: Agentic Package & MCP Schema Poisoning",
+                "mitre_tactic": "Initial Access / Execution",
+                "impact": "Missing SHA-256 lockfile verification, unverified Cosign/Rekor provenance, or mutable MCP tool schemas allow attackers to inject malicious code into autonomous AI agent pipelines.",
+                "affected_component": "AgenticSupplyChainSbomLab SLSA/Cosign Verifier (Port 8187)",
+                "remediation": "Enforce SHA-256 lockfiles, Sigstore Cosign OIDC + Rekor verification, signed CycloneDX 1.6 SBOM/VEX with pinned MCP schemas, and PQC 3-node provenance attestation."
+            }
+        ]
+    },
+    "88": {
+        "title": "88 SovereignZeroTrustMeshCapstoneLab Sovereign Zero-Trust Mesh Capstone Lab",
+        "category": "Sovereign Zero-Trust Architecture",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-8801",
+                "name": "Cross-Layer Silicon-to-Agent Zero-Trust Mesh Breakdown",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1190",
+                "mitre_technique": "Exploit Public-Facing Application: Multi-Layer Mesh Compromise",
+                "mitre_tactic": "Initial Access / Privilege Escalation / Impact",
+                "impact": "Gaps between hardware RoT, kernel eBPF/Wasm containment, and agentic DPoP authorization allow adversaries to pivot from prompt injection to host compromise.",
+                "affected_component": "SovereignZeroTrustMeshCapstoneLab Full-Stack Control Plane (Port 8188)",
+                "remediation": "Unify DICE RoT + SPIFFE SVID, eBPF LSM + Landlock/WASI 0ms containment, Dual-LLM + RFC 9449 DPoP enforcement, and X25519_MLKEM768 + ML-DSA-87 quorum attestation."
             }
         ]
     },

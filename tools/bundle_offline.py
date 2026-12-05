@@ -134,8 +134,14 @@ def main():
     parser.add_argument("--check-only", action="store_true", default=False, help="Perform checks only")
     args = parser.parse_args()
 
+    try:
+        sys.path.insert(0, str(ROOT_DIR))
+        from vhack import VERSION as VHACK_VERSION
+    except ImportError:
+        VHACK_VERSION = "2.36.0"
+
     print("==================================================")
-    print(" VibeHacking v2.34.0 Offline Release & Audit Pipeline")
+    print(f" VibeHacking v{VHACK_VERSION} Offline Release & Audit Pipeline")
     print("==================================================")
     
     checks = [check_textbook(), check_labs(), check_wargame(), check_offline_assets()]
