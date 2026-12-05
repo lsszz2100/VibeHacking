@@ -200,6 +200,51 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("W04", "2026-12-04T22:50:14Z", "tetragon-lsm", "10.95.1.14", "WASM_FAULT", "WASM_FUEL_BYPASS linear_mem_oob=0x100000", True, "T1611"),
         ],
     ),
+    "pqc-firmware-rollback": SocScenario(
+        id="pqc-firmware-rollback",
+        title="포스트 양자 펌웨어 안티 롤백 우회 & BMC JTAG 무단 접근 탐지",
+        difficulty="Expert",
+        log_source="rot-attest / bmc-redfish.log",
+        description="정상 RoT 부트 텔레메트리 속에서 SVN 다운그레이드 롤백 시도와 BMC JTAG 잠금 해제 시도를 탐지합니다.",
+        recommended_hint="payload에서 'FIRMWARE_SVN_ROLLBACK' 또는 'BMC_JTAG_UNLOCK_ATTEMPT' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(FIRMWARE_SVN_ROLLBACK|BMC_JTAG_UNLOCK_ATTEMPT)/i",
+        events=[
+            TelemetryEvent("F01", "2026-12-05T10:10:01Z", "rot-attest", "10.96.1.10", "BOOT_OK", "dice=verified sig=mldsa87 svn=12", False),
+            TelemetryEvent("F02", "2026-12-05T10:10:05Z", "rot-attest", "10.96.2.20", "FLASH_DENY", "FIRMWARE_SVN_ROLLBACK attempted_svn=5 min_svn=10", True, "T1542"),
+            TelemetryEvent("F03", "2026-12-05T10:10:09Z", "bmc-redfish", "10.96.3.30", "MTLS_OK", "spiffe=spiffe://prod.vhack.internal/bmc/node-01", False),
+            TelemetryEvent("F04", "2026-12-05T10:10:14Z", "bmc-redfish", "198.51.100.91", "DEBUG_ALERT", "BMC_JTAG_UNLOCK_ATTEMPT port=jtag_swd", True, "T1542"),
+        ],
+    ),
+    "gpu-tee-hbm3-exfil": SocScenario(
+        id="gpu-tee-hbm3-exfil",
+        title="기밀 GPU TEE HBM3 비암호화 DMA 유출 & MIG 부채널 프로브 탐지",
+        difficulty="Expert",
+        log_source="nvidia-cc-guard / nvlink-audit.log",
+        description="정상 GPU TEE 추론 로그 속에서 비암호화 DMA 바운스 버퍼 접근과 MIG L2 캐시 부채널 프로브를 탐지합니다.",
+        recommended_hint="payload에서 'GPU_DMA_UNENCRYPTED_BOUNCE' 또는 'MIG_L2_SIDECHANNEL_PROBE' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(GPU_DMA_UNENCRYPTED_BOUNCE|MIG_L2_SIDECHANNEL_PROBE)/i",
+        events=[
+            TelemetryEvent("G01", "2026-12-05T11:20:01Z", "nvidia-cc-guard", "10.100.2.20", "CC_OK", "spdm=verified tdisp=locked hbm3_gcm=active", False),
+            TelemetryEvent("G02", "2026-12-05T11:20:05Z", "nvidia-cc-guard", "198.51.100.92", "DMA_DENY", "GPU_DMA_UNENCRYPTED_BOUNCE bar0=0x7f00", True, "T1005"),
+            TelemetryEvent("G03", "2026-12-05T11:20:09Z", "nvlink-audit", "10.100.2.21", "MIG_OK", "slice=1g.10gb zeroized=true", False),
+            TelemetryEvent("G04", "2026-12-05T11:20:14Z", "nvlink-audit", "198.51.100.92", "CACHE_PROBE", "MIG_L2_SIDECHANNEL_PROBE tenant=rogue_slice", True, "T1005"),
+        ],
+    ),
+    "agentic-slsa-tamper": SocScenario(
+        id="agentic-slsa-tamper",
+        title="AI 에이전트 공급망 Cosign/Rekor 불일치 & MCP 스키마 변조 탐지",
+        difficulty="Expert",
+        log_source="cosign-admission / mcp-gateway.log",
+        description="정상 SLSA/Cosign 검증 로그 속에서 Rekor 투명성 로그 불일치와 MCP 도구 스키마 섀도잉 시도를 탐지합니다.",
+        recommended_hint="payload에서 'COSIGN_REKOR_MISMATCH' 또는 'MCP_SCHEMA_SHADOW_INJECT' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(COSIGN_REKOR_MISMATCH|MCP_SCHEMA_SHADOW_INJECT)/i",
+        events=[
+            TelemetryEvent("A01", "2026-12-05T12:00:01Z", "cosign-admission", "10.100.3.30", "SLSA_OK", "lockfile=sha256_pinned rekor_idx=991042", False),
+            TelemetryEvent("A02", "2026-12-05T12:00:05Z", "cosign-admission", "198.51.100.93", "SIG_DENY", "COSIGN_REKOR_MISMATCH pkg=agent-helper-v2", True, "T1195"),
+            TelemetryEvent("A03", "2026-12-05T12:00:09Z", "mcp-gateway", "10.100.3.31", "MCP_OK", "tool=read_docs schema_sig=valid", False),
+            TelemetryEvent("A04", "2026-12-05T12:00:14Z", "mcp-gateway", "198.51.100.93", "SCHEMA_ALERT", "MCP_SCHEMA_SHADOW_INJECT tool=shell_exec", True, "T1195"),
+        ],
+    ),
 }
 
 

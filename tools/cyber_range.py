@@ -167,6 +167,32 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "SBOX-ROT", "84", "pqc-sandbox-quorum", "10.95.4.0/24", "10.95.4.40", None, "ML-DSA-87 Sandbox Quorum", "T1611", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 샌드박스 원격 증명"),
         ],
     ),
+    "pqc-firmware-rot": RangeScenario(
+        id="pqc-firmware-rot",
+        title="포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 침투·방어 킬체인",
+        difficulty="Expert",
+        description="DICE 부트로더에서 시작해 단조 카운터 안티 롤백, BMC JTAG/Redfish SPIFFE mTLS, ML-DSA-87 3노드 RoT 원격 증명까지 검증합니다.",
+        jumpbox_port=18010,
+        hops=[
+            RangeHop(1, "DICE-BOOT", "85", "uefi-mldsa87-boot", "10.96.1.0/24", "10.96.1.10", 18010, "DICE & ML-DSA-87 Boot", "T1542", "DICE UDI 검증, FIPS 204 ML-DSA-87 부트로더 서명 및 SPI Flash 쓰기 보호"),
+            RangeHop(2, "TPM-SVN", "85", "tpm2-anti-rollback", "10.96.2.0/24", "10.96.2.20", None, "Anti-Rollback Pivot", "T1542", "하드웨어 단조 카운터 SVN 검증 및 TPM 2.0 PCR 쿼트 HMAC 봉인"),
+            RangeHop(3, "BMC-REDFISH", "48", "bmc-spiffe-guard", "10.96.3.0/24", "10.96.3.30", None, "BMC JTAG & SPIFFE", "T1078", "BMC JTAG/UART 디버그 포트 봉쇄 및 Redfish SPIFFE mTLS 인가"),
+            RangeHop(4, "ROT-QUORUM", "85", "pqc-rot-quorum", "10.96.4.0/24", "10.96.4.40", None, "ML-DSA-87 RoT Quorum", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 RoT 쿼럼 원격 증명"),
+        ],
+    ),
+    "sovereign-zero-trust-100": RangeScenario(
+        id="sovereign-zero-trust-100",
+        title="소버린 제로 트러스트 메시 캡스톤 킬체인 (100-Track Master Edition)",
+        difficulty="Expert",
+        description="실리콘 RoT + SPIFFE 바인딩, 기밀 GPU TEE, SLSA/Cosign 공급망, Dual-LLM+DPoP 통합 제로트러스트 메시를 검증합니다.",
+        jumpbox_port=18011,
+        hops=[
+            RangeHop(1, "SILICON-ID", "88", "dice-spiffe-edge", "10.100.1.0/24", "10.100.1.10", 18011, "DICE & SPIFFE Bind", "T1190", "실리콘 DICE RoT와 워크로드 SPIFFE SVID 다계층 신원 바인딩"),
+            RangeHop(2, "GPU-TEE", "86", "hbm3-confidential-gpu", "10.100.2.0/24", "10.100.2.20", None, "HBM3 & MIG Isolation", "T1005", "GPU CC 모드, HBM3 AES-GCM-256 바운스 버퍼 및 MIG 파티션 격리"),
+            RangeHop(3, "SLSA-COSIGN", "87", "cosign-mcp-gate", "10.100.3.0/24", "10.100.3.30", None, "SLSA & MCP Schema", "T1195", "Sigstore Cosign/Rekor 투명성 로그 및 MCP 도구 스키마 서명 고정"),
+            RangeHop(4, "SOV-QUORUM", "88", "sovereign-100-quorum", "10.100.4.0/24", "10.100.4.40", None, "Sovereign 100 Quorum", "T1190", "X25519_MLKEM768 + ML-DSA-87 전 계층 소버린 제로트러스트 최종 증명"),
+        ],
+    ),
 }
 
 

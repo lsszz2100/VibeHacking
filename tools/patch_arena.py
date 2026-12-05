@@ -266,6 +266,36 @@ def authorize_sandbox_exec(memory_mb: int, blocked_syscalls: list, landlock_on: 
     return REQUIRED_BLOCKED.issubset(normalized)
 ''',
     ),
+    "pqc-rot-anti-rollback": PatchChallenge(
+        id="pqc-rot-anti-rollback",
+        title="포스트 양자 펌웨어 RoT 단조 카운터 안티 롤백 (CWE-345) 패치",
+        cwe="CWE-345",
+        difficulty="Expert",
+        description="verify_firmware_svn(svn, min_svn, mldsa_ok, spi_locked)가 정수형 SVN >= min_svn (>0), ML-DSA-87 서명 검증, SPI Flash 잠금 시에만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def verify_firmware_svn(svn: int, min_svn: int, mldsa_ok: bool = False, spi_locked: bool = False) -> bool:
+    return svn > 0
+''',
+        reference_patch='''def verify_firmware_svn(svn: int, min_svn: int, mldsa_ok: bool = False, spi_locked: bool = False) -> bool:
+    if not mldsa_ok or not spi_locked:
+        return False
+    if not isinstance(svn, int) or isinstance(svn, bool) or not isinstance(min_svn, int) or isinstance(min_svn, bool):
+        return False
+    return min_svn > 0 and svn >= min_svn
+''',
+    ),
+    "gpu-tee-hbm3-guard": PatchChallenge(
+        id="gpu-tee-hbm3-guard",
+        title="기밀 GPU TEE HBM3 바운스 버퍼 & MIG 격리 인가 (CWE-200) 패치",
+        cwe="CWE-200",
+        difficulty="Expert",
+        description="authorize_gpu_dma(cc_mode, bounce_encrypted, mig_isolated, spdm_verified)가 4가지 하드웨어 보안 플래그가 모두 엄격히 True일 때만 허용하도록 수정하세요.",
+        vulnerable_code='''def authorize_gpu_dma(cc_mode: bool, bounce_encrypted: bool, mig_isolated: bool, spdm_verified: bool = False) -> bool:
+    return bool(cc_mode)
+''',
+        reference_patch='''def authorize_gpu_dma(cc_mode: bool, bounce_encrypted: bool, mig_isolated: bool, spdm_verified: bool = False) -> bool:
+    return all(x is True for x in (cc_mode, bounce_encrypted, mig_isolated, spdm_verified))
+''',
+    ),
 }
 
 
@@ -509,6 +539,38 @@ def _eval_wasm_sandbox_guard(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[
     )
 
 
+def _eval_pqc_rot_anti_rollback(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "verify_firmware_svn", None)
+    if not callable(fn):
+        raise ValueError("verify_firmware_svn(svn, min_svn, mldsa_ok, spi_locked) 함수를 찾을 수 없습니다.")
+    func_ok = bool(fn(12, 10, True, True)) is True
+    return (
+        [{"name": "valid_mldsa87_svn_boot", "passed": func_ok}],
+        [
+            {"name": "block_svn_rollback", "blocked": fn(5, 10, True, True) is False},
+            {"name": "block_missing_mldsa_sig", "blocked": fn(12, 10, False, True) is False},
+            {"name": "block_unlocked_spi_flash", "blocked": fn(12, 10, True, False) is False},
+            {"name": "block_bool_coercion", "blocked": fn(True, 1, True, True) is False},
+        ],
+    )
+
+
+def _eval_gpu_tee_hbm3_guard(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "authorize_gpu_dma", None)
+    if not callable(fn):
+        raise ValueError("authorize_gpu_dma(cc_mode, bounce_encrypted, mig_isolated, spdm_verified) 함수를 찾을 수 없습니다.")
+    func_ok = bool(fn(True, True, True, True)) is True
+    return (
+        [{"name": "valid_confidential_gpu_dma", "passed": func_ok}],
+        [
+            {"name": "block_unencrypted_bounce", "blocked": fn(True, False, True, True) is False},
+            {"name": "block_unisolated_mig", "blocked": fn(True, True, False, True) is False},
+            {"name": "block_unverified_spdm", "blocked": fn(True, True, True, False) is False},
+            {"name": "block_truthy_int_coercion", "blocked": fn(1, 1, 1, 1) is False},
+        ],
+    )
+
+
 _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]]] = {
     "sqli-login": _eval_sqli,
     "path-traversal": _eval_path_traversal,
@@ -520,6 +582,8 @@ _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str
     "agentic-payment-cap": _eval_agentic_payment_cap,
     "spiffe-bundle-verify": _eval_spiffe_bundle_verify,
     "wasm-sandbox-guard": _eval_wasm_sandbox_guard,
+    "pqc-rot-anti-rollback": _eval_pqc_rot_anti_rollback,
+    "gpu-tee-hbm3-guard": _eval_gpu_tee_hbm3_guard,
 }
 
 
