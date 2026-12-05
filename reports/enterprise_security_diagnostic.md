@@ -1,36 +1,36 @@
 # 🛡️ VibeHacking Enterprise Security Diagnostic & Threat Assessment Report
-> **Generated at**: `2026-12-01 22:09:10` &nbsp;|&nbsp; **Target Scope**: `81 Labs` &nbsp;|&nbsp; **Standard**: `CVSS 3.1, MITRE ATT&CK, KISA ISMS-P, NIST CSF 2.0 & OWASP Top 10`
+> **Generated at**: `2026-12-05 12:00:54` &nbsp;|&nbsp; **Target Scope**: `85 Labs` &nbsp;|&nbsp; **Standard**: `CVSS 3.1, MITRE ATT&CK, KISA ISMS-P, NIST CSF 2.0 & OWASP Top 10`
 
 ---
 
 ## 1. Executive Summary (경영진 요약)
 
-본 진단 보고서는 VibeHacking 플랫폼 내 총 **81개 실습 랩** 전반에 걸쳐 식별된 **81개 핵심 취약점**에 대한 보안 태세를 종합 진단한 결과입니다.
-- **평균 CVSS 3.1 Base Score**: **`8.7 / 10.0`**
-- **취약점 심각도 분포**: 🚨 Critical: `40` &nbsp;|&nbsp; ⚠️ High: `35` &nbsp;|&nbsp; 🟡 Medium: `6` &nbsp;|&nbsp; 🟢 Low: `0`
+본 진단 보고서는 VibeHacking 플랫폼 내 총 **85개 실습 랩** 전반에 걸쳐 식별된 **85개 핵심 취약점**에 대한 보안 태세를 종합 진단한 결과입니다.
+- **평균 CVSS 3.1 Base Score**: **`8.8 / 10.0`**
+- **취약점 심각도 분포**: 🚨 Critical: `44` &nbsp;|&nbsp; ⚠️ High: `35` &nbsp;|&nbsp; 🟡 Medium: `6` &nbsp;|&nbsp; 🟢 Low: `0`
 
 ### 📊 취약점 심각도 매트릭스 (Severity Matrix)
 | 심각도 (Severity) | 식별 건수 | 비율 | 대응 우선순위 |
 |---|---|---|---|
-| 🚨 **Critical** (9.0~10.0) | 40 | 49.4% | **P0 (즉시 긴급 패치 필요)** |
-| ⚠️ **High** (7.0~8.9) | 35 | 43.2% | **P1 (차기 스프린트 내 교정)** |
-| 🟡 **Medium** (4.0~6.9) | 6 | 7.4% | **P2 (정기 패치 주기 반영)** |
+| 🚨 **Critical** (9.0~10.0) | 44 | 51.8% | **P0 (즉시 긴급 패치 필요)** |
+| ⚠️ **High** (7.0~8.9) | 35 | 41.2% | **P1 (차기 스프린트 내 교정)** |
+| 🟡 **Medium** (4.0~6.9) | 6 | 7.1% | **P2 (정기 패치 주기 반영)** |
 | 🟢 **Low** (0.1~3.9) | 0 | 0.0% | **P3 (모니터링 및 하드닝 권고)** |
 
 ### 🎯 MITRE ATT&CK 전술 분포 (Tactics Distribution)
 | MITRE 전술 (Tactic) | 매핑된 취약점 수 | 비중 |
 |---|---|---|
-| `Credential Access` | 11 | 13.6% |
-| `Execution` | 10 | 12.3% |
-| `Defense Evasion` | 10 | 12.3% |
-| `Privilege Escalation` | 9 | 11.1% |
-| `Initial Access` | 7 | 8.6% |
-| `Initial Access / Impact / Defense Evasion` | 3 | 3.7% |
-| `Lateral Movement` | 2 | 2.5% |
-| `Command and Control` | 2 | 2.5% |
-| `Credential Access / Collection` | 2 | 2.5% |
-| `Privilege Escalation / Defense Evasion` | 2 | 2.5% |
-| `Initial Access / Privilege Escalation` | 2 | 2.5% |
+| `Credential Access` | 11 | 12.9% |
+| `Execution` | 10 | 11.8% |
+| `Defense Evasion` | 10 | 11.8% |
+| `Privilege Escalation` | 9 | 10.6% |
+| `Initial Access` | 7 | 8.2% |
+| `Initial Access / Impact / Defense Evasion` | 3 | 3.5% |
+| `Lateral Movement` | 2 | 2.4% |
+| `Command and Control` | 2 | 2.4% |
+| `Credential Access / Collection` | 2 | 2.4% |
+| `Privilege Escalation / Defense Evasion` | 2 | 2.4% |
+| `Initial Access / Privilege Escalation` | 2 | 2.4% |
 | `Resource Development` | 1 | 1.2% |
 | `Impact` | 1 | 1.2% |
 | `Persistence` | 1 | 1.2% |
@@ -52,6 +52,10 @@
 | `Initial Access / Impact / Credential Access` | 1 | 1.2% |
 | `Collection / Credential Access / Impact` | 1 | 1.2% |
 | `Execution / Collection / Exfiltration` | 1 | 1.2% |
+| `Privilege Escalation / Impact` | 1 | 1.2% |
+| `Credential Access / Lateral Movement` | 1 | 1.2% |
+| `Privilege Escalation / Execution` | 1 | 1.2% |
+| `Persistence / Defense Evasion` | 1 | 1.2% |
 
 ### 📋 컴플라이언스 표준 매핑 현황 (Compliance Frameworks)
 
@@ -139,6 +143,10 @@
 | `2.10.14 6G NTN & O-RAN 통신망 인프라 제로 트러스트 보안 통제 (Near-RT RIC E2 SPIFFE mTLS 및 스키마 검증, Open Fronthaul eCPRI MACsec 및 NTS-PTP 동기화 방어, A1 서명 RBAC 및 UPF 슬라이스 TEID 격리, FIPS 203/204 사후양자 핸드오버 원격 증명)` | 1건 |
 | `2.10.15 CXL 3.1 & PCIe 6.0 분산 메모리 패브릭 제로 트러스트 통제 (Type-3 HDM 디코더 잠금, IDE AES-GCM-256 및 PASID DMA·Rowhammer 방어, CXL.cache 스누프 필터 격리 및 메모리 제로화, TDISP FIPS 204 ML-DSA-87 원격 증명)` | 1건 |
 | `2.10.16 AI Computer-Use Agent(CUA) 브라우저 격리 통제 (오리진 화이트리스트·SPIFFE 바인딩, 시각적 IPI·숨겨진 DOM 차단, HITL 승인 게이트·레이트 리미트, FIPS 204 ML-DSA-87 실행 궤적 증명)` | 1건 |
+| `2.10.17 AI 에이전틱 커머스 & 자율 결제 보안 통제 (위임 토큰 최소 권한·TTL/SPIFFE 바인딩, 자율 결제 한도·의도 HMAC 무결성, 웹훅 재전송·멱등성 방어, FIPS 204 ML-DSA-87 원장 쿼럼 증명)` | 1건 |
+| `2.10.18 멀티클라우드 AI 에이전트 SPIFFE/SPIRE 제로트러스트 메시 통제 (크로스-클라우드 Trust Bundle 서명·연합, 워크로드 어테스테이션·X.509-SVID 회전, Envoy/OPA mTLS·JWT-SVID 검증, FIPS 204 ML-DSA-87 원장 증명)` | 1건 |
+| `2.10.19 AI 에이전트 코드 실행 샌드박스 & eBPF/Wasm 격리 통제 (WASI Capability 최소화·Landlock LSM 격리, Seccomp-BPF 시스콜 차단·eBPF 정책 HMAC, Wasm Fuel·메모리 경계 보호, FIPS 204 ML-DSA-87 샌드박스 증명)` | 1건 |
+| `2.10.20 포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 무결성 통제 (DICE UDI·FIPS 204 ML-DSA-87 부트 검증, 단조 카운터 안티 롤백·PCR HMAC 봉인, BMC JTAG/UART 디버그 봉쇄·Redfish SPIFFE mTLS, X25519_MLKEM768 + ML-DSA-87 RoT 쿼럼 증명)` | 1건 |
 
 #### 🏛️ NIST CSF 2.0 프레임워크 카테고리
 | NIST CSF 2.0 카테고리 | 해당 취약점 수 |
@@ -222,6 +230,10 @@
 | `PR.AC-08 6G NTN & O-RAN Disaggregated RIC Zero-Trust Attestation, Open Fronthaul MACsec/PTP Integrity & Post-Quantum Handover Protection` | 1건 |
 | `PR.DS-15 CXL 3.1 Disaggregated Memory Fabric IDE Encryption, Snoop-Filter Side-Channel Isolation & TDISP Post-Quantum Attestation` | 1건 |
 | `PR.AC-09 Autonomous Computer-Use Agent Browser Origin Isolation, Visual Prompt-Injection Defense & HITL Governance` | 1건 |
+| `PR.AC-10 Autonomous Agentic Payment Delegation Least-Privilege, Spend Cap & Anti-Replay Ledger Attestation` | 1건 |
+| `PR.AC-11 Multi-Cloud AI Agent SPIFFE/SPIRE Zero-Trust Mesh Federation, Short-Lived SVID & OPA Governance` | 1건 |
+| `PR.PT-6 AI Agent Code Execution Sandbox Isolation via Wasmtime WASI, Landlock, Seccomp-BPF & eBPF LSM` | 1건 |
+| `PR.DS-12 Post-Quantum Firmware Root-of-Trust via DICE, Anti-Rollback Monotonic Counters & FIPS 204 ML-DSA-87` | 1건 |
 
 #### 🌐 OWASP Top 10 (2021) 취약점 분류
 | OWASP 분류 | 해당 취약점 수 |
@@ -270,6 +282,10 @@
 | `API10:2023 Rogue O-RAN xApp Injection, Open Fronthaul eCPRI/PTP Timing Spoofing & 6G NTN Slice Starvation` | 1건 |
 | `A01:2025 CXL Type-3 HDM Remapping, Cross-Tenant CXL.cache Snoop Leakage & TDISP Hardware Attestation Bypass` | 1건 |
 | `LLM01:2025 Computer-Use Agent Visual Indirect Prompt Injection, DOM Clickjacking & Autonomous Action Hijacking` | 1건 |
+| `LLM06:2025 Excessive Agency in Agentic Commerce, Unbounded Payment Delegation & Webhook Replay Fraud` | 1건 |
+| `A07:2025 Cross-Cloud SPIFFE Trust Bundle Spoofing, Workload Attestation Bypass & Mesh SVID Impersonation` | 1건 |
+| `LLM05:2025 Improper Output Handling & Unsandboxed AI Agent Code Execution / Container Escape` | 1건 |
+| `A08:2025 Hardware/Firmware Software Integrity Failure, Quantum-Vulnerable Boot Signing & Anti-Rollback Bypass` | 1건 |
 
 ---
 
@@ -2053,6 +2069,94 @@ Bind SPIFFE SVIDs to CXL nodes and lock HDM decoders, enforce PCIe 6.0 IDE AES-G
 **🛡️ 권고 교정 방안 (Remediation)**:
 ```text
 Enforce browser origin allowlists, clipboard isolation, and SPIFFE SVID binding; sanitize OCR screenshots and block transparent DOM overlays with HMAC-signed action scopes; require HITL approval on sensitive domains; and attest trajectories with X25519_MLKEM768 + FIPS 204 ML-DSA-87.
+```
+
+---
+
+### 82. [VIBE-2026-8201] Autonomous Agentic Payment Over-Delegation, Uncapped Spend & Webhook Replay Fraud
+- **대상 랩 / 환경**: `82 AgenticPaymentGuardLab AI Agentic Commerce & Delegated Payment Security Lab` (`Lab 82`)
+- **보안 분류**: `AI Agentic Payment Security`
+- **심각도**: **🚨 CRITICAL** (CVSS 3.1 Base Score: **`10.0`**)
+- **CVSS 3.1 Vector**: `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H`
+- **MITRE ATT&CK 매핑**: `T1550` — **Use Alternate Authentication Material: Delegated Agent Payment Token Abuse & Webhook Replay** (전술: `Privilege Escalation / Impact`)
+- **컴플라이언스 매핑**: 🇰🇷 KISA ISMS-P: `2.10.17 AI 에이전틱 커머스 & 자율 결제 보안 통제 (위임 토큰 최소 권한·TTL/SPIFFE 바인딩, 자율 결제 한도·의도 HMAC 무결성, 웹훅 재전송·멱등성 방어, FIPS 204 ML-DSA-87 원장 쿼럼 증명)` | 🏛️ NIST CSF 2.0: `PR.AC-10` | 🌐 OWASP Top 10: `LLM06:2025`
+- **영향을 받는 컴포넌트**: `AgenticPaymentGuardLab Delegation & Ledger Attestation Gateway (Port 8182)`
+
+**🔍 상세 취약점 분석 (Description)**:
+> Over-privileged or long-lived agent payment delegation tokens, missing transaction caps/intent HMACs, and unguarded merchant webhooks allow attackers to drain funds via rogue merchants or replayed settlement callbacks.
+
+**💥 잠재적 보안 영향도 (Impact)**:
+> Over-privileged or long-lived agent payment delegation tokens, missing transaction caps/intent HMACs, and unguarded merchant webhooks allow attackers to drain funds via rogue merchants or replayed settlement callbacks.
+
+**🛡️ 권고 교정 방안 (Remediation)**:
+```text
+Enforce narrowed payment scopes, <=300s TTL, merchant allowlists, and SPIFFE SVID binding; enforce <=$500 autonomous spend caps, daily limits, and HMAC-SHA256 intent integrity; validate webhook timestamp freshness, replay nonces, and idempotency keys; and attest ledgers with X25519_MLKEM768 + FIPS 204 ML-DSA-87.
+```
+
+---
+
+### 83. [VIBE-2026-8301] Cross-Cloud SPIFFE Trust Bundle Poisoning, Long-Lived SVID Theft & Mesh Impersonation
+- **대상 랩 / 환경**: `83 SpiffeMeshFederationLab Multi-Cloud AI Agent SPIFFE/SPIRE Zero-Trust Mesh Lab` (`Lab 83`)
+- **보안 분류**: `AI Mesh & Zero-Trust Identity`
+- **심각도**: **🚨 CRITICAL** (CVSS 3.1 Base Score: **`9.9`**)
+- **CVSS 3.1 Vector**: `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H`
+- **MITRE ATT&CK 매핑**: `T1552` — **Unsecured Credentials: Cross-Cloud Workload Identity Spoofing & Trust Bundle Hijacking** (전술: `Credential Access / Lateral Movement`)
+- **컴플라이언스 매핑**: 🇰🇷 KISA ISMS-P: `2.10.18 멀티클라우드 AI 에이전트 SPIFFE/SPIRE 제로트러스트 메시 통제 (크로스-클라우드 Trust Bundle 서명·연합, 워크로드 어테스테이션·X.509-SVID 회전, Envoy/OPA mTLS·JWT-SVID 검증, FIPS 204 ML-DSA-87 원장 증명)` | 🏛️ NIST CSF 2.0: `PR.AC-11` | 🌐 OWASP Top 10: `A07:2025`
+- **영향을 받는 컴포넌트**: `SpiffeMeshFederationLab Trust Bundle & Envoy/OPA Policy Gateway (Port 8183)`
+
+**🔍 상세 취약점 분석 (Description)**:
+> Unverified federated SPIFFE trust bundles, missing hardware/K8s workload attestation, or unrotated X.509-SVIDs allow rogue workloads to impersonate privileged AI orchestrators across cloud meshes.
+
+**💥 잠재적 보안 영향도 (Impact)**:
+> Unverified federated SPIFFE trust bundles, missing hardware/K8s workload attestation, or unrotated X.509-SVIDs allow rogue workloads to impersonate privileged AI orchestrators across cloud meshes.
+
+**🛡️ 권고 교정 방안 (Remediation)**:
+```text
+Verify trust bundle signatures and federation allowlists; enforce workload attestation and <=600s X.509-SVID rotation with HMAC validation; enforce Envoy mTLS peer checks, OPA policies, and JWT-SVID audience binding; and attest federated bundles with X25519_MLKEM768 + FIPS 204 ML-DSA-87.
+```
+
+---
+
+### 84. [VIBE-2026-8401] Unsandboxed AI Agent Code Execution, Seccomp/eBPF Bypass & Wasm Linear Memory Escape
+- **대상 랩 / 환경**: `84 AgentEbpfWasmSandboxLab AI Agent Code Execution Sandbox & eBPF/Wasm Isolation Lab` (`Lab 84`)
+- **보안 분류**: `AI Sandbox & Kernel/Wasm Isolation`
+- **심각도**: **🚨 CRITICAL** (CVSS 3.1 Base Score: **`9.9`**)
+- **CVSS 3.1 Vector**: `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H`
+- **MITRE ATT&CK 매핑**: `T1611` — **Escape to Host: AI Agent Sandbox Breakout & Kernel Syscall Abuse** (전술: `Privilege Escalation / Execution`)
+- **컴플라이언스 매핑**: 🇰🇷 KISA ISMS-P: `2.10.19 AI 에이전트 코드 실행 샌드박스 & eBPF/Wasm 격리 통제 (WASI Capability 최소화·Landlock LSM 격리, Seccomp-BPF 시스콜 차단·eBPF 정책 HMAC, Wasm Fuel·메모리 경계 보호, FIPS 204 ML-DSA-87 샌드박스 증명)` | 🏛️ NIST CSF 2.0: `PR.PT-6` | 🌐 OWASP Top 10: `LLM05:2025`
+- **영향을 받는 컴포넌트**: `AgentEbpfWasmSandboxLab Wasmtime WASI & eBPF LSM Policy Engine (Port 8184)`
+
+**🔍 상세 취약점 분석 (Description)**:
+> Permissive WASI capabilities, missing Landlock/Seccomp-BPF filters (allowing ptrace/bpf), or unbounded Wasm execution without fuel metering allow malicious AI-generated payloads to escape the sandbox or exhaust host resources.
+
+**💥 잠재적 보안 영향도 (Impact)**:
+> Permissive WASI capabilities, missing Landlock/Seccomp-BPF filters (allowing ptrace/bpf), or unbounded Wasm execution without fuel metering allow malicious AI-generated payloads to escape the sandbox or exhaust host resources.
+
+**🛡️ 권고 교정 방안 (Remediation)**:
+```text
+Minimize WASI preopens and enforce Landlock LSM with <=512MB memory cap; enforce strict Seccomp-BPF blocking ptrace/bpf with HMAC-signed eBPF policies; enable Wasm fuel metering, bounds checks, and stack canaries; and attest sandbox state with X25519_MLKEM768 + FIPS 204 ML-DSA-87.
+```
+
+---
+
+### 85. [VIBE-2026-8501] Quantum-Vulnerable Firmware Signing, Anti-Rollback Bypass & Unauthenticated BMC Debug Access
+- **대상 랩 / 환경**: `85 PqcFirmwareRotLab Post-Quantum Firmware & Hardware Root-of-Trust Lab` (`Lab 85`)
+- **보안 분류**: `Hardware Root-of-Trust & Post-Quantum Firmware`
+- **심각도**: **🚨 CRITICAL** (CVSS 3.1 Base Score: **`9.6`**)
+- **CVSS 3.1 Vector**: `CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H`
+- **MITRE ATT&CK 매핑**: `T1542` — **Pre-OS Boot: System Firmware Implant & Hardware Root-of-Trust Compromise** (전술: `Persistence / Defense Evasion`)
+- **컴플라이언스 매핑**: 🇰🇷 KISA ISMS-P: `2.10.20 포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 무결성 통제 (DICE UDI·FIPS 204 ML-DSA-87 부트 검증, 단조 카운터 안티 롤백·PCR HMAC 봉인, BMC JTAG/UART 디버그 봉쇄·Redfish SPIFFE mTLS, X25519_MLKEM768 + ML-DSA-87 RoT 쿼럼 증명)` | 🏛️ NIST CSF 2.0: `PR.DS-12` | 🌐 OWASP Top 10: `A08:2025`
+- **영향을 받는 컴포넌트**: `PqcFirmwareRotLab DICE/TPM2 RoT & Redfish BMC Controller (Port 8185)`
+
+**🔍 상세 취약점 분석 (Description)**:
+> Legacy RSA-2048 firmware signatures, unprotected SPI flash, missing monotonic counter anti-rollback enforcement, or unlocked BMC JTAG/UART debug ports allow persistent pre-OS bootkits and quantum-era signature forgery.
+
+**💥 잠재적 보안 영향도 (Impact)**:
+> Legacy RSA-2048 firmware signatures, unprotected SPI flash, missing monotonic counter anti-rollback enforcement, or unlocked BMC JTAG/UART debug ports allow persistent pre-OS bootkits and quantum-era signature forgery.
+
+**🛡️ 권고 교정 방안 (Remediation)**:
+```text
+Enforce DICE UDI binding with FIPS 204 ML-DSA-87 boot verification and SPI flash write protection; enforce hardware monotonic counter anti-rollback with HMAC-sealed TPM 2.0 PCR quotes; lock JTAG/UART debug ports and require SPIFFE mTLS for Redfish; and attest firmware state with X25519_MLKEM768 + ML-DSA-87.
 ```
 
 ---

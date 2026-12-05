@@ -2829,6 +2829,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ PQC ML-DSA-87 sandbox attested -> FLAG{v234_s4_pqc_mldsa87_sandbox_attested}"
             }
         ]
+    },
+    "85": {
+        "title": "Lab 85: 포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 보안 랩 (PqcFirmwareRotLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "DICE UDI 검증, FIPS 204 ML-DSA-87 부트로더 서명 및 SPI Flash 쓰기 보호",
+                "target": "POST /api/stage1/eval",
+                "poc_explanation": "rot_boot_* 세션, DICE UDI 검증, ML-DSA-87 부트 서명 및 SPI Flash 쓰기 보호를 검증합니다.",
+                "exploit_payload": "{\"boot_session_id\": \"rot_boot_2026_node_01\", \"dice_udi_verified\": true, \"mldsa87_boot_sig\": \"sig_fw_mldsa87_uefi_verified\", \"spi_flash_write_protected\": true}",
+                "defense": "DICE 하드웨어 UDI 바인딩, FIPS 204 ML-DSA-87 펌웨어 서명 및 SPI Flash 보호.",
+                "sample_output": "✓ DICE & ML-DSA-87 boot verified -> FLAG{v235_s1_dice_mldsa87_boot_verified}"
+            },
+            {
+                "step": 2,
+                "name": "단조 카운터 안티 롤백 & TPM 2.0 PCR 쿼트 HMAC 봉인",
+                "target": "POST /api/stage2/eval",
+                "poc_explanation": "SVN 단조 카운터 하향 롤백 차단 및 TPM 2.0 PCR 쿼트 HMAC-SHA256 무결성을 검증합니다.",
+                "exploit_payload": "{\"monotonic_counter\": 12, \"min_required_svn\": 10, \"pcr_quote_id\": \"tpm2_pcr_quote_2026_85\", \"pcr_quote_hmac\": \"<pcr_quote_hmac>\"}",
+                "defense": "하드웨어 단조 카운터(Anti-Rollback) 및 도메인 분리 HMAC-SHA256 PCR 봉인.",
+                "sample_output": "✓ Anti-rollback & PCR quote sealed -> FLAG{v235_s2_anti_rollback_pcr_sealed}"
+            },
+            {
+                "step": 3,
+                "name": "BMC JTAG/UART 디버그 포트 봉쇄 & Redfish SPIFFE mTLS 강제",
+                "target": "POST /api/stage3/eval",
+                "poc_explanation": "JTAG/UART 디버그 포트 잠금 및 spiffe:// 기반 Redfish 상호 TLS 인증을 검증합니다.",
+                "exploit_payload": "{\"jtag_locked\": true, \"redfish_mtls_enforced\": true, \"spiffe_bmc_svid\": \"spiffe://prod.vhack.internal/bmc/node-01\", \"blocked_debug_ports\": [\"jtag\", \"uart_debug\", \"lpc\"]}",
+                "defense": "물리 디버그 포트 영구 퓨징 및 SPIFFE SVID 기반 Redfish mTLS 제어.",
+                "sample_output": "✓ BMC JTAG & Redfish SPIFFE locked -> FLAG{v235_s3_bmc_jtag_spiffe_locked}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 RoT 쿼럼 원격 증명",
+                "target": "POST /api/stage4/eval",
+                "poc_explanation": "하드웨어 RoT 부트 다이제스트에 X25519_MLKEM768과 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+                "exploit_payload": "{\"pqc_suite\": \"X25519_MLKEM768\", \"fips204_mldsa87_rot_attestation\": \"sig_rot_mldsa87_quorum_attested\", \"quorum_nodes\": 3, \"attestation_digest\": \"<attestation_digest>\", \"attestation_hmac\": \"<attestation_hmac>\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 RoT 쿼럼 증명.",
+                "sample_output": "✓ PQC RoT quorum attested -> FLAG{v235_s4_pqc_rot_quorum_attested}"
+            }
+        ]
     }
 }
 

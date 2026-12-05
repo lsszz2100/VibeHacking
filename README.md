@@ -21,9 +21,9 @@
 
 <br/>
 
-[![Play the Wargame](https://img.shields.io/badge/🎮_워게임_플레이-터미널_침투·3360_문제-9933FF?style=for-the-badge&labelColor=0d0d0d)](https://lsszz2100.github.io/VibeHacking/) &nbsp; [![Wargame source](https://img.shields.io/badge/🧩_워게임_소개-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
+[![Play the Wargame](https://img.shields.io/badge/🎮_워게임_플레이-터미널_침투·3395_문제-9933FF?style=for-the-badge&labelColor=0d0d0d)](https://lsszz2100.github.io/VibeHacking/) &nbsp; [![Wargame source](https://img.shields.io/badge/🧩_워게임_소개-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
 
-> 🎮 **브라우저 터미널에서 즐기는 침투 CTF 워게임** — 가짜 셸(`connect`·`cat`·`submit`)로 표적 `vibe.corp`의 보안 계층 5개(외곽→웹서버→내부망→금고→코어)를 한 계층씩 뚫어 3360 문제를 클리어. 부팅 시퀀스·`ACCESS GRANTED` 연출·매트릭스 레인·사운드·힌트·한영 지원. 본 레포의 96개 트랙 주제 기반. ([소개](wargame/README.md) · GitHub Pages 활성화 후 접속 가능)
+> 🎮 **브라우저 터미널에서 즐기는 침투 CTF 워게임** — 가짜 셸(`connect`·`cat`·`submit`)로 표적 `vibe.corp`의 보안 계층 5개(외곽→웹서버→내부망→금고→코어)를 한 계층씩 뚫어 3395 문제를 클리어. 부팅 시퀀스·`ACCESS GRANTED` 연출·매트릭스 레인·사운드·힌트·한영 지원. 본 레포의 97개 트랙 주제 기반. ([소개](wargame/README.md) · GitHub Pages 활성화 후 접속 가능)
 
 <br/>
 
@@ -41,7 +41,7 @@
   &nbsp;
   <img src="https://img.shields.io/badge/ARCH-Linux_x86__64_/_Kernel_eBPF-blue?style=flat-square&labelColor=161b22" />
   &nbsp;
-  <img src="https://img.shields.io/badge/CORE-v2.34.0_RELEASE-blueviolet?style=flat-square&labelColor=161b22" />
+  <img src="https://img.shields.io/badge/CORE-v2.35.0_RELEASE-blueviolet?style=flat-square&labelColor=161b22" />
   &nbsp;
   <img src="https://img.shields.io/badge/AUDIT-100%25_ALL_GREEN-brightgreen?style=flat-square&labelColor=161b22" />
 </div>
@@ -54,10 +54,10 @@ root@vibehacking:~# cat mission.txt
   [MISSION] 실전 사이버보안 완전 정복 바이블 & AI 보안 에이전트 벤치마크
 ──────────────────────────────────────────────────────────────────────────────
   • 실전 투입 역량 : 이론부터 실습까지, CTF · 버그바운티 · 모의해킹 · 레드팀 실전 완벽 투입
-  • 지식 베이스    : 75개 전 섹션 · 493개 챕터 · 84개 도커 실습 랩 체계적 집대성
+  • 지식 베이스    : 75개 전 섹션 · 493개 챕터 · 85개 도커 실습 랩 체계적 집대성
   • 2026 프론티어  : Claude Opus 5.5 · GPT-6.1/5.6 · Gemini 4 Pro 시대 취약점 연구
   • 전문 도메인    : 광학 PUF · 양자 신경망 · 커널 eBPF · 6G O-RAN · CXL 3.1 패브릭
-  • 인터랙티브     : 96개 전문 트랙 · 3,360개 챌린지 · 50개 아키텍처 시뮬레이터
+  • 인터랙티브     : 97개 전문 트랙 · 3,395개 챌린지 · 50개 아키텍처 시뮬레이터
 ──────────────────────────────────────────────────────────────────────────────
 root@vibehacking:~# █
 ```
@@ -71,7 +71,7 @@ root@vibehacking:~# █
 <td width="55%">
 
 ```python
-# VibeHacking Feature Matrix (v2.34.0)
+# VibeHacking Feature Matrix (v2.35.0)
 features = {
     "실전 코드 우선"  : "모든 섹션 복붙 가능한 완성형 CLI (vhack.py)",
     "AI 통합 체계"    : "Claude Opus 5.5 + GPT-6.1 / 5.6 보안 워크플로",
@@ -79,8 +79,8 @@ features = {
     "한국어 완성도"  : "처음부터 한국어로 기획·작성된 보안 지식 SSOT",
     "글로벌 다국어"  : "한국어 / English / 日本語 / 中文 4개 국어 지원",
     "완전한 커버리지": "75개 섹션 · 492개 실전 챕터 전 보안 도메인",
-    "골든 실습 환경"  : "도커 기반 84개 랩 완비 (127.0.0.1 루프백 격리)",
-    "브라우저 워게임": "96개 전문 트랙 · 3,360개 챌린지 · 50개 시뮬레이터",
+    "골든 실습 환경"  : "도커 기반 85개 랩 완비 (127.0.0.1 루프백 격리)",
+    "브라우저 워게임": "97개 전문 트랙 · 3,395개 챌린지 · 50개 시뮬레이터",
     "실전 공방 아레나": "vhack range · soc · patch · arena 4대 공방 엔진",
 }
 assert all(features.values()), "All checks passed ✓ (855+ Tests 100% Green)"
@@ -95,8 +95,8 @@ assert all(features.values()), "All checks passed ✓ (855+ Tests 100% Green)"
 | 🟠 공격·레드팀 | 11–25 섹션 | Offensive (90 챕터) |
 | 🟡 고급 기법 | 26–40 섹션 | Advanced (90 챕터) |
 | 🟢 전문 영역 | 41–75 섹션 | Specialist (252 챕터) |
-| 🧪 Hands-on 랩 | **84개 Labs** | 100% 127.0.0.1 격리 |
-| 🎮 터미널 워게임 | **96 Tracks** | 3,360제 · 50 시뮬레이터 |
+| 🧪 Hands-on 랩 | **85개 Labs** | 100% 127.0.0.1 격리 |
+| 🎮 터미널 워게임 | **96 Tracks** | 3,395제 · 50 시뮬레이터 |
 | ⚔️ 실전 공방 아레나 | **4대 엔진** | Range·SOC·Patch·AI Duel |
 | 🤖 AI 에이전트 평가 | **Agent-Eval 2.0** | SuperSec 100점 만점 SOTA |
 
@@ -1711,7 +1711,7 @@ labs/
 └── stop_all.sh                  ← 전체 랩 일괄 안전 종료 스크립트
 ```
 
-총 **84개 도커 기반 Hands-on 보안 실습 환경 완비** — 웹·바이너리·네트워크·클라우드·PQC·eBPF·AI 에이전트·GPU·양자·광학 PUF·6G O-RAN·CXL 3.1 패브릭·eBPF/Wasm 샌드박스까지 로컬 `127.0.0.1` 루프백 환경에서 안전하게 즉시 실습 가능합니다. `vhack lab start <번호>` 또는 `bash labs/start_lab.sh <번호>` 한 번으로 원하는 랩을 단독 격리 기동할 수 있습니다.
+총 **85개 도커 기반 Hands-on 보안 실습 환경 완비** — 웹·바이너리·네트워크·클라우드·PQC·eBPF·AI 에이전트·GPU·양자·광학 PUF·6G O-RAN·CXL 3.1 패브릭·eBPF/Wasm 샌드박스까지 로컬 `127.0.0.1` 루프백 환경에서 안전하게 즉시 실습 가능합니다. `vhack lab start <번호>` 또는 `bash labs/start_lab.sh <번호>` 한 번으로 원하는 랩을 단독 격리 기동할 수 있습니다.
 
 ### ⚔️ 4대 실전 해킹·방어·AI 공방 아레나 CLI
 

@@ -50,7 +50,8 @@
     50. `69_LLM_Security/09_agentic_commerce_and_delegated_payment_security_deepdive.md` (AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 심층 분석: OAuth 2.0 RAR RFC 9396, DPoP RFC 9449, `NaN`/`Inf` 한도 우회 방어, TOCTOU 가격 변조 차단, 웹훅 멱등성 및 `X25519_MLKEM768` + `ML-DSA-87` 원장 증명)
   - **75개 전 챕터 웹 뷰어 / 온라인 리더 포털 구축**: Docsify 기반 다크 테마 웹 리더(`index.html`, `docs/`, `docs/vendor/` 오프라인 자산화 완비), `vhack docs [--port 3000]` 로컬 포털 CLI 완비
   - **75개 전 섹션 README.md 인덱스 동기화 완비**: [tools/sync_section_readmes.py](tools/sync_section_readmes.py)를 통한 자동 동기화 (26개 섹션 목차 테이블 코드 누출 전면 정제 완료)
-- **인터랙티브 실습 랩 (Docker Labs)**: **총 84개 골든 실전 랩 완비** (`labs/01` ~ `labs/84`)
+- **인터랙티브 실습 랩 (Docker Labs)**: **총 85개 골든 실전 랩 완비** (`labs/01` ~ `labs/85`)
+  - **Lab 85 (PqcFirmwareRotLab)**: 포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 보안 랩 (포트: `8185`, `127.0.0.1` 루프백 격리, DICE/ML-DSA-87/Anti-Rollback/BMC SPIFFE/3-Node RoT Quorum 4단계 구축)
   - **Lab 84 (AgentEbpfWasmSandboxLab)**: AI 에이전트 코드 실행 샌드박스 & eBPF/Wasm 격리 보안 랩 (포트: `8184`, `127.0.0.1` 루프백 격리, WASI/Landlock/Seccomp-BPF/Fuel/ML-DSA-87 4단계 구축)
   - **Lab 83 (SpiffeMeshFederationLab)**: 멀티클라우드 AI 에이전트 SPIFFE/SPIRE 제로트러스트 메시 보안 랩 (포트: `8183`, `127.0.0.1` 루프백 격리)
   - **Lab 82 (AgenticPaymentGuardLab)**: AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 랩 (포트: `8182`, `127.0.0.1` 루프백 격리)
@@ -120,12 +121,12 @@
   - **Lab 66 (AiSandboxEscapeSupplyChainLab)**: AI 에이전트 샌드박스 탈출 & 공급망 패키지 격리 방어 실전 랩 (포트: `8066`, `127.0.0.1` 루프백 격리, Stage 1: 악성 PyPI Typosquatting 공급망 패키지 주입 vs SHA-256 해시 락파일 & 무결성 오딧, Stage 2: sys.modules 오염 및 런타임 몽키패치 탈취 vs 런타임 무결성 가드 & 불변 모듈 봉쇄, Stage 3: Python ctype/ptrace 기반 샌드박스 탈출 메모리 오염 vs 엄격 Seccomp-BPF & Landlock LSM 프로세스 격리, Stage 4: 사이드채널 기반 외부 C2 데이터 유출 vs 제로 트러스트 egress 방화벽 & 감사 로깅 4단계 구축)
   - **Lab 67 (ConfidentialAiInferenceLab)**: 기밀 AI 추론 & 하드웨어 TEE 원격 증명/가중치 보호/캐시 부채널 방어 실전 랩 (포트: `8067`, `127.0.0.1` 루프백 격리, Stage 1: 비보호 호스트 메모리 내 평문 신경망 가중치 탈취 vs AES-256-GCM TEE 봉인 및 메모리 암호화, Stage 2: 가짜 원격 증명 보고서 위조 vs 하드웨어 기반 Quote/PCR 서명 및 EPID/ECDSA 암호 검증, Stage 3: Flush+Reload 캐시 타이밍 부채널 추론 토큰 스누핑 vs 불리언 마스킹 활성화 텐서 & 캐시 노이즈 지터링, Stage 4: 악성 가중치 변조 공급망 주입 vs hmac.compare_digest 상수 시간 해시 검증 & 불변 락 4단계 구축)
   - **Lab 68 (AutonomousAgentSwarmLab)**: 자율 멀티에이전트 스웜 침투 협업 & 비잔틴 분산 방어 실전 랩 (포트: `8068`, `127.0.0.1` 루프백 격리, Stage 1: 사칭 워커 에이전트 무단 RPC 등록 시도 vs X.509 mTLS 및 SPIFFE ID 신원 고정 검증, Stage 2: 스웜 비잔틴 고장 가중치 투표 오염 vs PBFT 3단계 합의 쿼럼 및 이상치 격리, Stage 3: 프롬프트 주입을 통한 공유 컨텍스트 윈도우 메모리 탈취 vs Linux Landlock LSM 무특권 네임스페이스 격리 및 불변 읽기전용 락, Stage 4: 워커 간 로컬 IPC 연쇄 횡적 이동 전파 vs Cilium Tetragon eBPF sys_enter_connect 실시간 감지 및 0ms SIGKILL 즉시 사살 4단계 구축)
-- **브라우저 & 터미널 워게임**: **총 96개 트랙 / 3,360문제 돌파** (`wargame/index.html`, HUD `0/3360`, `vhack play`)
+- **브라우저 & 터미널 워게임**: **총 97개 트랙 / 3,395문제 돌파** (`wargame/index.html`, HUD `0/3395`, `vhack play`)
   - **터미널 네이티브 워게임 클라이언트 (`vhack play`)**: 96개 트랙 로드맵, 문제 검색, 지문/힌트 열람, 플래그 제출 및 로컬 진행도(`~/.vhack_wargame_progress.json`, `0o600` 권한 보호) 자동 저장 완비
   - **PWA 및 오프라인 지원 완비**: `manifest.json`, `sw.js` 서비스 워커 적용 및 데스크톱/모바일 앱 설치 지원
   - **워게임 UX 기능 고도화**: 진행도 JSON 파일 백업/복원(`export json`, `import [file]`, 💾/📂 버튼), 10대 요원 업적/뱃지 시스템(`badges` 명령어, 🏆 HUD 버튼 및 모달 팝업, CRT 토스트 알림) 완비
   - **Web Audio API 8-bit 치프튠 사운드 FX 엔진**: 브라우저 사운드 합성 탑재
-  - **워게임 50대 인터랙티브 보안 플레이그라운드**: AI 에이전트 eBPF/Wasm 샌드박스 시뮬레이터(Simulator #50, `agent_ebpf_wasm_sim.html`), 멀티클라우드 SPIFFE/SPIRE 메시 시뮬레이터(Simulator #49, `spiffe_mesh_sim.html`), 에이전틱 결제 가드 시뮬레이터(Simulator #48, `agentic_payment_sim.html`), CUA 브라우저 격리 시뮬레이터(#47), CXL 3.1 메모리 패브릭 시뮬레이터(#46), 6G O-RAN 시뮬레이터(#45), 연합 학습 모델 중독 & DP-SGD 시뮬레이터(Simulator #44, `fed_learning_sim.html`), 저궤도 위성 광통신 & 우주 QKD 시뮬레이터(Simulator #43, `satcom_qkd_sim.html`), 뇌 모사 뉴로모픽 SNN/멤리스터 글리치 시뮬레이터(Simulator #42), 광 집적회로 PUF 인스펙터(#41), 양자 신경망 하이브리드 분석기(#40), 실리콘 광자 QKD 인스펙터(#39), AI 에이전트 장기 메모리 오염 탐지기(#38), GPU 부채널 워크로드 분석기(#37), 자율 커널 라이브 패치 시뮬레이터(#36), AI 모델 가중치 검증기 & SafeTensors 하드닝 인스펙터(Simulator #35) 외 50종 단독 실행형 플레이그라운드 완비
+  - **워게임 51대 인터랙티브 보안 플레이그라운드**: 포스트 양자 펌웨어 RoT 시뮬레이터(Simulator #51, `pqc_firmware_rot_sim.html`), AI 에이전트 eBPF/Wasm 샌드박스 시뮬레이터(Simulator #50, `agent_ebpf_wasm_sim.html`), 멀티클라우드 SPIFFE/SPIRE 메시 시뮬레이터(Simulator #49, `spiffe_mesh_sim.html`), 에이전틱 결제 가드 시뮬레이터(Simulator #48, `agentic_payment_sim.html`), CUA 브라우저 격리 시뮬레이터(#47), CXL 3.1 메모리 패브릭 시뮬레이터(#46), 6G O-RAN 시뮬레이터(#45), 연합 학습 모델 중독 & DP-SGD 시뮬레이터(Simulator #44, `fed_learning_sim.html`), 저궤도 위성 광통신 & 우주 QKD 시뮬레이터(Simulator #43, `satcom_qkd_sim.html`), 뇌 모사 뉴로모픽 SNN/멤리스터 글리치 시뮬레이터(Simulator #42), 광 집적회로 PUF 인스펙터(#41), 양자 신경망 하이브리드 분석기(#40), 실리콘 광자 QKD 인스펙터(#39), AI 에이전트 장기 메모리 오염 탐지기(#38), GPU 부채널 워크로드 분석기(#37), 자율 커널 라이브 패치 시뮬레이터(#36), AI 모델 가중치 검증기 & SafeTensors 하드닝 인스펙터(Simulator #35) 외 50종 단독 실행형 플레이그라운드 완비
   - **66~90번째 트랙 완비**:
     - `weightsec` ⚖️ AI 신경망 가중치 스테가노그래피 & SafeTensors 공급망 방어 (35개 문제: Tier 0~4)
     - `adgraph` 🩸 AD BloodHound & 공격 그래프 (35개 문제: Tier 0~4)

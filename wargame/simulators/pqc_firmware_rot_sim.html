@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator #51: Post-Quantum Firmware & Hardware Root-of-Trust Lab</title>
+  <style>
+    :root { --bg: #0b1120; --panel: #111827; --border: #1f2937; --accent: #38bdf8; --ok: #34d399; --bad: #f87171; --text: #e5e7eb; }
+    body { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    h1 { color: var(--accent); font-size: 1.4rem; margin-bottom: 6px; }
+    .sub { color: #9ca3af; font-size: 0.9rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    label { display: flex; align-items: center; gap: 8px; margin: 8px 0; cursor: pointer; font-size: 0.9rem; }
+    input[type="number"] { width: 80px; background: #030712; color: var(--text); border: 1px solid #374151; border-radius: 6px; padding: 4px 8px; }
+    button { background: var(--accent); color: #030712; border: none; border-radius: 8px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+    .log { background: #030712; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-top: 16px; min-height: 140px; white-space: pre-wrap; font-size: 0.85rem; }
+    .ok { color: var(--ok); } .bad { color: var(--bad); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 Simulator #51: Post-Quantum Firmware &amp; Hardware Root-of-Trust (RoT)</h1>
+    <div class="sub">DICE UDI · FIPS 204 ML-DSA-87 · Hardware Anti-Rollback · BMC SPIFFE mTLS · 3-Node RoT Quorum</div>
+    <div class="grid">
+      <div class="card">
+        <strong>1. Boot &amp; Flash RoT</strong>
+        <label><input type="checkbox" id="mldsa" checked /> FIPS 204 ML-DSA-87 Boot Sig</label>
+        <label><input type="checkbox" id="spiw" checked /> SPI Flash Write-Protect</label>
+        <label><input type="checkbox" id="dice" checked /> DICE UDI Binding</label>
+      </div>
+      <div class="card">
+        <strong>2. Anti-Rollback &amp; PCR</strong>
+        <label>SVN: <input type="number" id="svn" value="12" min="1" /></label>
+        <label>Min SVN: <input type="number" id="minsvn" value="10" min="1" /></label>
+        <label><input type="checkbox" id="pcr" checked /> TPM 2.0 PCR HMAC Sealed</label>
+      </div>
+      <div class="card">
+        <strong>3. BMC &amp; Quorum</strong>
+        <label><input type="checkbox" id="jtag" checked /> JTAG/UART eFuse Locked</label>
+        <label><input type="checkbox" id="spiffe" checked /> Redfish SPIFFE mTLS</label>
+        <label>Quorum Nodes: <input type="number" id="nodes" value="3" min="1" /></label>
+      </div>
+    </div>
+    <button onclick="runEval()">Run Hardware RoT Attestation</button>
+    <div id="log" class="log">Ready to evaluate post-quantum firmware Root-of-Trust posture...</div>
+  </div>
+  <script>
+    function runEval() {
+      const mldsa = document.getElementById('mldsa').checked;
+      const spiw = document.getElementById('spiw').checked;
+      const dice = document.getElementById('dice').checked;
+      const svn = Number(document.getElementById('svn').value);
+      const minsvn = Number(document.getElementById('minsvn').value);
+      const pcr = document.getElementById('pcr').checked;
+      const jtag = document.getElementById('jtag').checked;
+      const spiffe = document.getElementById('spiffe').checked;
+      const nodes = Number(document.getElementById('nodes').value);
+      const out = [];
+      let pass = true;
+
+      if (!mldsa || !spiw || !dice) {
+        out.push('[FAIL] Stage 1: Legacy RSA or unprotected SPI flash allows bootkit implant.');
+        pass = false;
+      } else {
+        out.push('[PASS] Stage 1: DICE UDI + ML-DSA-87 boot signature & SPI flash lock verified.');
+      }
+
+      if (svn < minsvn || !pcr) {
+        out.push('[FAIL] Stage 2: Firmware rollback or unsealed TPM 2.0 PCR quote detected.');
+        pass = false;
+      } else {
+        out.push('[PASS] Stage 2: Monotonic counter anti-rollback (SVN ' + svn + ' >= ' + minsvn + ') & PCR HMAC sealed.');
+      }
+
+      if (!jtag || !spiffe) {
+        out.push('[FAIL] Stage 3: Unlocked BMC JTAG/UART or missing Redfish SPIFFE mTLS.');
+        pass = false;
+      } else {
+        out.push('[PASS] Stage 3: BMC JTAG eFuse locked & Redfish SPIFFE mTLS enforced.');
+      }
+
+      if (nodes < 3) {
+        out.push('[FAIL] Stage 4: Quorum nodes < 3; Byzantine RoT attestation insufficient.');
+        pass = false;
+      } else {
+        out.push('[PASS] Stage 4: X25519_MLKEM768 + ML-DSA-87 ' + nodes + '-node RoT quorum attested.');
+      }
+
+      const logEl = document.getElementById('log');
+      logEl.className = 'log ' + (pass ? 'ok' : 'bad');
+      logEl.textContent = out.join('\n') + '\n\n' + (pass ? 'STATUS: ZERO-COMPROMISE ROT VERIFIED' : 'STATUS: HARDWARE ROT POLICY VIOLATION');
+    }
+  </script>
+</body>
+</html>

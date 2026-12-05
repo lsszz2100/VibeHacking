@@ -111,6 +111,7 @@ const PLANTED = {
 // A challenge the net catches that is not planted. Each is a knowledge question
 // whose wording merely brushes the net; the reason is the point of the entry.
 const NOT_PLANTED = {
+  t0_pqcfirmware_uart_console_disable: 'computed from PQCFW_CHALLENGE_ID in prompt; hardware UART console is scenario context',
   t0_cuasec_autonomous_browser_agent_attack_surface: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
   t0_cuasec_visual_indirect_prompt_injection_basics: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',
   t0_cuasec_hidden_dom_clickjacking_overlay_risk: 'computed from CUASEC_CHALLENGE_ID in prompt; browser DOM/cookie/console terms are scenario context',

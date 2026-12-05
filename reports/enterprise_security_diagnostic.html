@@ -68,9 +68,9 @@
         <header>
             <h1>🛡️ VibeHacking Enterprise Security Diagnostic Report</h1>
             <div class="header-meta">
-                <span><b>Generated:</b> 2026-12-01 22:09:10</span>
-                <span><b>Assessment Scope:</b> 81 Labs</span>
-                <span><b>Total Vulnerabilities:</b> 81 Findings</span>
+                <span><b>Generated:</b> 2026-12-05 12:00:55</span>
+                <span><b>Assessment Scope:</b> 85 Labs</span>
+                <span><b>Total Vulnerabilities:</b> 85 Findings</span>
                 <span><b>Standard:</b> CVSS 3.1, MITRE ATT&amp;CK, KISA ISMS-P, NIST CSF 2.0 &amp; OWASP Top 10</span>
             </div>
         </header>
@@ -80,15 +80,15 @@
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">Assessed Labs</div>
-                    <div class="stat-value">81</div>
+                    <div class="stat-value">85</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">Average CVSS</div>
-                    <div class="stat-value">8.7</div>
+                    <div class="stat-value">8.8</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">Critical Findings</div>
-                    <div class="stat-value" style="color: var(--crit-color)">40</div>
+                    <div class="stat-value" style="color: var(--crit-color)">44</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">High Findings</div>
@@ -102,21 +102,21 @@
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">KISA ISMS-P Controls</div>
-                    <div class="stat-value" style="color: #34d399">81</div>
+                    <div class="stat-value" style="color: #34d399">85</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">NIST CSF 2.0 Categories</div>
-                    <div class="stat-value" style="color: var(--accent-blue)">79</div>
+                    <div class="stat-value" style="color: var(--accent-blue)">83</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-label">OWASP Top 10 Categories</div>
-                    <div class="stat-value" style="color: var(--med-color)">44</div>
+                    <div class="stat-value" style="color: var(--med-color)">48</div>
                 </div>
             </div>
         </section>
 
         <section>
-            <h2 class="section-title">3. Detailed Findings (81 Findings)</h2>
+            <h2 class="section-title">3. Detailed Findings (85 Findings)</h2>
             
             <div class="finding-card critical">
                 <div class="finding-header">
@@ -2383,6 +2383,118 @@
                 <div class="remediation-box">
                     <b>🛡️ 대응 권고사항 (Remediation):</b>
                     <pre>Enforce browser origin allowlists, clipboard isolation, and SPIFFE SVID binding; sanitize OCR screenshots and block transparent DOM overlays with HMAC-signed action scopes; require HITL approval on sensitive domains; and attest trajectories with X25519_MLKEM768 + FIPS 204 ML-DSA-87.</pre>
+                </div>
+            </div>
+            
+            <div class="finding-card critical">
+                <div class="finding-header">
+                    <div class="finding-title-group">
+                        <span class="finding-num">#82</span>
+                        <span class="badge critical">CRITICAL 10.0</span>
+                        
+                        <h3 class="finding-title">Autonomous Agentic Payment Over-Delegation, Uncapped Spend &amp; Webhook Replay Fraud</h3>
+                    </div>
+                    <span class="vuln-id">VIBE-2026-8201</span>
+                </div>
+                <div class="finding-meta">
+                    <span class="meta-item"><b>Target:</b> 82 AgenticPaymentGuardLab AI Agentic Commerce &amp; Delegated Payment Security Lab</span>
+                    <span class="meta-item"><b>Category:</b> AI Agentic Payment Security</span>
+                    <span class="meta-item"><b>MITRE:</b> <span class="tag">T1550</span> Use Alternate Authentication Material: Delegated Agent Payment Token Abuse &amp; Webhook Replay (Privilege Escalation / Impact)</span>
+                    <span class="meta-item"><b>Compliance:</b> <span class="tag comp-kisa">ISMS-P 2.10.17</span> <span class="tag comp-nist">NIST PR.AC-10</span> <span class="tag comp-owasp">LLM06:2025</span></span>
+                </div>
+                <div class="vector-box"><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></div>
+                <div class="finding-body">
+                    <p><b>🔍 취약점 분석:</b> Over-privileged or long-lived agent payment delegation tokens, missing transaction caps/intent HMACs, and unguarded merchant webhooks allow attackers to drain funds via rogue merchants or replayed settlement callbacks.</p>
+                    <p><b>💥 영향도:</b> Over-privileged or long-lived agent payment delegation tokens, missing transaction caps/intent HMACs, and unguarded merchant webhooks allow attackers to drain funds via rogue merchants or replayed settlement callbacks.</p>
+                    <p><b>🎯 영향 컴포넌트:</b> <code>AgenticPaymentGuardLab Delegation &amp; Ledger Attestation Gateway (Port 8182)</code></p>
+                </div>
+                <div class="remediation-box">
+                    <b>🛡️ 대응 권고사항 (Remediation):</b>
+                    <pre>Enforce narrowed payment scopes, &lt;=300s TTL, merchant allowlists, and SPIFFE SVID binding; enforce &lt;=$500 autonomous spend caps, daily limits, and HMAC-SHA256 intent integrity; validate webhook timestamp freshness, replay nonces, and idempotency keys; and attest ledgers with X25519_MLKEM768 + FIPS 204 ML-DSA-87.</pre>
+                </div>
+            </div>
+            
+            <div class="finding-card critical">
+                <div class="finding-header">
+                    <div class="finding-title-group">
+                        <span class="finding-num">#83</span>
+                        <span class="badge critical">CRITICAL 9.9</span>
+                        
+                        <h3 class="finding-title">Cross-Cloud SPIFFE Trust Bundle Poisoning, Long-Lived SVID Theft &amp; Mesh Impersonation</h3>
+                    </div>
+                    <span class="vuln-id">VIBE-2026-8301</span>
+                </div>
+                <div class="finding-meta">
+                    <span class="meta-item"><b>Target:</b> 83 SpiffeMeshFederationLab Multi-Cloud AI Agent SPIFFE/SPIRE Zero-Trust Mesh Lab</span>
+                    <span class="meta-item"><b>Category:</b> AI Mesh &amp; Zero-Trust Identity</span>
+                    <span class="meta-item"><b>MITRE:</b> <span class="tag">T1552</span> Unsecured Credentials: Cross-Cloud Workload Identity Spoofing &amp; Trust Bundle Hijacking (Credential Access / Lateral Movement)</span>
+                    <span class="meta-item"><b>Compliance:</b> <span class="tag comp-kisa">ISMS-P 2.10.18</span> <span class="tag comp-nist">NIST PR.AC-11</span> <span class="tag comp-owasp">A07:2025</span></span>
+                </div>
+                <div class="vector-box"><code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></div>
+                <div class="finding-body">
+                    <p><b>🔍 취약점 분석:</b> Unverified federated SPIFFE trust bundles, missing hardware/K8s workload attestation, or unrotated X.509-SVIDs allow rogue workloads to impersonate privileged AI orchestrators across cloud meshes.</p>
+                    <p><b>💥 영향도:</b> Unverified federated SPIFFE trust bundles, missing hardware/K8s workload attestation, or unrotated X.509-SVIDs allow rogue workloads to impersonate privileged AI orchestrators across cloud meshes.</p>
+                    <p><b>🎯 영향 컴포넌트:</b> <code>SpiffeMeshFederationLab Trust Bundle &amp; Envoy/OPA Policy Gateway (Port 8183)</code></p>
+                </div>
+                <div class="remediation-box">
+                    <b>🛡️ 대응 권고사항 (Remediation):</b>
+                    <pre>Verify trust bundle signatures and federation allowlists; enforce workload attestation and &lt;=600s X.509-SVID rotation with HMAC validation; enforce Envoy mTLS peer checks, OPA policies, and JWT-SVID audience binding; and attest federated bundles with X25519_MLKEM768 + FIPS 204 ML-DSA-87.</pre>
+                </div>
+            </div>
+            
+            <div class="finding-card critical">
+                <div class="finding-header">
+                    <div class="finding-title-group">
+                        <span class="finding-num">#84</span>
+                        <span class="badge critical">CRITICAL 9.9</span>
+                        
+                        <h3 class="finding-title">Unsandboxed AI Agent Code Execution, Seccomp/eBPF Bypass &amp; Wasm Linear Memory Escape</h3>
+                    </div>
+                    <span class="vuln-id">VIBE-2026-8401</span>
+                </div>
+                <div class="finding-meta">
+                    <span class="meta-item"><b>Target:</b> 84 AgentEbpfWasmSandboxLab AI Agent Code Execution Sandbox &amp; eBPF/Wasm Isolation Lab</span>
+                    <span class="meta-item"><b>Category:</b> AI Sandbox &amp; Kernel/Wasm Isolation</span>
+                    <span class="meta-item"><b>MITRE:</b> <span class="tag">T1611</span> Escape to Host: AI Agent Sandbox Breakout &amp; Kernel Syscall Abuse (Privilege Escalation / Execution)</span>
+                    <span class="meta-item"><b>Compliance:</b> <span class="tag comp-kisa">ISMS-P 2.10.19</span> <span class="tag comp-nist">NIST PR.PT-6</span> <span class="tag comp-owasp">LLM05:2025</span></span>
+                </div>
+                <div class="vector-box"><code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></div>
+                <div class="finding-body">
+                    <p><b>🔍 취약점 분석:</b> Permissive WASI capabilities, missing Landlock/Seccomp-BPF filters (allowing ptrace/bpf), or unbounded Wasm execution without fuel metering allow malicious AI-generated payloads to escape the sandbox or exhaust host resources.</p>
+                    <p><b>💥 영향도:</b> Permissive WASI capabilities, missing Landlock/Seccomp-BPF filters (allowing ptrace/bpf), or unbounded Wasm execution without fuel metering allow malicious AI-generated payloads to escape the sandbox or exhaust host resources.</p>
+                    <p><b>🎯 영향 컴포넌트:</b> <code>AgentEbpfWasmSandboxLab Wasmtime WASI &amp; eBPF LSM Policy Engine (Port 8184)</code></p>
+                </div>
+                <div class="remediation-box">
+                    <b>🛡️ 대응 권고사항 (Remediation):</b>
+                    <pre>Minimize WASI preopens and enforce Landlock LSM with &lt;=512MB memory cap; enforce strict Seccomp-BPF blocking ptrace/bpf with HMAC-signed eBPF policies; enable Wasm fuel metering, bounds checks, and stack canaries; and attest sandbox state with X25519_MLKEM768 + FIPS 204 ML-DSA-87.</pre>
+                </div>
+            </div>
+            
+            <div class="finding-card critical">
+                <div class="finding-header">
+                    <div class="finding-title-group">
+                        <span class="finding-num">#85</span>
+                        <span class="badge critical">CRITICAL 9.6</span>
+                        
+                        <h3 class="finding-title">Quantum-Vulnerable Firmware Signing, Anti-Rollback Bypass &amp; Unauthenticated BMC Debug Access</h3>
+                    </div>
+                    <span class="vuln-id">VIBE-2026-8501</span>
+                </div>
+                <div class="finding-meta">
+                    <span class="meta-item"><b>Target:</b> 85 PqcFirmwareRotLab Post-Quantum Firmware &amp; Hardware Root-of-Trust Lab</span>
+                    <span class="meta-item"><b>Category:</b> Hardware Root-of-Trust &amp; Post-Quantum Firmware</span>
+                    <span class="meta-item"><b>MITRE:</b> <span class="tag">T1542</span> Pre-OS Boot: System Firmware Implant &amp; Hardware Root-of-Trust Compromise (Persistence / Defense Evasion)</span>
+                    <span class="meta-item"><b>Compliance:</b> <span class="tag comp-kisa">ISMS-P 2.10.20</span> <span class="tag comp-nist">NIST PR.DS-12</span> <span class="tag comp-owasp">A08:2025</span></span>
+                </div>
+                <div class="vector-box"><code>CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></div>
+                <div class="finding-body">
+                    <p><b>🔍 취약점 분석:</b> Legacy RSA-2048 firmware signatures, unprotected SPI flash, missing monotonic counter anti-rollback enforcement, or unlocked BMC JTAG/UART debug ports allow persistent pre-OS bootkits and quantum-era signature forgery.</p>
+                    <p><b>💥 영향도:</b> Legacy RSA-2048 firmware signatures, unprotected SPI flash, missing monotonic counter anti-rollback enforcement, or unlocked BMC JTAG/UART debug ports allow persistent pre-OS bootkits and quantum-era signature forgery.</p>
+                    <p><b>🎯 영향 컴포넌트:</b> <code>PqcFirmwareRotLab DICE/TPM2 RoT &amp; Redfish BMC Controller (Port 8185)</code></p>
+                </div>
+                <div class="remediation-box">
+                    <b>🛡️ 대응 권고사항 (Remediation):</b>
+                    <pre>Enforce DICE UDI binding with FIPS 204 ML-DSA-87 boot verification and SPI flash write protection; enforce hardware monotonic counter anti-rollback with HMAC-sealed TPM 2.0 PCR quotes; lock JTAG/UART debug ports and require SPIFFE mTLS for Redfish; and attest firmware state with X25519_MLKEM768 + ML-DSA-87.</pre>
                 </div>
             </div>
             

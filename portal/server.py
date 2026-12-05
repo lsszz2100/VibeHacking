@@ -43,7 +43,6 @@ def check_port_open(port: int) -> bool:
 def get_lab_port(lab_id: str) -> Optional[int]:
     meta = LABS.get(lab_id, {})
     url = meta.get("url", "")
-    import re
     m = re.search(r":(\d{4,5})", url)
     if m:
         return int(m.group(1))
@@ -97,6 +96,8 @@ LAB_CATEGORIES: Dict[str, str] = {
     "44": "web", "45": "crypto", "46": "endpoint",
     "47": "ai", "48": "iot", "49": "crypto", "50": "dfir", "51": "endpoint", "52": "network",
     "53": "ad", "54": "ai", "55": "crypto", "56": "endpoint", "57": "reversing", "58": "cloud", "59": "cloud", "60": "crypto", "61": "zerotrust", "62": "ai", "63": "ai", "64": "cloud", "65": "crypto", "66": "ai", "67": "confidential", "68": "ai", "69": "ai",
+    "70": "endpoint", "71": "confidential", "72": "ai", "73": "crypto", "74": "crypto", "75": "iot", "76": "iot", "77": "crypto", "78": "ai", "79": "network",
+    "80": "confidential", "81": "ai", "82": "ai", "83": "zerotrust", "84": "ai", "85": "crypto",
 }
 
 
@@ -111,7 +112,7 @@ class BatchLabRequest(BaseModel):
 
 @app.get("/api/labs/categories")
 def get_lab_categories():
-    """69개 전체 실습 랩의 카테고리별 통계 및 분포 반환"""
+    """전체 등록된 실습 랩의 카테고리별 통계 및 분포 반환"""
     stats: Dict[str, dict] = {}
     for lid, meta in LABS.items():
         cat = get_lab_category(lid)
@@ -132,7 +133,7 @@ def get_lab_categories():
 
 @app.get("/api/labs")
 def list_labs(category: Optional[str] = None):
-    """69개 전체 실습 랩의 최신 상태 및 카테고리 필터링 지원 메타데이터 반환"""
+    """전체 등록된 실습 랩의 최신 상태 및 카테고리 필터링 지원 메타데이터 반환"""
     result = []
     target_cat = category.strip().lower() if category else None
     for lid, meta in sorted(LABS.items()):
@@ -380,7 +381,7 @@ def exec_in_lab(lab_id: str, req: ExecRequest):
     
     try:
         import shlex
-        if any(op in cmd_str for op in ["|", ">", "<", "&&", ";"]):
+        if any(op in cmd_str for op in ["|", ">", "<", "&&", "||", ";", "$(", "`", "\n"]):
             shell_bin = "/bin/bash" if os.path.exists("/bin/bash") else "/bin/sh"
             cmd_args = [shell_bin, "-c", cmd_str]
         else:

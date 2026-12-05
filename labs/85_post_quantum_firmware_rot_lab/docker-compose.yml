@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  post-quantum-firmware-rot-lab:
+    build: .
+    container_name: vhack-lab85-pqc-firmware-rot
+    ports:
+      - "127.0.0.1:8185:8185"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

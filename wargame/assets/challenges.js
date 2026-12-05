@@ -831,6 +831,14 @@ const TRACKS = [
     "en": "AI Agent eBPF/Wasm Sandbox Security",
     "desc_ko": "Wasmtime WASI 최소 권한 및 Landlock LSM 격리, Seccomp-BPF(ptrace/bpf 차단) 및 eBPF 정책 HMAC 무결성, Fuel 미터링·메모리 경계 보호, X25519_MLKEM768 + FIPS 204 ML-DSA-87 3노드 샌드박스 원격 증명.",
     "desc_en": "Wasmtime WASI least-privilege and Landlock LSM isolation, Seccomp-BPF (ptrace/bpf block) and eBPF policy HMAC integrity, Fuel metering & memory bounds, and X25519_MLKEM768 + FIPS 204 ML-DSA-87 3-node sandbox attestation."
+  },
+  {
+    "id": "pqcfirmware",
+    "icon": "🔐",
+    "ko": "포스트 양자 펌웨어 & 하드웨어 RoT 보안",
+    "en": "Post-Quantum Firmware & Hardware RoT Security",
+    "desc_ko": "DICE UDI 및 FIPS 204 ML-DSA-87 부트로더 검증, 하드웨어 단조 카운터 안티 롤백 및 TPM 2.0 PCR HMAC 봉인, BMC JTAG/Redfish SPIFFE mTLS 격리, X25519_MLKEM768 + ML-DSA-87 3노드 RoT 쿼럼 원격 증명.",
+    "desc_en": "DICE UDI & FIPS 204 ML-DSA-87 boot verification, hardware monotonic counter anti-rollback & TPM 2.0 PCR HMAC sealing, BMC JTAG/Redfish SPIFFE mTLS isolation, and X25519_MLKEM768 + ML-DSA-87 3-node RoT quorum attestation."
   }
 ];
 
@@ -29161,7 +29169,7 @@ const CHALLENGES = [
   "track": "firmware",
   "points": 200,
   "ci": true,
-  "fmt": "두 단어 / two words",
+  "fmt": "두 단어 / two words (-ing으로 끝남 / ends in -ing)",
   "title": {
     "ko": "전원 전압 결함 주입 공격",
     "en": "Power Rail Fault Injection Flaw"
@@ -93725,6 +93733,916 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_ebpfwasm_zero_escape_sandbox_capstone`."
+      ]
+    }
+  },
+  {
+    "id": "t0_pqcfirmware_dice_udi_identity",
+    "tier": 0,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 50,
+    "ci": false,
+    "hash": "014973a03a88937dad5e6b8c59b9fbdd098516fdc0d0a4e4e18a45be244a747f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DICE UDI 하드웨어 신원 바인딩",
+      "en": "DICE UDI Hardware Identity Binding"
+    },
+    "prompt": {
+      "ko": "부트 초기 단계에서 실리콘 제조 시 주입된 고유 비밀과 펌웨어 해시를 결합해 DICE UDI 파생 신원을 생성합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_dice_udi_identity``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Derive a DICE Unique Device Identifier (UDI) at early boot by binding hardware secrets with firmware measurements.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_dice_udi_identity``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_pqcfirmware_dice_udi_identity` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_pqcfirmware_dice_udi_identity`."
+      ]
+    }
+  },
+  {
+    "id": "t0_pqcfirmware_spi_flash_write_protect",
+    "tier": 0,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 50,
+    "ci": false,
+    "hash": "d695d2ce9cdf1aede2ce0fbf04a37bc69f1c6e454e62304090924826e3d89934",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SPI Flash 쓰기 보호 잠금",
+      "en": "SPI Flash Write-Protection Lock"
+    },
+    "prompt": {
+      "ko": "부트로더 실행 직후 SPI 플래시 컨트롤러의 BIOS_CNTL/PRx 영역을 쓰기 금지로 잠가 런타임 변조를 차단합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_spi_flash_write_protect``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Lock SPI flash controller BIOS_CNTL/PRx regions immediately after boot to block runtime firmware tampering.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_spi_flash_write_protect``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_pqcfirmware_spi_flash_write_protect` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_pqcfirmware_spi_flash_write_protect`."
+      ]
+    }
+  },
+  {
+    "id": "t0_pqcfirmware_mldsa87_boot_signature",
+    "tier": 0,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 50,
+    "ci": false,
+    "hash": "103f08ad6b8201297a8342ff22478b893b7529b950b34724c5b90fbd97e538ab",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "FIPS 204 ML-DSA-87 부트로더 서명",
+      "en": "FIPS 204 ML-DSA-87 Boot Signature"
+    },
+    "prompt": {
+      "ko": "양자 컴퓨팅 위협에 대비해 고전 RSA-2048 대신 NIST FIPS 204 ML-DSA-87 격자 서명으로 UEFI 부트로더를 검증합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_mldsa87_boot_signature``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify UEFI bootloader integrity with post-quantum NIST FIPS 204 ML-DSA-87 instead of legacy RSA-2048.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_mldsa87_boot_signature``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_pqcfirmware_mldsa87_boot_signature` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_pqcfirmware_mldsa87_boot_signature`."
+      ]
+    }
+  },
+  {
+    "id": "t0_pqcfirmware_uefi_secure_boot_pk",
+    "tier": 0,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 50,
+    "ci": false,
+    "hash": "19f43856ca3ed149960fd6706bb1e8a6b827ab9c114533d2c0e14bf051d8a5b7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "UEFI 부트 서명 PK/KEK 계층",
+      "en": "UEFI Boot-Verification PK/KEK Hierarchy"
+    },
+    "prompt": {
+      "ko": "플랫폼 키(PK)와 키 교환 키(KEK)의 최소 권한 계층을 구성하여 비인가 서명 데이터베이스(db) 등록을 차단합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_uefi_secure_boot_pk``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce strict UEFI PK/KEK key hierarchy to prevent unauthorized signature database (db) enrollment.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_uefi_secure_boot_pk``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_pqcfirmware_uefi_secure_boot_pk` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_pqcfirmware_uefi_secure_boot_pk`."
+      ]
+    }
+  },
+  {
+    "id": "t0_pqcfirmware_rom_immutable_rot",
+    "tier": 0,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 50,
+    "ci": false,
+    "hash": "a345ed3209404d3bbb7450ad1801cb73c4a33a55115a3b3a6781d7b8986cdd95",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 Boot ROM Root-of-Trust",
+      "en": "Immutable Boot ROM Root-of-Trust"
+    },
+    "prompt": {
+      "ko": "마스크 ROM에 내장된 불변 검증 코드(Immutable RoT)로 1단계 부트로더의 암호학적 무결성을 보증합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_rom_immutable_rot``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Anchor the chain of trust in immutable mask-ROM code that cryptographically verifies the first-stage bootloader.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_rom_immutable_rot``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_pqcfirmware_rom_immutable_rot` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_pqcfirmware_rom_immutable_rot`."
+      ]
+    }
+  },
+  {
+    "id": "t0_pqcfirmware_uart_console_disable",
+    "tier": 0,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 50,
+    "ci": false,
+    "hash": "e02b716a2abe916d5ea545c9f081a9529ab38f5041c0f393355375378008c08e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "프로덕션 시리얼 디버그 비활성화",
+      "en": "Production Serial Debug Disable"
+    },
+    "prompt": {
+      "ko": "출하 펌웨어에서 시리얼 디버그 셸을 영구 비활성화하여 물리 접촉을 통한 루트 셸 탈취를 차단합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_uart_console_disable``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Permanently disable serial debug interfaces in production firmware to prevent physical root shell access.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_uart_console_disable``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_pqcfirmware_uart_console_disable` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_pqcfirmware_uart_console_disable`."
+      ]
+    }
+  },
+  {
+    "id": "t0_pqcfirmware_measured_boot_log",
+    "tier": 0,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 50,
+    "ci": false,
+    "hash": "760b8ec3e5e60566b4b8702c22107244140ba0eb200da3991070df7befafa6ae",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Measured Boot 이벤트 로그 검증",
+      "en": "Measured Boot Event Log Verification"
+    },
+    "prompt": {
+      "ko": "TCG PC Client 규격에 따라 각 부트 단계의 측정값과 이벤트 로그를 순서대로 기록해 무결성을 검증합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_measured_boot_log``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Record ordered TCG PC Client boot measurements and event logs across every firmware stage.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t0_pqcfirmware_measured_boot_log``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_pqcfirmware_measured_boot_log` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_pqcfirmware_measured_boot_log`."
+      ]
+    }
+  },
+  {
+    "id": "t1_pqcfirmware_monotonic_counter_svn",
+    "tier": 1,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 100,
+    "ci": false,
+    "hash": "bd76e94b314c489fb6e658a599348d456eb44a33d669c29cadae54cf3df822bb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "단조 카운터 기반 SVN 안티 롤백",
+      "en": "Monotonic Counter SVN Anti-Rollback"
+    },
+    "prompt": {
+      "ko": "보안 버전 번호(SVN)가 하드웨어 단조 카운터 미만인 구버전 취약 펌웨어로의 다운그레이드 설치를 차단합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_monotonic_counter_svn``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block firmware downgrade attacks by rejecting images whose Security Version Number (SVN) is below the hardware counter.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_monotonic_counter_svn``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_pqcfirmware_monotonic_counter_svn` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_pqcfirmware_monotonic_counter_svn`."
+      ]
+    }
+  },
+  {
+    "id": "t1_pqcfirmware_tpm2_pcr_quote_hmac",
+    "tier": 1,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 100,
+    "ci": false,
+    "hash": "66c194e44752c0acfdab06f7d9c2d060cbe95a5fe20fcda82f7d0134e17596f9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TPM 2.0 PCR 쿼트 HMAC 봉인",
+      "en": "TPM 2.0 PCR Quote HMAC Sealing"
+    },
+    "prompt": {
+      "ko": "TPM 2.0 PCR[0..7] 측정 쿼트에 도메인 분리된 HMAC-SHA256 태그를 결합해 위조된 원격 보고를 차단합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_tpm2_pcr_quote_hmac``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind TPM 2.0 PCR[0..7] quotes with domain-separated HMAC-SHA256 digests to reject forged attestation reports.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_tpm2_pcr_quote_hmac``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_pqcfirmware_tpm2_pcr_quote_hmac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_pqcfirmware_tpm2_pcr_quote_hmac`."
+      ]
+    }
+  },
+  {
+    "id": "t1_pqcfirmware_jtag_efuse_lock",
+    "tier": 1,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 100,
+    "ci": false,
+    "hash": "446fafbc972eb01771549deac3ff0e8db8ff953e80b882539526cb04bd2ba22a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "JTAG/SWD eFuse 영구 잠금",
+      "en": "JTAG/SWD eFuse Permanent Lock"
+    },
+    "prompt": {
+      "ko": "원타임 프로그래머블 eFuse 비트를 소각하여 물리적 JTAG/SWD 디버그 인터페이스를 영구 차단합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_jtag_efuse_lock``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Blow one-time programmable eFuse bits to permanently disable physical JTAG/SWD debug interfaces.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_jtag_efuse_lock``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_pqcfirmware_jtag_efuse_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_pqcfirmware_jtag_efuse_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t1_pqcfirmware_redfish_spiffe_mtls",
+    "tier": 1,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 100,
+    "ci": false,
+    "hash": "6a58a71efa19943b1c5b80b9ff2e7ef4dfff80127a74de481380b055730617af",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "BMC Redfish SPIFFE mTLS 인가",
+      "en": "BMC Redfish SPIFFE mTLS Authorization"
+    },
+    "prompt": {
+      "ko": "서버 관리 컨트롤러(BMC)의 Redfish API 접근을 SPIFFE SVID 상호 TLS 인증으로만 허용합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_redfish_spiffe_mtls``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Restrict BMC Redfish management APIs exclusively to SPIFFE SVID-authenticated mutual TLS peers.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_redfish_spiffe_mtls``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_pqcfirmware_redfish_spiffe_mtls` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_pqcfirmware_redfish_spiffe_mtls`."
+      ]
+    }
+  },
+  {
+    "id": "t1_pqcfirmware_smm_lock_smrr",
+    "tier": 1,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 100,
+    "ci": false,
+    "hash": "e850d6632260e874a1ea8db8f75077a72d6b502eda25946b317896cbed504a43",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SMM SMRAM D_LCK 및 SMRR 격리",
+      "en": "SMM SMRAM D_LCK & SMRR Isolation"
+    },
+    "prompt": {
+      "ko": "시스템 관리 모드(SMM) 메모리에 D_LCK 및 SMRR 범위 레지스터를 잠가 OS 커널의 SMRAM 변조를 막습니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_smm_lock_smrr``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Lock SMRAM with D_LCK and SMRR range registers to prevent OS-level modification of SMM handlers.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_smm_lock_smrr``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_pqcfirmware_smm_lock_smrr` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_pqcfirmware_smm_lock_smrr`."
+      ]
+    }
+  },
+  {
+    "id": "t1_pqcfirmware_dma_iommu_preboot",
+    "tier": 1,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 100,
+    "ci": false,
+    "hash": "cdd7f23b6b3156f51c3052e1f160468a3748c071ec2adc22621563ee5ce187df",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "프리부트 IOMMU DMA 보호",
+      "en": "Pre-Boot IOMMU DMA Protection"
+    },
+    "prompt": {
+      "ko": "OS 부팅 전 PCIe 주변장치의 임의 물리 메모리 접근(DMA 공격)을 IOMMU VT-d/AMD-Vi로 차단합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_dma_iommu_preboot``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enable pre-boot IOMMU DMA remapping to stop rogue PCIe devices from reading firmware secrets.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_dma_iommu_preboot``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_pqcfirmware_dma_iommu_preboot` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_pqcfirmware_dma_iommu_preboot`."
+      ]
+    }
+  },
+  {
+    "id": "t1_pqcfirmware_capsule_update_hash",
+    "tier": 1,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 100,
+    "ci": false,
+    "hash": "bed95ba6745d3127ddcfc5117f9fdbdcd787cac28ba844258495e75fa14d3668",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "UEFI Capsule 업데이트 해시 검증",
+      "en": "UEFI Capsule Update Hash Check"
+    },
+    "prompt": {
+      "ko": "펌웨어 캡슐 업데이트 적용 전 FMP 헤더와 페이로드 전체 SHA-384/ML-DSA-87 서명을 원자적으로 검증합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_capsule_update_hash``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Atomically verify FMP capsule headers and SHA-384/ML-DSA-87 signatures prior to flash staging.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t1_pqcfirmware_capsule_update_hash``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_pqcfirmware_capsule_update_hash` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_pqcfirmware_capsule_update_hash`."
+      ]
+    }
+  },
+  {
+    "id": "t2_pqcfirmware_toctou_spi_flash_fetch",
+    "tier": 2,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 150,
+    "ci": false,
+    "hash": "b9803d26ca201876376f1a5846865d38de487f0a628658d8969034a0348f2e17",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SPI Flash TOCTOU 이중 인출 방어",
+      "en": "SPI Flash TOCTOU Double-Fetch Defense"
+    },
+    "prompt": {
+      "ko": "RoT 검증기가 외부 SPI 플래시에서 펌웨어를 검증 후 재인출(TOCTOU)하지 않고 내부 정적 메모리에 고정 복사해 검증합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_toctou_spi_flash_fetch``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Copy firmware into internal RoT static memory before verification to eliminate SPI flash TOCTOU double-fetch races.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_toctou_spi_flash_fetch``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_pqcfirmware_toctou_spi_flash_fetch` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_pqcfirmware_toctou_spi_flash_fetch`."
+      ]
+    }
+  },
+  {
+    "id": "t2_pqcfirmware_anti_rollback_fuse_burn",
+    "tier": 2,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 150,
+    "ci": false,
+    "hash": "0b93bb00fb7f926eed2d6ca7ba83e654ab444603404c29b30f7f7f1e74a6461a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "부트 성공 후 OTP 퓨즈 소각 정책",
+      "en": "Post-Commit OTP Anti-Rollback Fuse Burn"
+    },
+    "prompt": {
+      "ko": "신규 펌웨어 부팅 및 헬스체크가 확정된 시점에만 OTP 안티 롤백 퓨즈를 소각해 벽돌화(DoS)를 방지합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_anti_rollback_fuse_burn``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Burn anti-rollback OTP fuses only after the updated firmware passes post-boot health checks.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_anti_rollback_fuse_burn``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_pqcfirmware_anti_rollback_fuse_burn` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_pqcfirmware_anti_rollback_fuse_burn`."
+      ]
+    }
+  },
+  {
+    "id": "t2_pqcfirmware_bmc_flash_isolation",
+    "tier": 2,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 150,
+    "ci": false,
+    "hash": "229e7e0acdfb43a6b3f158784b315fdd2188d7766320d3bd745d1f2284fa9950",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "BMC·호스트 SPI 플래시 버스 격리",
+      "en": "BMC-to-Host SPI Flash Bus Isolation"
+    },
+    "prompt": {
+      "ko": "호스트 UEFI 플래시와 BMC 펌웨어 플래시 버스를 하드웨어 멀티플렉서로 분리해 횡적 오염을 차단합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_bmc_flash_isolation``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate host UEFI and BMC SPI flash buses via hardware multiplexers to prevent cross-plane compromise.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_bmc_flash_isolation``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_pqcfirmware_bmc_flash_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_pqcfirmware_bmc_flash_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t2_pqcfirmware_acpis_table_integrity",
+    "tier": 2,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 150,
+    "ci": false,
+    "hash": "9ac5c628e590da556ffc7c721d962bd5eb75235fc95393d7e4b21e644bab5a0b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "ACPI 테이블 부트타임 무결성 검증",
+      "en": "ACPI Table Boot-Time Integrity"
+    },
+    "prompt": {
+      "ko": "OS 인계 전 ACPI DSDT/SSDT 테이블의 서명 및 메모리 영역을 고정해 부트킷 AML 코드 주입을 탐지합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_acpis_table_integrity``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Measure and verify ACPI DSDT/SSDT tables before OS handoff to detect malicious AML bootkit injection.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_acpis_table_integrity``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_pqcfirmware_acpis_table_integrity` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_pqcfirmware_acpis_table_integrity`."
+      ]
+    }
+  },
+  {
+    "id": "t2_pqcfirmware_pcie_ide_link_encrypt",
+    "tier": 2,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 150,
+    "ci": false,
+    "hash": "59c30b7639ff46402d55bd1a00e73041cb6138020e3fe2defe154e319b87f836",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "PCIe 6.0 IDE 링크 암호화 연동",
+      "en": "PCIe 6.0 IDE Link Encryption Binding"
+    },
+    "prompt": {
+      "ko": "CPU와 가속기 간 PCIe 6.0 인터커넥트에 IDE AES-GCM-256 링크 암호화를 적용해 버스 스누핑을 차단합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_pcie_ide_link_encrypt``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce PCIe 6.0 Integrity & Data Encryption (IDE) AES-GCM-256 across accelerator interconnects.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_pcie_ide_link_encrypt``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_pqcfirmware_pcie_ide_link_encrypt` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_pqcfirmware_pcie_ide_link_encrypt`."
+      ]
+    }
+  },
+  {
+    "id": "t2_pqcfirmware_caliptra_rot_attest",
+    "tier": 2,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 150,
+    "ci": false,
+    "hash": "44cdeacc69958cb41f349a25f789b539274dadb0cd92fd3dde45bebc18248832",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "오픈 실리콘 Caliptra RoT 원격 증명",
+      "en": "Open-Silicon Caliptra RoT Attestation"
+    },
+    "prompt": {
+      "ko": "Caliptra 호환 하드웨어 RoT의 FMC/RT 펌웨어 측정 체인과 DICE 인증서 연쇄를 검증합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_caliptra_rot_attest``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Validate Caliptra-compatible hardware RoT FMC/RT firmware measurements and DICE certificate chains.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_caliptra_rot_attest``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_pqcfirmware_caliptra_rot_attest` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_pqcfirmware_caliptra_rot_attest`."
+      ]
+    }
+  },
+  {
+    "id": "t2_pqcfirmware_option_rom_blocklist",
+    "tier": 2,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 150,
+    "ci": false,
+    "hash": "96b2100abc88368cebb7cfa8c6ba6120b2e04ad16c04cf7398fa1742f00ea9d7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비인가 PCIe Option ROM 차단",
+      "en": "Unauthorized PCIe Option ROM Blocking"
+    },
+    "prompt": {
+      "ko": "외부 확장 카드의 서명되지 않은 Option ROM 실행을 차단하여 Pre-OS 단계 악성 드라이버 로드를 막습니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_option_rom_blocklist``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block unsigned third-party PCIe Option ROM execution during Pre-OS PCI enumeration.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t2_pqcfirmware_option_rom_blocklist``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_pqcfirmware_option_rom_blocklist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_pqcfirmware_option_rom_blocklist`."
+      ]
+    }
+  },
+  {
+    "id": "t3_pqcfirmware_fault_glitch_dual_verify",
+    "tier": 3,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 300,
+    "ci": false,
+    "hash": "1533fa4a637003edfe9bb8a4c10a3b14b78aa7b24aef8ba30b9f996c74d30baa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "전압 글리칭 대비 이중 서명 검증",
+      "en": "Glitch-Resistant Dual Signature Check"
+    },
+    "prompt": {
+      "ko": "나노초 단위 전압 결함 주입(Glitching)으로 분기문이 건너뛰어지지 않도록 중복 상태 변수와 지연 재검증을 수행합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_fault_glitch_dual_verify``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Apply redundant state invariants and delayed re-verification to defeat nanosecond voltage glitching.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_fault_glitch_dual_verify``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_pqcfirmware_fault_glitch_dual_verify` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_pqcfirmware_fault_glitch_dual_verify`."
+      ]
+    }
+  },
+  {
+    "id": "t3_pqcfirmware_sidechannel_masked_mldsa",
+    "tier": 3,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 300,
+    "ci": false,
+    "hash": "9dd7a9742251855ee7fa1a7e9c6dd1629c3c06d046cacd935316bf4d8ae00129",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간·마스킹 ML-DSA-87 구현",
+      "en": "Constant-Time & Masked ML-DSA-87"
+    },
+    "prompt": {
+      "ko": "전력 분석(SPA/DPA) 부채널 누출을 막기 위해 마스킹된 다항식 연산과 상수시간 서명 검증을 적용합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_sidechannel_masked_mldsa``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Use masked polynomial arithmetic and constant-time comparison to harden ML-DSA-87 against DPA side-channels.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_sidechannel_masked_mldsa``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_pqcfirmware_sidechannel_masked_mldsa` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_pqcfirmware_sidechannel_masked_mldsa`."
+      ]
+    }
+  },
+  {
+    "id": "t3_pqcfirmware_pcr_reset_attack_mitigate",
+    "tier": 3,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 300,
+    "ci": false,
+    "hash": "9454dfe8a195cbaf38f104d1e1228b55bb77853916b58e0b23d2bd35a7f4b930",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TPM PCR 리셋·인터포저 공격 방어",
+      "en": "TPM PCR Reset & Interposer Defense"
+    },
+    "prompt": {
+      "ko": "LPC/SPI 버스 인터포저를 통한 TPM PCR 위조 및 S3 슬립 재개 시 PCR 리셋 공격을 암호화 세션으로 차단합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_pcr_reset_attack_mitigate``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Defeat TPM LPC/SPI bus interposers and S3 resume PCR reset attacks using salted HMAC sessions.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_pcr_reset_attack_mitigate``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_pqcfirmware_pcr_reset_attack_mitigate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_pqcfirmware_pcr_reset_attack_mitigate`."
+      ]
+    }
+  },
+  {
+    "id": "t3_pqcfirmware_supply_chain_sbom_vex",
+    "tier": 3,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 300,
+    "ci": false,
+    "hash": "a15bd3d2a07067b75111bf4036d009b5fd7ca39870c8935b23912fa1bc73a061",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "펌웨어 CycloneDX SBOM & 악용성 감사",
+      "en": "Firmware CycloneDX SBOM & Advisory Audit"
+    },
+    "prompt": {
+      "ko": "벤더 펌웨어 이미지에 포함된 서드파티 UEFI 모듈의 CycloneDX SBOM과 취약점 악용 가능성 명세를 자동 검증합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_supply_chain_sbom_vex``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Audit third-party UEFI driver modules with signed CycloneDX firmware SBOMs and exploitability advisories.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_supply_chain_sbom_vex``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_pqcfirmware_supply_chain_sbom_vex` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_pqcfirmware_supply_chain_sbom_vex`."
+      ]
+    }
+  },
+  {
+    "id": "t3_pqcfirmware_cross_bmc_lateral_block",
+    "tier": 3,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 300,
+    "ci": false,
+    "hash": "4c5fd5eda7831a600c073e488e2691633b2c89f9ddccc1e71a76b570871e08ef",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티노드 BMC 횡적 이동 격리",
+      "en": "Cross-BMC Lateral Movement Containment"
+    },
+    "prompt": {
+      "ko": "관리망 내 한 대의 BMC가 침해되더라도 인접 서버 BMC로 Redfish/IPMI 자격증명이 전파되지 않도록 격리합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_cross_bmc_lateral_block``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Contain compromised BMC nodes with per-chassis SPIFFE identities and zero-trust management microsegmentation.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_cross_bmc_lateral_block``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_pqcfirmware_cross_bmc_lateral_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_pqcfirmware_cross_bmc_lateral_block`."
+      ]
+    }
+  },
+  {
+    "id": "t3_pqcfirmware_confidential_tdx_seam_fw",
+    "tier": 3,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 300,
+    "ci": false,
+    "hash": "77afcfcc19045b7930d213cd2e112cf08667b576d019ae1aff3db1f3276fe999",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Intel TDX SEAM / AMD SEV 펌웨어 증명",
+      "en": "TDX SEAM / SEV-SNP Firmware Attest"
+    },
+    "prompt": {
+      "ko": "기밀 컴퓨팅 하이퍼바이저가 로드한 TDX SEAM 모듈과 SEV-SNP 펌웨어 TCB 버전을 하드웨어 쿼트로 검증합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_confidential_tdx_seam_fw``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify TDX SEAM module and AMD SEV-SNP firmware TCB levels via hardware-rooted attestation quotes.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_confidential_tdx_seam_fw``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_pqcfirmware_confidential_tdx_seam_fw` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_pqcfirmware_confidential_tdx_seam_fw`."
+      ]
+    }
+  },
+  {
+    "id": "t3_pqcfirmware_merkle_fw_audit_log",
+    "tier": 3,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 300,
+    "ci": false,
+    "hash": "f541f47f13e17163f38c6751ff2c79972fcf24d6d82eebf63a003a306491224c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 머클 트리 펌웨어 감사 원장",
+      "en": "Immutable Merkle Firmware Audit Ledger"
+    },
+    "prompt": {
+      "ko": "모든 펌웨어 업데이트·서명 검증·롤백 차단 이벤트를 SHA-256 머클 트리로 연결해 변조 불가능한 감사 원장을 유지합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_merkle_fw_audit_log``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Chain every firmware update, verification, and rollback block into an immutable SHA-256 Merkle audit log.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t3_pqcfirmware_merkle_fw_audit_log``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_pqcfirmware_merkle_fw_audit_log` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_pqcfirmware_merkle_fw_audit_log`."
+      ]
+    }
+  },
+  {
+    "id": "t4_pqcfirmware_x25519_mlkem768_ota",
+    "tier": 4,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 500,
+    "ci": false,
+    "hash": "ae5574edfc2568a554bff3b3d15a48044c954497e2587c920ff969355f66d98c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 하이브리드 원격 전달 채널",
+      "en": "X25519_MLKEM768 Hybrid Delivery Channel"
+    },
+    "prompt": {
+      "ko": "원격 펌웨어 배포 및 RoT 원격 증명 채널을 X25519_MLKEM768 하이브리드 TLS 1.3으로 보호합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_x25519_mlkem768_ota``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Protect remote firmware delivery and RoT telemetry channels with X25519_MLKEM768 hybrid TLS 1.3.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_x25519_mlkem768_ota``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_pqcfirmware_x25519_mlkem768_ota` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_pqcfirmware_x25519_mlkem768_ota`."
+      ]
+    }
+  },
+  {
+    "id": "t4_pqcfirmware_3node_rot_quorum",
+    "tier": 4,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 500,
+    "ci": false,
+    "hash": "8302dd7013b0cc6a62f01eed766bd7dce30ede7f98f8a6553d598cdf5430d73c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "3노드 비잔틴 RoT 쿼럼 원격 증명",
+      "en": "3-Node Byzantine RoT Quorum Attest"
+    },
+    "prompt": {
+      "ko": "단일 검증기 침해를 가정해 3개 이상의 독립 검증 노드가 ML-DSA-87 RoT 증명에 합의하는 쿼럼을 구성합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_3node_rot_quorum``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require >=3 independent verifier nodes to reach quorum consensus on ML-DSA-87 hardware RoT quotes.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_3node_rot_quorum``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_pqcfirmware_3node_rot_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_pqcfirmware_3node_rot_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_pqcfirmware_zero_trust_silicon_boot",
+    "tier": 4,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 500,
+    "ci": false,
+    "hash": "47df6f572d5c46c3c447fefa11212aac537afbdfe9755d69ff0e8156aab4c1a2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 실리콘-투-클라우드 부트",
+      "en": "Zero-Trust Silicon-to-Cloud Boot"
+    },
+    "prompt": {
+      "ko": "불변 ROM에서 DICE, UEFI, 커널 IMA, 워크로드 SPIFFE SVID까지 끊김 없는 제로 트러스트 신뢰 사슬을 구축합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_zero_trust_silicon_boot``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Establish an unbroken zero-trust chain from immutable boot ROM and DICE through IMA to workload SPIFFE SVIDs.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_zero_trust_silicon_boot``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_pqcfirmware_zero_trust_silicon_boot` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_pqcfirmware_zero_trust_silicon_boot`."
+      ]
+    }
+  },
+  {
+    "id": "t4_pqcfirmware_formal_verified_rot_fsm",
+    "tier": 4,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 500,
+    "ci": false,
+    "hash": "91a2e64e09f9f5c8bd31e8a83bd74e769021a68fe3a71a32f61d8c5f45e87fb6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "형식 검증된 RoT 상태 머신(FSM)",
+      "en": "Formally Verified RoT State Machine"
+    },
+    "prompt": {
+      "ko": "부트 검증 상태 머신(FSM)에 형식 검증 불변식을 적용해 비인가 복구 모드 전이 경로를 수학적으로 제거합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_formal_verified_rot_fsm``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Eliminate unauthorized recovery-mode transitions using formally verified RoT state-machine invariants.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_formal_verified_rot_fsm``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_pqcfirmware_formal_verified_rot_fsm` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_pqcfirmware_formal_verified_rot_fsm`."
+      ]
+    }
+  },
+  {
+    "id": "t4_pqcfirmware_quantum_safe_recovery_capsule",
+    "tier": 4,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 500,
+    "ci": false,
+    "hash": "7c2bcca15e315b52ae9bce9d1c7df7085c795b663d4942b0ea71d87727db874c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "양자 내성 골든 이미지 복구 캡슐",
+      "en": "Quantum-Safe Golden Recovery Capsule"
+    },
+    "prompt": {
+      "ko": "펌웨어 손상 탐지 시 하드웨어 RoT가 ML-DSA-87로 서명된 불변 골든 복구 캡슐로 자동 자가 복구합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_quantum_safe_recovery_capsule``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Auto-recover corrupted flash from an immutable ML-DSA-87-signed golden capsule managed by hardware RoT.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_quantum_safe_recovery_capsule``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_pqcfirmware_quantum_safe_recovery_capsule` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_pqcfirmware_quantum_safe_recovery_capsule`."
+      ]
+    }
+  },
+  {
+    "id": "t4_pqcfirmware_airgapped_signing_hsm",
+    "tier": 4,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 500,
+    "ci": false,
+    "hash": "4744ccdf52630bfa00a9e8bc185d0e09ce31c4b4b2e6a2ada8ccab5587cf0ff7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에어갭 펌웨어 서명 HSM 쿼럼",
+      "en": "Air-Gapped Firmware Signing HSM Quorum"
+    },
+    "prompt": {
+      "ko": "오프라인 에어갭 FIPS 140-3 HSM에서 M-of-N 승인을 거쳐야만 ML-DSA-87 릴리즈 펌웨어 서명이 발급되도록 통제합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_airgapped_signing_hsm``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce M-of-N approval inside an air-gapped FIPS 140-3 HSM before issuing ML-DSA-87 release signatures.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_airgapped_signing_hsm``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_pqcfirmware_airgapped_signing_hsm` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_pqcfirmware_airgapped_signing_hsm`."
+      ]
+    }
+  },
+  {
+    "id": "t4_pqcfirmware_zero_compromise_rot_capstone",
+    "tier": 4,
+    "cat": "crypto",
+    "track": "pqcfirmware",
+    "points": 500,
+    "ci": false,
+    "hash": "ae9b0734bcae3c286a28827888a8b4b062369329e3ae875eb6c10ea9d9b646ad",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "포스트 양자 펌웨어 RoT 무결성 캡스톤",
+      "en": "Post-Quantum Firmware RoT Capstone"
+    },
+    "prompt": {
+      "ko": "DICE UDI, ML-DSA-87 부트 서명, 단조 카운터 안티 롤백, BMC SPIFFE 잠금, 3노드 RoT 쿼럼을 통합 완결합니다.\n\n[챌린지 식별자]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_zero_compromise_rot_capstone``\n\n[문제 안내]\n해당 하드웨어 RoT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Unify DICE UDI, ML-DSA-87 boot signing, monotonic anti-rollback, BMC SPIFFE lock, and 3-node RoT quorum.\n\n[Challenge Identifier]\n`PQCFW_CHALLENGE_ID: `t4_pqcfirmware_zero_compromise_rot_capstone``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_pqcfirmware_zero_compromise_rot_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_pqcfirmware_zero_compromise_rot_capstone`."
       ]
     }
   }

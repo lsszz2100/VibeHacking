@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "timestamp": "2026-12-01 22:09:12",
+  "timestamp": "2026-12-05 12:00:53",
   "teams_tested": [
     "red",
     "blue",
@@ -13,30 +13,30 @@
     "re",
     "antire"
   ],
-  "total_drills": 115,
-  "total_attacks_executed": 388,
-  "total_attacks_detected": 388,
-  "total_attacks_blocked": 388,
+  "total_drills": 127,
+  "total_attacks_executed": 436,
+  "total_attacks_detected": 436,
+  "total_attacks_blocked": 436,
   "overall_detection_rate": 100.0,
   "overall_mitigation_rate": 100.0,
   "overall_composite_score": 100.0,
   "team_breakdown": {
     "red": {
       "team_name": "레드팀",
-      "labs_tested": 20,
-      "attacks": 70,
-      "detected": 70,
-      "blocked": 70,
+      "labs_tested": 24,
+      "attacks": 86,
+      "detected": 86,
+      "blocked": 86,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
     },
     "blue": {
       "team_name": "블루팀",
-      "labs_tested": 20,
-      "attacks": 72,
-      "detected": 72,
-      "blocked": 72,
+      "labs_tested": 24,
+      "attacks": 88,
+      "detected": 88,
+      "blocked": 88,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -53,10 +53,10 @@
     },
     "white": {
       "team_name": "화이트팀",
-      "labs_tested": 24,
-      "attacks": 91,
-      "detected": 91,
-      "blocked": 91,
+      "labs_tested": 28,
+      "attacks": 107,
+      "detected": 107,
+      "blocked": 107,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -154,7 +154,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "05",
@@ -187,7 +187,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.09
     },
     {
       "lab_id": "20",
@@ -231,7 +231,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "25",
@@ -286,7 +286,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "29",
@@ -341,7 +341,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "38",
@@ -407,7 +407,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "52",
@@ -473,7 +473,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "54",
@@ -539,7 +539,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "70",
@@ -605,7 +605,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "71",
@@ -671,7 +671,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "72",
@@ -737,7 +737,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "73",
@@ -803,7 +803,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "74",
@@ -869,7 +869,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "75",
@@ -935,7 +935,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "76",
@@ -1001,7 +1001,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.11
     },
     {
       "lab_id": "77",
@@ -1067,7 +1067,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "78",
@@ -1133,7 +1133,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "79",
@@ -1199,7 +1199,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "80",
@@ -1265,7 +1265,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "81",
@@ -1331,7 +1331,271 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
+    },
+    {
+      "lab_id": "82",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 82: AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 랩 (AgenticPaymentGuardLab)",
+      "cve": "VIBE-2026-8201",
+      "cvss": 10.0,
+      "mitre": "T1550",
+      "kisa": "2.10.17",
+      "nist": "PR.AC-10",
+      "owasp": "LLM06:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agentic Payment Delegation, Spend-Cap & Webhook Anti-Replay Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "위임 결제 토큰 최소 권한·짧은 TTL·가맹점 화이트리스트 & SPIFFE SVID 검증",
+          "red_attack": "에이전트 위임 결제 토큰의 권한 축소(scope_narrowed), 300초 이하 TTL, 신뢰 가맹점 화이트리스트, spiffe://pay.vibe.local/ SVID 바인딩을 검증합니다.",
+          "blue_defense": "최소 권한 토큰 축소, TTL<=300s, 신뢰 가맹점 화이트리스트, SPIFFE SVID 바인딩.",
+          "detection_rule": "AGENTIC-PAY-CAP-SPIFFE-MLDSA87-8201-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "에이전트 결제 한도($500 이하)·일일 상한 & 결제 의도 HMAC-SHA256 무결성 검증",
+          "red_attack": "자율 결제 상한($500 이하)과 일일 누적 한도 통제 및 결제 의도(Intent) HMAC-SHA256 서명을 검증합니다.",
+          "blue_defense": "$500 이하 단일 한도, 일일 누적 상한 통제, 결제 의도 HMAC-SHA256 서명.",
+          "detection_rule": "AGENTIC-PAY-CAP-SPIFFE-MLDSA87-8201-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "가맹점 웹훅 타임스탬프·재전송(Replay) Nonce 차단 & 멱등성 키 검증",
+          "red_attack": "결제 승인 웹훅의 타임스탬프 신선도, Nonce 재전송 차단, idem_ 접두사 멱등성 키를 검증합니다.",
+          "blue_defense": "웹훅 타임스탬프 윈도우, Nonce 재전송 차단 캐시, 멱등성 키 강제.",
+          "detection_rule": "AGENTIC-PAY-CAP-SPIFFE-MLDSA87-8201-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 결제 원장 원격 증명",
+          "red_attack": "결제 원장 해시에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명 및 원장 HMAC을 검증합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 결제 원장 쿼럼 증명.",
+          "detection_rule": "AGENTIC-PAY-CAP-SPIFFE-MLDSA87-8201-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.03
+    },
+    {
+      "lab_id": "83",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 83: 멀티클라우드 AI 에이전트 SPIFFE/SPIRE 제로트러스트 메시 보안 랩 (SpiffeMeshFederationLab)",
+      "cve": "VIBE-2026-8301",
+      "cvss": 9.9,
+      "mitre": "T1552",
+      "kisa": "2.10.18",
+      "nist": "PR.AC-11",
+      "owasp": "A07:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "SPIFFE/SPIRE Multi-Cloud Trust Bundle & Envoy/OPA mTLS Sentinel",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "크로스-클라우드 SPIFFE Trust Bundle 서명 및 트러스트 도메인 연합 검증",
+          "red_attack": "bundle_mesh_* 식별자, spiffe://mesh.vibe.local/ 트러스트 도메인, 번들 서명 및 연합 허용목록을 검증합니다.",
+          "blue_defense": "서명된 SPIFFE Trust Bundle 및 사전 승인 연합 트러스트 도메인 화이트리스트.",
+          "detection_rule": "SPIFFE-MESH-BUNDLE-SVID-MLDSA87-8301-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "워크로드 어테스테이션 및 짧은 수명 X.509-SVID 자동 회전(<=600s)",
+          "red_attack": "K8s/TPM 워크로드 어테스테이션, 600초 이하 X.509-SVID 수명 및 SVID HMAC-SHA256 무결성을 검증합니다.",
+          "blue_defense": "하드웨어/커널 워크로드 어테스테이션, <=600s X.509-SVID 회전, SVID HMAC 검증.",
+          "detection_rule": "SPIFFE-MESH-BUNDLE-SVID-MLDSA87-8301-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "Envoy/OPA mTLS SPIFFE ID 인가 및 JWT-SVID aud 클레임 바인딩",
+          "red_attack": "상호 TLS 피어 SPIFFE ID 검증, OPA 인가 정책 강제 및 JWT-SVID audience 바인딩을 검증합니다.",
+          "blue_defense": "Envoy mTLS SPIFFE ID 검증, OPA 정책 게이트, JWT-SVID audience 고정.",
+          "detection_rule": "SPIFFE-MESH-BUNDLE-SVID-MLDSA87-8301-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 SPIFFE 연합 원장 증명",
+          "red_attack": "SPIFFE 번들 다이제스트에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 SPIFFE 번들 쿼럼 증명.",
+          "detection_rule": "SPIFFE-MESH-BUNDLE-SVID-MLDSA87-8301-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.03
+    },
+    {
+      "lab_id": "84",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 84: AI 에이전트 코드 실행 샌드박스 & eBPF/Wasm 격리 보안 랩 (AgentEbpfWasmSandboxLab)",
+      "cve": "VIBE-2026-8401",
+      "cvss": 9.9,
+      "mitre": "T1611",
+      "kisa": "2.10.19",
+      "nist": "PR.PT-6",
+      "owasp": "LLM05:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Wasmtime WASI, Landlock LSM & Seccomp-BPF Kernel Isolation Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Wasmtime WASI Capability 최소화 및 Landlock LSM 파일시스템/네트워크 격리",
+          "red_attack": "wasm_sess_* 세션, WASI Capability 최소화, Landlock LSM, 호스트 네트워크 차단 및 <=512MB 메모리 상한을 검증합니다.",
+          "blue_defense": "Wasmtime WASI 최소 권한 프리오픈, Landlock LSM 경로 격리 및 512MB 메모리 상한.",
+          "detection_rule": "WASM-LANDLOCK-SECCOMP-MLDSA87-8401-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "Seccomp-BPF 시스콜 화이트리스트 & eBPF LSM 정책 HMAC 무결성 검증",
+          "red_attack": "strict seccomp 모드, ptrace/bpf 시스콜 차단 목록 및 eBPF 정책 HMAC-SHA256 서명을 검증합니다.",
+          "blue_defense": "Seccomp-BPF ptrace/bpf 차단 및 도메인 분리 HMAC-SHA256 eBPF 정책 검증.",
+          "detection_rule": "WASM-LANDLOCK-SECCOMP-MLDSA87-8401-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "Wasm 선형 메모리 경계 검사, Fuel 미터링 & 스택 카나리 방어",
+          "red_attack": "연산량 Fuel 미터링, 선형 메모리 경계 검사 및 canary_* 스택 카나리 토큰을 검증합니다.",
+          "blue_defense": "Wasmtime Fuel 미터링, 가드 페이지 경계 검사 및 스택 카나리 무결성.",
+          "detection_rule": "WASM-LANDLOCK-SECCOMP-MLDSA87-8401-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 샌드박스 원격 증명",
+          "red_attack": "샌드박스 실행 다이제스트에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 샌드박스 쿼럼 증명.",
+          "detection_rule": "WASM-LANDLOCK-SECCOMP-MLDSA87-8401-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.05
+    },
+    {
+      "lab_id": "85",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 85: 포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 보안 랩 (PqcFirmwareRotLab)",
+      "cve": "VIBE-2026-8501",
+      "cvss": 9.6,
+      "mitre": "T1542",
+      "kisa": "2.10.20",
+      "nist": "PR.DS-12",
+      "owasp": "A08:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "DICE Hardware RoT, FIPS 204 ML-DSA-87 Boot Guard & TPM 2.0 Anti-Rollback",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "DICE UDI 검증, FIPS 204 ML-DSA-87 부트로더 서명 및 SPI Flash 쓰기 보호",
+          "red_attack": "rot_boot_* 세션, DICE UDI 검증, ML-DSA-87 부트 서명 및 SPI Flash 쓰기 보호를 검증합니다.",
+          "blue_defense": "DICE 하드웨어 UDI 바인딩, FIPS 204 ML-DSA-87 펌웨어 서명 및 SPI Flash 보호.",
+          "detection_rule": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "단조 카운터 안티 롤백 & TPM 2.0 PCR 쿼트 HMAC 봉인",
+          "red_attack": "SVN 단조 카운터 하향 롤백 차단 및 TPM 2.0 PCR 쿼트 HMAC-SHA256 무결성을 검증합니다.",
+          "blue_defense": "하드웨어 단조 카운터(Anti-Rollback) 및 도메인 분리 HMAC-SHA256 PCR 봉인.",
+          "detection_rule": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "BMC JTAG/UART 디버그 포트 봉쇄 & Redfish SPIFFE mTLS 강제",
+          "red_attack": "JTAG/UART 디버그 포트 잠금 및 spiffe:// 기반 Redfish 상호 TLS 인증을 검증합니다.",
+          "blue_defense": "물리 디버그 포트 영구 퓨징 및 SPIFFE SVID 기반 Redfish mTLS 제어.",
+          "detection_rule": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 RoT 쿼럼 원격 증명",
+          "red_attack": "하드웨어 RoT 부트 다이제스트에 X25519_MLKEM768과 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 RoT 쿼럼 증명.",
+          "detection_rule": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "07",
@@ -1364,7 +1628,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "13",
@@ -1397,7 +1661,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "23",
@@ -1452,7 +1716,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "26",
@@ -1507,7 +1771,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "40",
@@ -1573,7 +1837,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "50",
@@ -1639,7 +1903,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.11
     },
     {
       "lab_id": "51",
@@ -1705,7 +1969,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "56",
@@ -1771,7 +2035,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "70",
@@ -1837,7 +2101,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "71",
@@ -1903,7 +2167,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "72",
@@ -1969,7 +2233,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "73",
@@ -2035,7 +2299,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "74",
@@ -2101,7 +2365,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "75",
@@ -2167,7 +2431,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "76",
@@ -2233,7 +2497,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "77",
@@ -2299,7 +2563,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "78",
@@ -2365,7 +2629,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "79",
@@ -2497,7 +2761,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "81",
@@ -2563,7 +2827,271 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
+    },
+    {
+      "lab_id": "82",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 82: AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 랩 (AgenticPaymentGuardLab)",
+      "cve": "VIBE-2026-8201",
+      "cvss": 10.0,
+      "mitre": "T1550",
+      "kisa": "2.10.17",
+      "nist": "PR.AC-10",
+      "owasp": "LLM06:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agentic Payment Delegation, Spend-Cap & Webhook Anti-Replay Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "위임 결제 토큰 최소 권한·짧은 TTL·가맹점 화이트리스트 & SPIFFE SVID 검증",
+          "red_attack": "에이전트 위임 결제 토큰의 권한 축소(scope_narrowed), 300초 이하 TTL, 신뢰 가맹점 화이트리스트, spiffe://pay.vibe.local/ SVID 바인딩을 검증합니다.",
+          "blue_defense": "최소 권한 토큰 축소, TTL<=300s, 신뢰 가맹점 화이트리스트, SPIFFE SVID 바인딩.",
+          "detection_rule": "AGENTIC-PAY-CAP-SPIFFE-MLDSA87-8201-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "에이전트 결제 한도($500 이하)·일일 상한 & 결제 의도 HMAC-SHA256 무결성 검증",
+          "red_attack": "자율 결제 상한($500 이하)과 일일 누적 한도 통제 및 결제 의도(Intent) HMAC-SHA256 서명을 검증합니다.",
+          "blue_defense": "$500 이하 단일 한도, 일일 누적 상한 통제, 결제 의도 HMAC-SHA256 서명.",
+          "detection_rule": "AGENTIC-PAY-CAP-SPIFFE-MLDSA87-8201-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "가맹점 웹훅 타임스탬프·재전송(Replay) Nonce 차단 & 멱등성 키 검증",
+          "red_attack": "결제 승인 웹훅의 타임스탬프 신선도, Nonce 재전송 차단, idem_ 접두사 멱등성 키를 검증합니다.",
+          "blue_defense": "웹훅 타임스탬프 윈도우, Nonce 재전송 차단 캐시, 멱등성 키 강제.",
+          "detection_rule": "AGENTIC-PAY-CAP-SPIFFE-MLDSA87-8201-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 결제 원장 원격 증명",
+          "red_attack": "결제 원장 해시에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명 및 원장 HMAC을 검증합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 결제 원장 쿼럼 증명.",
+          "detection_rule": "AGENTIC-PAY-CAP-SPIFFE-MLDSA87-8201-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.05
+    },
+    {
+      "lab_id": "83",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 83: 멀티클라우드 AI 에이전트 SPIFFE/SPIRE 제로트러스트 메시 보안 랩 (SpiffeMeshFederationLab)",
+      "cve": "VIBE-2026-8301",
+      "cvss": 9.9,
+      "mitre": "T1552",
+      "kisa": "2.10.18",
+      "nist": "PR.AC-11",
+      "owasp": "A07:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "SPIFFE/SPIRE Multi-Cloud Trust Bundle & Envoy/OPA mTLS Sentinel",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "크로스-클라우드 SPIFFE Trust Bundle 서명 및 트러스트 도메인 연합 검증",
+          "red_attack": "bundle_mesh_* 식별자, spiffe://mesh.vibe.local/ 트러스트 도메인, 번들 서명 및 연합 허용목록을 검증합니다.",
+          "blue_defense": "서명된 SPIFFE Trust Bundle 및 사전 승인 연합 트러스트 도메인 화이트리스트.",
+          "detection_rule": "SPIFFE-MESH-BUNDLE-SVID-MLDSA87-8301-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "워크로드 어테스테이션 및 짧은 수명 X.509-SVID 자동 회전(<=600s)",
+          "red_attack": "K8s/TPM 워크로드 어테스테이션, 600초 이하 X.509-SVID 수명 및 SVID HMAC-SHA256 무결성을 검증합니다.",
+          "blue_defense": "하드웨어/커널 워크로드 어테스테이션, <=600s X.509-SVID 회전, SVID HMAC 검증.",
+          "detection_rule": "SPIFFE-MESH-BUNDLE-SVID-MLDSA87-8301-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "Envoy/OPA mTLS SPIFFE ID 인가 및 JWT-SVID aud 클레임 바인딩",
+          "red_attack": "상호 TLS 피어 SPIFFE ID 검증, OPA 인가 정책 강제 및 JWT-SVID audience 바인딩을 검증합니다.",
+          "blue_defense": "Envoy mTLS SPIFFE ID 검증, OPA 정책 게이트, JWT-SVID audience 고정.",
+          "detection_rule": "SPIFFE-MESH-BUNDLE-SVID-MLDSA87-8301-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 SPIFFE 연합 원장 증명",
+          "red_attack": "SPIFFE 번들 다이제스트에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 SPIFFE 번들 쿼럼 증명.",
+          "detection_rule": "SPIFFE-MESH-BUNDLE-SVID-MLDSA87-8301-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.03
+    },
+    {
+      "lab_id": "84",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 84: AI 에이전트 코드 실행 샌드박스 & eBPF/Wasm 격리 보안 랩 (AgentEbpfWasmSandboxLab)",
+      "cve": "VIBE-2026-8401",
+      "cvss": 9.9,
+      "mitre": "T1611",
+      "kisa": "2.10.19",
+      "nist": "PR.PT-6",
+      "owasp": "LLM05:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Wasmtime WASI, Landlock LSM & Seccomp-BPF Kernel Isolation Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Wasmtime WASI Capability 최소화 및 Landlock LSM 파일시스템/네트워크 격리",
+          "red_attack": "wasm_sess_* 세션, WASI Capability 최소화, Landlock LSM, 호스트 네트워크 차단 및 <=512MB 메모리 상한을 검증합니다.",
+          "blue_defense": "Wasmtime WASI 최소 권한 프리오픈, Landlock LSM 경로 격리 및 512MB 메모리 상한.",
+          "detection_rule": "WASM-LANDLOCK-SECCOMP-MLDSA87-8401-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "Seccomp-BPF 시스콜 화이트리스트 & eBPF LSM 정책 HMAC 무결성 검증",
+          "red_attack": "strict seccomp 모드, ptrace/bpf 시스콜 차단 목록 및 eBPF 정책 HMAC-SHA256 서명을 검증합니다.",
+          "blue_defense": "Seccomp-BPF ptrace/bpf 차단 및 도메인 분리 HMAC-SHA256 eBPF 정책 검증.",
+          "detection_rule": "WASM-LANDLOCK-SECCOMP-MLDSA87-8401-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "Wasm 선형 메모리 경계 검사, Fuel 미터링 & 스택 카나리 방어",
+          "red_attack": "연산량 Fuel 미터링, 선형 메모리 경계 검사 및 canary_* 스택 카나리 토큰을 검증합니다.",
+          "blue_defense": "Wasmtime Fuel 미터링, 가드 페이지 경계 검사 및 스택 카나리 무결성.",
+          "detection_rule": "WASM-LANDLOCK-SECCOMP-MLDSA87-8401-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 샌드박스 원격 증명",
+          "red_attack": "샌드박스 실행 다이제스트에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 샌드박스 쿼럼 증명.",
+          "detection_rule": "WASM-LANDLOCK-SECCOMP-MLDSA87-8401-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.03
+    },
+    {
+      "lab_id": "85",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 85: 포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 보안 랩 (PqcFirmwareRotLab)",
+      "cve": "VIBE-2026-8501",
+      "cvss": 9.6,
+      "mitre": "T1542",
+      "kisa": "2.10.20",
+      "nist": "PR.DS-12",
+      "owasp": "A08:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "DICE Hardware RoT, FIPS 204 ML-DSA-87 Boot Guard & TPM 2.0 Anti-Rollback",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "DICE UDI 검증, FIPS 204 ML-DSA-87 부트로더 서명 및 SPI Flash 쓰기 보호",
+          "red_attack": "rot_boot_* 세션, DICE UDI 검증, ML-DSA-87 부트 서명 및 SPI Flash 쓰기 보호를 검증합니다.",
+          "blue_defense": "DICE 하드웨어 UDI 바인딩, FIPS 204 ML-DSA-87 펌웨어 서명 및 SPI Flash 보호.",
+          "detection_rule": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "단조 카운터 안티 롤백 & TPM 2.0 PCR 쿼트 HMAC 봉인",
+          "red_attack": "SVN 단조 카운터 하향 롤백 차단 및 TPM 2.0 PCR 쿼트 HMAC-SHA256 무결성을 검증합니다.",
+          "blue_defense": "하드웨어 단조 카운터(Anti-Rollback) 및 도메인 분리 HMAC-SHA256 PCR 봉인.",
+          "detection_rule": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "BMC JTAG/UART 디버그 포트 봉쇄 & Redfish SPIFFE mTLS 강제",
+          "red_attack": "JTAG/UART 디버그 포트 잠금 및 spiffe:// 기반 Redfish 상호 TLS 인증을 검증합니다.",
+          "blue_defense": "물리 디버그 포트 영구 퓨징 및 SPIFFE SVID 기반 Redfish mTLS 제어.",
+          "detection_rule": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 RoT 쿼럼 원격 증명",
+          "red_attack": "하드웨어 RoT 부트 다이제스트에 X25519_MLKEM768과 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 RoT 쿼럼 증명.",
+          "detection_rule": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.13
     },
     {
       "lab_id": "01",
@@ -2607,7 +3135,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "03",
@@ -2640,7 +3168,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "05",
@@ -2673,7 +3201,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "13",
@@ -2706,7 +3234,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "23",
@@ -2761,7 +3289,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "38",
@@ -2827,7 +3355,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "50",
@@ -2893,7 +3421,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "56",
@@ -2959,7 +3487,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "02",
@@ -3003,7 +3531,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "10",
@@ -3036,7 +3564,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "39",
@@ -3102,7 +3630,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "49",
@@ -3168,7 +3696,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "54",
@@ -3234,7 +3762,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "58",
@@ -3300,7 +3828,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "59",
@@ -3366,7 +3894,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "60",
@@ -3432,7 +3960,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.1
     },
     {
       "lab_id": "61",
@@ -3498,7 +4026,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "67",
@@ -3564,7 +4092,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.1
     },
     {
       "lab_id": "68",
@@ -3630,7 +4158,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "69",
@@ -3696,7 +4224,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "70",
@@ -3762,7 +4290,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.12
     },
     {
       "lab_id": "71",
@@ -3828,7 +4356,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "72",
@@ -3894,7 +4422,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.23
     },
     {
       "lab_id": "73",
@@ -3960,7 +4488,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 1.84
     },
     {
       "lab_id": "74",
@@ -4026,7 +4554,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "75",
@@ -4092,7 +4620,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "76",
@@ -4158,7 +4686,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "77",
@@ -4224,7 +4752,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "78",
@@ -4290,7 +4818,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.16
     },
     {
       "lab_id": "79",
@@ -4356,7 +4884,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "80",
@@ -4422,7 +4950,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.35
     },
     {
       "lab_id": "81",
@@ -4488,7 +5016,271 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
+    },
+    {
+      "lab_id": "82",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 82: AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 랩 (AgenticPaymentGuardLab)",
+      "cve": "VIBE-2026-8201",
+      "cvss": 10.0,
+      "mitre": "T1550",
+      "kisa": "2.10.17",
+      "nist": "PR.AC-10",
+      "owasp": "LLM06:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agentic Payment Delegation, Spend-Cap & Webhook Anti-Replay Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "위임 결제 토큰 최소 권한·짧은 TTL·가맹점 화이트리스트 & SPIFFE SVID 검증",
+          "red_attack": "에이전트 위임 결제 토큰의 권한 축소(scope_narrowed), 300초 이하 TTL, 신뢰 가맹점 화이트리스트, spiffe://pay.vibe.local/ SVID 바인딩을 검증합니다.",
+          "blue_defense": "최소 권한 토큰 축소, TTL<=300s, 신뢰 가맹점 화이트리스트, SPIFFE SVID 바인딩.",
+          "detection_rule": "AGENTIC-PAY-CAP-SPIFFE-MLDSA87-8201-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "에이전트 결제 한도($500 이하)·일일 상한 & 결제 의도 HMAC-SHA256 무결성 검증",
+          "red_attack": "자율 결제 상한($500 이하)과 일일 누적 한도 통제 및 결제 의도(Intent) HMAC-SHA256 서명을 검증합니다.",
+          "blue_defense": "$500 이하 단일 한도, 일일 누적 상한 통제, 결제 의도 HMAC-SHA256 서명.",
+          "detection_rule": "AGENTIC-PAY-CAP-SPIFFE-MLDSA87-8201-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "가맹점 웹훅 타임스탬프·재전송(Replay) Nonce 차단 & 멱등성 키 검증",
+          "red_attack": "결제 승인 웹훅의 타임스탬프 신선도, Nonce 재전송 차단, idem_ 접두사 멱등성 키를 검증합니다.",
+          "blue_defense": "웹훅 타임스탬프 윈도우, Nonce 재전송 차단 캐시, 멱등성 키 강제.",
+          "detection_rule": "AGENTIC-PAY-CAP-SPIFFE-MLDSA87-8201-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 결제 원장 원격 증명",
+          "red_attack": "결제 원장 해시에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명 및 원장 HMAC을 검증합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 결제 원장 쿼럼 증명.",
+          "detection_rule": "AGENTIC-PAY-CAP-SPIFFE-MLDSA87-8201-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.04
+    },
+    {
+      "lab_id": "83",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 83: 멀티클라우드 AI 에이전트 SPIFFE/SPIRE 제로트러스트 메시 보안 랩 (SpiffeMeshFederationLab)",
+      "cve": "VIBE-2026-8301",
+      "cvss": 9.9,
+      "mitre": "T1552",
+      "kisa": "2.10.18",
+      "nist": "PR.AC-11",
+      "owasp": "A07:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "SPIFFE/SPIRE Multi-Cloud Trust Bundle & Envoy/OPA mTLS Sentinel",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "크로스-클라우드 SPIFFE Trust Bundle 서명 및 트러스트 도메인 연합 검증",
+          "red_attack": "bundle_mesh_* 식별자, spiffe://mesh.vibe.local/ 트러스트 도메인, 번들 서명 및 연합 허용목록을 검증합니다.",
+          "blue_defense": "서명된 SPIFFE Trust Bundle 및 사전 승인 연합 트러스트 도메인 화이트리스트.",
+          "detection_rule": "SPIFFE-MESH-BUNDLE-SVID-MLDSA87-8301-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "워크로드 어테스테이션 및 짧은 수명 X.509-SVID 자동 회전(<=600s)",
+          "red_attack": "K8s/TPM 워크로드 어테스테이션, 600초 이하 X.509-SVID 수명 및 SVID HMAC-SHA256 무결성을 검증합니다.",
+          "blue_defense": "하드웨어/커널 워크로드 어테스테이션, <=600s X.509-SVID 회전, SVID HMAC 검증.",
+          "detection_rule": "SPIFFE-MESH-BUNDLE-SVID-MLDSA87-8301-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "Envoy/OPA mTLS SPIFFE ID 인가 및 JWT-SVID aud 클레임 바인딩",
+          "red_attack": "상호 TLS 피어 SPIFFE ID 검증, OPA 인가 정책 강제 및 JWT-SVID audience 바인딩을 검증합니다.",
+          "blue_defense": "Envoy mTLS SPIFFE ID 검증, OPA 정책 게이트, JWT-SVID audience 고정.",
+          "detection_rule": "SPIFFE-MESH-BUNDLE-SVID-MLDSA87-8301-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 SPIFFE 연합 원장 증명",
+          "red_attack": "SPIFFE 번들 다이제스트에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 SPIFFE 번들 쿼럼 증명.",
+          "detection_rule": "SPIFFE-MESH-BUNDLE-SVID-MLDSA87-8301-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.04
+    },
+    {
+      "lab_id": "84",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 84: AI 에이전트 코드 실행 샌드박스 & eBPF/Wasm 격리 보안 랩 (AgentEbpfWasmSandboxLab)",
+      "cve": "VIBE-2026-8401",
+      "cvss": 9.9,
+      "mitre": "T1611",
+      "kisa": "2.10.19",
+      "nist": "PR.PT-6",
+      "owasp": "LLM05:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Wasmtime WASI, Landlock LSM & Seccomp-BPF Kernel Isolation Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Wasmtime WASI Capability 최소화 및 Landlock LSM 파일시스템/네트워크 격리",
+          "red_attack": "wasm_sess_* 세션, WASI Capability 최소화, Landlock LSM, 호스트 네트워크 차단 및 <=512MB 메모리 상한을 검증합니다.",
+          "blue_defense": "Wasmtime WASI 최소 권한 프리오픈, Landlock LSM 경로 격리 및 512MB 메모리 상한.",
+          "detection_rule": "WASM-LANDLOCK-SECCOMP-MLDSA87-8401-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "Seccomp-BPF 시스콜 화이트리스트 & eBPF LSM 정책 HMAC 무결성 검증",
+          "red_attack": "strict seccomp 모드, ptrace/bpf 시스콜 차단 목록 및 eBPF 정책 HMAC-SHA256 서명을 검증합니다.",
+          "blue_defense": "Seccomp-BPF ptrace/bpf 차단 및 도메인 분리 HMAC-SHA256 eBPF 정책 검증.",
+          "detection_rule": "WASM-LANDLOCK-SECCOMP-MLDSA87-8401-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "Wasm 선형 메모리 경계 검사, Fuel 미터링 & 스택 카나리 방어",
+          "red_attack": "연산량 Fuel 미터링, 선형 메모리 경계 검사 및 canary_* 스택 카나리 토큰을 검증합니다.",
+          "blue_defense": "Wasmtime Fuel 미터링, 가드 페이지 경계 검사 및 스택 카나리 무결성.",
+          "detection_rule": "WASM-LANDLOCK-SECCOMP-MLDSA87-8401-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 쿼럼 샌드박스 원격 증명",
+          "red_attack": "샌드박스 실행 다이제스트에 X25519_MLKEM768과 FIPS 204 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 샌드박스 쿼럼 증명.",
+          "detection_rule": "WASM-LANDLOCK-SECCOMP-MLDSA87-8401-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.03
+    },
+    {
+      "lab_id": "85",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 85: 포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 보안 랩 (PqcFirmwareRotLab)",
+      "cve": "VIBE-2026-8501",
+      "cvss": 9.6,
+      "mitre": "T1542",
+      "kisa": "2.10.20",
+      "nist": "PR.DS-12",
+      "owasp": "A08:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "DICE Hardware RoT, FIPS 204 ML-DSA-87 Boot Guard & TPM 2.0 Anti-Rollback",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "DICE UDI 검증, FIPS 204 ML-DSA-87 부트로더 서명 및 SPI Flash 쓰기 보호",
+          "red_attack": "rot_boot_* 세션, DICE UDI 검증, ML-DSA-87 부트 서명 및 SPI Flash 쓰기 보호를 검증합니다.",
+          "blue_defense": "DICE 하드웨어 UDI 바인딩, FIPS 204 ML-DSA-87 펌웨어 서명 및 SPI Flash 보호.",
+          "detection_rule": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "단조 카운터 안티 롤백 & TPM 2.0 PCR 쿼트 HMAC 봉인",
+          "red_attack": "SVN 단조 카운터 하향 롤백 차단 및 TPM 2.0 PCR 쿼트 HMAC-SHA256 무결성을 검증합니다.",
+          "blue_defense": "하드웨어 단조 카운터(Anti-Rollback) 및 도메인 분리 HMAC-SHA256 PCR 봉인.",
+          "detection_rule": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "BMC JTAG/UART 디버그 포트 봉쇄 & Redfish SPIFFE mTLS 강제",
+          "red_attack": "JTAG/UART 디버그 포트 잠금 및 spiffe:// 기반 Redfish 상호 TLS 인증을 검증합니다.",
+          "blue_defense": "물리 디버그 포트 영구 퓨징 및 SPIFFE SVID 기반 Redfish mTLS 제어.",
+          "detection_rule": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 RoT 쿼럼 원격 증명",
+          "red_attack": "하드웨어 RoT 부트 다이제스트에 X25519_MLKEM768과 ML-DSA-87 3노드 쿼럼 원격 증명을 적용합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 이상 RoT 쿼럼 증명.",
+          "detection_rule": "DICE-ROT-MLDSA87-ANTIROLLBACK-8501-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "01",
@@ -4532,7 +5324,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "18",
@@ -4565,7 +5357,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "22",
@@ -4620,7 +5412,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "24",
@@ -4675,7 +5467,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "31",
@@ -4730,7 +5522,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.14
     },
     {
       "lab_id": "41",
@@ -4796,7 +5588,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "53",
@@ -4862,7 +5654,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.61
     },
     {
       "lab_id": "69",
@@ -4928,7 +5720,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "04",
@@ -4961,7 +5753,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "10",
@@ -4994,7 +5786,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "28",
@@ -5049,7 +5841,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "32",
@@ -5104,7 +5896,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "35",
@@ -5159,7 +5951,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "46",
@@ -5225,7 +6017,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "55",
@@ -5291,7 +6083,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "58",
@@ -5357,7 +6149,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "59",
@@ -5423,7 +6215,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "60",
@@ -5489,7 +6281,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "61",
@@ -5555,7 +6347,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.42
     },
     {
       "lab_id": "01",
@@ -5687,7 +6479,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "42",
@@ -5753,7 +6545,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "43",
@@ -5819,7 +6611,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "44",
@@ -5885,7 +6677,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "13",
@@ -5973,7 +6765,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "33",
@@ -6094,7 +6886,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "48",
@@ -6160,7 +6952,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "55",
@@ -6226,7 +7018,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "56",
@@ -6292,7 +7084,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "03",
@@ -6325,7 +7117,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.08
     },
     {
       "lab_id": "20",
@@ -6369,7 +7161,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.15
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "21",
@@ -6413,7 +7205,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "30",
@@ -6468,7 +7260,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "47",
@@ -6534,7 +7326,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "57",
@@ -6600,7 +7392,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "36",
@@ -6655,7 +7447,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "51",
@@ -6721,7 +7513,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "57",
@@ -6787,7 +7579,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.1
     },
     {
       "lab_id": "75",
@@ -6853,7 +7645,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.1
     },
     {
       "lab_id": "76",
@@ -6919,7 +7711,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.06
     }
   ]
 }

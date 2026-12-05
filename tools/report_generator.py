@@ -788,6 +788,14 @@ COMPLIANCE_MAP: Dict[str, Dict[str, str]] = {
         "owasp_id": "LLM05:2025",
         "owasp_name": "Improper Output Handling & Unsandboxed AI Agent Code Execution / Container Escape",
     },
+    "85": {
+        "kisa_id": "2.10.20",
+        "kisa_name": "포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 무결성 통제 (DICE UDI·FIPS 204 ML-DSA-87 부트 검증, 단조 카운터 안티 롤백·PCR HMAC 봉인, BMC JTAG/UART 디버그 봉쇄·Redfish SPIFFE mTLS, X25519_MLKEM768 + ML-DSA-87 RoT 쿼럼 증명)",
+        "nist_csf_id": "PR.DS-12",
+        "nist_csf_name": "Post-Quantum Firmware Root-of-Trust via DICE, Anti-Rollback Monotonic Counters & FIPS 204 ML-DSA-87",
+        "owasp_id": "A08:2025",
+        "owasp_name": "Hardware/Firmware Software Integrity Failure, Quantum-Vulnerable Boot Signing & Anti-Rollback Bypass",
+    },
 }
 
 @dataclass
@@ -2335,7 +2343,24 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "remediation": "Minimize WASI preopens and enforce Landlock LSM with <=512MB memory cap; enforce strict Seccomp-BPF blocking ptrace/bpf with HMAC-signed eBPF policies; enable Wasm fuel metering, bounds checks, and stack canaries; and attest sandbox state with X25519_MLKEM768 + FIPS 204 ML-DSA-87."
             }
         ]
-    }
+    },
+    "85": {
+        "title": "85 PqcFirmwareRotLab Post-Quantum Firmware & Hardware Root-of-Trust Lab",
+        "category": "Hardware Root-of-Trust & Post-Quantum Firmware",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-8501",
+                "name": "Quantum-Vulnerable Firmware Signing, Anti-Rollback Bypass & Unauthenticated BMC Debug Access",
+                "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1542",
+                "mitre_technique": "Pre-OS Boot: System Firmware Implant & Hardware Root-of-Trust Compromise",
+                "mitre_tactic": "Persistence / Defense Evasion",
+                "impact": "Legacy RSA-2048 firmware signatures, unprotected SPI flash, missing monotonic counter anti-rollback enforcement, or unlocked BMC JTAG/UART debug ports allow persistent pre-OS bootkits and quantum-era signature forgery.",
+                "affected_component": "PqcFirmwareRotLab DICE/TPM2 RoT & Redfish BMC Controller (Port 8185)",
+                "remediation": "Enforce DICE UDI binding with FIPS 204 ML-DSA-87 boot verification and SPI flash write protection; enforce hardware monotonic counter anti-rollback with HMAC-sealed TPM 2.0 PCR quotes; lock JTAG/UART debug ports and require SPIFFE mTLS for Redfish; and attest firmware state with X25519_MLKEM768 + ML-DSA-87."
+            }
+        ]
+    },
 }
 
 

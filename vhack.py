@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.34.0"
+VERSION = "2.35.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -826,6 +826,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & eBPF/Wasm 샌드박스 보안 관제기: http://localhost:8184",
         "difficulty": "★★★★★",
         "related": [11, 22, 31, 35, 47, 56, 69, 81, 83],
+    },
+    "85": {
+        "name": "포스트 양자 펌웨어 서명 & 하드웨어 Root-of-Trust 보안 랩",
+        "dir":  "85_post_quantum_firmware_rot_lab",
+        "desc": "PqcFirmwareRotLab: DICE UDI & FIPS 204 ML-DSA-87 부트로더 검증 및 SPI Flash 쓰기 보호 · 하드웨어 단조 카운터(Anti-Rollback) & TPM 2.0 PCR HMAC 봉인 · BMC JTAG/UART 디버그 포트 봉쇄 & Redfish SPIFFE mTLS · X25519_MLKEM768 + ML-DSA-87 3노드 RoT 쿼럼 원격 증명",
+        "url":  "웹 콘솔 & PQC 펌웨어 RoT 보안 관제기: http://localhost:8185",
+        "difficulty": "★★★★★",
+        "related": [6, 39, 45, 48, 49, 55, 60, 65, 80],
     },
 }
 
@@ -1890,6 +1898,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8182, "Lab 82 (AgenticPaymentGuardLab AI Agentic Commerce & Payment Security Lab)"),
         (8183, "Lab 83 (SpiffeMeshFederationLab Multi-Cloud SPIFFE/SPIRE Zero-Trust Mesh Lab)"),
         (8184, "Lab 84 (AgentEbpfWasmSandboxLab AI Agent eBPF/Wasm Sandbox Isolation Lab)"),
+        (8185, "Lab 85 (PqcFirmwareRotLab Post-Quantum Firmware & Hardware RoT Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

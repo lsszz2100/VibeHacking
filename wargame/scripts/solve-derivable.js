@@ -3939,6 +3939,59 @@ for (const id of EBPFWASM_IDS) {
   });
 }
 
+
+const PQCFIRMWARE_IDS = [
+  "t0_pqcfirmware_dice_udi_identity",
+  "t0_pqcfirmware_spi_flash_write_protect",
+  "t0_pqcfirmware_mldsa87_boot_signature",
+  "t0_pqcfirmware_uefi_secure_boot_pk",
+  "t0_pqcfirmware_rom_immutable_rot",
+  "t0_pqcfirmware_uart_console_disable",
+  "t0_pqcfirmware_measured_boot_log",
+  "t1_pqcfirmware_monotonic_counter_svn",
+  "t1_pqcfirmware_tpm2_pcr_quote_hmac",
+  "t1_pqcfirmware_jtag_efuse_lock",
+  "t1_pqcfirmware_redfish_spiffe_mtls",
+  "t1_pqcfirmware_smm_lock_smrr",
+  "t1_pqcfirmware_dma_iommu_preboot",
+  "t1_pqcfirmware_capsule_update_hash",
+  "t2_pqcfirmware_toctou_spi_flash_fetch",
+  "t2_pqcfirmware_anti_rollback_fuse_burn",
+  "t2_pqcfirmware_bmc_flash_isolation",
+  "t2_pqcfirmware_acpis_table_integrity",
+  "t2_pqcfirmware_pcie_ide_link_encrypt",
+  "t2_pqcfirmware_caliptra_rot_attest",
+  "t2_pqcfirmware_option_rom_blocklist",
+  "t3_pqcfirmware_fault_glitch_dual_verify",
+  "t3_pqcfirmware_sidechannel_masked_mldsa",
+  "t3_pqcfirmware_pcr_reset_attack_mitigate",
+  "t3_pqcfirmware_supply_chain_sbom_vex",
+  "t3_pqcfirmware_cross_bmc_lateral_block",
+  "t3_pqcfirmware_confidential_tdx_seam_fw",
+  "t3_pqcfirmware_merkle_fw_audit_log",
+  "t4_pqcfirmware_x25519_mlkem768_ota",
+  "t4_pqcfirmware_3node_rot_quorum",
+  "t4_pqcfirmware_zero_trust_silicon_boot",
+  "t4_pqcfirmware_formal_verified_rot_fsm",
+  "t4_pqcfirmware_quantum_safe_recovery_capsule",
+  "t4_pqcfirmware_airgapped_signing_hsm",
+  "t4_pqcfirmware_zero_compromise_rot_capstone"
+];
+
+for (const id of PQCFIRMWARE_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/PQCFW_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_pqcfirmware_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],
