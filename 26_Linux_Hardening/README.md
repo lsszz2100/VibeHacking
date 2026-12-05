@@ -12,6 +12,7 @@
 | [06_linux_hardening_ctf_lab.md](./06_linux_hardening_ctf_lab.md) | **Linux 하드닝 CTF 실습 랩** — version: "3.9" |
 | [07_linux_kernel_hardening_and_runtime_defense_deepdive.md](./07_linux_kernel_hardening_and_runtime_defense_deepdive.md) | **리눅스 커널 하드닝 & 런타임 방어 심층 분석** — Seccomp-BPF 시스템콜 필터링, Landlock 비특권 샌드박싱, IMA/EVM 무결성 측정, KSPP 커널 자체 보호 완화 기법 |
 | [08_ebpf_runtime_observability_and_tetragon_deepdive.md](./08_ebpf_runtime_observability_and_tetragon_deepdive.md) | **클라우드 네이티브 eBPF 런타임 보안 & 커널 옵저버빌리티 심층 분석: Cilium Tetragon, Falco eBPF LSM, TracingPolicy 및 Shadow Rootkit 무결성 감사** — 전통적인 호스트 보안 에이전트(Auditd, Syslog, ptrace 기반 디버거)는 고부하 클라우드 네이티브 워크로드에서 치명적인 I/O 병목을 유발하거나, 사용자 공간(User ... |
+| [09_agent_ebpf_wasm_sandbox_isolation_deepdive.md](./09_agent_ebpf_wasm_sandbox_isolation_deepdive.md) | **AI 에이전트 코드 실행 샌드박스 & eBPF/Wasm 격리 보안 심층 해부** — AI 에이전트가 생성한 Python/Rust/Wasm 코드를 실행할 때 단순 subprocess 격리는 ptrace, bpf, io_uring, 심볼릭 링크 탈출, ... |
 
 ## 학습 목표
 

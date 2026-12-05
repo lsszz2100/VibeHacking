@@ -98,6 +98,10 @@ def test_get_challenges(client):
     assert "LAB36_INJECTION" in ids
     assert "LAB36_UDF" in ids
     assert "LAB36_HARDEN" in ids
+    assert "LAB85_PQC_FIRMWARE_ROT" in ids
+    assert "LAB86_CONF_GPU_TEE" in ids
+    assert "LAB87_AGENT_SUPPLY_CHAIN" in ids
+    assert "LAB88_SOVEREIGN_CAPSTONE" in ids
     assert "LAB37_RECON" in ids
     assert "LAB37_WRITE" in ids
     assert "LAB37_REPLAY" in ids

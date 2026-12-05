@@ -169,7 +169,7 @@ def broadcast_discord_webhook(webhook_url: str) -> bool:
                 "url": SITE_URL,
                 "color": 2621323,  # #27ff8b in decimal
                 "fields": [
-                    {"name": "📚 종합 교재", "value": "75개 섹션 494개 챕터 (리버싱, 익스플로잇, EDR, AI, TEE, PQC)", "inline": True},
+                    {"name": "📚 종합 교재", "value": "75개 섹션 500개 챕터 (리버싱, 익스플로잇, EDR, AI, TEE, PQC)", "inline": True},
                     {"name": "🔬 실습 랩", "value": "88개 핸즈온 랩 (도커 기반 127.0.0.1 격리)", "inline": True},
                     {"name": "🎮 터미널 워게임", "value": "3,500개 챌린지 + 54대 시뮬레이터", "inline": True},
                 ],

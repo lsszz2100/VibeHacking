@@ -1682,6 +1682,54 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "sys_enter_execve eBPF 후크와 Dual-LLM 검증 모델을 연동하여 런타임 악성 도구 호출을 SIGKILL 차단하세요."}
                 ],
             },
+            "LAB85_PQC_FIRMWARE_ROT": {
+                "id": "LAB85_PQC_FIRMWARE_ROT",
+                "title": "PqcFirmwareRotLab: DICE ML-DSA-87 & Hardware Anti-Rollback RoT",
+                "category": "crypto",
+                "initial_points": 500,
+                "flag": "FLAG{v235_s4_pqc_rot_quorum_attested}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "DICE UDI, 단조 카운터, BMC SPIFFE mTLS 검증 후 X25519_MLKEM768 + ML-DSA-87 3노드 쿼럼 증명을 완료하세요."}
+                ],
+            },
+            "LAB86_CONF_GPU_TEE": {
+                "id": "LAB86_CONF_GPU_TEE",
+                "title": "ConfidentialGpuTeeLab: HBM3 Encryption & MIG Side-Channel Isolation",
+                "category": "confidential",
+                "initial_points": 500,
+                "flag": "FLAG{v236_s4_gpu_tee_quorum_attested}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "GPU CC 모드, HBM3 AES-GCM-256 바운스 버퍼, MIG 격리 후 3노드 PQC 쿼럼 증명을 수행하세요."}
+                ],
+            },
+            "LAB87_AGENT_SUPPLY_CHAIN": {
+                "id": "LAB87_AGENT_SUPPLY_CHAIN",
+                "title": "AgenticSupplyChainSbomLab: SLSA v1.0 & Sigstore Cosign Provenance",
+                "category": "supplychain",
+                "initial_points": 500,
+                "flag": "FLAG{v236_s4_supply_chain_quorum_attested}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "SHA-256 락파일, Cosign/Rekor, MCP 스키마 핀닝 후 3노드 PQC 출처 쿼럼을 완료하세요."}
+                ],
+            },
+            "LAB88_SOVEREIGN_CAPSTONE": {
+                "id": "LAB88_SOVEREIGN_CAPSTONE",
+                "title": "SovereignZeroTrustMeshCapstoneLab: 100-Track Full-Stack Mesh Capstone",
+                "category": "zerotrust",
+                "initial_points": 500,
+                "flag": "FLAG{v236_s4_sovereign_100_quorum_attested}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "DICE+SPIFFE, eBPF/Wasm 0ms, Dual-LLM+DPoP 통합 후 3노드 소버린 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

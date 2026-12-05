@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 tools/book_builder.py — VibeHacking e-Book / PDF Publication Compiler
-75개 섹션 / 492개 챕터 마크다운 교재를 하나의 완결된 단행본(e-Book / Master Markdown / Standalone HTML)으로 자동 컴파일합니다.
+75개 섹션 / 500개 챕터 마크다운 교재를 하나의 완결된 단행본(e-Book / Master Markdown / Standalone HTML)으로 자동 컴파일합니다.
 
 사용법:
     python3 tools/book_builder.py --sample         # 샘플 에디션 빌드 (기초 3개 섹션)
@@ -33,7 +33,7 @@ def _load_version() -> str:
 
 VERSION = _load_version()
 TITLE = "VibeHacking: 실전 사이버보안 완전 정복 바이블"
-SUBTITLE = "75개 섹션 · 84개 핸즈온 랩 · 96개 트랙 3,360제 워게임 · 4대 공방 아레나 통합 마스터 교재"
+SUBTITLE = "75개 섹션 · 88개 핸즈온 랩 · 100개 트랙 3,500제 워게임 · 500개 챕터 · 4대 공방 아레나 통합 마스터 교재"
 AUTHOR = "VibeHacking Research Lab & lsszz2100"
 
 def get_section_dirs() -> list[tuple[int, Path]]:

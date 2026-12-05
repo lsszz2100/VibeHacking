@@ -15,6 +15,7 @@
 | [05_cloud_lateral_movement.md](./05_cloud_lateral_movement.md) | **클라우드 횡이동 — 계정 피버팅·서비스 간 이동·탐지** — 클라우드 횡이동(Cloud Lateral Movement)은 초기 침투 후 공격자가 하나의 클라우드 서비스에서 다른 서비스로 권한을 확장하며 이동하는 기법입니다. 온프레미스에서 서버에... |
 | [06_cloud_security_ctf_lab.md](./06_cloud_security_ctf_lab.md) | **클라우드 보안 CTF 실습 랩** — version: "3.9" |
 | [07_aws_iam_privilege_escalation_deepdive.md](./07_aws_iam_privilege_escalation_deepdive.md) | **AWS IAM 권한 상승 및 클라우드 거버넌스 심층 분석** — PassRole 익스플로잇, STS AssumeRole 횡적이동 및 SCP 하드닝 (Lab 35) |
+| [08_confidential_gpu_tee_and_hbm3_encryption_deepdive.md](./08_confidential_gpu_tee_and_hbm3_encryption_deepdive.md) | **기밀 GPU TEE & HBM3 메모리 암호화 보안 심층 해부 (Confidential GPU TEE & HBM3 Encryption)** — 대규모 파운데이션 모델(LLM) 가중치와 추론 프롬프트는 CPU TEE(Intel TDX / AMD SEV-SNP)를 벗어나 PCIe/NVLink를 통해 GPU HB... |
 
 ## 🎯 학습 목표
 

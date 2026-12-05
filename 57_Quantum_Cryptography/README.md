@@ -14,6 +14,7 @@
 | [05_pqc_migration_strategy.md](./05_pqc_migration_strategy.md) | **5. PQC 마이그레이션 전략: 암호화 자산 인벤토리부터 전환까지** — PQC 마이그레이션은 기업이나 조직의 기존 암호 시스템(RSA, ECC 등)을 양자 컴퓨터에 안전한 새 표준(ML-KEM, ML-DSA 등)으로 전환하는 프로세스이다. 단순히 알고리즘... |
 | [06_quantum_crypto_ctf_lab.md](./06_quantum_crypto_ctf_lab.md) | **양자 암호학 CTF 실습 랩** — 양자 컴퓨팅 시대의 암호학적 취약점을 CTF 형식으로 학습한다. 쇼어 알고리즘, 그로버 알고리즘, 후양자 암호의 약점을 실습한다. |
 | [07_post_quantum_cryptography_and_lattice_migration_deepdive.md](./07_post_quantum_cryptography_and_lattice_migration_deepdive.md) | **7. 양자 내성 암호(PQC) 심층 분석: LWE, ML-KEM/ML-DSA, 하이브리드 키 교환 & 마이그레이션** — 쇼어 알고리즘 위협과 HNDL 수집 공격 대비, NIST FIPS 203/204 표준, Module-LWE 격자 수학, TLS 1.3 하이브리드 KEM 및 부채널 공격 방어 실무. |
+| [08_pqc_hybrid_mesh_and_cxl_tdisp_deepdive.md](./08_pqc_hybrid_mesh_and_cxl_tdisp_deepdive.md) | **CXL 3.1 메모리 패브릭 TDISP & 멀티클라우드 PQC SPIFFE 메시 보안** — 여러 서버가 CXL Type-3 메모리 풀을 공유할 때 HDM 디코더 재매핑, CXL.cache 스누프 누출, Rowhammer/콜드부트 위협이 발생합니다. |
 
 ## 🎯 학습 목표
 

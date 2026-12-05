@@ -16,6 +16,8 @@
 | [07_mcp_agent_tool_poisoning_and_sandbox_deepdive.md](./07_mcp_agent_tool_poisoning_and_sandbox_deepdive.md) | **제69장 LLM 보안 심층: AI 에이전트 & MCP 툴 포이즈닝·탈취 및 샌드박싱 방어 (Deep-dive)** — 2026년 현재 Claude Opus 5.5, Claude Fable 5.2, GPT-6.1, Gemini 4 Pro, Gemini 3.8 Flash, Gemini Carbon 등 최신 프론티어 AI 에이전트 프레임워크는 단순 질의응답을 넘어 Model Context Protocol (MCP) 및 Function C... |
 | [08_ai_agent_sandbox_escape_and_landlock_defense_deepdive.md](./08_ai_agent_sandbox_escape_and_landlock_defense_deepdive.md) | **제69장 LLM 보안 심층: AI 에이전트 탈출 공격·Landlock LSM 비특권 샌드박스 & eBPF 듀얼 런타임 방어 (Deep-dive)** — 2026년 기업 환경에 배포되는 자율 AI 에이전트(Autonomous AI Agents)는 단순한 텍스트 생성을 넘어, Model Context Protocol (MCP) 및 표준 ... |
 | [09_agentic_commerce_and_delegated_payment_security_deepdive.md](./09_agentic_commerce_and_delegated_payment_security_deepdive.md) | **AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 심층 분석 (Agentic Commerce & Delegated Payment Security Deep-Dive)** — 자율 AI 에이전트가 사용자를 대신해 상품 탐색, 장바구니 구성, 결제 인가 및 정산 확인까지 수행하는 에이전틱 커머스(Agentic Commerce) 환경에서는 기... |
+| [10_sovereign_zero_trust_mesh_capstone_deepdive.md](./10_sovereign_zero_trust_mesh_capstone_deepdive.md) | **소버린 제로 트러스트 메시 캡스톤 아키텍처 (Sovereign Zero-Trust Mesh Capstone)** — 소버린 제로 트러스트 아키텍처는 단일 계층 방어에 의존하지 않고 하드웨어 RoT → 커널/샌드박스 → 멀티클라우드 신원 메시 → AI 에이전트 가드레일 → 포스트 양... |
+| [11_cua_browser_isolation_and_visual_ipi_deepdive.md](./11_cua_browser_isolation_and_visual_ipi_deepdive.md) | **AI Computer-Use Agent(CUA) 브라우저 격리 & 시각적 IPI 방어 심층 해부** — 화면 스크린샷을 보고 마우스·키보드를 직접 조작하는 CUA(Computer-Use Agent) 는 웹페이지 내 투명 DOM 오버레이, 1px 숨겨진 텍스트, 악성 이... |
 
 ## 🎯 학습 목표
 
