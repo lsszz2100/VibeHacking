@@ -13,7 +13,7 @@ except ImportError:
     psutil = None
 from pathlib import Path
 from typing import Optional, List, Dict
-from fastapi import FastAPI, HTTPException, BackgroundTasks
+from fastapi import FastAPI, HTTPException, BackgroundTasks, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, FileResponse
 from pydantic import BaseModel
@@ -21,14 +21,25 @@ from pydantic import BaseModel
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LABS_DIR = REPO_ROOT / "labs"
 
-app = FastAPI(title="VibeHacking Unified Portal", version="1.0.0")
-
-# Import LABS metadata from vhack.py
+# Import LABS & VERSION metadata from vhack.py
 sys.path.insert(0, str(REPO_ROOT))
 try:
-    from vhack import LABS
+    from vhack import LABS, VERSION as REPO_VERSION
 except ImportError:
     LABS = {}
+    REPO_VERSION = "2.36.0"
+
+app = FastAPI(title="VibeHacking Unified Portal", version=REPO_VERSION)
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    """Apply baseline HTTP security headers across all portal responses."""
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    return response
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 STATIC_DIR.mkdir(parents=True, exist_ok=True)
@@ -158,112 +169,73 @@ def list_labs(category: Optional[str] = None):
     return {"labs": result, "total": len(result), "filter_category": target_cat}
 
 
-@app.post("/api/labs/batch/start")
-def batch_start_labs(req: BatchLabRequest):
-    """지정 카테고리 또는 랩 ID 목록 일괄 가동"""
-    target_ids = []
+def _resolve_target_labs(req: BatchLabRequest) -> List[str]:
     if req.lab_ids:
-        target_ids = [lid for lid in req.lab_ids if lid in LABS]
-    elif req.category:
+        return [lid for lid in req.lab_ids if lid in LABS]
+    if req.category:
         cat = req.category.strip().lower()
-        target_ids = [lid for lid in LABS if get_lab_category(lid) == cat]
-    else:
-        target_ids = list(LABS.keys())
+        return [lid for lid in LABS if get_lab_category(lid) == cat]
+    return list(LABS.keys())
 
+
+def _run_batch_compose(req: BatchLabRequest, compose_args: List[str], missing_msg: str) -> dict:
+    """Execute docker compose action across resolved target labs."""
+    target_ids = _resolve_target_labs(req)
     results = {}
     for lid in target_ids:
-        meta = LABS[lid]
-        target_dir = LABS_DIR / meta["dir"]
-        compose_file = target_dir / "docker-compose.yml"
-        if not compose_file.exists():
-            results[lid] = {"status": "simulated", "message": "Standalone lab"}
+        target_dir = LABS_DIR / LABS[lid]["dir"]
+        if not (target_dir / "docker-compose.yml").exists():
+            results[lid] = {"status": "simulated", "message": missing_msg}
             continue
         try:
-            proc = subprocess.run(["docker", "compose", "up", "-d"], cwd=str(target_dir), capture_output=True, text=True, timeout=30)
+            proc = subprocess.run(["docker", "compose", *compose_args], cwd=str(target_dir), capture_output=True, text=True, timeout=30)
             results[lid] = {"status": "success" if proc.returncode == 0 else "error"}
         except Exception as e:
             results[lid] = {"status": "error", "error": str(e)}
     return {"status": "completed", "targeted_count": len(target_ids), "results": results}
+
+
+def _run_single_compose(lab_id: str, compose_args: List[str], missing_msg: str) -> dict:
+    """Execute docker compose action on a single validated lab."""
+    if lab_id not in LABS:
+        raise HTTPException(status_code=404, detail="Lab ID not found")
+    target_dir = LABS_DIR / LABS[lab_id]["dir"]
+    if not (target_dir / "docker-compose.yml").exists():
+        return {"status": "simulated", "message": missing_msg}
+    try:
+        proc = subprocess.run(["docker", "compose", *compose_args], cwd=str(target_dir), capture_output=True, text=True, timeout=60)
+        return {
+            "status": "success" if proc.returncode == 0 else "error",
+            "returncode": proc.returncode,
+            "stdout": proc.stdout,
+            "stderr": proc.stderr,
+        }
+    except Exception as e:
+        return {"status": "error", "error": str(e)}
+
+
+@app.post("/api/labs/batch/start")
+def batch_start_labs(req: BatchLabRequest):
+    """지정 카테고리 또는 랩 ID 목록 일괄 가동"""
+    return _run_batch_compose(req, ["up", "-d"], "Standalone lab")
 
 
 @app.post("/api/labs/batch/stop")
 def batch_stop_labs(req: BatchLabRequest):
     """지정 카테고리 또는 랩 ID 목록 일괄 정지"""
-    target_ids = []
-    if req.lab_ids:
-        target_ids = [lid for lid in req.lab_ids if lid in LABS]
-    elif req.category:
-        cat = req.category.strip().lower()
-        target_ids = [lid for lid in LABS if get_lab_category(lid) == cat]
-    else:
-        target_ids = list(LABS.keys())
-
-    results = {}
-    for lid in target_ids:
-        meta = LABS[lid]
-        target_dir = LABS_DIR / meta["dir"]
-        compose_file = target_dir / "docker-compose.yml"
-        if not compose_file.exists():
-            results[lid] = {"status": "simulated", "message": "No compose file"}
-            continue
-        try:
-            proc = subprocess.run(["docker", "compose", "down"], cwd=str(target_dir), capture_output=True, text=True, timeout=30)
-            results[lid] = {"status": "success" if proc.returncode == 0 else "error"}
-        except Exception as e:
-            results[lid] = {"status": "error", "error": str(e)}
-    return {"status": "completed", "targeted_count": len(target_ids), "results": results}
+    return _run_batch_compose(req, ["down"], "No compose file")
 
 
 @app.post("/api/labs/{lab_id}/start")
 def start_lab(lab_id: str):
     """랩 Docker 컨테이너 가동"""
-    if lab_id not in LABS:
-        raise HTTPException(status_code=404, detail="Lab ID not found")
-    
-    meta = LABS[lab_id]
-    target_dir = LABS_DIR / meta["dir"]
-    compose_file = target_dir / "docker-compose.yml"
-    
-    if not compose_file.exists():
-        return {"status": "simulated", "message": f"Lab {lab_id} runs without compose or standalone."}
-
-    cmd = ["docker", "compose", "up", "-d"]
-    try:
-        proc = subprocess.run(cmd, cwd=str(target_dir), capture_output=True, text=True, timeout=60)
-        return {
-            "status": "success" if proc.returncode == 0 else "error",
-            "returncode": proc.returncode,
-            "stdout": proc.stdout,
-            "stderr": proc.stderr,
-        }
-    except Exception as e:
-        return {"status": "error", "error": str(e)}
+    return _run_single_compose(lab_id, ["up", "-d"], f"Lab {lab_id} runs without compose or standalone.")
 
 
 @app.post("/api/labs/{lab_id}/stop")
 def stop_lab(lab_id: str):
     """랩 Docker 컨테이너 중지"""
-    if lab_id not in LABS:
-        raise HTTPException(status_code=404, detail="Lab ID not found")
-
-    meta = LABS[lab_id]
-    target_dir = LABS_DIR / meta["dir"]
-    compose_file = target_dir / "docker-compose.yml"
-    
-    if not compose_file.exists():
-        return {"status": "simulated", "message": f"Lab {lab_id} has no compose file."}
-
-    cmd = ["docker", "compose", "down"]
-    try:
-        proc = subprocess.run(cmd, cwd=str(target_dir), capture_output=True, text=True, timeout=60)
-        return {
-            "status": "success" if proc.returncode == 0 else "error",
-            "returncode": proc.returncode,
-            "stdout": proc.stdout,
-            "stderr": proc.stderr,
-        }
-    except Exception as e:
-        return {"status": "error", "error": str(e)}
+    return _run_single_compose(lab_id, ["down"], f"Lab {lab_id} has no compose file.")
 
 
 @app.post("/api/labs/{lab_id}/test")
@@ -340,12 +312,18 @@ DANGEROUS_REGEXES = [
     re.compile(r":\(\)\s*\{\s*:\|:&\s*\}\s*;\s*:", re.IGNORECASE),
     re.compile(r"\b(shutdown|reboot|poweroff|init\s+[06])\b", re.IGNORECASE),
     re.compile(r"\bbash\s+-i\s+>&?\s*/dev/tcp/", re.IGNORECASE),
+    re.compile(r"\b(curl|wget)\b.*\|\s*(ba)?sh\b", re.IGNORECASE),
+    re.compile(r"\bnc(\.traditional)?\s+.*-e\b", re.IGNORECASE),
+    re.compile(r"\b(sudo|su)\s+", re.IGNORECASE),
+    re.compile(r"\bchmod\s+(-R\s+)?777\s+/", re.IGNORECASE),
 ]
 
 
 def is_dangerous_command(cmd: str) -> Optional[str]:
     """잠재적으로 시스템을 파괴하거나 탈취할 수 있는 위험 명령어 패턴 검증"""
     norm_cmd = cmd.strip()
+    if len(norm_cmd) > 512:
+        return "command exceeds 512-byte safety limit"
     for danger in DANGEROUS_PATTERNS:
         if danger in norm_cmd:
             return danger
@@ -480,7 +458,7 @@ def get_team_labs_status(team_id: str):
 
 @app.get("/api/compliance/summary")
 def get_compliance_summary():
-    """69개 랩 전사 컴플라이언스(KISA/NIST/OWASP/CVSS) 요약 통계"""
+    """전사 실습 랩 컴플라이언스(KISA/NIST/OWASP/CVSS) 요약 통계"""
     try:
         from tools.report_generator import SecurityReportGenerator
         gen = SecurityReportGenerator()
@@ -518,19 +496,19 @@ def download_compliance_report(format: str = "html"):
         }
         if fmt == "html":
             content = gen.to_html()
-            sec_headers["Content-Disposition"] = "attachment; filename=vibe_hacking_v2.18.0_enterprise_audit.html"
+            sec_headers["Content-Disposition"] = f"attachment; filename=vibe_hacking_v{REPO_VERSION}_enterprise_audit.html"
             return Response(content=content, media_type="text/html", headers=sec_headers)
         elif fmt == "csv":
             content = gen.to_csv()
-            sec_headers["Content-Disposition"] = "attachment; filename=vibe_hacking_v2.18.0_enterprise_audit.csv"
+            sec_headers["Content-Disposition"] = f"attachment; filename=vibe_hacking_v{REPO_VERSION}_enterprise_audit.csv"
             return Response(content=content, media_type="text/csv", headers=sec_headers)
         elif fmt == "json":
             content = gen.to_json()
-            sec_headers["Content-Disposition"] = "attachment; filename=vibe_hacking_v2.18.0_enterprise_audit.json"
+            sec_headers["Content-Disposition"] = f"attachment; filename=vibe_hacking_v{REPO_VERSION}_enterprise_audit.json"
             return Response(content=content, media_type="application/json", headers=sec_headers)
         else:
             content = gen.to_markdown()
-            sec_headers["Content-Disposition"] = "attachment; filename=vibe_hacking_v2.18.0_enterprise_audit.md"
+            sec_headers["Content-Disposition"] = f"attachment; filename=vibe_hacking_v{REPO_VERSION}_enterprise_audit.md"
             return Response(content=content, media_type="text/markdown", headers=sec_headers)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -679,11 +657,11 @@ def get_arena_overview():
             for sc in RANGE_SCENARIOS.values()
         ],
         "soc_scenarios": [
-            {"id": sc.id, "title": sc.title, "events": len(sc.events)}
+            {"id": sc.id, "title": sc.title, "events": len(sc.events), "recommended_hint": sc.recommended_hint, "sample_rule": sc.sample_rule}
             for sc in SOC_SCENARIOS.values()
         ],
         "patch_challenges": [
-            {"id": ch.id, "title": ch.title, "cwe": ch.cwe}
+            {"id": ch.id, "title": ch.title, "cwe": ch.cwe, "description": ch.description, "vulnerable_code": ch.vulnerable_code}
             for ch in PATCH_CHALLENGES.values()
         ],
         "agents": [

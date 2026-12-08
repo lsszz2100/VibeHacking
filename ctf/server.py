@@ -19,6 +19,16 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 app = FastAPI(title="VibeHacking CTF Arena", version="1.2.0")
 
 
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    """Apply baseline HTTP security headers across all CTF responses."""
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    return response
+
+
 def compute_dynamic_score(
     initial_points: int = 500,
     solves_count: int = 0,

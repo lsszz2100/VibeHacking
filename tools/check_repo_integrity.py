@@ -2,7 +2,7 @@
 """
 tools/check_repo_integrity.py — 전사 보안 및 무결성 전수 검사
 1. Python AST parse check across all .py files
-2. 127.0.0.1 loopback isolation check on all 75 labs
+2. 127.0.0.1 loopback isolation check on all labs
 3. Secret & credential leak scanning
 """
 import ast
@@ -80,8 +80,7 @@ ALLOWED_DUMMIES = [
 ]
 leaks = []
 for root, dirs, files in os.walk(ROOT):
-    if any(x in root for x in [".git", "venv", ".venv", "node_modules", "release"]):
-        continue
+    dirs[:] = [d for d in dirs if d not in {".git", "venv", ".venv", "node_modules", "release", "build", "__pycache__"}]
     for file in files:
         if file.endswith((".py", ".js", ".json", ".md", ".sh", ".yml", ".yaml")):
             fpath = os.path.join(root, file)

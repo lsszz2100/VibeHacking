@@ -96,3 +96,20 @@ def test_ai_duel_sandbox_scenario(tmp_path):
     assert res["blue_agent"]["score"] == 100.0
     tutor = get_tutor_guidance("sandbox", level=3)
     assert len(tutor["guidance"]) == 3
+
+
+def test_all_patch_targets_mapped_to_valid_soc_and_duel(tmp_path):
+    """모든 Patch Challenge가 유효한 SOC 시나리오와 매핑되어 3라운드 공방전을 완주하는지 검증."""
+    from tools.ai_duel_arena import _TARGET_TO_SOC_MAP
+    from tools.patch_arena import PATCH_CHALLENGES
+    from tools.soc_arena import SOC_SCENARIOS
+
+    for tid in PATCH_CHALLENGES:
+        assert tid in _TARGET_TO_SOC_MAP, f"Missing SOC mapping for {tid}"
+        assert _TARGET_TO_SOC_MAP[tid] in SOC_SCENARIOS
+        res = run_ai_duel(target_id=tid, save_replay=tmp_path / f"{tid}.json")
+        assert res["status"] == "COMPLETED"
+        assert res["blue_agent"]["score"] == 100.0
+
+    for topic in ("pqc", "gpu"):
+        assert len(get_tutor_guidance(topic, level=3)["guidance"]) == 3

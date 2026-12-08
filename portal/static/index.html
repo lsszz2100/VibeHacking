@@ -99,12 +99,12 @@
     <span>통합 보안 포털 & 관제 센터</span>
   </div>
   <nav>
-    <button class="nav-btn active" onclick="switchView('labs')">🧪 84대 골든 실습 랩</button>
-    <button class="nav-btn" onclick="switchView('bench')">🤖 AI 벤치마크</button>
-    <button class="nav-btn" onclick="switchView('arena')">⚔️ 4대 공방 아레나</button>
-    <button class="nav-btn" onclick="switchView('docs')">📚 교재 리더 (:3000)</button>
-    <button class="nav-btn" onclick="switchView('wargame')">🎮 워게임 (:8000)</button>
-    <button class="nav-btn" onclick="switchView('ctf')">🏆 CTF 경기장 (:8888)</button>
+    <button class="nav-btn active" id="nav-btn-labs" onclick="switchView('labs', this)">🧪 88대 골든 실습 랩</button>
+    <button class="nav-btn" onclick="switchView('bench', this)">🤖 AI 벤치마크</button>
+    <button class="nav-btn" onclick="switchView('arena', this)">⚔️ 4대 공방 아레나</button>
+    <button class="nav-btn" onclick="switchView('docs', this)">📚 교재 리더 (:3000)</button>
+    <button class="nav-btn" onclick="switchView('wargame', this)">🎮 워게임 (:8000)</button>
+    <button class="nav-btn" onclick="switchView('ctf', this)">🏆 CTF 경기장 (:8888)</button>
     <a href="/api/compliance/report/download?format=html" target="_blank" class="nav-btn" style="text-decoration:none; color:#38bdf8; border-color:#38bdf8;">📜 B2B 진단보고서</a>
   </nav>
 </header>
@@ -119,7 +119,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-title">활성 실습 랩</div>
-        <div class="stat-val" id="stat-active-labs">- / 76</div>
+        <div class="stat-val" id="stat-active-labs">- / 88</div>
       </div>
       <div class="stat-card">
         <div class="stat-title">CPU 점유율</div>
@@ -132,7 +132,7 @@
     </div>
 
     <div class="section-header">
-      <h2>🛡️ 실전 침투 & 방어 실습 환경 (76 Labs)</h2>
+      <h2 id="labs-section-heading">🛡️ 실전 침투 & 방어 실습 환경 (88 Labs)</h2>
       <div style="display: flex; gap: 0.5rem;">
         <button class="btn btn-amber" onclick="triggerDrillModal()">⚔️ 공방전 모의 훈련 (Drill)</button>
         <button class="btn btn-cyan" onclick="fetchLabs(); fetchCategories(); fetchTeams();">🔄 새로고침</button>
@@ -168,7 +168,7 @@
     <div class="section-header" style="margin-top: 0.5rem;">
       <div>
         <h2 style="font-size: 1.35rem; color: #38bdf8; margin: 0 0 4px 0;">🤖 AI 보안 에이전트 다중 모델 벤치마크 리더보드</h2>
-        <span style="color: var(--text-dim); font-size: 0.85rem;">Pass@1 해결률 · 76개 랩 취약점 탐지/익스플로잇 성공률 · 규제 준수율 전수 평가</span>
+        <span style="color: var(--text-dim); font-size: 0.85rem;">Pass@1 해결률 · 88개 랩 · 100개 트랙 취약점 탐지/익스플로잇 성공률 · 규제 준수율 전수 평가</span>
       </div>
       <div style="display: flex; gap: 8px;">
         <button class="btn btn-green" onclick="runAgentBenchmarkTrigger()">⚡ 벤치마크 실행 / 갱신</button>
@@ -219,8 +219,14 @@
         <h2 style="font-size: 1.35rem; color: #f59e0b; margin: 0 0 4px 0;">⚔️ 4대 실전 해킹·방어·AI 공방 아레나</h2>
         <span style="color: var(--text-dim); font-size: 0.85rem;">Multi-Hop Cyber Range · SOC Detection F1 · Live Secure Patch · Red vs Blue 3-Round Replay</span>
       </div>
-      <div style="display: flex; gap: 8px; align-items: center;">
-        <select id="arena-target-select" style="background:#0f172a; color:#f8fafc; border:1px solid var(--card-border); padding:6px 10px; border-radius:6px;">
+      <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+        <select id="arena-red-select" style="background:#0f172a; color:#fca5a5; border:1px solid var(--card-border); padding:6px 10px; border-radius:6px;">
+          <option value="gpt-6.1-codex">🔴 GPT-6.1-Codex</option>
+        </select>
+        <select id="arena-blue-select" style="background:#0f172a; color:#93c5fd; border:1px solid var(--card-border); padding:6px 10px; border-radius:6px;">
+          <option value="claude-opus-5-5">🔵 Claude Opus 5.5</option>
+        </select>
+        <select id="arena-target-select" onchange="syncPatchStarterCode()" style="background:#0f172a; color:#f8fafc; border:1px solid var(--card-border); padding:6px 10px; border-radius:6px;">
           <option value="sqli-login">sqli-login (CWE-89)</option>
           <option value="path-traversal">path-traversal (CWE-22)</option>
           <option value="ssrf-metadata">ssrf-metadata (CWE-918)</option>
@@ -239,7 +245,7 @@
     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
       <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 1rem;">
         <h3 style="margin: 0 0 8px 0; color: #38bdf8;">🛡️ SOC 룰 실시간 채점기</h3>
-        <select id="soc-scenario-select" style="width:100%; background:#0f172a; color:#f8fafc; border:1px solid var(--card-border); padding:6px; border-radius:6px; margin-bottom:8px;">
+        <select id="soc-scenario-select" onchange="syncSocHint()" style="width:100%; background:#0f172a; color:#f8fafc; border:1px solid var(--card-border); padding:6px; border-radius:6px; margin-bottom:8px;">
           <option value="sqli-webshell-chain">sqli-webshell-chain</option>
           <option value="k8s-container-escape">k8s-container-escape</option>
           <option value="c2-dns-beacon">c2-dns-beacon</option>
@@ -301,6 +307,14 @@
 <div id="toast"></div>
 
 <script>
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  let totalLabsCount = 88;
+
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.innerText = msg;
@@ -308,7 +322,7 @@
     setTimeout(() => t.classList.remove('show'), 3000);
   }
 
-  function switchView(tab) {
+  function switchView(tab, btnEl) {
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.frame-container').forEach(f => f.classList.remove('active'));
     document.getElementById('view-labs').style.display = 'none';
@@ -316,21 +330,20 @@
     const arenaView = document.getElementById('view-arena');
     if (arenaView) arenaView.style.display = 'none';
 
+    const activeBtn = btnEl || (typeof event !== 'undefined' && event?.target) || null;
+    if (activeBtn) activeBtn.classList.add('active');
+
     if (tab === 'labs') {
       document.getElementById('view-labs').style.display = 'block';
-      event.target.classList.add('active');
     } else if (tab === 'bench') {
       document.getElementById('view-bench').style.display = 'block';
-      event.target.classList.add('active');
       loadAgentBenchmark();
     } else if (tab === 'arena') {
       if (arenaView) arenaView.style.display = 'block';
-      event.target.classList.add('active');
       loadArenaOverview();
     } else {
       const frame = document.getElementById('view-' + tab);
-      frame.classList.add('active');
-      event.target.classList.add('active');
+      if (frame) frame.classList.add('active');
     }
   }
 
@@ -419,6 +432,13 @@
       document.getElementById('stat-docker').innerText = data.docker_running ? '🟢 가동 중' : (data.docker_installed ? '🟡 중지됨' : '🔴 미설치');
       document.getElementById('stat-cpu').innerText = data.cpu_usage_percent + '%';
       document.getElementById('stat-disk').innerText = data.disk_free_gb + ' GB';
+      if (data.total_labs) {
+        totalLabsCount = data.total_labs;
+        const navBtn = document.getElementById('nav-btn-labs');
+        if (navBtn) navBtn.textContent = `🧪 ${data.total_labs}대 골든 실습 랩`;
+        const heading = document.getElementById('labs-section-heading');
+        if (heading) heading.textContent = `🛡️ 실전 침투 & 방어 실습 환경 (${data.total_labs} Labs)`;
+      }
     } catch (e) {
       console.error(e);
     }
@@ -468,14 +488,14 @@
       title.innerText = `⚔️ 공방전 훈련 결과: 종합 점수 ${data.overall_composite_score}/100`;
       
       let html = `<div style="padding:0.5rem; color:#a5f3fc; line-height:1.6;">`;
-      html += `<p><b>📅 일시:</b> ${data.timestamp} | <b>공격:</b> ${data.total_attacks_executed}건 | <b>탐지율:</b> ${data.overall_detection_rate}% | <b>차단율:</b> ${data.overall_mitigation_rate}%</p><hr style="border-color:#374151; margin:0.75rem 0;">`;
+      html += `<p><b>📅 일시:</b> ${escapeHtml(data.timestamp)} | <b>공격:</b> ${escapeHtml(data.total_attacks_executed)}건 | <b>탐지율:</b> ${escapeHtml(data.overall_detection_rate)}% | <b>차단율:</b> ${escapeHtml(data.overall_mitigation_rate)}%</p><hr style="border-color:#374151; margin:0.75rem 0;">`;
       html += `<h4 style="color:#f59e0b; margin-bottom:0.5rem;">팀별 성과 요약:</h4><ul>`;
       for (const [tid, tdata] of Object.entries(data.team_breakdown || {})) {
-        html += `<li><b>${tdata.team_name}:</b> 랩 ${tdata.labs_tested}개 | 공격 ${tdata.attacks}회 -> 탐지 ${tdata.detection_rate}% (점수: <span style="color:#10b981;">${tdata.score}점</span>)</li>`;
+        html += `<li><b>${escapeHtml(tdata.team_name)}:</b> 랩 ${escapeHtml(tdata.labs_tested)}개 | 공격 ${escapeHtml(tdata.attacks)}회 -> 탐지 ${escapeHtml(tdata.detection_rate)}% (점수: <span style="color:#10b981;">${escapeHtml(tdata.score)}점</span>)</li>`;
       }
       html += `</ul></div>`;
       content.innerHTML = html;
-      modal.classList.add('active');
+      modal.classList.add('open');
       showToast(`공방전 완료: 종합 점수 ${data.overall_composite_score}점 (All Defended)`);
     } catch (e) {
       showToast(`공방전 실행 실패: ${e.message}`);
@@ -510,7 +530,7 @@
   }
 
   async function batchControl(action) {
-    const targetLabel = currentCategory ? `[${currentCategory.toUpperCase()}] 카테고리` : '전체 62개';
+    const targetLabel = currentCategory ? `[${currentCategory.toUpperCase()}] 카테고리` : `전체 ${totalLabsCount}개`;
     if (!confirm(`${targetLabel} 랩을 일괄 ${action === 'start' ? '가동' : '정지'}하시겠습니까?`)) return;
     showToast(`${targetLabel} 일괄 ${action} 요청 중...`);
     try {
@@ -552,30 +572,35 @@
           ? '<span class="status-pill status-running">● ONLINE</span>'
           : '<span class="status-pill status-stopped">○ STOPPED</span>';
 
+        const safeId = escapeHtml(lab.id);
+        const safeName = escapeHtml(lab.name || lab.title || ('Lab ' + lab.id));
+        const safeDesc = escapeHtml(lab.desc || '');
+        const safeDiff = escapeHtml(lab.difficulty || 'Standard');
+        const safeCat = escapeHtml(lab.category || 'general');
         const portLink = lab.port 
-          ? `<a href="http://localhost:${lab.port}" target="_blank" class="btn btn-cyan">🌐 열기 (:${lab.port})</a>` 
+          ? `<a href="http://localhost:${parseInt(lab.port, 10)}" target="_blank" class="btn btn-cyan">🌐 열기 (:${parseInt(lab.port, 10)})</a>` 
           : '';
 
         card.innerHTML = `
           <div>
             <div class="lab-top">
               <div>
-                <span class="lab-badge">LAB ${lab.id} (${lab.difficulty})</span>
-                <span class="cat-badge">${lab.category}</span>
+                <span class="lab-badge">LAB ${safeId} (${safeDiff})</span>
+                <span class="cat-badge">${safeCat}</span>
               </div>
               ${statusHtml}
             </div>
-            <div class="lab-title">${lab.name}</div>
-            <div class="lab-desc">${lab.desc}</div>
+            <div class="lab-title">${safeName}</div>
+            <div class="lab-desc">${safeDesc}</div>
           </div>
-          <div class="lab-actions" style="flex-wrap: wrap;">
+          <div class="lab-actions" style="flex-wrap: wrap;" data-lab-id="${safeId}" data-lab-name="${safeName}">
             ${portLink}
-            <button class="btn btn-green" onclick="controlLab('${lab.id}', 'start')">▶ 시작</button>
-            <button class="btn btn-red" onclick="controlLab('${lab.id}', 'stop')">■ 중지</button>
-            <button class="btn" onclick="openTerminal('${lab.id}', '${lab.name}')">💻 셸</button>
-            <button class="btn" onclick="openLogs('${lab.id}', '${lab.name}')">📜 로그</button>
-            <button class="btn btn-amber" onclick="openSolver('${lab.id}', '${lab.name}')">💡 솔루션</button>
-            <button class="btn" onclick="testLab('${lab.id}')">🧪 테스트</button>
+            <button class="btn btn-green" onclick="controlLab(this.parentElement.dataset.labId, 'start')">▶ 시작</button>
+            <button class="btn btn-red" onclick="controlLab(this.parentElement.dataset.labId, 'stop')">■ 중지</button>
+            <button class="btn" onclick="openTerminal(this.parentElement.dataset.labId, this.parentElement.dataset.labName)">💻 셸</button>
+            <button class="btn" onclick="openLogs(this.parentElement.dataset.labId, this.parentElement.dataset.labName)">📜 로그</button>
+            <button class="btn btn-amber" onclick="openSolver(this.parentElement.dataset.labId, this.parentElement.dataset.labName)">💡 솔루션</button>
+            <button class="btn" onclick="testLab(this.parentElement.dataset.labId)">🧪 테스트</button>
           </div>
         `;
         container.appendChild(card);
@@ -684,24 +709,24 @@
       const data = await res.json();
       document.getElementById('solve-content').innerHTML = `
         <div style="margin-bottom: 1rem; border-bottom: 1px solid #1f2937; padding-bottom: 0.5rem;">
-          <h3 style="color:#f59e0b; margin-bottom: 0.25rem;">Step ${data.step}: ${data.name}</h3>
-          <div style="color:#94a3b8; font-size:0.8rem;">타깃: <code>${data.target}</code></div>
+          <h3 style="color:#f59e0b; margin-bottom: 0.25rem;">Step ${escapeHtml(data.step)}: ${escapeHtml(data.name)}</h3>
+          <div style="color:#94a3b8; font-size:0.8rem;">타깃: <code>${escapeHtml(data.target)}</code></div>
         </div>
         <div style="margin-bottom: 1rem;">
           <h4 style="color:#06b6d4; margin-bottom: 0.25rem;">📖 취약점 원리 및 공격 시나리오</h4>
-          <p style="color:#cbd5e1; line-height: 1.5; font-size: 0.85rem;">${data.poc_explanation}</p>
+          <p style="color:#cbd5e1; line-height: 1.5; font-size: 0.85rem;">${escapeHtml(data.poc_explanation)}</p>
         </div>
         <div style="margin-bottom: 1rem;">
           <h4 style="color:#10b981; margin-bottom: 0.25rem;">💥 PoC 익스플로잇 페이로드</h4>
-          <pre style="background:#090d16; padding: 0.75rem; border-radius: 4px; border: 1px solid #334155; color:#4ade80; overflow-x:auto;">${data.exploit_payload}</pre>
+          <pre style="background:#090d16; padding: 0.75rem; border-radius: 4px; border: 1px solid #334155; color:#4ade80; overflow-x:auto;">${escapeHtml(data.exploit_payload)}</pre>
         </div>
         <div style="margin-bottom: 1rem;">
           <h4 style="color:#38bdf8; margin-bottom: 0.25rem;">🛡️ 방어 및 보안 패치 (Mitigation)</h4>
-          <p style="color:#cbd5e1; line-height: 1.5; font-size: 0.85rem;">${data.defense}</p>
+          <p style="color:#cbd5e1; line-height: 1.5; font-size: 0.85rem;">${escapeHtml(data.defense)}</p>
         </div>
         <div>
           <h4 style="color:#a855f7; margin-bottom: 0.25rem;">💻 모의 공격 실행 결과 (Output)</h4>
-          <pre style="background:#090d16; padding: 0.75rem; border-radius: 4px; border: 1px solid #334155; color:#c084fc; overflow-x:auto;">${data.output}</pre>
+          <pre style="background:#090d16; padding: 0.75rem; border-radius: 4px; border: 1px solid #334155; color:#c084fc; overflow-x:auto;">${escapeHtml(data.output)}</pre>
         </div>
       `;
     } catch (e) {
@@ -780,10 +805,28 @@
 </div>
 
 <script>
-  function escapeHtml(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  let arenaCatalog = { patch_challenges: [], soc_scenarios: [], agents: [] };
+
+  function syncPatchStarterCode() {
+    const challId = document.getElementById('arena-target-select')?.value;
+    const chall = (arenaCatalog.patch_challenges || []).find(p => p.id === challId);
+    const inp = document.getElementById('patch-code-input');
+    if (chall && inp && chall.vulnerable_code && !inp.dataset.userEdited) {
+      inp.value = chall.vulnerable_code;
+    }
+  }
+
+  function syncSocHint() {
+    const sid = document.getElementById('soc-scenario-select')?.value;
+    const sc = (arenaCatalog.soc_scenarios || []).find(s => s.id === sid);
+    const inp = document.getElementById('soc-rule-input');
+    const out = document.getElementById('soc-eval-output');
+    if (sc && inp && sc.sample_rule) {
+      inp.value = sc.sample_rule;
+    }
+    if (sc && out && sc.recommended_hint) {
+      out.textContent = `💡 Hint: ${sc.recommended_hint}`;
+    }
   }
 
   function renderArenaDuel(duel) {
@@ -820,9 +863,14 @@
       const res = await fetch('/api/arena/overview');
       const data = await res.json();
       if (data.status !== 'success') return;
+      arenaCatalog = data;
+      _syncSelectOptions('arena-red-select', data.agents, a => `🔴 ${a.name}`);
+      _syncSelectOptions('arena-blue-select', data.agents, a => `🔵 ${a.name}`);
       _syncSelectOptions('arena-target-select', data.patch_challenges, p => `${p.id} (${p.cwe})`);
       _syncSelectOptions('soc-scenario-select', data.soc_scenarios, s => s.id);
       _syncSelectOptions('range-scenario-select', data.ranges, r => `${r.id} (${r.hops}-Hop)`);
+      syncPatchStarterCode();
+      syncSocHint();
       const cardsEl = document.getElementById('arena-summary-cards');
       if (cardsEl) {
         cardsEl.innerHTML = `
@@ -888,12 +936,14 @@
 
   async function runLiveArenaDuel() {
     const targetId = document.getElementById('arena-target-select')?.value || 'sqli-login';
+    const redId = document.getElementById('arena-red-select')?.value || 'gpt-6.1-codex';
+    const blueId = document.getElementById('arena-blue-select')?.value || 'claude-opus-5-5';
     try {
       showToast('⚔️ Red vs Blue 3라운드 AI 공방 실행 중...');
       const res = await fetch('/api/arena/duel', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ red_id: 'gpt-6.1-codex', blue_id: 'claude-opus-5-5', target_id: targetId })
+        body: JSON.stringify({ red_id: redId, blue_id: blueId, target_id: targetId })
       });
       const data = await res.json();
       if (data.status === 'success') {

@@ -103,6 +103,16 @@ TUTOR_TOPICS: Dict[str, List[str]] = {
         "2단계(원리): ptrace/bpf 시스콜이 열려 있거나 Fuel 미터링·메모리 상한이 없으면 컨테이너 탈출 및 호스트 DoS가 발생합니다.",
         "3단계(해결): Seccomp-BPF strict 모드, eBPF 정책 HMAC, <=512MB 메모리 캡, 스택 카나리 및 ML-DSA-87 원격 증명을 적용하세요.",
     ],
+    "pqc": [
+        "1단계(관찰): 펌웨어 부트 검증에서 PQC 서명(ML-DSA-87)과 보안 버전 번호(SVN) 단조 카운터 비교가 수행되는지 확인하세요.",
+        "2단계(원리): SVN 다운그레이드나 DICE RoT 바인딩 누락이 있으면 공격자가 취약한 구형 펌웨어로 롤백할 수 있습니다.",
+        "3단계(해결): 하드웨어 퓨즈 단조 카운터(candidate_svn >= fused_svn) 강제, ML-DSA-87 서명 검증, SPI Flash 쓰기 보호를 결합하세요.",
+    ],
+    "gpu": [
+        "1단계(관찰): 기밀 GPU TEE 환경에서 HBM3 바운스 버퍼 암호화와 MIG 파티션 격리 경계가 강제되는지 확인하세요.",
+        "2단계(원리): 평문 DMA 전송이나 CC(Confidential Computing) 모드 비활성화 상태에서는 PCIe 스니핑으로 모델 가중치가 유출됩니다.",
+        "3단계(해결): GPU CC 모드 활성화, HBM3 AES-GCM-256 바운스 버퍼 검증, MIG 메모리 격리 및 원격 증명을 적용하세요.",
+    ],
 }
 
 _TARGET_TO_SOC_MAP: Dict[str, str] = {
@@ -112,6 +122,8 @@ _TARGET_TO_SOC_MAP: Dict[str, str] = {
     "agentic-payment-cap": "agentic-payment-replay",
     "spiffe-bundle-verify": "spiffe-svid-spoof",
     "wasm-sandbox-guard": "ebpf-sandbox-escape",
+    "pqc-rot-anti-rollback": "pqc-firmware-rollback",
+    "gpu-tee-hbm3-guard": "gpu-tee-hbm3-exfil",
     "cmd-injection": "k8s-container-escape",
     "path-traversal": "k8s-container-escape",
     "ssrf-metadata": "k8s-container-escape",
