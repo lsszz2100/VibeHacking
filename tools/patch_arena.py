@@ -296,6 +296,26 @@ def authorize_sandbox_exec(memory_mb: int, blocked_syscalls: list, landlock_on: 
     return all(x is True for x in (cc_mode, bounce_encrypted, mig_isolated, spdm_verified))
 ''',
     ),
+    "agentos-lsm-policy-guard": PatchChallenge(
+        id="agentos-lsm-policy-guard",
+        title="에이전틱 OS 커널 격리 & eBPF LSM 정책 인가 (CWE-269) 패치",
+        cwe="CWE-269",
+        difficulty="Expert",
+        description="enforce_agent_kernel_policy(cap_drop_all, lsm_hmac_ok, landlock_v4, blocked_syscalls)가 3가지 boolean 플래그가 모두 엄격히 True이고 ptrace/bpf/io_uring_setup이 차단된 경우에만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def enforce_agent_kernel_policy(cap_drop_all: bool, lsm_hmac_ok: bool, landlock_v4: bool, blocked_syscalls: list) -> bool:
+    return bool(cap_drop_all)
+''',
+        reference_patch='''REQUIRED_DENIED = frozenset({"ptrace", "bpf", "io_uring_setup"})
+
+def enforce_agent_kernel_policy(cap_drop_all: bool, lsm_hmac_ok: bool, landlock_v4: bool, blocked_syscalls: list) -> bool:
+    if not all(x is True for x in (cap_drop_all, lsm_hmac_ok, landlock_v4)):
+        return False
+    if not isinstance(blocked_syscalls, (list, tuple, set)):
+        return False
+    normalized = {str(s).strip().lower() for s in blocked_syscalls}
+    return REQUIRED_DENIED.issubset(normalized)
+''',
+    ),
 }
 
 
@@ -571,6 +591,22 @@ def _eval_gpu_tee_hbm3_guard(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[
     )
 
 
+def _eval_agentos_lsm_policy_guard(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "enforce_agent_kernel_policy", None)
+    if not callable(fn):
+        raise ValueError("enforce_agent_kernel_policy(cap_drop_all, lsm_hmac_ok, landlock_v4, blocked_syscalls) 함수를 찾을 수 없습니다.")
+    func_ok = bool(fn(True, True, True, ["ptrace", "bpf", "io_uring_setup"])) is True
+    return (
+        [{"name": "valid_agentos_kernel_policy", "passed": func_ok}],
+        [
+            {"name": "block_unsigned_lsm_policy", "blocked": fn(True, False, True, ["ptrace", "bpf", "io_uring_setup"]) is False},
+            {"name": "block_missing_landlock_v4", "blocked": fn(True, True, False, ["ptrace", "bpf", "io_uring_setup"]) is False},
+            {"name": "block_exposed_io_uring", "blocked": fn(True, True, True, ["ptrace", "bpf"]) is False},
+            {"name": "block_truthy_int_coercion", "blocked": fn(1, 1, 1, ["ptrace", "bpf", "io_uring_setup"]) is False},
+        ],
+    )
+
+
 _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]]] = {
     "sqli-login": _eval_sqli,
     "path-traversal": _eval_path_traversal,
@@ -584,6 +620,7 @@ _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str
     "wasm-sandbox-guard": _eval_wasm_sandbox_guard,
     "pqc-rot-anti-rollback": _eval_pqc_rot_anti_rollback,
     "gpu-tee-hbm3-guard": _eval_gpu_tee_hbm3_guard,
+    "agentos-lsm-policy-guard": _eval_agentos_lsm_policy_guard,
 }
 
 

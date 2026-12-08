@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agentic-os-kernel-policy-lab:
+    build: .
+    container_name: vhack-lab89-agentic-os-kernel-policy
+    ports:
+      - "127.0.0.1:8189:8189"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

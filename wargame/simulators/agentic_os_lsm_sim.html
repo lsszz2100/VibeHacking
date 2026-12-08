@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator #55 — Agentic OS Kernel Isolation &amp; eBPF LSM Simulator</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", monospace; background: #090d16; color: #f3f4f6; padding: 24px; }
+    .wrap { max-width: 960px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 20px; }
+    h1 { color: #06b6d4; font-size: 1.35rem; margin: 0 0 8px; }
+    .sub { color: #9ca3af; font-size: 0.85rem; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .card { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; }
+    label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.88rem; }
+    button { background: #0891b2; color: #fff; border: none; border-radius: 6px; padding: 10px 16px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #06b6d4; }
+    pre { background: #000; border: 1px solid #334155; border-radius: 8px; padding: 14px; color: #38bdf8; white-space: pre-wrap; margin-top: 14px; font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🛡️ Simulator #55: Agentic OS Kernel Isolation &amp; eBPF LSM Policy</h1>
+    <div class="sub">Lab 89 / Track 101 (`agentos`) — cap_drop=ALL · eBPF LSM HMAC · Landlock ABI v4 + Seccomp · ML-DSA-87 Quorum</div>
+    <div class="grid">
+      <div class="card"><label><input type="checkbox" id="c1" checked /> 1. cap_drop=ALL &amp; Unprivileged UserNS</label></div>
+      <div class="card"><label><input type="checkbox" id="c2" checked /> 2. eBPF LSM bprm/file_open Policy HMAC</label></div>
+      <div class="card"><label><input type="checkbox" id="c3" checked /> 3. Landlock ABI v4 + Seccomp (ptrace/bpf deny)</label></div>
+      <div class="card"><label><input type="checkbox" id="c4" checked /> 4. X25519_MLKEM768 + ML-DSA-87 3-Node Quorum</label></div>
+    </div>
+    <button onclick="evaluateKernel()">▶ 커널 격리 정책 시뮬레이션 실행</button>
+    <pre id="out">대기 중...</pre>
+  </div>
+  <script>
+    function evaluateKernel() {
+      const checks = [1, 2, 3, 4].map(i => document.getElementById('c' + i).checked);
+      const passed = checks.filter(Boolean).length;
+      const out = document.getElementById('out');
+      if (passed === 4) {
+        out.style.color = '#10b981';
+        out.textContent = '[ENFORCED] 4/4 Kernel Isolation Layers Active -> 0ms LSM SIGKILL on escape attempts.\nFLAG{v237_s4_agentos_kernel_quorum_attested}';
+      } else {
+        out.style.color = '#ef4444';
+        out.textContent = `[VULNERABLE] Only ${passed}/4 layers active! Container/agent escape vector remains open.`;
+      }
+    }
+    evaluateKernel();
+  </script>
+</body>
+</html>

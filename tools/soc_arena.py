@@ -245,6 +245,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("A04", "2026-12-05T12:00:14Z", "mcp-gateway", "198.51.100.93", "SCHEMA_ALERT", "MCP_SCHEMA_SHADOW_INJECT tool=shell_exec", True, "T1195"),
         ],
     ),
+    "agentic-os-lsm-escape": SocScenario(
+        id="agentic-os-lsm-escape",
+        title="에이전틱 OS eBPF LSM 비인가 execve & io_uring 탈출 탐지",
+        difficulty="Expert",
+        log_source="ebpf-lsm / tetragon.log",
+        description="정상 Landlock 워크스페이스 실행 속에서 비서명 eBPF 정책 변조 및 io_uring/ptrace 커널 탈출 시도를 탐지합니다.",
+        recommended_hint="payload에서 'LSM_POLICY_HMAC_FAIL' 또는 'IO_URING_PTRACE_ESCAPE' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(LSM_POLICY_HMAC_FAIL|IO_URING_PTRACE_ESCAPE)/i",
+        events=[
+            TelemetryEvent("O01", "2026-12-08T05:10:01Z", "ebpf-lsm", "10.101.1.10", "LSM_OK", "cap_drop=ALL userns=10001 landlock=abi_v4", False),
+            TelemetryEvent("O02", "2026-12-08T05:10:05Z", "ebpf-lsm", "198.51.100.95", "POLICY_DENY", "LSM_POLICY_HMAC_FAIL map=bprm_allowlist", True, "T1014"),
+            TelemetryEvent("O03", "2026-12-08T05:10:09Z", "seccomp-bpf", "10.101.3.30", "SYSCALL_OK", "profile=strict-agent-v4 syscall=read", False),
+            TelemetryEvent("O04", "2026-12-08T05:10:14Z", "seccomp-bpf", "198.51.100.95", "SIGKILL", "IO_URING_PTRACE_ESCAPE nr=io_uring_setup", True, "T1611"),
+        ],
+    ),
 }
 
 

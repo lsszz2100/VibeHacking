@@ -820,6 +820,14 @@ COMPLIANCE_MAP: Dict[str, Dict[str, str]] = {
         "owasp_id": "A01:2025",
         "owasp_name": "Cross-Layer Zero-Trust Mesh Breakdown & Sovereign Attestation Bypass",
     },
+    "89": {
+        "kisa_id": "2.10.24",
+        "kisa_name": "에이전틱 OS 커널 격리 & eBPF LSM 정책 통제 (cap_drop=ALL·UserNS, eBPF LSM bprm/file_open 정책 HMAC, Landlock ABI v4·Seccomp ptrace/bpf 차단, X25519_MLKEM768+ML-DSA-87 커널 쿼럼 증명)",
+        "nist_csf_id": "PR.PT-6",
+        "nist_csf_name": "Agentic OS Kernel Containment via eBPF LSM, Landlock ABI v4 & Seccomp-BPF",
+        "owasp_id": "A05:2025",
+        "owasp_name": "Agentic OS Kernel Escape, Unsigned eBPF Policy Tampering & Syscall Containment Bypass",
+    },
 }
 
 @dataclass
@@ -2433,6 +2441,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "impact": "Gaps between hardware RoT, kernel eBPF/Wasm containment, and agentic DPoP authorization allow adversaries to pivot from prompt injection to host compromise.",
                 "affected_component": "SovereignZeroTrustMeshCapstoneLab Full-Stack Control Plane (Port 8188)",
                 "remediation": "Unify DICE RoT + SPIFFE SVID, eBPF LSM + Landlock/WASI 0ms containment, Dual-LLM + RFC 9449 DPoP enforcement, and X25519_MLKEM768 + ML-DSA-87 quorum attestation."
+            }
+        ]
+    },
+    "89": {
+        "title": "89 AgenticOsKernelPolicyLab Agentic OS Kernel Isolation & eBPF LSM Policy Lab",
+        "category": "Endpoint & Kernel Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-8901",
+                "name": "Agentic OS Kernel Containment Bypass & Unsigned eBPF LSM Policy Tampering",
+                "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1611",
+                "mitre_technique": "Escape to Host: Agentic Kernel Policy & Syscall Filter Bypass",
+                "mitre_tactic": "Privilege Escalation / Defense Evasion",
+                "impact": "Missing cap_drop=ALL, unverified eBPF LSM policy updates, or exposed ptrace/bpf syscalls enable sandboxed AI agents to escape onto the host kernel.",
+                "affected_component": "AgenticOsKernelPolicyLab Kernel Policy Enforcer (Port 8189)",
+                "remediation": "Enforce cap_drop=ALL + unprivileged UserNS, domain-separated HMAC on eBPF LSM policies, Landlock ABI v4 + Seccomp-BPF ptrace/bpf denial, and ML-DSA-87 3-node kernel quorum attestation."
             }
         ]
     },

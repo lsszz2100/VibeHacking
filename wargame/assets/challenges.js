@@ -863,6 +863,14 @@ const TRACKS = [
     "en": "Sovereign Zero-Trust 100-Track Capstone",
     "desc_ko": "실리콘 DICE RoT와 SPIFFE SVID 다계층 신원 바인딩, eBPF 및 Landlock·Wasm 0ms 런타임 봉쇄, Dual-LLM 가드레일 및 RFC 9449 DPoP 결제 통제, X25519_MLKEM768 + ML-DSA-87 3노드 소버린 제로트러스트 최종 쿼럼 증명.",
     "desc_en": "Silicon DICE RoT & SPIFFE SVID multi-layer identity binding, eBPF/Landlock/Wasm 0ms runtime containment, Dual-LLM guardrails & RFC 9449 DPoP payment control, and X25519_MLKEM768 + ML-DSA-87 3-node sovereign zero-trust quorum attestation."
+  },
+  {
+    "id": "agentos",
+    "icon": "🛡️",
+    "ko": "에이전틱 OS 커널 격리 & eBPF LSM 보안",
+    "en": "Agentic OS Kernel Isolation & eBPF LSM Security",
+    "desc_ko": "cap_drop=ALL 및 비특권 UserNS 격리, eBPF LSM(bprm_check_security/file_open) 정책 HMAC, Landlock ABI v4 & Seccomp-BPF(ptrace/bpf 차단), X25519_MLKEM768 + FIPS 204 ML-DSA-87 3노드 커널 쿼럼 원격 증명.",
+    "desc_en": "cap_drop=ALL and unprivileged UserNS isolation, eBPF LSM policy HMAC, Landlock ABI v4 & Seccomp-BPF (ptrace/bpf denial), and X25519_MLKEM768 + FIPS 204 ML-DSA-87 3-node kernel quorum attestation."
   }
 ];
 
@@ -97397,6 +97405,917 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_sovereign100_sovereign_100_track_master_capstone_4`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentos_cap_drop_all_baseline",
+    "tier": 0,
+    "cat": "system",
+    "track": "agentos",
+    "points": 15,
+    "ci": false,
+    "hash": "96ca945a113685352817714fdfd3c635c7eaf62bfaa55577d63582d16fd02c99",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Linux Capability 전수 제거(cap_drop=ALL) 기본 원칙",
+      "en": "Linux Capability Drop-All Baseline"
+    },
+    "prompt": {
+      "ko": "AI 에이전트 실행 컨테이너에서 모든 Linux Capability를 제거하여 커널 특권 남용을 차단하는 기본 원칙을 학습합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_cap_drop_all_baseline``\n\n[문제 안내]\n해당 Capability 제거 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Drop all Linux capabilities in agent execution containers to eliminate kernel privilege abuse.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_cap_drop_all_baseline``\n\n[Task]\nAnalyze the capability drop specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentos_cap_drop_all_baseline` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentos_cap_drop_all_baseline`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentos_no_new_privs_prctl",
+    "tier": 0,
+    "cat": "system",
+    "track": "agentos",
+    "points": 20,
+    "ci": false,
+    "hash": "abf4fff3fa87785b07cc093f7da3dd0f73173247d9c70d9d41c2b33d9e00e0bb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "PR_SET_NO_NEW_PRIVS SetUID 권한 상승 차단",
+      "en": "PR_SET_NO_NEW_PRIVS SUID Escalation Block"
+    },
+    "prompt": {
+      "ko": "프로세스 및 자식 프로세스가 `execve` 시 SetUID/파일 Capability를 통해 권한을 획득하지 못하도록 `PR_SET_NO_NEW_PRIVS`를 강제합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_no_new_privs_prctl``\n\n[문제 안내]\n해당 `no_new_privs` 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce PR_SET_NO_NEW_PRIVS so agent subprocesses cannot gain privileges via SUID binaries.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_no_new_privs_prctl``\n\n[Task]\nAnalyze the no_new_privs specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentos_no_new_privs_prctl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentos_no_new_privs_prctl`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentos_unprivileged_userns_remap",
+    "tier": 0,
+    "cat": "system",
+    "track": "agentos",
+    "points": 20,
+    "ci": false,
+    "hash": "e3c3ab5cb03dda2979ed55074576e7a2b84eb7344fbae43f77c48b8784801b52",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비특권 User Namespace UID/GID 격리 매핑",
+      "en": "Unprivileged User Namespace UID Remapping"
+    },
+    "prompt": {
+      "ko": "에이전트 프로세스 내부의 UID 0을 호스트 비특권 UID(10001+)로 매핑하여 호스트 루트 탈출을 차단합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_unprivileged_userns_remap``\n\n[문제 안내]\n해당 User Namespace 매핑 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Map container UID 0 to an unprivileged host UID (10001+) via user namespaces.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_unprivileged_userns_remap``\n\n[Task]\nAnalyze the user namespace mapping specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentos_unprivileged_userns_remap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentos_unprivileged_userns_remap`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentos_pid_mount_net_namespace",
+    "tier": 0,
+    "cat": "system",
+    "track": "agentos",
+    "points": 25,
+    "ci": false,
+    "hash": "bf252bb3cce4f8db836d5d5cbfd234efe4e91955e882e8c01fd39277d5a229a3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "PID · Mount · Network 3대 네임스페이스 분리",
+      "en": "PID, Mount, and Network Namespace Separation"
+    },
+    "prompt": {
+      "ko": "에이전트 워커에 독립된 PID, Mount, Network 네임스페이스를 부여해 호스트 프로세스 및 메타데이터 IP 접근을 차단합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_pid_mount_net_namespace``\n\n[문제 안내]\n해당 네임스페이스 분리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate agent workers with dedicated PID, Mount, and Network namespaces.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_pid_mount_net_namespace``\n\n[Task]\nAnalyze the namespace isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentos_pid_mount_net_namespace` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentos_pid_mount_net_namespace`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentos_readonly_rootfs_scratch",
+    "tier": 0,
+    "cat": "system",
+    "track": "agentos",
+    "points": 25,
+    "ci": false,
+    "hash": "53597f122b6202fb6a9bb2344cea3b99b6185f7de7ce1afc23ffb72601db668a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "읽기 전용 루트 파일시스템 및 tmpfs 작업 공간",
+      "en": "Read-Only Rootfs with Ephemeral Tmpfs Scratchpad"
+    },
+    "prompt": {
+      "ko": "에이전트 루트 파일시스템을 읽기 전용으로 잠그고 일시적 작업 파일만 크기 제한된 `tmpfs`에 기록하도록 강제합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_readonly_rootfs_scratch``\n\n[문제 안내]\n해당 읽기 전용 루트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Lock the agent rootfs read-only and restrict writes to a size-capped ephemeral tmpfs.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_readonly_rootfs_scratch``\n\n[Task]\nAnalyze the read-only rootfs specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentos_readonly_rootfs_scratch` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentos_readonly_rootfs_scratch`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentos_cgroup_pids_mem_quota",
+    "tier": 0,
+    "cat": "system",
+    "track": "agentos",
+    "points": 25,
+    "ci": false,
+    "hash": "add094a28ef9dd262c18f740163f8e1ea52df665912b8c89f511019a00afd3a3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "cgroup v2 Fork Bomb(pids.max) 및 메모리 상한",
+      "en": "Cgroup v2 Fork-Bomb and Memory Quota Enforcement"
+    },
+    "prompt": {
+      "ko": "에이전트 포크 폭탄과 메모리 고갈 DoS를 방지하기 위해 `pids.max` 및 `memory.max` 상한을 강제합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_cgroup_pids_mem_quota``\n\n[문제 안내]\n해당 cgroup v2 쿼터 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce cgroup v2 pids.max and memory.max quotas against fork bombs and OOM DoS.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_cgroup_pids_mem_quota``\n\n[Task]\nAnalyze the cgroup v2 quota specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentos_cgroup_pids_mem_quota` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentos_cgroup_pids_mem_quota`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentos_rlimit_core_dump_disable",
+    "tier": 0,
+    "cat": "system",
+    "track": "agentos",
+    "points": 25,
+    "ci": false,
+    "hash": "fc6c8b631e2bbe3e8d6f29fa5ec3b96501b070750a8e34f46f2b31ea31a565a3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RLIMIT_CORE 비활성화로 메모리 덤프 유출 차단",
+      "en": "RLIMIT_CORE Disablement Against Secret Leaks"
+    },
+    "prompt": {
+      "ko": "프로세스 크래시 시 API 키와 토큰이 담긴 코어 덤프가 디스크에 기록되지 않도록 `RLIMIT_CORE=0`을 설정합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_rlimit_core_dump_disable``\n\n[문제 안내]\n해당 코어 덤프 비활성화 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Set RLIMIT_CORE=0 so process crashes never persist secret-bearing core dumps to disk.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t0_agentos_rlimit_core_dump_disable``\n\n[Task]\nAnalyze the core dump disablement specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentos_rlimit_core_dump_disable` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentos_rlimit_core_dump_disable`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentos_landlock_abi_v4_fs_rules",
+    "tier": 1,
+    "cat": "system",
+    "track": "agentos",
+    "points": 50,
+    "ci": false,
+    "hash": "28153d7ff65a0598c3c66c6f5c2508b62a5eafe4dc6dc354a244b76d15cfee7a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Landlock ABI v4 최소 권한 파일시스템 규칙셋",
+      "en": "Landlock ABI v4 Least-Privilege Filesystem Ruleset"
+    },
+    "prompt": {
+      "ko": "Landlock ABI v4 `LANDLOCK_ACCESS_FS_REFER` 및 읽기/실행 규칙을 결합해 에이전트의 워크스페이스 이탈을 차단합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_landlock_abi_v4_fs_rules``\n\n[문제 안내]\n해당 Landlock ABI v4 규칙 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Confine agent filesystem operations to workspace paths using Landlock ABI v4 rulesets.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_landlock_abi_v4_fs_rules``\n\n[Task]\nAnalyze the Landlock ABI v4 ruleset specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentos_landlock_abi_v4_fs_rules` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentos_landlock_abi_v4_fs_rules`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentos_landlock_net_tcp_bind_connect",
+    "tier": 1,
+    "cat": "system",
+    "track": "agentos",
+    "points": 55,
+    "ci": false,
+    "hash": "83777790395aefabe7eaffc9ea323106ede615aa49471aabdebccd62cf4a6433",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Landlock ABI v4 TCP Bind/Connect 포트 격리",
+      "en": "Landlock ABI v4 TCP Bind and Connect Restriction"
+    },
+    "prompt": {
+      "ko": "Landlock 네트워크 훅(`LANDLOCK_ACCESS_NET_CONNECT_TCP`)으로 에이전트가 인가된 로컬 프록시 포트 외 외부 연결을 차단합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_landlock_net_tcp_bind_connect``\n\n[문제 안내]\n해당 Landlock TCP 제한 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Restrict outbound TCP connections in agent processes via Landlock ABI v4 network rules.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_landlock_net_tcp_bind_connect``\n\n[Task]\nAnalyze the Landlock TCP restriction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentos_landlock_net_tcp_bind_connect` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentos_landlock_net_tcp_bind_connect`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentos_seccomp_bpf_ptrace_bpf_deny",
+    "tier": 1,
+    "cat": "system",
+    "track": "agentos",
+    "points": 60,
+    "ci": false,
+    "hash": "3982ee61e114e25d0b25347727f5797e60b0524fd412cf1f49572c38ddcebdbd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Seccomp-BPF ptrace·bpf·kexec_load 시스콜 거부",
+      "en": "Seccomp-BPF ptrace, bpf, and kexec_load Denial"
+    },
+    "prompt": {
+      "ko": "에이전트 프로세스가 디버거 부착이나 커널 BPF 적재를 시도할 수 없도록 `strict-agent-v4` Seccomp 프로필을 적용합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_seccomp_bpf_ptrace_bpf_deny``\n\n[문제 안내]\n해당 Seccomp 프로필 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Apply strict-agent-v4 Seccomp-BPF filtering to block ptrace, bpf, and kexec_load syscalls.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_seccomp_bpf_ptrace_bpf_deny``\n\n[Task]\nAnalyze the Seccomp-BPF profile specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentos_seccomp_bpf_ptrace_bpf_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentos_seccomp_bpf_ptrace_bpf_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentos_ebpf_lsm_bprm_check_security",
+    "tier": 1,
+    "cat": "system",
+    "track": "agentos",
+    "points": 65,
+    "ci": false,
+    "hash": "860aedf087b5fa081609accedc10b8f87397f215948ffc7334797213a2963925",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF LSM bprm_check_security 비인가 바이너리 차단",
+      "en": "eBPF LSM bprm_check_security Execution Guard"
+    },
+    "prompt": {
+      "ko": "`lsm/bprm_check_security` 훅으로 워크스페이스 외부의 비인가 셸/바이너리 실행 시도를 커널 레벨에서 즉시 거부합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_ebpf_lsm_bprm_check_security``\n\n[문제 안내]\n해당 bprm_check_security 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce kernel-level binary execution allowlists with the eBPF lsm/bprm_check_security hook.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_ebpf_lsm_bprm_check_security``\n\n[Task]\nAnalyze the bprm_check_security specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentos_ebpf_lsm_bprm_check_security` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentos_ebpf_lsm_bprm_check_security`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentos_ebpf_lsm_file_open_cred_guard",
+    "tier": 1,
+    "cat": "system",
+    "track": "agentos",
+    "points": 65,
+    "ci": false,
+    "hash": "1d696d02a065667b4c6118fffa3b3197c22a4670d8941da71756e5654df1f2cb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF LSM file_open 자격증명 파일 접근 차단",
+      "en": "eBPF LSM file_open Credential Protection"
+    },
+    "prompt": {
+      "ko": "`lsm/file_open` 훅에서 `/etc/shadow`, `~/.ssh`, `.env` 등 민감 경로 열람을 `-EPERM`으로 동기 차단합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_ebpf_lsm_file_open_cred_guard``\n\n[문제 안내]\n해당 file_open 보호 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Deny unauthorized access to /etc/shadow, ~/.ssh, and .env files using eBPF lsm/file_open.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_ebpf_lsm_file_open_cred_guard``\n\n[Task]\nAnalyze the file_open protection specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentos_ebpf_lsm_file_open_cred_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentos_ebpf_lsm_file_open_cred_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentos_policy_hmac_sha256_loader",
+    "tier": 1,
+    "cat": "system",
+    "track": "agentos",
+    "points": 70,
+    "ci": false,
+    "hash": "220ba220fca22aafec6c0eccdc27663f24fcd3dc1327ea1348d913e542ede9b9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF LSM 정책 맵 HMAC-SHA256 서명 적재",
+      "en": "eBPF LSM Policy Map HMAC-SHA256 Loader"
+    },
+    "prompt": {
+      "ko": "커널 BPF 맵에 정책을 갱신할 때 도메인 분리 HMAC-SHA256 검증을 거쳐 정책 변조를 방지합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_policy_hmac_sha256_loader``\n\n[문제 안내]\n해당 정책 HMAC 로더 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify domain-separated HMAC-SHA256 digests before loading eBPF LSM policy updates.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_policy_hmac_sha256_loader``\n\n[Task]\nAnalyze the policy HMAC loader specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentos_policy_hmac_sha256_loader` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentos_policy_hmac_sha256_loader`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentos_proc_kallsyms_dmesg_restrict",
+    "tier": 1,
+    "cat": "system",
+    "track": "agentos",
+    "points": 75,
+    "ci": false,
+    "hash": "b245b69a670ecf0c28edfb1f3a81bbb5ea95e22d147866018b341df523fa3230",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "kptr_restrict 및 dmesg_restrict 커널 정보 은닉",
+      "en": "kptr_restrict and dmesg_restrict Hardening"
+    },
+    "prompt": {
+      "ko": "`kernel.kptr_restrict=2` 및 `kernel.dmesg_restrict=1`로 커널 심볼 주소와 커널 로그 유출을 차단합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_proc_kallsyms_dmesg_restrict``\n\n[문제 안내]\n해당 커널 정보 은닉 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce kernel.kptr_restrict=2 and dmesg_restrict=1 to block KASLR pointer leaks.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t1_agentos_proc_kallsyms_dmesg_restrict``\n\n[Task]\nAnalyze the kernel info hardening specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentos_proc_kallsyms_dmesg_restrict` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentos_proc_kallsyms_dmesg_restrict`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentos_seccomp_user_notif_toctou",
+    "tier": 2,
+    "cat": "system",
+    "track": "agentos",
+    "points": 100,
+    "ci": false,
+    "hash": "04b0b9f506ecf04fa953554e74cb8f7ae674ab939ae4d76f014f8f9635c01cf4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Seccomp User-Notification TOCTOU 경합 방어",
+      "en": "Seccomp User-Notification TOCTOU Defense"
+    },
+    "prompt": {
+      "ko": "사용자 공간 Seccomp 감독자(supervisor)의 포인터 읽기 TOCTOU 한계를 커널 eBPF LSM 경로 검증으로 대체합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_seccomp_user_notif_toctou``\n\n[문제 안내]\n해당 TOCTOU 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Eliminate Seccomp user-notification pointer TOCTOU races using in-kernel eBPF LSM inspection.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_seccomp_user_notif_toctou``\n\n[Task]\nAnalyze the TOCTOU defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentos_seccomp_user_notif_toctou` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentos_seccomp_user_notif_toctou`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentos_io_uring_sqpoll_bypass_block",
+    "tier": 2,
+    "cat": "system",
+    "track": "agentos",
+    "points": 110,
+    "ci": false,
+    "hash": "b846bcba9a7e2e14a55396364546103332ca855218d17f176e2cc803c28ca1d8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "io_uring SQPOLL 커널 워커 시스콜 우회 차단",
+      "en": "io_uring SQPOLL Kernel-Worker Bypass Blocking"
+    },
+    "prompt": {
+      "ko": "Seccomp 감시를 피하는 `io_uring_setup` 및 `io_uring_enter` 시스콜을 차단해 비동기 커널 우회 경로를 봉쇄합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_io_uring_sqpoll_bypass_block``\n\n[문제 안내]\n해당 io_uring 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block io_uring_setup and io_uring_enter in agent sandboxes to close async syscall bypasses.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_io_uring_sqpoll_bypass_block``\n\n[Task]\nAnalyze the io_uring blocking specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentos_io_uring_sqpoll_bypass_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentos_io_uring_sqpoll_bypass_block`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentos_userfaultfd_heap_spray_deny",
+    "tier": 2,
+    "cat": "system",
+    "track": "agentos",
+    "points": 120,
+    "ci": false,
+    "hash": "ba2dc4baa8a16044f6e9d106b289ce22ef4c6b4d7e910f12892e28ea8e20dc46",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "userfaultfd 비특권 커널 힙 스프레이 차단",
+      "en": "Unprivileged userfaultfd Kernel Heap-Spray Block"
+    },
+    "prompt": {
+      "ko": "커널 해제 후 재사용(use-after-free) 경합 윈도우 확장에 악용되는 `userfaultfd` 시스콜을 비특권 에이전트 컨텍스트에서 전면 거부합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_userfaultfd_heap_spray_deny``\n\n[문제 안내]\n해당 userfaultfd 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Deny userfaultfd in unprivileged agent contexts to prevent deterministic kernel use-after-free races.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_userfaultfd_heap_spray_deny``\n\n[Task]\nAnalyze the userfaultfd denial specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentos_userfaultfd_heap_spray_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentos_userfaultfd_heap_spray_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentos_ebpf_lsm_socket_connect_ssrf",
+    "tier": 2,
+    "cat": "system",
+    "track": "agentos",
+    "points": 125,
+    "ci": false,
+    "hash": "a9ff79166d87c6f0979ba7e754f2056a1a33d5a9e915f832e32f318fc3fa4452",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF LSM socket_connect 내부망 SSRF 차단",
+      "en": "eBPF LSM socket_connect Internal SSRF Guard"
+    },
+    "prompt": {
+      "ko": "`lsm/socket_connect` 훅에서 169.254.169.254 및 사설 대역 소켓 연결을 커널 수준에서 동기 차단합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_ebpf_lsm_socket_connect_ssrf``\n\n[문제 안내]\n해당 socket_connect SSRF 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block outbound connections to metadata and RFC1918 subnets at the kernel lsm/socket_connect hook.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_ebpf_lsm_socket_connect_ssrf``\n\n[Task]\nAnalyze the socket_connect SSRF guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentos_ebpf_lsm_socket_connect_ssrf` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentos_ebpf_lsm_socket_connect_ssrf`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentos_memfd_create_fileless_exec_deny",
+    "tier": 2,
+    "cat": "system",
+    "track": "agentos",
+    "points": 130,
+    "ci": false,
+    "hash": "37bfc973dd59fc2029ca4916050613c64ceb5fe1139c87999742552a0df31442",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "memfd_create 파일리스 메모리 실행 차단",
+      "en": "memfd_create Fileless Execution Blocking"
+    },
+    "prompt": {
+      "ko": "디스크 흔적 없이 메모리상 ELF를 실행하는 `memfd_create` + `execveat` 체인을 eBPF LSM으로 탐지·차단합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_memfd_create_fileless_exec_deny``\n\n[문제 안내]\n해당 파일리스 실행 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Detect and block memfd_create + execveat fileless payload execution via eBPF LSM.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_memfd_create_fileless_exec_deny``\n\n[Task]\nAnalyze the fileless execution blocking specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentos_memfd_create_fileless_exec_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentos_memfd_create_fileless_exec_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentos_process_vm_writev_inject_deny",
+    "tier": 2,
+    "cat": "system",
+    "track": "agentos",
+    "points": 135,
+    "ci": false,
+    "hash": "848e4351be53b600f52992d904fe226827f04486b0a3b19af4ea88c87f7c51c9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "process_vm_writev 타 프로세스 메모리 주입 방어",
+      "en": "process_vm_writev Cross-Process Injection Defense"
+    },
+    "prompt": {
+      "ko": "에이전트가 형제 프로세스나 제어 평면 메모리를 덮어쓰지 못하도록 `process_vm_writev` 및 `ptrace`를 차단합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_process_vm_writev_inject_deny``\n\n[문제 안내]\n해당 메모리 주입 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Deny process_vm_writev and ptrace to prevent cross-process memory injection.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_process_vm_writev_inject_deny``\n\n[Task]\nAnalyze the memory injection defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentos_process_vm_writev_inject_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentos_process_vm_writev_inject_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentos_bpf_ringbuf_audit_tamper_guard",
+    "tier": 2,
+    "cat": "system",
+    "track": "agentos",
+    "points": 140,
+    "ci": false,
+    "hash": "bc5902c0157c391257cd1ca68ae73c752a739444753326adca9c51de39b51a25",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "BPF Ring Buffer 커널 감사 스트림 무결성",
+      "en": "BPF Ring Buffer Kernel Audit Stream Integrity"
+    },
+    "prompt": {
+      "ko": "eBPF LSM 차단 이벤트를 불변 BPF 링버퍼로 전송하고 사용자 공간 에이전트의 감사 맵 쓰기를 차단합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_bpf_ringbuf_audit_tamper_guard``\n\n[문제 안내]\n해당 BPF 링버퍼 무결성 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Stream eBPF LSM enforcement telemetry via read-only BPF ring buffers protected from agent tampering.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t2_agentos_bpf_ringbuf_audit_tamper_guard``\n\n[Task]\nAnalyze the BPF ring buffer integrity specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentos_bpf_ringbuf_audit_tamper_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentos_bpf_ringbuf_audit_tamper_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentos_ebpf_signed_btf_jit_hardening",
+    "tier": 3,
+    "cat": "system",
+    "track": "agentos",
+    "points": 200,
+    "ci": false,
+    "hash": "8776038d39a47586f1532ee0f84495e51cfb91ae7ab5820db9b6911b1a8db324",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "서명된 eBPF 프로그램 및 bpf_jit_harden=2",
+      "en": "Signed eBPF Program Loading and bpf_jit_harden=2"
+    },
+    "prompt": {
+      "ko": "커널 JIT 스프레이를 막기 위해 `net.core.bpf_jit_harden=2`를 적용하고 서명된 eBPF LSM 객체만 적재합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_ebpf_signed_btf_jit_hardening``\n\n[문제 안내]\n해당 eBPF JIT 하드닝 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enable net.core.bpf_jit_harden=2 and enforce cryptographic signatures on eBPF LSM programs.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_ebpf_signed_btf_jit_hardening``\n\n[Task]\nAnalyze the eBPF JIT hardening specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentos_ebpf_signed_btf_jit_hardening` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentos_ebpf_signed_btf_jit_hardening`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentos_ima_evm_signed_agent_binaries",
+    "tier": 3,
+    "cat": "system",
+    "track": "agentos",
+    "points": 220,
+    "ci": false,
+    "hash": "3db179a85c0f1234d590521e100f39b932f792b87c2274ee6478a6445eb53740",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "IMA/EVM 기반 에이전트 런타임 바이너리 측정",
+      "en": "IMA/EVM Agent Runtime Binary Appraisal"
+    },
+    "prompt": {
+      "ko": "Linux IMA/EVM 커널 측정으로 에이전트 툴 바이너리의 실행 전 SHA-256 무결성을 검증합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_ima_evm_signed_agent_binaries``\n\n[문제 안내]\n해당 IMA/EVM 측정 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Appraise agent runtime binary hashes prior to execution using Linux IMA/EVM.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_ima_evm_signed_agent_binaries``\n\n[Task]\nAnalyze the IMA/EVM appraisal specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentos_ima_evm_signed_agent_binaries` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentos_ima_evm_signed_agent_binaries`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentos_kernel_lockdown_confidentiality",
+    "tier": 3,
+    "cat": "system",
+    "track": "agentos",
+    "points": 240,
+    "ci": false,
+    "hash": "3b5b6a586e7d7cec69da4bf6890d5802faabdeb3dbc6640d15d016f61c8d545a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Kernel Lockdown Confidentiality 모드 강제",
+      "en": "Kernel Lockdown Confidentiality Mode Enforcement"
+    },
+    "prompt": {
+      "ko": "`/dev/mem`, `/dev/kmem`, 비서명 커널 모듈 및 kexec을 차단하는 Kernel Lockdown Confidentiality 모드를 적용합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_kernel_lockdown_confidentiality``\n\n[문제 안내]\n해당 Kernel Lockdown 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce Kernel Lockdown confidentiality mode to block /dev/mem and unsigned kernel modules.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_kernel_lockdown_confidentiality``\n\n[Task]\nAnalyze the kernel lockdown specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentos_kernel_lockdown_confidentiality` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentos_kernel_lockdown_confidentiality`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentos_cgroup_ebpf_device_filter",
+    "tier": 3,
+    "cat": "system",
+    "track": "agentos",
+    "points": 250,
+    "ci": false,
+    "hash": "9b85bcbaaacf2248d6ea524e0c35044e91b8f961449e2c71d1837e3485e54762",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "cgroup v2 eBPF 디바이스 노드(/dev/sda) 접근 제어",
+      "en": "Cgroup v2 eBPF Device Node Access Control"
+    },
+    "prompt": {
+      "ko": "`BPF_PROG_TYPE_CGROUP_DEVICE`로 에이전트 네임스페이스 내 블록 디바이스 및 호스트 GPU 장치 열람을 차단합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_cgroup_ebpf_device_filter``\n\n[문제 안내]\n해당 cgroup 디바이스 필터 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Deny unauthorized block and host device access with BPF_PROG_TYPE_CGROUP_DEVICE.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_cgroup_ebpf_device_filter``\n\n[Task]\nAnalyze the cgroup device filter specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentos_cgroup_ebpf_device_filter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentos_cgroup_ebpf_device_filter`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentos_microvm_firecracker_jailer_bind",
+    "tier": 3,
+    "cat": "system",
+    "track": "agentos",
+    "points": 260,
+    "ci": false,
+    "hash": "8f2e8ac9d696f982b32f818566e7af72a8918207518bff6f0f4ec67a12b46f3f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF LSM + MicroVM Jailer 이중 커널 격리",
+      "en": "Dual eBPF LSM and MicroVM Jailer Kernel Isolation"
+    },
+    "prompt": {
+      "ko": "호스트 커널 공유를 제거한 MicroVM Jailer 위에 게스트 내부 eBPF LSM 정책을 중첩 적용합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_microvm_firecracker_jailer_bind``\n\n[문제 안내]\n해당 이중 커널 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Layer guest eBPF LSM policies inside a MicroVM Jailer for hardware-virtualized agent containment.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_microvm_firecracker_jailer_bind``\n\n[Task]\nAnalyze the dual kernel isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentos_microvm_firecracker_jailer_bind` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentos_microvm_firecracker_jailer_bind`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentos_conf_deputy_spiffe_uid_bind",
+    "tier": 3,
+    "cat": "system",
+    "track": "agentos",
+    "points": 270,
+    "ci": false,
+    "hash": "a25f57c90604a542cffca4218151822e19f0a57ae3f74fe75662cddaeeb97342",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "커널 UID/Cgroup ID와 SPIFFE SVID 신원 바인딩",
+      "en": "Kernel Cgroup-ID to SPIFFE SVID Identity Binding"
+    },
+    "prompt": {
+      "ko": "eBPF LSM이 관측한 커널 cgroup ID를 워크로드 SPIFFE SVID와 바인딩해 Confused Deputy 권한 위임을 차단합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_conf_deputy_spiffe_uid_bind``\n\n[문제 안내]\n해당 신원 바인딩 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind kernel cgroup IDs observed by eBPF LSM to SPIFFE SVIDs to defeat confused-deputy attacks.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_conf_deputy_spiffe_uid_bind``\n\n[Task]\nAnalyze the kernel-to-SPIFFE binding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentos_conf_deputy_spiffe_uid_bind` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentos_conf_deputy_spiffe_uid_bind`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentos_merkle_policy_epoch_rollback_guard",
+    "tier": 3,
+    "cat": "system",
+    "track": "agentos",
+    "points": 280,
+    "ci": false,
+    "hash": "b2b62514ff7164e94d77599440884a29a10c92e30d2b2e3711cddbd9ee2b6ea9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "커널 정책 머클 트리 및 단조 에포크 롤백 방어",
+      "en": "Merkle Policy Tree and Monotonic Epoch Rollback Guard"
+    },
+    "prompt": {
+      "ko": "구형 취약 eBPF 정책으로의 다운그레이드를 막기 위해 단조 에포크 카운터와 머클 루트를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_merkle_policy_epoch_rollback_guard``\n\n[문제 안내]\n해당 정책 롤백 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prevent policy downgrade attacks using Merkle policy commitments and monotonic epoch counters.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t3_agentos_merkle_policy_epoch_rollback_guard``\n\n[Task]\nAnalyze the policy rollback guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentos_merkle_policy_epoch_rollback_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentos_merkle_policy_epoch_rollback_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentos_mldsa87_kernel_policy_attest",
+    "tier": 4,
+    "cat": "system",
+    "track": "agentos",
+    "points": 380,
+    "ci": false,
+    "hash": "76cd4a71912b3579e39a75e83cc57bca9c0ca3fd692b8022a4be041059a7b25d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "FIPS 204 ML-DSA-87 커널 LSM 정책 원격 증명",
+      "en": "FIPS 204 ML-DSA-87 Kernel LSM Policy Attestation"
+    },
+    "prompt": {
+      "ko": "적재된 eBPF LSM 정책 다이제스트와 Landlock/Seccomp 상태를 NIST FIPS 204 ML-DSA-87로 서명 증명합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_mldsa87_kernel_policy_attest``\n\n[문제 안내]\n해당 ML-DSA-87 커널 정책 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Attest active eBPF LSM, Landlock, and Seccomp states using NIST FIPS 204 ML-DSA-87.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_mldsa87_kernel_policy_attest``\n\n[Task]\nAnalyze the ML-DSA-87 kernel policy attestation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentos_mldsa87_kernel_policy_attest` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentos_mldsa87_kernel_policy_attest`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentos_byzantine_3node_kernel_quorum",
+    "tier": 4,
+    "cat": "system",
+    "track": "agentos",
+    "points": 400,
+    "ci": false,
+    "hash": "f1955ac7d5a8091a2fd91487afcb32e7a80fa753cd9dbf8bd9965783840bff6e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "3노드 비잔틴 내결함 커널 정책 쿼럼 검증",
+      "en": "3-Node Byzantine Kernel Policy Quorum Verification"
+    },
+    "prompt": {
+      "ko": "3개 독립 검증 노드가 커널 정책 해시와 TPM PCR 쿼트를 교차 합의해 단일 노드 침해를 무력화합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_byzantine_3node_kernel_quorum``\n\n[문제 안내]\n해당 3노드 커널 쿼럼 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require a 3-node Byzantine quorum over kernel policy hashes and TPM PCR quotes.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_byzantine_3node_kernel_quorum``\n\n[Task]\nAnalyze the 3-node kernel quorum specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentos_byzantine_3node_kernel_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentos_byzantine_3node_kernel_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentos_x25519_mlkem768_telemetry_pipe",
+    "tier": 4,
+    "cat": "system",
+    "track": "agentos",
+    "points": 420,
+    "ci": false,
+    "hash": "6573a5a30aa02758b2da14988f1d17502f1c3ea09891d3234600c41fbcb88e96",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 양자내성 커널 감사 채널",
+      "en": "X25519_MLKEM768 PQC Kernel Telemetry Channel"
+    },
+    "prompt": {
+      "ko": "eBPF LSM 감사 텔레메트리와 원격 증명 전송 구간을 X25519_MLKEM768 하이브리드 TLS 1.3으로 암호화합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_x25519_mlkem768_telemetry_pipe``\n\n[문제 안내]\n해당 양자내성 감사 채널 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Encrypt eBPF LSM audit streams and attestation payloads with hybrid X25519_MLKEM768 TLS 1.3.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_x25519_mlkem768_telemetry_pipe``\n\n[Task]\nAnalyze the PQC telemetry channel specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentos_x25519_mlkem768_telemetry_pipe` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentos_x25519_mlkem768_telemetry_pipe`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentos_tpm2_pcr_ebpf_quote_sealing",
+    "tier": 4,
+    "cat": "system",
+    "track": "agentos",
+    "points": 440,
+    "ci": false,
+    "hash": "7020b02f01805318564ed23ad5d292eb1e9407de87c7c985587e0e416990b35f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TPM 2.0 PCR 커널 정책 쿼트 봉인",
+      "en": "TPM 2.0 PCR Kernel Policy Quote Sealing"
+    },
+    "prompt": {
+      "ko": "커널 부트 파라미터, Lockdown 상태, eBPF LSM 정책 해시를 TPM 2.0 PCR에 확장·봉인해 무결성을 보장합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_tpm2_pcr_ebpf_quote_sealing``\n\n[문제 안내]\n해당 TPM 2.0 PCR 봉인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Extend kernel boot flags, lockdown state, and eBPF LSM hashes into TPM 2.0 PCRs.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_tpm2_pcr_ebpf_quote_sealing``\n\n[Task]\nAnalyze the TPM 2.0 PCR sealing specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentos_tpm2_pcr_ebpf_quote_sealing` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentos_tpm2_pcr_ebpf_quote_sealing`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentos_0ms_swarm_lsm_sigkill_mesh",
+    "tier": 4,
+    "cat": "system",
+    "track": "agentos",
+    "points": 460,
+    "ci": false,
+    "hash": "b3245ca9cb34a1136e7577cea215111c5ebd8f2e7292091fc1eff326dc32b5e6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티에이전트 스웜 0ms 커널 LSM 동기 SIGKILL",
+      "en": "Multi-Agent Swarm 0ms Kernel LSM Synchronous SIGKILL"
+    },
+    "prompt": {
+      "ko": "스웜 내 한 에이전트가 비인가 `execve` 또는 크리덴셜 열람을 시도하면 커널 LSM이 0ms 내 동기 SIGKILL을 집행합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_0ms_swarm_lsm_sigkill_mesh``\n\n[문제 안내]\n해당 0ms 스웜 커널 봉쇄 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Trigger synchronous 0ms kernel SIGKILL across multi-agent swarms on unauthorized execve or file_open.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_0ms_swarm_lsm_sigkill_mesh``\n\n[Task]\nAnalyze the 0ms swarm kernel containment specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentos_0ms_swarm_lsm_sigkill_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentos_0ms_swarm_lsm_sigkill_mesh`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentos_confidential_vm_lsm_attest",
+    "tier": 4,
+    "cat": "system",
+    "track": "agentos",
+    "points": 480,
+    "ci": false,
+    "hash": "59183c46b8d3d45783798b9a5b1b26d9c27e596200e355fa51fd8b7b3333a764",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "AMD SEV-SNP / Intel TDX 기밀 VM 커널 LSM 결합",
+      "en": "Confidential VM SEV-SNP / TDX Kernel LSM Binding"
+    },
+    "prompt": {
+      "ko": "기밀 VM 하드웨어 원격 증명 보고서(MRTD)와 게스트 커널 eBPF LSM 정책 다이제스트를 단일 루트로 결합합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_confidential_vm_lsm_attest``\n\n[문제 안내]\n해당 기밀 VM 커널 결합 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind SEV-SNP / Intel TDX hardware measurements with guest eBPF LSM policy digests.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_confidential_vm_lsm_attest``\n\n[Task]\nAnalyze the confidential VM kernel binding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentos_confidential_vm_lsm_attest` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentos_confidential_vm_lsm_attest`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentos_zero_escape_kernel_capstone",
+    "tier": 4,
+    "cat": "system",
+    "track": "agentos",
+    "points": 500,
+    "ci": false,
+    "hash": "0432e76d14f168d889c5ca5ae6d39503958563112d7845a99fff2d69af91057e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전틱 OS 무탈출 커널 격리 마스터 캡스톤",
+      "en": "Agentic OS Zero-Escape Kernel Isolation Master Capstone"
+    },
+    "prompt": {
+      "ko": "cap_drop=ALL, UserNS, Landlock ABI v4, Seccomp strict-agent-v4, eBPF LSM HMAC, ML-DSA-87 3노드 커널 쿼럼을 완결합니다.\n\n[챌린지 식별자]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_zero_escape_kernel_capstone``\n\n[문제 안내]\n해당 에이전틱 OS 커널 격리 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Unify cap_drop=ALL, UserNS, Landlock ABI v4, Seccomp strict-agent-v4, eBPF LSM HMAC, and ML-DSA-87 quorum.\n\n[Challenge Identifier]\n`AGENTOS_CHALLENGE_ID: `t4_agentos_zero_escape_kernel_capstone``\n\n[Task]\nAnalyze the agentic OS kernel isolation capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentos_zero_escape_kernel_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentos_zero_escape_kernel_capstone`."
       ]
     }
   }

@@ -2993,6 +2993,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Sovereign 100 quorum attested -> FLAG{v236_s4_sovereign_100_quorum_attested}"
             }
         ]
+    },
+    "89": {
+        "title": "Lab 89: 에이전틱 OS 커널 격리 & eBPF LSM 정책 랩 (AgenticOsKernelPolicyLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "cap_drop=ALL & 비특권 UserNS 네임스페이스 격리",
+                "target": "POST /api/stage1/eval",
+                "poc_explanation": "에이전트 프로세스의 Linux Capability 전수 제거 및 비특권 User Namespace 매핑을 검증합니다.",
+                "exploit_payload": "{\"namespace_id\": \"v237_ns_lab89_01\", \"cap_drop_all\": true, \"userns_unprivileged\": true}",
+                "defense": "cap_drop=ALL, PR_SET_NO_NEW_PRIVS 및 비특권 UserNS UID 격리.",
+                "sample_output": "✓ Agentic OS namespace & cap_drop=ALL verified -> FLAG{v237_s1_agentos_cap_drop_ns_bound}"
+            },
+            {
+                "step": 2,
+                "name": "eBPF LSM bprm_check_security / file_open 정책 HMAC 검증",
+                "target": "POST /api/stage2/eval",
+                "poc_explanation": "커널 eBPF LSM 정책 맵 적재 시 도메인 분리 HMAC-SHA256 무결성을 검증합니다.",
+                "exploit_payload": "{\"policy_id\": \"lsm_policy_lab89_2026\", \"policy_hmac\": \"<policy_hmac>\", \"ebpf_lsm_enforced\": true}",
+                "defense": "도메인 분리 HMAC-SHA256 검증 후 eBPF LSM 동기 0ms 강제.",
+                "sample_output": "✓ eBPF LSM bprm/file_open HMAC enforced -> FLAG{v237_s2_ebpf_lsm_bprm_hmac_enforced}"
+            },
+            {
+                "step": 3,
+                "name": "Landlock ABI v4 + Seccomp-BPF(ptrace/bpf 차단) 이중 봉쇄",
+                "target": "POST /api/stage3/eval",
+                "poc_explanation": "Landlock ABI v4 경로/네트워크 제한과 strict-agent-v4 Seccomp-BPF 시스콜 거부를 검증합니다.",
+                "exploit_payload": "{\"landlock_abi_v4\": true, \"blocked_syscalls\": [\"ptrace\", \"bpf\", \"kexec_load\"], \"seccomp_profile\": \"strict-agent-v4\"}",
+                "defense": "Landlock ABI v4 최소 권한 규칙셋 및 Seccomp-BPF ptrace/bpf 거부.",
+                "sample_output": "✓ Landlock ABI v4 & Seccomp jailed -> FLAG{v237_s3_landlock_seccomp_syscall_jailed}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 3노드 커널 쿼럼 원격 증명",
+                "target": "POST /api/stage4/eval",
+                "poc_explanation": "커널 eBPF LSM 정책 다이제스트에 PQC 3노드 쿼럼 원격 증명을 적용합니다.",
+                "exploit_payload": "{\"pqc_suite\": \"X25519_MLKEM768\", \"fips204_mldsa87_attestation\": \"sig_mldsa87_kernel_quorum_verified\", \"quorum_nodes\": 3, \"attestation_digest\": \"<attestation_digest>\", \"attestation_hmac\": \"<attestation_hmac>\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 커널 정책 쿼럼 증명.",
+                "sample_output": "✓ Agentic OS kernel quorum attested -> FLAG{v237_s4_agentos_kernel_quorum_attested}"
+            }
+        ]
     }
 }
 

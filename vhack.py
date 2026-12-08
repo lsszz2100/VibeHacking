@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.36.0"
+VERSION = "2.37.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -858,6 +858,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 소버린 제로트러스트 캡스톤 관제기: http://localhost:8188",
         "difficulty": "★★★★★",
         "related": [61, 81, 82, 83, 84, 85, 86, 87],
+    },
+    "89": {
+        "name": "에이전틱 OS 커널 격리 & eBPF LSM 정책 랩",
+        "dir":  "89_agentic_os_kernel_policy_lab",
+        "desc": "AgenticOsKernelPolicyLab: cap_drop=ALL & 비특권 UserNS 격리 · eBPF LSM(bprm_check_security/file_open) 정책 HMAC 강제 · Landlock ABI v4 & Seccomp-BPF(ptrace/bpf 차단) · X25519_MLKEM768 + ML-DSA-87 3노드 커널 쿼럼 원격 증명",
+        "url":  "웹 콘솔 & 에이전틱 OS 커널 정책 관제기: http://localhost:8189",
+        "difficulty": "★★★★★",
+        "related": [46, 51, 54, 56, 66, 84, 88],
     },
 }
 

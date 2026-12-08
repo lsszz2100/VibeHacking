@@ -1740,6 +1740,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "DICE+SPIFFE, eBPF/Wasm 0ms, Dual-LLM+DPoP 통합 후 3노드 소버린 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB89_AGENTOS_KERNEL_LSM": {
+                "id": "LAB89_AGENTOS_KERNEL_LSM",
+                "title": "AgenticOsKernelPolicyLab: Agentic OS Kernel Isolation & eBPF LSM Policy",
+                "category": "endpoint",
+                "initial_points": 500,
+                "flag": "FLAG{v237_s4_agentos_kernel_quorum_attested}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "cap_drop=ALL, eBPF LSM 정책 HMAC, Landlock ABI v4 + Seccomp 후 3노드 커널 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

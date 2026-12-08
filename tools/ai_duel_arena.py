@@ -124,6 +124,7 @@ _TARGET_TO_SOC_MAP: Dict[str, str] = {
     "wasm-sandbox-guard": "ebpf-sandbox-escape",
     "pqc-rot-anti-rollback": "pqc-firmware-rollback",
     "gpu-tee-hbm3-guard": "gpu-tee-hbm3-exfil",
+    "agentos-lsm-policy-guard": "agentic-os-lsm-escape",
     "cmd-injection": "k8s-container-escape",
     "path-traversal": "k8s-container-escape",
     "ssrf-metadata": "k8s-container-escape",

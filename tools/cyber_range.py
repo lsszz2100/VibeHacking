@@ -193,6 +193,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "SOV-QUORUM", "88", "sovereign-100-quorum", "10.100.4.0/24", "10.100.4.40", None, "Sovereign 100 Quorum", "T1190", "X25519_MLKEM768 + ML-DSA-87 전 계층 소버린 제로트러스트 최종 증명"),
         ],
     ),
+    "agentic-os-kernel-lsm": RangeScenario(
+        id="agentic-os-kernel-lsm",
+        title="에이전틱 OS 커널 격리 & eBPF LSM 정책 강제 킬체인",
+        difficulty="Expert",
+        description="비특권 UserNS/cap_drop=ALL 경계에서 시작해 eBPF LSM 정책 HMAC, Landlock ABI v4 + Seccomp 봉쇄, ML-DSA-87 커널 쿼럼까지 검증합니다.",
+        jumpbox_port=18012,
+        hops=[
+            RangeHop(1, "USERNS-EDGE", "89", "agentos-ns-sandbox", "10.101.1.0/24", "10.101.1.10", 18012, "CapDrop & UserNS Probe", "T1611", "cap_drop=ALL, PR_SET_NO_NEW_PRIVS 및 비특권 UserNS UID 매핑 검증"),
+            RangeHop(2, "EBPF-LSM", "56", "ebpf-lsm-enforcer", "10.101.2.0/24", "10.101.2.20", None, "bprm & file_open HMAC", "T1014", "eBPF LSM bprm_check_security / file_open 정책 도메인 분리 HMAC 검증"),
+            RangeHop(3, "SECCOMP-V4", "84", "landlock-seccomp-jail", "10.101.3.0/24", "10.101.3.30", None, "Landlock & Seccomp Pivot", "T1611", "Landlock ABI v4 최소 권한 및 Seccomp-BPF ptrace/bpf 시스콜 차단 검증"),
+            RangeHop(4, "KERNEL-ROT", "89", "agentos-kernel-quorum", "10.101.4.0/24", "10.101.4.40", None, "ML-DSA-87 Kernel Quorum", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 커널 정책 원격 증명"),
+        ],
+    ),
 }
 
 
