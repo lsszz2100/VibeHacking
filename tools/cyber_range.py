@@ -206,6 +206,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "KERNEL-ROT", "89", "agentos-kernel-quorum", "10.101.4.0/24", "10.101.4.40", None, "ML-DSA-87 Kernel Quorum", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 커널 정책 원격 증명"),
         ],
     ),
+    "agent-memory-firewall": RangeScenario(
+        id="agent-memory-firewall",
+        title="AI 에이전트 메모리 방화벽 & RAG 컨텍스트 증명 킬체인",
+        difficulty="Expert",
+        description="RAG IPI 청크 살균에서 시작해 HMAC-SHA256 출처 바인딩, 크로스 세션 TTL·PII 마스킹, ML-DSA-87 3노드 메모리 쿼럼까지 검증합니다.",
+        jumpbox_port=18013,
+        hops=[
+            RangeHop(1, "RAG-INGEST", "90", "rag-ipi-firewall", "10.102.1.0/24", "10.102.1.10", 18013, "RAG Chunk IPI Filter", "T1565", "ignore_previous/system_override 차단 및 엔트로피 <=4.5 검증"),
+            RangeHop(2, "MEM-PROV", "72", "memory-hmac-signer", "10.102.2.0/24", "10.102.2.20", None, "Provenance HMAC Guard", "T1565", "HMAC-SHA256 서명 메모리 출처 바인딩 및 엄격 테넌트 격리 검증"),
+            RangeHop(3, "TTL-PII", "69", "cross-session-redactor", "10.102.3.0/24", "10.102.3.30", None, "TTL & PII Redaction", "T1005", "세션 메모리 TTL<=3600초 제한, PII 마스킹 및 크로스 테넌트 리콜 차단 검증"),
+            RangeHop(4, "MEM-QUORUM", "90", "agent-memory-quorum", "10.102.4.0/24", "10.102.4.40", None, "ML-DSA-87 Memory Quorum", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 메모리 쿼럼 원격 증명"),
+        ],
+    ),
 }
 
 

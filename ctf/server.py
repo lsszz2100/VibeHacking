@@ -1752,6 +1752,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "cap_drop=ALL, eBPF LSM 정책 HMAC, Landlock ABI v4 + Seccomp 후 3노드 커널 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB90_AGENT_MEMORY_FIREWALL": {
+                "id": "LAB90_AGENT_MEMORY_FIREWALL",
+                "title": "AgentMemoryFirewallLab: AI Agent Memory Firewall & RAG Context Attestation",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{v238_s4_agent_memory_quorum_attested}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "RAG IPI 청크 살균, HMAC 출처 서명, TTL<=3600·PII 마스킹 후 3노드 메모리 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

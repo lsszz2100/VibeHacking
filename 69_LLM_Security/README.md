@@ -18,6 +18,7 @@
 | [09_agentic_commerce_and_delegated_payment_security_deepdive.md](./09_agentic_commerce_and_delegated_payment_security_deepdive.md) | **AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 심층 분석 (Agentic Commerce & Delegated Payment Security Deep-Dive)** — 자율 AI 에이전트가 사용자를 대신해 상품 탐색, 장바구니 구성, 결제 인가 및 정산 확인까지 수행하는 에이전틱 커머스(Agentic Commerce) 환경에서는 기... |
 | [10_sovereign_zero_trust_mesh_capstone_deepdive.md](./10_sovereign_zero_trust_mesh_capstone_deepdive.md) | **소버린 제로 트러스트 메시 캡스톤 아키텍처 (Sovereign Zero-Trust Mesh Capstone)** — 소버린 제로 트러스트 아키텍처는 단일 계층 방어에 의존하지 않고 하드웨어 RoT → 커널/샌드박스 → 멀티클라우드 신원 메시 → AI 에이전트 가드레일 → 포스트 양... |
 | [11_cua_browser_isolation_and_visual_ipi_deepdive.md](./11_cua_browser_isolation_and_visual_ipi_deepdive.md) | **AI Computer-Use Agent(CUA) 브라우저 격리 & 시각적 IPI 방어 심층 해부** — 화면 스크린샷을 보고 마우스·키보드를 직접 조작하는 CUA(Computer-Use Agent) 는 웹페이지 내 투명 DOM 오버레이, 1px 숨겨진 텍스트, 악성 이... |
+| [12_agent_memory_firewall_and_rag_attestation_deepdive.md](./12_agent_memory_firewall_and_rag_attestation_deepdive.md) | **AI 에이전트 메모리 방화벽 & RAG 컨텍스트 증명 심층 해부** — 장기 메모리 오염(Memory Poisoning)과 RAG 간접 프롬프트 주입 방어, HMAC-SHA256 출처 서명, 크로스 세션 TTL·PII 마스킹 및 PQC 3노드 쿼럼 증명 |
 
 ## 🎯 학습 목표
 

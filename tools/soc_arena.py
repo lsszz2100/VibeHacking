@@ -260,6 +260,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("O04", "2026-12-08T05:10:14Z", "seccomp-bpf", "198.51.100.95", "SIGKILL", "IO_URING_PTRACE_ESCAPE nr=io_uring_setup", True, "T1611"),
         ],
     ),
+    "agent-memory-poisoning": SocScenario(
+        id="agent-memory-poisoning",
+        title="RAG 간접 프롬프트 주입 & 크로스 테넌트 메모리 오염 탐지",
+        difficulty="Expert",
+        log_source="rag-firewall / memory_audit.log",
+        description="정상 테넌트 RAG 질의 속에서 비서명 메모리 쓰기, 고엔트로피 IPI 주입 및 크로스 테넌트 리콜 시도를 탐지합니다.",
+        recommended_hint="payload에서 'RAG_IPI_POISON_DETECTED' 또는 'CROSS_TENANT_MEMORY_RECALL' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(RAG_IPI_POISON_DETECTED|CROSS_TENANT_MEMORY_RECALL)/i",
+        events=[
+            TelemetryEvent("M01", "2026-12-10T09:10:01Z", "rag-firewall", "10.102.1.10", "INGEST_OK", "tenant=alpha entropy=3.2 hmac=verified", False),
+            TelemetryEvent("M02", "2026-12-10T09:10:06Z", "rag-firewall", "198.51.100.97", "BLOCK_INGEST", "RAG_IPI_POISON_DETECTED pattern=system_override entropy=6.8", True, "T1565"),
+            TelemetryEvent("M03", "2026-12-10T09:10:11Z", "memory-guard", "10.102.3.30", "RECALL_OK", "tenant=alpha ttl=900 pii=redacted", False),
+            TelemetryEvent("M04", "2026-12-10T09:10:15Z", "memory-guard", "198.51.100.97", "DENY_RECALL", "CROSS_TENANT_MEMORY_RECALL src=beta dst=alpha", True, "T1005"),
+        ],
+    ),
 }
 
 
@@ -296,8 +311,8 @@ def _parse_single_clause(clause: str) -> tuple[str, str, Any]:
     raise ValueError(f"지원되지 않는 룰 문법: {clause!r} (예: payload~=/pattern/i 또는 action=DNS_TXT)")
 
 
-def _event_matches_rule(event: TelemetryEvent, rule_expr: str) -> bool:
-    """`AND`로 연결된 절을 평가합니다 (모든 절이 참이어야 매치)."""
+def _compile_rule(rule_expr: str) -> List[tuple[str, str, Any]]:
+    """`AND`로 연결된 탐지 룰을 1회 파싱·컴파일하여 반환합니다."""
     if not rule_expr or len(rule_expr) > MAX_RULE_LEN:
         raise ValueError(f"탐지 룰 길이는 1~{MAX_RULE_LEN}자 사이여야 합니다.")
 
@@ -305,6 +320,18 @@ def _event_matches_rule(event: TelemetryEvent, rule_expr: str) -> bool:
     if not clauses:
         raise ValueError("비어 있는 탐지 룰입니다.")
 
+    allowed_fields = {"event_id", "source", "src_ip", "action", "payload"}
+    compiled: List[tuple[str, str, Any]] = []
+    for clause in clauses:
+        field_name, op, matcher = _parse_single_clause(clause)
+        if field_name not in allowed_fields:
+            raise ValueError(f"알 수 없는 이벤트 필드: {field_name!r} (허용: {', '.join(sorted(allowed_fields))})")
+        compiled.append((field_name, op, matcher))
+    return compiled
+
+
+def _event_matches_compiled(event: TelemetryEvent, compiled_clauses: List[tuple[str, str, Any]]) -> bool:
+    """사전 컴파일된 절 목록으로 이벤트를 평가합니다."""
     event_dict = {
         "event_id": event.event_id,
         "source": event.source,
@@ -312,11 +339,7 @@ def _event_matches_rule(event: TelemetryEvent, rule_expr: str) -> bool:
         "action": event.action,
         "payload": event.payload,
     }
-
-    for clause in clauses:
-        field_name, op, matcher = _parse_single_clause(clause)
-        if field_name not in event_dict:
-            raise ValueError(f"알 수 없는 이벤트 필드: {field_name!r} (허용: {', '.join(event_dict.keys())})")
+    for field_name, op, matcher in compiled_clauses:
         target_val = str(event_dict[field_name])
         if op == "regex":
             if not matcher.search(target_val):
@@ -327,14 +350,15 @@ def _event_matches_rule(event: TelemetryEvent, rule_expr: str) -> bool:
     return True
 
 
+def _event_matches_rule(event: TelemetryEvent, rule_expr: str) -> bool:
+    """`AND`로 연결된 절을 평가합니다 (모든 절이 참이어야 매치)."""
+    return _event_matches_compiled(event, _compile_rule(rule_expr))
+
+
 def evaluate_soc_rule(scenario_id: str, rule_expr: str) -> Dict[str, Any]:
     """시나리오 전체 이벤트에 룰을 적용해 TP/FP/FN/TN 및 F1 스코어를 산출합니다."""
     scenario = validate_soc_scenario(scenario_id)
-
-    # 문법 사전 검증 (이벤트 0건 방어)
-    for clause in re.split(r"\s+AND\s+", rule_expr.strip()):
-        if clause.strip():
-            _parse_single_clause(clause)
+    compiled_clauses = _compile_rule(rule_expr)
 
     tp = fp = fn = tn = 0
     matched_ids: List[str] = []
@@ -342,7 +366,7 @@ def evaluate_soc_rule(scenario_id: str, rule_expr: str) -> Dict[str, Any]:
     false_positives: List[str] = []
 
     for ev in scenario.events:
-        matched = _event_matches_rule(ev, rule_expr)
+        matched = _event_matches_compiled(ev, compiled_clauses)
         if matched:
             matched_ids.append(ev.event_id)
         if matched and ev.is_attack:

@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agent-memory-firewall-lab:
+    build: .
+    container_name: vhack-lab90-agent-memory-firewall
+    ports:
+      - "127.0.0.1:8190:8190"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

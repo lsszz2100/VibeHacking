@@ -4204,6 +4204,59 @@ for (const id of AGENTOS_IDS) {
   });
 }
 
+
+const AGENTMEMFW_IDS = [
+  "t0_agentmemfw_rag_ipi_delimiter_guard",
+  "t0_agentmemfw_entropy_threshold_filter",
+  "t0_agentmemfw_tenant_namespace_partition",
+  "t0_agentmemfw_memory_ttl_expiry_baseline",
+  "t0_agentmemfw_pii_secret_redaction_hook",
+  "t0_agentmemfw_readonly_system_memory_slot",
+  "t0_agentmemfw_unicode_bidi_norm_sanitizer",
+  "t1_agentmemfw_hmac_provenance_binding",
+  "t1_agentmemfw_cosine_anomaly_quarantine",
+  "t1_agentmemfw_rbac_memory_scope_filter",
+  "t1_agentmemfw_dual_llm_quarantine_reader",
+  "t1_agentmemfw_markdown_link_exfil_block",
+  "t1_agentmemfw_write_rate_limit_poison_cap",
+  "t1_agentmemfw_canary_token_recall_trap",
+  "t2_agentmemfw_sleeper_trigger_memory_scan",
+  "t2_agentmemfw_vector_inversion_dp_noise",
+  "t2_agentmemfw_merkle_rag_corpus_snapshot",
+  "t2_agentmemfw_cross_agent_memory_acl",
+  "t2_agentmemfw_membership_inference_guard",
+  "t2_agentmemfw_tool_result_taint_tracking",
+  "t2_agentmemfw_kv_cache_sidechannel_flush",
+  "t3_agentmemfw_confidential_rag_enclave",
+  "t3_agentmemfw_epoch_rollback_monotonic_ctr",
+  "t3_agentmemfw_aead_per_tenant_dek_wrap",
+  "t3_agentmemfw_spiffe_svid_rag_mtls_bind",
+  "t3_agentmemfw_cryptographic_erasure_rtbf",
+  "t3_agentmemfw_semantic_firewall_classifier",
+  "t3_agentmemfw_immutable_audit_merkle_log",
+  "t4_agentmemfw_mldsa87_context_attestation",
+  "t4_agentmemfw_byzantine_3node_memory_quorum",
+  "t4_agentmemfw_x25519_mlkem768_rag_pipe",
+  "t4_agentmemfw_tee_gpu_hbm3_rag_rerank",
+  "t4_agentmemfw_zero_leak_swarm_memory_mesh",
+  "t4_agentmemfw_formal_policy_proof_verifier",
+  "t4_agentmemfw_sovereign_rag_capstone"
+];
+
+for (const id of AGENTMEMFW_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTMEMFW_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentmemfw_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

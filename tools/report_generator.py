@@ -828,6 +828,14 @@ COMPLIANCE_MAP: Dict[str, Dict[str, str]] = {
         "owasp_id": "A05:2025",
         "owasp_name": "Agentic OS Kernel Escape, Unsigned eBPF Policy Tampering & Syscall Containment Bypass",
     },
+    "90": {
+        "kisa_id": "2.10.25",
+        "kisa_name": "AI 에이전트 메모리 방화벽 & RAG 컨텍스트 증명 (IPI 청크 살균, HMAC-SHA256 출처 서명, 크로스 세션 TTL·PII 마스킹, X25519_MLKEM768+ML-DSA-87 메모리 쿼럼 증명)",
+        "nist_csf_id": "PR.DS-11",
+        "nist_csf_name": "AI Agent Memory Firewall, Signed Provenance & Confidential RAG Attestation",
+        "owasp_id": "LLM01:2025",
+        "owasp_name": "RAG Indirect Prompt Injection, Persistent Memory Poisoning & Cross-Tenant Recall Leakage",
+    },
 }
 
 @dataclass
@@ -2458,6 +2466,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "impact": "Missing cap_drop=ALL, unverified eBPF LSM policy updates, or exposed ptrace/bpf syscalls enable sandboxed AI agents to escape onto the host kernel.",
                 "affected_component": "AgenticOsKernelPolicyLab Kernel Policy Enforcer (Port 8189)",
                 "remediation": "Enforce cap_drop=ALL + unprivileged UserNS, domain-separated HMAC on eBPF LSM policies, Landlock ABI v4 + Seccomp-BPF ptrace/bpf denial, and ML-DSA-87 3-node kernel quorum attestation."
+            }
+        ]
+    },
+    "90": {
+        "title": "90 AgentMemoryFirewallLab AI Agent Memory Firewall & RAG Context Attestation Lab",
+        "category": "AI & LLM Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-9001",
+                "name": "RAG Indirect Prompt Injection & Unsigned Agent Long-Term Memory Poisoning",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                "mitre_id": "T1565",
+                "mitre_technique": "Data Manipulation: Persistent RAG Context Poisoning & Cross-Tenant Recall",
+                "mitre_tactic": "Impact / Collection",
+                "impact": "Unsanitized RAG vector chunks and unsigned memory writes allow attackers to implant persistent indirect prompt injections and exfiltrate cross-tenant PII.",
+                "affected_component": "AgentMemoryFirewallLab RAG & Memory Guard (Port 8190)",
+                "remediation": "Enable RAG IPI pattern firewall + entropy bounds, enforce HMAC-SHA256 signed memory provenance with strict tenant isolation, cap TTL<=3600s with PII redaction, and attest 3-node memory quorum via ML-DSA-87."
             }
         ]
     },

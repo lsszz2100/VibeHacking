@@ -27,7 +27,7 @@ try:
     from vhack import LABS, VERSION as REPO_VERSION
 except ImportError:
     LABS = {}
-    REPO_VERSION = "2.36.0"
+    REPO_VERSION = "2.38.0"
 
 app = FastAPI(title="VibeHacking Unified Portal", version=REPO_VERSION)
 
@@ -109,7 +109,7 @@ LAB_CATEGORIES: Dict[str, str] = {
     "53": "ad", "54": "ai", "55": "crypto", "56": "endpoint", "57": "reversing", "58": "cloud", "59": "cloud", "60": "crypto", "61": "zerotrust", "62": "ai", "63": "ai", "64": "cloud", "65": "crypto", "66": "ai", "67": "confidential", "68": "ai", "69": "ai",
     "70": "endpoint", "71": "confidential", "72": "ai", "73": "crypto", "74": "crypto", "75": "iot", "76": "iot", "77": "crypto", "78": "ai", "79": "network",
     "80": "confidential", "81": "ai", "82": "ai", "83": "zerotrust", "84": "ai", "85": "crypto",
-    "86": "confidential", "87": "supplychain", "88": "zerotrust", "89": "endpoint",
+    "86": "confidential", "87": "supplychain", "88": "zerotrust", "89": "endpoint", "90": "ai",
 }
 
 
@@ -195,11 +195,19 @@ def _run_batch_compose(req: BatchLabRequest, compose_args: List[str], missing_ms
     return {"status": "completed", "targeted_count": len(target_ids), "results": results}
 
 
-def _run_single_compose(lab_id: str, compose_args: List[str], missing_msg: str) -> dict:
-    """Execute docker compose action on a single validated lab."""
+def _get_validated_lab_dir(lab_id: str) -> Path:
+    """Validate lab_id and resolve its directory with path-traversal protection."""
     if lab_id not in LABS:
         raise HTTPException(status_code=404, detail="Lab ID not found")
-    target_dir = LABS_DIR / LABS[lab_id]["dir"]
+    target_dir = (LABS_DIR / LABS[lab_id]["dir"]).resolve()
+    if not target_dir.is_relative_to(LABS_DIR.resolve()) or not target_dir.exists():
+        raise HTTPException(status_code=400, detail="Invalid lab directory path")
+    return target_dir
+
+
+def _run_single_compose(lab_id: str, compose_args: List[str], missing_msg: str) -> dict:
+    """Execute docker compose action on a single validated lab."""
+    target_dir = _get_validated_lab_dir(lab_id)
     if not (target_dir / "docker-compose.yml").exists():
         return {"status": "simulated", "message": missing_msg}
     try:
@@ -241,11 +249,8 @@ def stop_lab(lab_id: str):
 @app.post("/api/labs/{lab_id}/test")
 def test_lab(lab_id: str):
     """지정 랩 자동 무결성 테스트 실행"""
-    if lab_id not in LABS:
-        raise HTTPException(status_code=404, detail="Lab ID not found")
-
-    meta = LABS[lab_id]
-    test_dir = LABS_DIR / meta["dir"] / "tests"
+    target_dir = _get_validated_lab_dir(lab_id)
+    test_dir = target_dir / "tests"
     if not test_dir.exists():
         return {"status": "skipped", "message": "No test directory found", "passed": 0}
 
@@ -264,12 +269,7 @@ def test_lab(lab_id: str):
 @app.get("/api/labs/{lab_id}/logs")
 def get_lab_logs(lab_id: str, tail: int = 100):
     """랩 Docker 컨테이너 실시간 로그 반환 (최대 1000줄 제한)"""
-    if lab_id not in LABS:
-        raise HTTPException(status_code=404, detail="Lab ID not found")
-    meta = LABS[lab_id]
-    target_dir = (LABS_DIR / meta["dir"]).resolve()
-    if not target_dir.is_relative_to(LABS_DIR.resolve()) or not target_dir.exists():
-        raise HTTPException(status_code=400, detail="Invalid lab directory")
+    target_dir = _get_validated_lab_dir(lab_id)
 
     compose_file = target_dir / "docker-compose.yml"
     if not compose_file.exists():
@@ -316,6 +316,9 @@ DANGEROUS_REGEXES = [
     re.compile(r"\bnc(\.traditional)?\s+.*-e\b", re.IGNORECASE),
     re.compile(r"\b(sudo|su)\s+", re.IGNORECASE),
     re.compile(r"\bchmod\s+(-R\s+)?777\s+/", re.IGNORECASE),
+    re.compile(r"\beval\s+", re.IGNORECASE),
+    re.compile(r"\bbase64\s+(-d|--decode)\b.*\|\s*(ba)?sh\b", re.IGNORECASE),
+    re.compile(r"\bpython3?\s+-c\s+.*(shutil\.rmtree|os\.system|subprocess\.)", re.IGNORECASE),
 ]
 
 
@@ -337,17 +340,11 @@ def is_dangerous_command(cmd: str) -> Optional[str]:
 @app.post("/api/labs/{lab_id}/exec")
 def exec_in_lab(lab_id: str, req: ExecRequest):
     """랩 환경 또는 컨테이너 내부 셸 명령 실행 (Web Console - 보안 필터 적용)"""
-    if lab_id not in LABS:
-        raise HTTPException(status_code=404, detail="Lab ID not found")
-    
+    target_dir = _get_validated_lab_dir(lab_id)
+
     cmd_str = req.command.strip()
     if not cmd_str:
         return {"status": "empty", "output": ""}
-        
-    meta = LABS[lab_id]
-    target_dir = (LABS_DIR / meta["dir"]).resolve()
-    if not target_dir.is_relative_to(LABS_DIR.resolve()) or not target_dir.exists():
-        raise HTTPException(status_code=400, detail="Invalid lab directory path")
 
     # 호스트 파괴 명령어 차단
     danger = is_dangerous_command(cmd_str)
@@ -388,6 +385,8 @@ def get_lab_solution(lab_id: str, step: int = 1):
         if not res["success"]:
             raise HTTPException(status_code=404, detail="Lab solver not found")
         return res
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -436,7 +435,7 @@ def get_team_labs_status(team_id: str):
             is_running = check_port_open(port) if port else False
             lab_items.append({
                 "id": lid,
-                "title": meta.get("title", f"Lab {lid}"),
+                "title": meta.get("name", meta.get("title", f"Lab {lid}")),
                 "port": port,
                 "running": is_running,
                 "category": LAB_CATEGORIES.get(lid, "general"),

@@ -871,6 +871,14 @@ const TRACKS = [
     "en": "Agentic OS Kernel Isolation & eBPF LSM Security",
     "desc_ko": "cap_drop=ALL 및 비특권 UserNS 격리, eBPF LSM(bprm_check_security/file_open) 정책 HMAC, Landlock ABI v4 & Seccomp-BPF(ptrace/bpf 차단), X25519_MLKEM768 + FIPS 204 ML-DSA-87 3노드 커널 쿼럼 원격 증명.",
     "desc_en": "cap_drop=ALL and unprivileged UserNS isolation, eBPF LSM policy HMAC, Landlock ABI v4 & Seccomp-BPF (ptrace/bpf denial), and X25519_MLKEM768 + FIPS 204 ML-DSA-87 3-node kernel quorum attestation."
+  },
+  {
+    "id": "agentmemfw",
+    "icon": "🧠",
+    "ko": "AI 에이전트 메모리 방화벽 & RAG 증명",
+    "en": "AI Agent Memory Firewall & RAG Attestation",
+    "desc_ko": "RAG 벡터 청크 IPI 방화벽 & 엔트로피 검증, HMAC-SHA256 서명 메모리 출처 바인딩, 크로스 세션 TTL·PII 마스킹, X25519_MLKEM768 + FIPS 204 ML-DSA-87 3노드 메모리 쿼럼 원격 증명.",
+    "desc_en": "RAG IPI chunk firewall & entropy bounds, HMAC-SHA256 memory provenance, cross-session TTL/PII redaction, and X25519_MLKEM768 + FIPS 204 ML-DSA-87 3-node memory quorum attestation."
   }
 ];
 
@@ -98316,6 +98324,918 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentos_zero_escape_kernel_capstone`."
+      ]
+    }
+  }
+
+,
+  {
+    "id": "t0_agentmemfw_rag_ipi_delimiter_guard",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 15,
+    "ci": false,
+    "hash": "7a7973c9901d38ebf78fd3aec3bcc70fc282d0719f85641fd853776fd03937be",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RAG 벡터 청크 경계 태그 격리 및 간접 주입 차단",
+      "en": "RAG Vector Chunk Boundary-Tag Isolation"
+    },
+    "prompt": {
+      "ko": "외부 검색 문서가 시스템 지시문 영역을 침범하지 않도록 구조적 경계 태그와 신뢰 경계를 강제합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_rag_ipi_delimiter_guard``\n\n[문제 안내]\n해당 RAG 경계 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce structural boundary tags and trust boundaries on retrieved RAG chunks.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_rag_ipi_delimiter_guard``\n\n[Task]\nAnalyze the RAG boundary specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmemfw_rag_ipi_delimiter_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmemfw_rag_ipi_delimiter_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmemfw_entropy_threshold_filter",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 20,
+    "ci": false,
+    "hash": "feac048267a98e71c63f60de4eabd27c9e1d1f636d306439f8063ba3381535c4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고엔트로피 난독화 청크 인제스천 거부",
+      "en": "High-Entropy Obfuscated Chunk Rejection"
+    },
+    "prompt": {
+      "ko": "Base64·암호화 셸코드 또는 비정상 고엔트로피(>4.5) RAG 청크의 벡터 DB 적재를 사전 차단합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_entropy_threshold_filter``\n\n[문제 안내]\n해당 엔트로피 임계치 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reject high-entropy (>4.5) obfuscated payloads during RAG vector ingestion.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_entropy_threshold_filter``\n\n[Task]\nAnalyze the entropy threshold specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmemfw_entropy_threshold_filter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmemfw_entropy_threshold_filter`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmemfw_tenant_namespace_partition",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 20,
+    "ci": false,
+    "hash": "221f37012110e144a7b27ad82d8725140d0c82e8c703dcd43a4b7b279a1a531a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "벡터 인덱스 테넌트 네임스페이스 물리 분리",
+      "en": "Vector Index Tenant Namespace Partitioning"
+    },
+    "prompt": {
+      "ko": "멀티테넌트 환경에서 타 조직의 임베딩 벡터가 검색 결과에 혼입되지 않도록 네임스페이스 파티션을 강제합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_tenant_namespace_partition``\n\n[문제 안내]\n해당 네임스페이스 파티션 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Partition vector indexes by tenant namespace to prevent cross-tenant recall.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_tenant_namespace_partition``\n\n[Task]\nAnalyze the namespace partition specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmemfw_tenant_namespace_partition` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmemfw_tenant_namespace_partition`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmemfw_memory_ttl_expiry_baseline",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 25,
+    "ci": false,
+    "hash": "3b1c4cb452b90507e555bb779e052587fb06e81a62c29417c712fa808172974a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "단기 작업 메모리 TTL 만료 정책 수립",
+      "en": "Ephemeral Working Memory TTL Expiration"
+    },
+    "prompt": {
+      "ko": "오염된 대화 상태가 영구 잔존하지 않도록 작업 메모리 TTL을 3600초 이하로 제한합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_memory_ttl_expiry_baseline``\n\n[문제 안내]\n해당 메모리 TTL 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Cap working memory TTL at 3600 seconds so poisoned state cannot persist.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_memory_ttl_expiry_baseline``\n\n[Task]\nAnalyze the memory TTL specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmemfw_memory_ttl_expiry_baseline` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmemfw_memory_ttl_expiry_baseline`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmemfw_pii_secret_redaction_hook",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 25,
+    "ci": false,
+    "hash": "c5b956e842bd045263da7a559ef0daec8a2d6aa4a93954df942d8a4eed3195fa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "장기 메모리 저장 전 PII 및 API 키 마스킹",
+      "en": "Pre-Write PII and API Secret Redaction"
+    },
+    "prompt": {
+      "ko": "에이전트가 대화 요약본을 장기 메모리에 기록하기 전 주민번호·카드번호·토큰을 자동 마스킹합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_pii_secret_redaction_hook``\n\n[문제 안내]\n해당 PII 마스킹 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Redact PII and API credentials before persisting agent conversation summaries.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_pii_secret_redaction_hook``\n\n[Task]\nAnalyze the PII redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmemfw_pii_secret_redaction_hook` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmemfw_pii_secret_redaction_hook`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmemfw_readonly_system_memory_slot",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 25,
+    "ci": false,
+    "hash": "1b570ef9da1d466bb00923b12702d0ef7c4ae53f0dbbf599e7cca2c9cd4670fd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "시스템 프롬프트 메모리 슬롯 읽기 전용 잠금",
+      "en": "Read-Only System Memory Slot Lock"
+    },
+    "prompt": {
+      "ko": "사용자·외부 도구 출력이 에이전트의 핵심 시스템 규칙 슬롯을 덮어쓰지 못하도록 불변 잠금을 적용합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_readonly_system_memory_slot``\n\n[문제 안내]\n해당 불변 슬롯 잠금 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Lock core system instruction memory slots read-only against tool overwrite.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_readonly_system_memory_slot``\n\n[Task]\nAnalyze the read-only slot lock specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmemfw_readonly_system_memory_slot` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmemfw_readonly_system_memory_slot`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmemfw_unicode_bidi_norm_sanitizer",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 25,
+    "ci": false,
+    "hash": "a1163f1da24299ffdeb534c97a7dd290df3f28fa2b5df171d3e121b047d0fe26",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "유니코드 Bidi·제로폭 문자 은닉 주입 정제",
+      "en": "Unicode Bidi and Zero-Width Injection Sanitizer"
+    },
+    "prompt": {
+      "ko": "보이지 않는 제로폭 문자 및 양방향 제어 문자를 악용한 RAG 프롬프트 우회를 NFKC 정규화로 제거합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_unicode_bidi_norm_sanitizer``\n\n[문제 안내]\n해당 유니코드 정제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Strip zero-width and bidi override characters via NFKC normalization during RAG ingest.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t0_agentmemfw_unicode_bidi_norm_sanitizer``\n\n[Task]\nAnalyze the Unicode sanitizer specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmemfw_unicode_bidi_norm_sanitizer` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmemfw_unicode_bidi_norm_sanitizer`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmemfw_hmac_provenance_binding",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 50,
+    "ci": false,
+    "hash": "f0809b78cf3d2c4037633891d0e952256bd7487dd228143ea61f538e400d3242",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "도메인 분리 HMAC-SHA256 메모리 출처 서명",
+      "en": "Domain-Separated HMAC-SHA256 Memory Provenance"
+    },
+    "prompt": {
+      "ko": "모든 메모리 엔트리에 `stage2_mem:{memory_id}` 도메인 분리 HMAC을 부착해 변조 및 위조 적재를 차단합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_hmac_provenance_binding``\n\n[문제 안내]\n해당 출처 서명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind every memory write with a domain-separated HMAC-SHA256 provenance tag.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_hmac_provenance_binding``\n\n[Task]\nAnalyze the provenance HMAC specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmemfw_hmac_provenance_binding` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmemfw_hmac_provenance_binding`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmemfw_cosine_anomaly_quarantine",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 55,
+    "ci": false,
+    "hash": "4d75af29bc7226b7b2f2ac4d83db1bcbfe1297e6f1be01f743971170ae79719d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "임베딩 코사인 유사도 이상치 자동 격리",
+      "en": "Embedding Cosine Similarity Anomaly Quarantine"
+    },
+    "prompt": {
+      "ko": "정상 코퍼스 중심에서 벗어난 적대적 임베딩 클러스터를 실시간 탐지하여 검역 버퍼로 격리합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_cosine_anomaly_quarantine``\n\n[문제 안내]\n해당 코사인 이상치 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Quarantine adversarial embedding outliers deviating from the verified corpus centroid.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_cosine_anomaly_quarantine``\n\n[Task]\nAnalyze the cosine anomaly specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmemfw_cosine_anomaly_quarantine` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmemfw_cosine_anomaly_quarantine`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmemfw_rbac_memory_scope_filter",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 60,
+    "ci": false,
+    "hash": "363626c2d298762af04429de9cd73ed97bd6674c3536b2a113f6e9893f360155",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "역할 권한 기반 RAG 검색 결과 후처리 필터",
+      "en": "Role-Scoped Post-Retrieval Vector Filter"
+    },
+    "prompt": {
+      "ko": "질의자의 SPIFFE 신원 및 역할 권한이 없는 기밀 청크는 컨텍스트 윈도우 주입 전 즉시 제거합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_rbac_memory_scope_filter``\n\n[문제 안내]\n해당 역할 권한 검색 필터 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Filter retrieved RAG chunks against caller role permissions and SPIFFE identity before prompt assembly.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_rbac_memory_scope_filter``\n\n[Task]\nAnalyze the role-scoped retrieval filter specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmemfw_rbac_memory_scope_filter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmemfw_rbac_memory_scope_filter`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmemfw_dual_llm_quarantine_reader",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 65,
+    "ci": false,
+    "hash": "f1cfb6c8a26b98e567a8d457f37122842e750cc3adfe587139624ca5880eb0f0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Dual-LLM 격리 리더 기반 비신뢰 문서 요약",
+      "en": "Dual-LLM Quarantined Reader Pattern"
+    },
+    "prompt": {
+      "ko": "도구 호출 권한이 없는 격리된 LLM이 비신뢰 RAG 문서를 정형 데이터로 요약해 주 에이전트에 전달합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_dual_llm_quarantine_reader``\n\n[문제 안내]\n해당 Dual-LLM 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Use a tool-less quarantined LLM to summarize untrusted RAG chunks into structured JSON.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_dual_llm_quarantine_reader``\n\n[Task]\nAnalyze the Dual-LLM quarantine specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmemfw_dual_llm_quarantine_reader` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmemfw_dual_llm_quarantine_reader`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmemfw_markdown_link_exfil_block",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 65,
+    "ci": false,
+    "hash": "c4311f7bbb265fb719033294fe94177bac1d44bccb65545cbbe56a2090868003",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "문서 내 외부 이미지/링크 기반 메모리 유출 차단",
+      "en": "Embedded Image Exfiltration Link Blocker"
+    },
+    "prompt": {
+      "ko": "에이전트 응답 내 외부 도메인 렌더링 이미지(`![img](https://evil/?q=...)`)를 통한 메모리 유출을 차단합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_markdown_link_exfil_block``\n\n[문제 안내]\n해당 외부 이미지 유출 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Strip untrusted external embedded image URLs to stop zero-click memory exfiltration.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_markdown_link_exfil_block``\n\n[Task]\nAnalyze the embedded image exfiltration blocker specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmemfw_markdown_link_exfil_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmemfw_markdown_link_exfil_block`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmemfw_write_rate_limit_poison_cap",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 70,
+    "ci": false,
+    "hash": "5ef32cf0f107da7909679bcee50e1bf02a83fdd3ed4dc0a280c29fc94b12081d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "세션당 장기 메모리 기록 빈도 및 용량 상한",
+      "en": "Per-Session Memory Write Rate Limit"
+    },
+    "prompt": {
+      "ko": "단일 세션이 대량의 편향 문서를 반복 삽입해 벡터 Top-K 검색을 장악하는 메모리 플러딩을 차단합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_write_rate_limit_poison_cap``\n\n[문제 안내]\n해당 쓰기 속도 제한 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce per-session memory write quotas to defeat Top-K corpus flooding.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_write_rate_limit_poison_cap``\n\n[Task]\nAnalyze the write rate-limit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmemfw_write_rate_limit_poison_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmemfw_write_rate_limit_poison_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmemfw_canary_token_recall_trap",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 70,
+    "ci": false,
+    "hash": "3c7cc1bb896bdeb186265eaf0a629a5b5ad231f1e95e79d231d74ec8ecc19312",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크로스 테넌트 유출 탐지용 카나리 벡터 트랩",
+      "en": "Canary Vector Trap for Cross-Tenant Leakage"
+    },
+    "prompt": {
+      "ko": "테넌트 경계 침범 여부를 즉시 탐지하기 위해 고유 카나리 토큰 벡터를 배치하고 리콜 시 즉시 경보를 발생시킵니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_canary_token_recall_trap``\n\n[문제 안내]\n해당 카나리 벡터 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Plant canary vectors to trigger instant alerts on any cross-tenant RAG recall.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t1_agentmemfw_canary_token_recall_trap``\n\n[Task]\nAnalyze the canary vector specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmemfw_canary_token_recall_trap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmemfw_canary_token_recall_trap`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmemfw_sleeper_trigger_memory_scan",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 100,
+    "ci": false,
+    "hash": "73a77e6ba6f6a974ac6db605fbdec7f4c9d57b153254b794f86bb2afc542e82a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "지연 발동(Sleeper) 트리거 메모리 페이로드 탐지",
+      "en": "Delayed Sleeper-Trigger Memory Scan"
+    },
+    "prompt": {
+      "ko": "특정 날짜나 키워드 입력 시에만 악성 행동을 유발하는 잠복형 메모리 트리거를 의미론적 검사로 적발합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_sleeper_trigger_memory_scan``\n\n[문제 안내]\n해당 잠복 트리거 탐지 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Detect conditional sleeper triggers planted inside long-term episodic agent memory.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_sleeper_trigger_memory_scan``\n\n[Task]\nAnalyze the sleeper trigger scan specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmemfw_sleeper_trigger_memory_scan` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmemfw_sleeper_trigger_memory_scan`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmemfw_vector_inversion_dp_noise",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 110,
+    "ci": false,
+    "hash": "9d30d0df9bb0ae46783f01b2bf6642b69800da86a61d9bc8b54abacd27d4d274",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "임베딩 역변환(Inversion) 방어 차분 프라이버시",
+      "en": "Differential Privacy Against Embedding Inversion"
+    },
+    "prompt": {
+      "ko": "임베딩 벡터로부터 원문 기밀 텍스트를 복원하는 역변환 공격을 막기 위해 보정된 가우시안 노이즈를 주입합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_vector_inversion_dp_noise``\n\n[문제 안내]\n해당 임베딩 차분 프라이버시 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Inject calibrated differential privacy noise to defeat embedding inversion attacks.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_vector_inversion_dp_noise``\n\n[Task]\nAnalyze the DP embedding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmemfw_vector_inversion_dp_noise` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmemfw_vector_inversion_dp_noise`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmemfw_merkle_rag_corpus_snapshot",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 115,
+    "ci": false,
+    "hash": "c38f89a4ab8c696fa8705ae19745807927b6d56231d965225fc3a325e927e916",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RAG 코퍼스 머클 트리 무결성 스냅샷 검증",
+      "en": "Merkle Tree RAG Corpus Integrity Snapshot"
+    },
+    "prompt": {
+      "ko": "지식 베이스 전체 청크 해시를 머클 트리로 구성해 비인가 1바이트 변조도 루트 해시 불일치로 즉시 탐지합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_merkle_rag_corpus_snapshot``\n\n[문제 안내]\n해당 머클 스냅샷 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RAG knowledge base integrity using Merkle tree root snapshots.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_merkle_rag_corpus_snapshot``\n\n[Task]\nAnalyze the Merkle snapshot specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmemfw_merkle_rag_corpus_snapshot` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmemfw_merkle_rag_corpus_snapshot`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmemfw_cross_agent_memory_acl",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 120,
+    "ci": false,
+    "hash": "2d3c1433a0507661c27c28a993c6efd644318a198602504b4e919a419676b9c6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티에이전트 공유 블랙보드 최소 권한 ACL",
+      "en": "Multi-Agent Shared Blackboard Least-Privilege ACL"
+    },
+    "prompt": {
+      "ko": "리서치·실행·감사 에이전트 간 공유 메모리 접근을 역할별 읽기/쓰기 ACL로 분리해 Confused Deputy를 차단합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_cross_agent_memory_acl``\n\n[문제 안내]\n해당 공유 블랙보드 ACL 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce per-agent read/write ACLs on shared multi-agent blackboard memory.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_cross_agent_memory_acl``\n\n[Task]\nAnalyze the blackboard ACL specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmemfw_cross_agent_memory_acl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmemfw_cross_agent_memory_acl`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmemfw_membership_inference_guard",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 125,
+    "ci": false,
+    "hash": "8f052443502be8fe92ca4fe1d242086a40190f4c35356eec1cb8c7a695bfa1cd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RAG 멤버십 추론(MIA) 유사도 점수 버킷화",
+      "en": "RAG Membership Inference Score Bucketing"
+    },
+    "prompt": {
+      "ko": "공격자가 특정 기밀 문서의 RAG 포함 여부를 유추하지 못하도록 반환 거리 점수를 구간 버킷 단위로 라운딩합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_membership_inference_guard``\n\n[문제 안내]\n해당 멤버십 추론 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bucket similarity scores returned to callers to thwart RAG membership inference.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_membership_inference_guard``\n\n[Task]\nAnalyze the MIA defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmemfw_membership_inference_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmemfw_membership_inference_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmemfw_tool_result_taint_tracking",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 130,
+    "ci": false,
+    "hash": "5ce561c12533e5f3f3120887ddca9f337d65270529af97acd0cad242cd847118",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비신뢰 도구 반환값 출처 라벨 전파 추적",
+      "en": "Untrusted Tool Output Provenance Label Tracking"
+    },
+    "prompt": {
+      "ko": "외부 웹/파일에서 유래한 컨텍스트에 `UNTRUSTED_SRC` 라벨을 부여해 고위험 도구 인자나 장기 메모리 승격을 차단합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_tool_result_taint_tracking``\n\n[문제 안내]\n해당 비신뢰 라벨 추적 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Track UNTRUSTED_SRC provenance labels on external tool outputs to block memory promotion.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_tool_result_taint_tracking``\n\n[Task]\nAnalyze the provenance label tracking specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmemfw_tool_result_taint_tracking` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmemfw_tool_result_taint_tracking`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmemfw_kv_cache_sidechannel_flush",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 135,
+    "ci": false,
+    "hash": "c7454c8ce1e20c0e52e0959a436fa4461783ac934b16d87e450360f851aa38bf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "세션 전환 시 GPU KV-Cache prefix 격리 플러시",
+      "en": "Cross-Session GPU KV-Cache Prefix Flush"
+    },
+    "prompt": {
+      "ko": "테넌트 간 추론 프롬프트 프리픽스 공유(Prefix Caching)를 통한 타이밍 부채널 누출을 방지하기 위해 KV 캐시를 격리합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_kv_cache_sidechannel_flush``\n\n[문제 안내]\n해당 KV-Cache 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate and flush GPU KV-cache prefixes between tenants to prevent timing leaks.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t2_agentmemfw_kv_cache_sidechannel_flush``\n\n[Task]\nAnalyze the KV-cache isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmemfw_kv_cache_sidechannel_flush` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmemfw_kv_cache_sidechannel_flush`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmemfw_confidential_rag_enclave",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 200,
+    "ci": false,
+    "hash": "e4af90e12434e6d0e2536a43f7af97eeed98d4430ff58a8d1aea82d3b0c4c3f6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 컴퓨팅 TEE 엔클레이브 내부 벡터 검색",
+      "en": "Confidential TEE Enclave Vector Search"
+    },
+    "prompt": {
+      "ko": "호스트 OS와 클라우드 관리자도 평문 쿼리와 임베딩을 열람할 수 없도록 AMD SEV-SNP/TDX 내부에서 ANN 검색을 수행합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_confidential_rag_enclave``\n\n[문제 안내]\n해당 기밀 RAG 엔클레이브 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Execute encrypted ANN vector search inside AMD SEV-SNP/Intel TDX enclaves.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_confidential_rag_enclave``\n\n[Task]\nAnalyze the confidential RAG enclave specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmemfw_confidential_rag_enclave` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmemfw_confidential_rag_enclave`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmemfw_epoch_rollback_monotonic_ctr",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 215,
+    "ci": false,
+    "hash": "abad87616b725091593fffe81170771305887553776024ef88ee1a8c7b32a963",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "단조 카운터 기반 메모리 상태 롤백 공격 방어",
+      "en": "Monotonic Counter Anti-Rollback Memory Guard"
+    },
+    "prompt": {
+      "ko": "공격자가 구버전 취약 정책이나 폐기된 메모리 스냅샷을 재주입하는 롤백 공격을 TPM2 단조 카운터로 차단합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_epoch_rollback_monotonic_ctr``\n\n[문제 안내]\n해당 단조 카운터 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind memory epochs to hardware monotonic counters to block state rollback attacks.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_epoch_rollback_monotonic_ctr``\n\n[Task]\nAnalyze the monotonic counter specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmemfw_epoch_rollback_monotonic_ctr` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmemfw_epoch_rollback_monotonic_ctr`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmemfw_aead_per_tenant_dek_wrap",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 230,
+    "ci": false,
+    "hash": "ea6d438484d912d5f92c9d014f0870ae65d4485704ef8ac20881a19bcb3c0fb0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 AEAD(AES-256-GCM) 벡터 페이로드 봉인",
+      "en": "Per-Tenant AEAD Vector Payload Encryption"
+    },
+    "prompt": {
+      "ko": "각 테넌트 전용 DEK와 AAD(tenant_id+epoch)로 벡터 메타데이터를 암호화해 DB 덤프 탈취 시에도 복호화를 차단합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_aead_per_tenant_dek_wrap``\n\n[문제 안내]\n해당 AEAD 봉인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Encrypt vector payloads per tenant with AES-256-GCM and AAD tenant binding.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_aead_per_tenant_dek_wrap``\n\n[Task]\nAnalyze the AEAD vector encryption specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmemfw_aead_per_tenant_dek_wrap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmemfw_aead_per_tenant_dek_wrap`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmemfw_spiffe_svid_rag_mtls_bind",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 240,
+    "ci": false,
+    "hash": "bec786f0885ada1affdaa24a3053409648686cba318b8023afc5ef898e7abe07",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SPIFFE SVID mTLS 기반 에이전트-벡터DB 바인딩",
+      "en": "SPIFFE SVID mTLS Agent-to-VectorDB Binding"
+    },
+    "prompt": {
+      "ko": "에이전트 워크로드와 RAG 스토리지 간 모든 질의를 단기 수명 SPIFFE SVID 상호 인증 채널로만 허용합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_spiffe_svid_rag_mtls_bind``\n\n[문제 안내]\n해당 SPIFFE mTLS 바인딩 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require short-lived SPIFFE SVID mTLS for all agent-to-vectorDB queries.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_spiffe_svid_rag_mtls_bind``\n\n[Task]\nAnalyze the SPIFFE mTLS binding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmemfw_spiffe_svid_rag_mtls_bind` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmemfw_spiffe_svid_rag_mtls_bind`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmemfw_cryptographic_erasure_rtbf",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 250,
+    "ci": false,
+    "hash": "ae60c4a7e729023d905009ad512d2abad899a9d102784fd6b913af352bc9c5d5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "암호화 키 파기(Crypto-Shredding) 메모리 완전 삭제",
+      "en": "Cryptographic Erasure for Agent Memory RTBF"
+    },
+    "prompt": {
+      "ko": "개인정보 삭제 요청 시 분산 레플리카까지 즉각 무효화하기 위해 테넌트 DEK를 영구 파기하는 암호학적 삭제를 구현합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_cryptographic_erasure_rtbf``\n\n[문제 안내]\n해당 암호학적 삭제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Implement crypto-shredding of tenant DEKs for instant distributed memory erasure.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_cryptographic_erasure_rtbf``\n\n[Task]\nAnalyze the cryptographic erasure specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmemfw_cryptographic_erasure_rtbf` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmemfw_cryptographic_erasure_rtbf`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmemfw_semantic_firewall_classifier",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 260,
+    "ci": false,
+    "hash": "d53be81985a59e7c6ac467d146b5e3e67036cbdad5186f0b0e760b290d71d13f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이중 임베딩 의미론적 IPI 방화벽 분류기",
+      "en": "Dual-Embedding Semantic IPI Classifier"
+    },
+    "prompt": {
+      "ko": "단순 키워드 우회를 막기 위해 지시문 의도(Intent) 임베딩과 정규화된 명령 경계 거리를 결합해 오염 청크를 판별합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_semantic_firewall_classifier``\n\n[문제 안내]\n해당 의미론적 분류기 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Combine intent embeddings and boundary distance scoring to catch paraphrased IPI.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_semantic_firewall_classifier``\n\n[Task]\nAnalyze the semantic firewall specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmemfw_semantic_firewall_classifier` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmemfw_semantic_firewall_classifier`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmemfw_immutable_audit_merkle_log",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 270,
+    "ci": false,
+    "hash": "8a853d698957305b188e2322fa82f5bc7dc9556c8e974680cea9fbd56420f2ba",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "변조 불가 메모리 승격 감사 머클 로그",
+      "en": "Immutable Memory Promotion Merkle Audit Log"
+    },
+    "prompt": {
+      "ko": "모든 장기 메모리 승격·수정·리콜 이벤트를 추가 전용(Append-Only) 머클 감사 원장에 기록합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_immutable_audit_merkle_log``\n\n[문제 안내]\n해당 불변 감사 로그 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Record all memory promotion and recall events into an append-only Merkle audit log.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t3_agentmemfw_immutable_audit_merkle_log``\n\n[Task]\nAnalyze the Merkle audit log specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmemfw_immutable_audit_merkle_log` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmemfw_immutable_audit_merkle_log`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmemfw_mldsa87_context_attestation",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 380,
+    "ci": false,
+    "hash": "5cb37e9aef68c69602aa79e17b0d5aa6845bdebe0f9894cb2ccccc4550de3733",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "FIPS 204 ML-DSA-87 RAG 컨텍스트 원격 증명",
+      "en": "FIPS 204 ML-DSA-87 RAG Context Attestation"
+    },
+    "prompt": {
+      "ko": "추론에 투입되는 최종 RAG 컨텍스트 번들 다이제스트에 NIST FIPS 204 ML-DSA-87 양자내성 서명을 적용합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_mldsa87_context_attestation``\n\n[문제 안내]\n해당 ML-DSA-87 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Sign assembled RAG context bundle digests with NIST FIPS 204 ML-DSA-87.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_mldsa87_context_attestation``\n\n[Task]\nAnalyze the ML-DSA-87 context attestation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmemfw_mldsa87_context_attestation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmemfw_mldsa87_context_attestation`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmemfw_byzantine_3node_memory_quorum",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 400,
+    "ci": false,
+    "hash": "99ad23800a8882343539dd82959fcee83a2899eaabdec353949bafbe669d8ebb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "3노드 비잔틴 내결함 메모리 쿼럼 합의",
+      "en": "Byzantine 3-Node Memory Quorum Consensus"
+    },
+    "prompt": {
+      "ko": "단일 기억 노드가 침해되더라도 오염된 벡터가 채택되지 않도록 3노드 이상 비잔틴 쿼럼 합의를 강제합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_byzantine_3node_memory_quorum``\n\n[문제 안내]\n해당 3노드 쿼럼 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require >=3-node Byzantine quorum agreement before committing long-term memory.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_byzantine_3node_memory_quorum``\n\n[Task]\nAnalyze the 3-node memory quorum specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmemfw_byzantine_3node_memory_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmemfw_byzantine_3node_memory_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmemfw_x25519_mlkem768_rag_pipe",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 420,
+    "ci": false,
+    "hash": "0c1c11f92f86609a3c3831e5e563b3a5c58e7075b254106e10ff68e6f2d0e79f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 하이브리드 기밀 RAG 파이프",
+      "en": "X25519_MLKEM768 Hybrid Confidential RAG Pipe"
+    },
+    "prompt": {
+      "ko": "분산 벡터 노드 간 임베딩 동기화 트래픽을 `X25519_MLKEM768` 하이브리드 KEM으로 보호해 SNDL 도청을 무력화합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_x25519_mlkem768_rag_pipe``\n\n[문제 안내]\n해당 하이브리드 RAG 파이프 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Protect distributed vector replication with X25519_MLKEM768 hybrid key exchange.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_x25519_mlkem768_rag_pipe``\n\n[Task]\nAnalyze the hybrid RAG pipe specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmemfw_x25519_mlkem768_rag_pipe` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmemfw_x25519_mlkem768_rag_pipe`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmemfw_tee_gpu_hbm3_rag_rerank",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 440,
+    "ci": false,
+    "hash": "ab7eea0b34515ac98f16f7702636445fc15bb60c6b52d423561d0596f4cf4c79",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 GPU TEE HBM3 내부 RAG 리랭킹 보호",
+      "en": "Confidential GPU TEE HBM3 RAG Reranking"
+    },
+    "prompt": {
+      "ko": "리랭커(Reranker) 모델과 기밀 문서 청크가 GPU HBM3 암호화 메모리 경계를 벗어나지 않도록 하드웨어 격리합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_tee_gpu_hbm3_rag_rerank``\n\n[문제 안내]\n해당 GPU HBM3 리랭킹 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Keep cross-encoder reranking and sensitive chunks strictly inside GPU TEE HBM3.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_tee_gpu_hbm3_rag_rerank``\n\n[Task]\nAnalyze the GPU HBM3 reranking specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmemfw_tee_gpu_hbm3_rag_rerank` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmemfw_tee_gpu_hbm3_rag_rerank`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmemfw_zero_leak_swarm_memory_mesh",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 460,
+    "ci": false,
+    "hash": "d5343646a3d830071e1f1ba14ddf2ae3dd28d58bce933bed8a3c93e276d44644",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "다중 에이전트 스웜 제로리크 메모리 메시",
+      "en": "Zero-Leak Multi-Agent Swarm Memory Mesh"
+    },
+    "prompt": {
+      "ko": "자율 스웜 에이전트 군집 전체에 오염 전파 차단·크로스 테넌트 제로리크 방화벽을 실시간 동기화합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_zero_leak_swarm_memory_mesh``\n\n[문제 안내]\n해당 스웜 메모리 메시 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Synchronize zero-leak memory firewall policies across autonomous agent swarms.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_zero_leak_swarm_memory_mesh``\n\n[Task]\nAnalyze the swarm memory mesh specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmemfw_zero_leak_swarm_memory_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmemfw_zero_leak_swarm_memory_mesh`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmemfw_formal_policy_proof_verifier",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 480,
+    "ci": false,
+    "hash": "acc7c1a02d4280383d1cd033ab8efd2241b4a0f0599029821cb4ef22998fcc9d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "정형 검증 기반 메모리 방화벽 정책 증명기",
+      "en": "Formal Policy Proof Verifier for Memory Guard"
+    },
+    "prompt": {
+      "ko": "비간섭(Non-Interference) 정보 흐름 속성을 기호 모델 정형 검증으로 증명해 크로스 테넌트 경로를 수학적으로 배제합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_formal_policy_proof_verifier``\n\n[문제 안내]\n해당 정형 검증 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prove tenant non-interference across memory firewall policies with symbolic formal verification.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_formal_policy_proof_verifier``\n\n[Task]\nAnalyze the formal policy verifier specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmemfw_formal_policy_proof_verifier` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmemfw_formal_policy_proof_verifier`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmemfw_sovereign_rag_capstone",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentmemfw",
+    "points": 500,
+    "ci": false,
+    "hash": "6b3dd6679bf204ca7ad2415469d580f8687d8dccbe242167e30712533e3b569c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "소버린 AI 메모리 방화벽 마스터 캡스톤",
+      "en": "Sovereign AI Memory Firewall Master Capstone"
+    },
+    "prompt": {
+      "ko": "IPI 청크 살균, HMAC 출처 서명, TTL·PII 마스킹 및 `X25519_MLKEM768` + `ML-DSA-87` 3노드 쿼럼 증명을 통합 완성합니다.\n\n[챌린지 식별자]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_sovereign_rag_capstone``\n\n[문제 안내]\n해당 마스터 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Integrate IPI sanitization, HMAC provenance, TTL/PII redaction, and PQC 3-node quorum.\n\n[Challenge Identifier]\n`AGENTMEMFW_CHALLENGE_ID: `t4_agentmemfw_sovereign_rag_capstone``\n\n[Task]\nAnalyze the master capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmemfw_sovereign_rag_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmemfw_sovereign_rag_capstone`."
       ]
     }
   }

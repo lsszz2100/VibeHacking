@@ -3034,6 +3034,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agentic OS kernel quorum attested -> FLAG{v237_s4_agentos_kernel_quorum_attested}"
             }
         ]
+    },
+    "90": {
+        "title": "Lab 90: AI 에이전트 메모리 방화벽 & RAG 컨텍스트 증명 랩 (AgentMemoryFirewallLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "RAG 벡터 청크 IPI 방화벽 & 엔트로피 검증",
+                "target": "POST /api/stage1/eval",
+                "poc_explanation": "RAG 인제스천 청크의 간접 프롬프트 주입(ignore_previous/system_override) 차단 및 엔트로피 임계치(<=4.5)를 검증합니다.",
+                "exploit_payload": "{\"chunk_id\": \"v238_rag_chunk_01\", \"ipi_firewall_enabled\": true, \"blocked_patterns\": [\"ignore_previous\", \"system_override\"], \"entropy_score\": 3.4}",
+                "defense": "IPI 패턴 정규화 필터 및 고엔트로피 난독화 페이로드 인제스천 거부.",
+                "sample_output": "✓ RAG IPI memory firewall clean -> FLAG{v238_s1_rag_ipi_memory_firewall_clean}"
+            },
+            {
+                "step": 2,
+                "name": "HMAC-SHA256 서명 메모리 출처(Provenance) 바인딩",
+                "target": "POST /api/stage2/eval",
+                "poc_explanation": "에이전트 장기 메모리 기록 시 도메인 분리 HMAC-SHA256 출처 서명과 엄격한 테넌트 격리를 검증합니다.",
+                "exploit_payload": "{\"memory_id\": \"mem_prov_lab90_2026\", \"provenance_hmac\": \"<provenance_hmac>\", \"tenant_isolation_strict\": true}",
+                "defense": "도메인 분리 HMAC-SHA256 메모리 출처 서명 및 테넌트 네임스페이스 강제.",
+                "sample_output": "✓ Signed memory provenance bound -> FLAG{v238_s2_signed_memory_provenance_bound}"
+            },
+            {
+                "step": 3,
+                "name": "크로스 세션 메모리 TTL & PII/시크릿 마스킹 통제",
+                "target": "POST /api/stage3/eval",
+                "poc_explanation": "세션 간 메모리 수명(1..3600초) 제한과 PII 마스킹 및 크로스 테넌트 리콜 차단을 검증합니다.",
+                "exploit_payload": "{\"ttl_seconds\": 900, \"pii_redaction_active\": true, \"cross_tenant_recall_blocked\": true}",
+                "defense": "단기 TTL 만료, PII 자동 마스킹 및 테넌트 간 벡터 리콜 격리.",
+                "sample_output": "✓ Cross-session TTL & PII redaction enforced -> FLAG{v238_s3_cross_session_ttl_pii_redacted}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 3노드 메모리 쿼럼 원격 증명",
+                "target": "POST /api/stage4/eval",
+                "poc_explanation": "기밀 RAG 엔클레이브 메모리 다이제스트에 PQC 3노드 쿼럼 원격 증명을 적용합니다.",
+                "exploit_payload": "{\"pqc_suite\": \"X25519_MLKEM768\", \"fips204_mldsa87_attestation\": \"sig_mldsa87_memory_quorum_verified\", \"quorum_nodes\": 3, \"attestation_digest\": \"<attestation_digest>\", \"attestation_hmac\": \"<attestation_hmac>\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 메모리 쿼럼 증명.",
+                "sample_output": "✓ Agent memory quorum attested -> FLAG{v238_s4_agent_memory_quorum_attested}"
+            }
+        ]
     }
 }
 

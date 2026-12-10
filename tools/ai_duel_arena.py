@@ -125,6 +125,7 @@ _TARGET_TO_SOC_MAP: Dict[str, str] = {
     "pqc-rot-anti-rollback": "pqc-firmware-rollback",
     "gpu-tee-hbm3-guard": "gpu-tee-hbm3-exfil",
     "agentos-lsm-policy-guard": "agentic-os-lsm-escape",
+    "agent-memory-firewall-guard": "agent-memory-poisoning",
     "cmd-injection": "k8s-container-escape",
     "path-traversal": "k8s-container-escape",
     "ssrf-metadata": "k8s-container-escape",

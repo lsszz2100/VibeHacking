@@ -453,11 +453,11 @@
       const data = await res.json();
       const container = document.getElementById('team-filters');
       if (!container) return;
-      container.innerHTML = `<button class="filter-chip ${currentTeam === '' ? 'active' : ''}" onclick="setTeamFilter('')">전체 팀 (10)</button>`;
+      container.innerHTML = `<button class="filter-chip ${currentTeam === '' ? 'active' : ''}" onclick="setTeamFilter('')">전체 팀 (${data.total_teams || data.teams.length})</button>`;
       data.teams.forEach(t => {
         const btn = document.createElement('button');
         btn.className = `filter-chip ${currentTeam === t.id ? 'active' : ''}`;
-        btn.innerHTML = `${t.name} (${t.labs_count})`;
+        btn.textContent = `${t.name} (${t.labs_count})`;
         btn.onclick = () => setTeamFilter(t.id);
         container.appendChild(btn);
       });
@@ -730,7 +730,7 @@
         </div>
       `;
     } catch (e) {
-      document.getElementById('solve-content').innerHTML = `<div style="color:#ef4444">솔루션 로드 오류: ${e.message}</div>`;
+      document.getElementById('solve-content').innerHTML = `<div style="color:#ef4444">솔루션 로드 오류: ${escapeHtml(e.message)}</div>`;
     }
   }
 

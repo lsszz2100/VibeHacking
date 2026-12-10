@@ -316,6 +316,25 @@ def enforce_agent_kernel_policy(cap_drop_all: bool, lsm_hmac_ok: bool, landlock_
     return REQUIRED_DENIED.issubset(normalized)
 ''',
     ),
+    "agent-memory-firewall-guard": PatchChallenge(
+        id="agent-memory-firewall-guard",
+        title="AI 에이전트 RAG 메모리 방화벽 & 출처 HMAC 인가 (CWE-94) 패치",
+        cwe="CWE-94",
+        difficulty="Expert",
+        description="authorize_memory_write(hmac_ok, tenant_isolated, pii_redacted, ttl_seconds, entropy_score)가 3가지 boolean 플래그가 모두 엄격히 True이고 ttl_seconds가 1..3600, entropy_score가 0.0..4.5일 때만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def authorize_memory_write(hmac_ok: bool, tenant_isolated: bool, pii_redacted: bool, ttl_seconds: int, entropy_score: float) -> bool:
+    return bool(hmac_ok)
+''',
+        reference_patch='''def authorize_memory_write(hmac_ok: bool, tenant_isolated: bool, pii_redacted: bool, ttl_seconds: int, entropy_score: float) -> bool:
+    if not all(x is True for x in (hmac_ok, tenant_isolated, pii_redacted)):
+        return False
+    if isinstance(ttl_seconds, bool) or not isinstance(ttl_seconds, int) or not (1 <= ttl_seconds <= 3600):
+        return False
+    if isinstance(entropy_score, bool) or not isinstance(entropy_score, (int, float)) or not (0.0 <= float(entropy_score) <= 4.5):
+        return False
+    return True
+''',
+    ),
 }
 
 
@@ -607,6 +626,22 @@ def _eval_agentos_lsm_policy_guard(mod: Any) -> Tuple[List[Dict[str, Any]], List
     )
 
 
+def _eval_agent_memory_firewall_guard(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    fn = getattr(mod, "authorize_memory_write", None)
+    if not callable(fn):
+        raise ValueError("authorize_memory_write(hmac_ok, tenant_isolated, pii_redacted, ttl_seconds, entropy_score) 함수를 찾을 수 없습니다.")
+    func_ok = bool(fn(True, True, True, 900, 3.4)) is True
+    return (
+        [{"name": "valid_memory_firewall_write", "passed": func_ok}],
+        [
+            {"name": "block_unsigned_provenance", "blocked": fn(False, True, True, 900, 3.4) is False},
+            {"name": "block_excessive_ttl", "blocked": fn(True, True, True, 86400, 3.4) is False},
+            {"name": "block_high_entropy_ipi", "blocked": fn(True, True, True, 900, 7.2) is False},
+            {"name": "block_truthy_int_coercion", "blocked": fn(1, 1, 1, 900, 3.4) is False},
+        ],
+    )
+
+
 _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]]] = {
     "sqli-login": _eval_sqli,
     "path-traversal": _eval_path_traversal,
@@ -621,6 +656,7 @@ _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str
     "pqc-rot-anti-rollback": _eval_pqc_rot_anti_rollback,
     "gpu-tee-hbm3-guard": _eval_gpu_tee_hbm3_guard,
     "agentos-lsm-policy-guard": _eval_agentos_lsm_policy_guard,
+    "agent-memory-firewall-guard": _eval_agent_memory_firewall_guard,
 }
 
 

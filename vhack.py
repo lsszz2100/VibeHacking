@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.37.0"
+VERSION = "2.38.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -866,6 +866,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 에이전틱 OS 커널 정책 관제기: http://localhost:8189",
         "difficulty": "★★★★★",
         "related": [46, 51, 54, 56, 66, 84, 88],
+    },
+    "90": {
+        "name": "AI 에이전트 메모리 방화벽 & RAG 컨텍스트 증명 랩",
+        "dir":  "90_agent_memory_firewall_lab",
+        "desc": "AgentMemoryFirewallLab: RAG 벡터 청크 IPI 방화벽 & 엔트로피 검증 · HMAC-SHA256 서명 메모리 출처 바인딩 · 크로스 세션 TTL & PII 마스킹 격리 · X25519_MLKEM768 + ML-DSA-87 3노드 메모리 쿼럼 원격 증명",
+        "url":  "웹 콘솔 & 에이전트 메모리 방화벽 관제기: http://localhost:8190",
+        "difficulty": "★★★★★",
+        "related": [56, 66, 67, 69, 72, 81, 88, 89],
     },
 }
 
@@ -2360,7 +2368,7 @@ def build_parser() -> argparse.ArgumentParser:
           python3 vhack.py list               섹션 목록
           python3 vhack.py list --search web  "web" 포함 섹션 검색
           python3 vhack.py dashboard          시스템/랩/워게임 통합 관제 대시보드
-          python3 vhack.py benchmark --all    전체 84개 랩 성능 및 지연시간 벤치마크
+          python3 vhack.py benchmark --all    전체 90개 랩 성능 및 지연시간 벤치마크
           python3 vhack.py study 5            웹 해킹 섹션 파일 목록
           python3 vhack.py study 5 1          첫 번째 파일 읽기
           python3 vhack.py lab ls             실습 환경 목록
@@ -2369,7 +2377,7 @@ def build_parser() -> argparse.ArgumentParser:
           python3 vhack.py lab stop --all     모든 랩 종료
           python3 vhack.py lab status         실행 중인 컨테이너 및 대시보드
           python3 vhack.py lab test 16        Lab 16 무결성 테스트
-          python3 vhack.py lab test --all     전체 84개 랩 테스트 일괄 실행
+          python3 vhack.py lab test --all     전체 90개 랩 테스트 일괄 실행
           python3 vhack.py lab logs 01        랩 로그 보기
           python3 vhack.py search "Kerberos"  전체 문서 검색
           python3 vhack.py info 54            섹션 상세 정보
@@ -2410,7 +2418,7 @@ def build_parser() -> argparse.ArgumentParser:
     lab_sub.add_parser("status", help="실행 중인 컨테이너 및 랩 대시보드 확인")
     p_test = lab_sub.add_parser("test", help="실습 환경 자동 검증/테스트 실행")
     p_test.add_argument("lab_id", nargs="?", metavar="랩번호", help="01~65 (생략 시 안내)")
-    p_test.add_argument("--all", action="store_true", help="전체 84개 랩 테스트 일괄 실행")
+    p_test.add_argument("--all", action="store_true", help="전체 90개 랩 테스트 일괄 실행")
     p_logs = lab_sub.add_parser("logs", help="랩 실시간 로그 보기")
     p_logs.add_argument("lab_id", metavar="랩번호", help="01~65")
     p_logs.add_argument("-f", "--follow", action="store_true", help="실시간 로그 계속 출력")
@@ -2460,8 +2468,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_wg.add_argument("--cli", action="store_true", help="터미널 CUI 워게임 모드로 실행")
 
     # play
-    p_play = sub.add_parser("play", help="터미널 네이티브 워게임 플레이어 (93개 트랙, 3,255문제 CLI 모드)")
-    p_play.add_argument("--list", action="store_true", help="93개 트랙 로드맵 및 진행도 요약 출력")
+    p_play = sub.add_parser("play", help="터미널 네이티브 워게임 플레이어 (102개 트랙, 3,570문제 CLI 모드)")
+    p_play.add_argument("--list", action="store_true", help="102개 트랙 로드맵 및 진행도 요약 출력")
     p_play.add_argument("--search", metavar="KEYWORD", help="키워드로 챌린지 검색")
     p_play.add_argument("--chal", metavar="CHAL_ID", help="특정 챌린지 상세 지문 및 힌트 조회")
     p_play.add_argument("--submit", nargs=2, metavar=("CHAL_ID", "FLAG"), help="터미널에서 직접 플래그 제출")
@@ -2473,13 +2481,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_docs.add_argument("--no-browser", action="store_true", help="브라우저 자동 열기 비활성화")
 
     # dashboard (aliases: status, stats)
-    p_dash = sub.add_parser("dashboard", aliases=["status", "stats"], help="통합 관제 대시보드 (시스템 리소스, 84개 랩 상태, 워게임 진행도, 보안 지표)")
+    p_dash = sub.add_parser("dashboard", aliases=["status", "stats"], help="통합 관제 대시보드 (시스템 리소스, 90개 랩 상태, 워게임 진행도, 보안 지표)")
     p_dash.add_argument("--json", action="store_true", help="기계 판독형 JSON 포맷으로 출력")
 
     # benchmark
     p_bench = sub.add_parser("benchmark", help="실습 랩 기동 지연시간, 헬스체크 및 메모리 성능 벤치마크")
     p_bench.add_argument("--lab-id", nargs="*", metavar="LAB_ID", help="벤치마크 대상 랩 번호 (예: 01 16 61)")
-    p_bench.add_argument("--all", action="store_true", help="전체 84개 랩 일괄 벤치마크")
+    p_bench.add_argument("--all", action="store_true", help="전체 90개 랩 일괄 벤치마크")
     p_bench.add_argument("--dry-run", "--mock", action="store_true", help="Docker 데몬 없이 내부 검증 모드로 벤치마크 시뮬레이션")
     p_bench.add_argument("-n", "--iterations", type=int, default=1, help="랩당 반복 측정 횟수 (기본값: 1)")
     p_bench.add_argument("--json", action="store_true", help="JSON 포맷으로 출력")
@@ -2490,7 +2498,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_disc.add_argument("--en", action="store_true", help="영문 면책조항 출력 (English version)")
 
     # portal
-    p_portal = sub.add_parser("portal", help="통합 웹 관제 대시보드 (84개 랩 제어, 진단, 웹 리더 연계)")
+    p_portal = sub.add_parser("portal", help="통합 웹 관제 대시보드 (90개 랩 제어, 진단, 웹 리더 연계)")
     p_portal.add_argument("--host", default="127.0.0.1", help="바인딩 호스트 IP (기본값: 127.0.0.1 - 보안 권장)")
     p_portal.add_argument("--port", type=int, default=8800, help="웹 서버 포트 (기본값: 8800)")
     p_portal.add_argument("--no-browser", action="store_true", help="브라우저 자동 열기 비활성화")
@@ -2509,14 +2517,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_report = sub.add_parser("report", help="보안 취약점 진단 보고서 생성기 (Markdown/HTML/JSON/CSV, MITRE ATT&CK & CVSS 3.1)")
     report_sub = p_report.add_subparsers(dest="report_cmd", metavar="<서브명령>")
 
-    p_rep_gen = report_sub.add_parser("generate", help="진단 보고서 생성 (기본: 전체 84개 랩)")
+    p_rep_gen = report_sub.add_parser("generate", help="진단 보고서 생성 (기본: 전체 90개 랩)")
     p_rep_gen.add_argument("--lab-id", nargs="*", metavar="LAB_ID", help="진단 대상 랩 번호 (예: 01 42 62)")
     p_rep_gen.add_argument("--severity", nargs="*", metavar="SEV", help="위험도 등급 필터 (Critical High Medium Low)")
     p_rep_gen.add_argument("--live", action="store_true", help="현재 실행 중인 랩 컨테이너 실시간 공격 표면 감지")
     p_rep_gen.add_argument("--format", choices=["md", "html", "json", "csv"], default="md", help="출력 형식 (기본값: md)")
     p_rep_gen.add_argument("-o", "--output", metavar="FILE", help="저장할 파일 경로 (미지정시 reports/ 디렉토리 자동 저장)")
 
-    report_sub.add_parser("summary", help="전체 84개 랩 취약점 통계 및 심각도 요약")
+    report_sub.add_parser("summary", help="전체 90개 랩 취약점 통계 및 심각도 요약")
     report_sub.add_parser("list-templates", help="지원되는 보고서 포맷 및 템플릿 목록")
 
     # setup-docker
@@ -2529,7 +2537,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_drill = sub.add_parser("drill", help="10대 보안 기술팀 공방전 자동 훈련 엔진 (Red vs Blue 시뮬레이션 & Purple Team 점수 산출)")
     p_drill.add_argument("--team", type=str, help="특정 팀 선택 (red, blue, purple, white, yellow, green, orange, gold, re, antire)")
     p_drill.add_argument("--lab", type=str, help="특정 랩 ID 선택 (예: 57, 56, 01)")
-    p_drill.add_argument("--all", action="store_true", help="전체 10대 보안팀 및 84개 랩 종합 공방전 실행")
+    p_drill.add_argument("--all", action="store_true", help="전체 10대 보안팀 및 90개 랩 종합 공방전 실행")
     p_drill.add_argument("--json", action="store_true", help="JSON 포맷으로 출력")
     p_drill.add_argument("--report", action="store_true", help="결과 리포트 파일(reports/team_drill_latest.json) 자동 저장")
     p_drill.add_argument("--verbose", "-v", action="store_true", help="단계별 상세 페이로드 및 룰 출력")
@@ -2549,7 +2557,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_agent_bench.add_argument("--quiet", action="store_true", help="진행 상태 출력 생략")
 
     # book
-    p_book = sub.add_parser("book", help="75개 섹션 / 492개 챕터 통합 e-Book / PDF 출판 컴파일러")
+    p_book = sub.add_parser("book", help="75개 섹션 / 502개 챕터 통합 e-Book / PDF 출판 컴파일러")
     p_book.add_argument("--sample", action="store_true", help="기초 3개 섹션 샘플 에디션 빌드")
     p_book.add_argument("--full", action="store_true", help="전체 75개 섹션 마스터 e-Book 빌드")
     p_book.add_argument("--sections", type=str, help="특정 섹션 번호 쉼표 구분 (예: 1,2,5)")
@@ -2789,7 +2797,7 @@ def cmd_report(args: argparse.Namespace) -> None:
 
 
 def cmd_dashboard(args: argparse.Namespace) -> None:
-    """통합 관제 대시보드 (시스템 리소스, 84개 랩 상태, 96개 트랙 워게임 진행도, 보안 지표)"""
+    """통합 관제 대시보드 (시스템 리소스, 90개 랩 상태, 102개 트랙 워게임 진행도, 보안 지표)"""
     import platform
     import shutil
     import json
