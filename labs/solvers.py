@@ -3075,6 +3075,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agent memory quorum attested -> FLAG{v238_s4_agent_memory_quorum_attested}"
             }
         ]
+    },
+    "91": {
+        "title": "Lab 91: AI 에이전트 위임 체인 & OAuth RAR/DPoP 권한 경계 방어 랩 (AgentDelegationChainLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "OAuth 2.0 RAR(RFC 9396) 와일드카드 에스컬레이션 차단",
+                "target": "POST /api/v1/rar/verify",
+                "poc_explanation": "authorization_details 내 와일드카드(*) 및 admin 권한 에스컬레이션을 최소 권한 화이트리스트로 차단합니다.",
+                "exploit_payload": "{\"agent_id\": \"agent-planner\", \"authorization_details\": [{\"type\": \"mcp_tool\", \"actions\": [\"read\"], \"locations\": [\"https://api.vibe.local/v1/audit\"]}], \"requested_action\": \"read\", \"requested_resource\": \"audit-log\"}",
+                "defense": "RAR actions/locations 와일드카드 금지 및 최소 권한 액션 화이트리스트 강제.",
+                "sample_output": "✓ RAR least-privilege enforced -> FLAG{v239_s1_rar_escalation_blocked}"
+            },
+            {
+                "step": 2,
+                "name": "DPoP(RFC 9449) cnf.jkt 바인딩 & JTI 리플레이 방어",
+                "target": "POST /api/v1/dpop/verify",
+                "poc_explanation": "발신자 제약 공개키 지문(cnf.jkt) 상수 시간 비교 및 JTI 일회성 캐시로 리플레이 공격을 차단합니다.",
+                "exploit_payload": "{\"jti\": \"jti-unique-9101\", \"htm\": \"POST\", \"htu\": \"https://api.vibe.local/v1/transfer\", \"cnf_jkt\": \"thumbprint-abc\", \"presented_jkt\": \"thumbprint-abc\"}",
+                "defense": "cnf.jkt 바인딩, iat ±60s 검증 및 JTI 1회성 리플레이 캐시 적용.",
+                "sample_output": "✓ DPoP JTI replay guard enforced -> FLAG{v239_s2_dpop_jti_replay_blocked}"
+            },
+            {
+                "step": 3,
+                "name": "위임 깊이(<=3), 순환 탐지 & 스코프 교집합 감쇠",
+                "target": "POST /api/v1/delegation/attenuate",
+                "poc_explanation": "다중 에이전트 위임 깊이(<=3), 순환 체인(cycle) 차단 및 parent∩child 스코프 감쇠를 HMAC-SHA256으로 서명합니다.",
+                "exploit_payload": "{\"chain\": [\"user\", \"orchestrator\", \"worker\"], \"parent_scopes\": [\"read\", \"list\"], \"child_scopes\": [\"read\"], \"ttl_seconds\": 180}",
+                "defense": "위임 깊이 3 이하·순환 금지·TTL<=300s 및 교집합 권한 감쇠 강제.",
+                "sample_output": "✓ Delegation chain attenuated -> FLAG{v239_s3_delegation_attenuated}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 3노드 위임 쿼럼 원격 증명",
+                "target": "POST /api/v1/pqc/quorum-attest",
+                "poc_explanation": "3개 이상 독립 위임 검증 노드와 PQC 하이브리드 스위트(X25519_MLKEM768 + ML-DSA-87)로 위임 원장을 증명합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"node-a\", \"node-b\", \"node-c\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"chain_digest\": \"deadbeef1234\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 위임 쿼럼 원격 증명.",
+                "sample_output": "✓ Agent delegation quorum attested -> FLAG{v239_s4_agent_delegation_quorum_attested}"
+            }
+        ]
     }
 }
 

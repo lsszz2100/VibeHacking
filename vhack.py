@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.38.0"
+VERSION = "2.39.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -874,6 +874,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 에이전트 메모리 방화벽 관제기: http://localhost:8190",
         "difficulty": "★★★★★",
         "related": [56, 66, 67, 69, 72, 81, 88, 89],
+    },
+    "91": {
+        "name": "AI 에이전트 위임 체인 & OAuth RAR/DPoP 권한 경계 방어 랩",
+        "dir":  "91_agent_delegation_chain_lab",
+        "desc": "AgentDelegationChainLab: OAuth 2.0 RAR(RFC 9396) 와일드카드 에스컬레이션 차단 · DPoP(RFC 9449) cnf.jkt & JTI 리플레이 방어 · 위임 깊이(<=3) & 스코프 교집합 감쇠 원장 · X25519_MLKEM768 + ML-DSA-87 3노드 위임 쿼럼 원격 증명",
+        "url":  "웹 콘솔 & 에이전트 위임 체인 관제기: http://localhost:8191",
+        "difficulty": "★★★★★",
+        "related": [31, 47, 66, 82, 83, 88, 89, 90],
     },
 }
 

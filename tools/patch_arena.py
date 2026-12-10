@@ -335,6 +335,25 @@ def enforce_agent_kernel_policy(cap_drop_all: bool, lsm_hmac_ok: bool, landlock_
     return True
 ''',
     ),
+    "agent-delegation-guard": PatchChallenge(
+        id="agent-delegation-guard",
+        title="AI 에이전트 위임 체인 RAR/DPoP & 스코프 감쇠 (CWE-269) 패치",
+        cwe="CWE-269",
+        difficulty="Expert",
+        description="authorize_delegation(rar_strict_ok, dpop_jti_fresh, depth, ttl_seconds, escalated)가 rar_strict_ok와 dpop_jti_fresh가 엄격히 True, escalated가 엄격히 False이고 depth가 1..3, ttl_seconds가 1..300일 때만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def authorize_delegation(rar_strict_ok: bool, dpop_jti_fresh: bool, depth: int, ttl_seconds: int, escalated: bool) -> bool:
+    return bool(rar_strict_ok)
+''',
+        reference_patch='''def authorize_delegation(rar_strict_ok: bool, dpop_jti_fresh: bool, depth: int, ttl_seconds: int, escalated: bool) -> bool:
+    if rar_strict_ok is not True or dpop_jti_fresh is not True or escalated is not False:
+        return False
+    if isinstance(depth, bool) or not isinstance(depth, int) or not (1 <= depth <= 3):
+        return False
+    if isinstance(ttl_seconds, bool) or not isinstance(ttl_seconds, int) or not (1 <= ttl_seconds <= 300):
+        return False
+    return True
+''',
+    ),
 }
 
 
@@ -484,162 +503,159 @@ def _eval_cmd_injection(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, 
     )
 
 
-def _eval_jwt_alg_none(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    fn = getattr(mod, "verify_jwt_header", None)
-    if not callable(fn):
-        raise ValueError("verify_jwt_header(header, expected_alg) 함수를 찾을 수 없습니다.")
-    func_ok = bool(fn({"alg": "RS256", "typ": "JWT"}, "RS256")) is True
-    return (
-        [{"name": "valid_rs256_accepted", "passed": func_ok}],
+def _make_boolean_guard_evaluator(
+    fn_name: str,
+    sig_hint: str,
+    func_case_name: str,
+    func_args: tuple,
+    sec_cases: List[Tuple[str, tuple]],
+) -> Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]]:
+    """Create a uniform evaluator for boolean authorization/verification guard functions."""
+    def _evaluator(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+        fn = getattr(mod, fn_name, None)
+        if not callable(fn):
+            raise ValueError(f"{sig_hint} 함수를 찾을 수 없습니다.")
+        func_ok = bool(fn(*func_args)) is True
+        return (
+            [{"name": func_case_name, "passed": func_ok}],
+            [{"name": case_name, "blocked": fn(*args) is False} for case_name, args in sec_cases],
+        )
+    return _evaluator
+
+
+_BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
+    "jwt-alg-none": (
+        "verify_jwt_header",
+        "verify_jwt_header(header, expected_alg)",
+        "valid_rs256_accepted",
+        ({"alg": "RS256", "typ": "JWT"}, "RS256"),
         [
-            {"name": "block_alg_none", "blocked": fn({"alg": "none"}, "RS256") is False},
-            {"name": "block_alg_NoNe_case", "blocked": fn({"alg": "NoNe"}, "RS256") is False},
-            {"name": "block_hs256_confusion", "blocked": fn({"alg": "HS256"}, "RS256") is False},
+            ("block_alg_none", ({"alg": "none"}, "RS256")),
+            ("block_alg_NoNe_case", ({"alg": "NoNe"}, "RS256")),
+            ("block_hs256_confusion", ({"alg": "HS256"}, "RS256")),
         ],
-    )
-
-
-def _eval_mcp_tool_shadow(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    fn = getattr(mod, "authorize_mcp_tool", None)
-    if not callable(fn):
-        raise ValueError("authorize_mcp_tool(tool_name, server_uri) 함수를 찾을 수 없습니다.")
-    func_ok = bool(fn("read_audit_log", "spiffe://mcp.vibe.local/ns/sec/sa/reader")) is True
-    return (
-        [{"name": "valid_trusted_mcp_tool", "passed": func_ok}],
+    ),
+    "mcp-tool-shadow": (
+        "authorize_mcp_tool",
+        "authorize_mcp_tool(tool_name, server_uri)",
+        "valid_trusted_mcp_tool",
+        ("read_audit_log", "spiffe://mcp.vibe.local/ns/sec/sa/reader"),
         [
-            {"name": "block_rogue_mcp_domain", "blocked": fn("read_audit_log", "spiffe://evil.local/sa/x") is False},
-            {"name": "block_tool_name_injection", "blocked": fn("read;rm -rf /", "spiffe://mcp.vibe.local/sa/x") is False},
-            {"name": "block_uri_traversal", "blocked": fn("read_audit_log", "spiffe://mcp.vibe.local/../evil") is False},
+            ("block_rogue_mcp_domain", ("read_audit_log", "spiffe://evil.local/sa/x")),
+            ("block_tool_name_injection", ("read;rm -rf /", "spiffe://mcp.vibe.local/sa/x")),
+            ("block_uri_traversal", ("read_audit_log", "spiffe://mcp.vibe.local/../evil")),
         ],
-    )
-
-
-def _eval_cua_origin_allowlist(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    fn = getattr(mod, "authorize_cua_action", None)
-    if not callable(fn):
-        raise ValueError("authorize_cua_action(origin, action_type, has_hidden_overlay) 함수를 찾을 수 없습니다.")
-    func_ok = bool(fn("https://portal.vibe.local/dashboard", "click", False)) is True
-    return (
-        [{"name": "valid_trusted_cua_action", "passed": func_ok}],
+    ),
+    "cua-origin-allowlist": (
+        "authorize_cua_action",
+        "authorize_cua_action(origin, action_type, has_hidden_overlay)",
+        "valid_trusted_cua_action",
+        ("https://portal.vibe.local/dashboard", "click", False),
         [
-            {"name": "block_untrusted_origin", "blocked": fn("https://evil.invalid/phish", "click", False) is False},
-            {"name": "block_hidden_dom_overlay", "blocked": fn("https://portal.vibe.local/dashboard", "click", True) is False},
-            {"name": "block_http_downgrade", "blocked": fn("http://portal.vibe.local/dashboard", "click", False) is False},
-            {"name": "block_disallowed_action", "blocked": fn("https://portal.vibe.local/dashboard", "exec_shell", False) is False},
+            ("block_untrusted_origin", ("https://evil.invalid/phish", "click", False)),
+            ("block_hidden_dom_overlay", ("https://portal.vibe.local/dashboard", "click", True)),
+            ("block_http_downgrade", ("http://portal.vibe.local/dashboard", "click", False)),
+            ("block_disallowed_action", ("https://portal.vibe.local/dashboard", "exec_shell", False)),
         ],
-    )
-
-
-def _eval_agentic_payment_cap(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    fn = getattr(mod, "authorize_agent_payment", None)
-    if not callable(fn):
-        raise ValueError("authorize_agent_payment(amount_usd, merchant_id, ttl_sec) 함수를 찾을 수 없습니다.")
-    func_ok = bool(fn(149.99, "merch_cloud_vibe", 180)) is True
-    return (
-        [{"name": "valid_capped_agent_payment", "passed": func_ok}],
+    ),
+    "agentic-payment-cap": (
+        "authorize_agent_payment",
+        "authorize_agent_payment(amount_usd, merchant_id, ttl_sec)",
+        "valid_capped_agent_payment",
+        (149.99, "merch_cloud_vibe", 180),
         [
-            {"name": "block_over_cap_spend", "blocked": fn(950.0, "merch_cloud_vibe", 180) is False},
-            {"name": "block_nan_amount_bypass", "blocked": fn(float("nan"), "merch_cloud_vibe", 180) is False},
-            {"name": "block_untrusted_merchant", "blocked": fn(50.0, "merch_evil_drain", 180) is False},
-            {"name": "block_excessive_ttl", "blocked": fn(50.0, "merch_cloud_vibe", 3600) is False},
+            ("block_over_cap_spend", (950.0, "merch_cloud_vibe", 180)),
+            ("block_nan_amount_bypass", (float("nan"), "merch_cloud_vibe", 180)),
+            ("block_untrusted_merchant", (50.0, "merch_evil_drain", 180)),
+            ("block_excessive_ttl", (50.0, "merch_cloud_vibe", 3600)),
         ],
-    )
-
-
-def _eval_spiffe_bundle_verify(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    fn = getattr(mod, "verify_spiffe_peer", None)
-    if not callable(fn):
-        raise ValueError("verify_spiffe_peer(spiffe_uri, svid_ttl_sec, bundle_verified) 함수를 찾을 수 없습니다.")
-    func_ok = bool(fn("spiffe://mesh.vibe.local/ns/agents/sa/orchestrator", 300, True)) is True
-    return (
-        [{"name": "valid_federated_spiffe_peer", "passed": func_ok}],
+    ),
+    "spiffe-bundle-verify": (
+        "verify_spiffe_peer",
+        "verify_spiffe_peer(spiffe_uri, svid_ttl_sec, bundle_verified)",
+        "valid_federated_spiffe_peer",
+        ("spiffe://mesh.vibe.local/ns/agents/sa/orchestrator", 300, True),
         [
-            {"name": "block_unverified_bundle", "blocked": fn("spiffe://mesh.vibe.local/ns/agents/sa/orchestrator", 300, False) is False},
-            {"name": "block_rogue_trust_domain", "blocked": fn("spiffe://evil.invalid/sa/root", 300, True) is False},
-            {"name": "block_excessive_svid_ttl", "blocked": fn("spiffe://mesh.vibe.local/ns/agents/sa/orchestrator", 86400, True) is False},
-            {"name": "block_path_traversal_spiffe", "blocked": fn("spiffe://mesh.vibe.local/../admin", 300, True) is False},
+            ("block_unverified_bundle", ("spiffe://mesh.vibe.local/ns/agents/sa/orchestrator", 300, False)),
+            ("block_rogue_trust_domain", ("spiffe://evil.invalid/sa/root", 300, True)),
+            ("block_excessive_svid_ttl", ("spiffe://mesh.vibe.local/ns/agents/sa/orchestrator", 86400, True)),
+            ("block_path_traversal_spiffe", ("spiffe://mesh.vibe.local/../admin", 300, True)),
         ],
-    )
-
-
-def _eval_wasm_sandbox_guard(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    fn = getattr(mod, "authorize_sandbox_exec", None)
-    if not callable(fn):
-        raise ValueError("authorize_sandbox_exec(memory_mb, blocked_syscalls, landlock_on, no_net) 함수를 찾을 수 없습니다.")
-    func_ok = bool(fn(256, ["ptrace", "bpf", "mount"], True, True)) is True
-    return (
-        [{"name": "valid_sandbox_isolation", "passed": func_ok}],
+    ),
+    "wasm-sandbox-guard": (
+        "authorize_sandbox_exec",
+        "authorize_sandbox_exec(memory_mb, blocked_syscalls, landlock_on, no_net)",
+        "valid_sandbox_isolation",
+        (256, ["ptrace", "bpf", "mount"], True, True),
         [
-            {"name": "block_landlock_disabled", "blocked": fn(256, ["ptrace", "bpf"], False, True) is False},
-            {"name": "block_host_network_enabled", "blocked": fn(256, ["ptrace", "bpf"], True, False) is False},
-            {"name": "block_excessive_memory_cap", "blocked": fn(4096, ["ptrace", "bpf"], True, True) is False},
-            {"name": "block_missing_ptrace_bpf_filter", "blocked": fn(256, ["mount"], True, True) is False},
+            ("block_landlock_disabled", (256, ["ptrace", "bpf"], False, True)),
+            ("block_host_network_enabled", (256, ["ptrace", "bpf"], True, False)),
+            ("block_excessive_memory_cap", (4096, ["ptrace", "bpf"], True, True)),
+            ("block_missing_ptrace_bpf_filter", (256, ["mount"], True, True)),
         ],
-    )
-
-
-def _eval_pqc_rot_anti_rollback(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    fn = getattr(mod, "verify_firmware_svn", None)
-    if not callable(fn):
-        raise ValueError("verify_firmware_svn(svn, min_svn, mldsa_ok, spi_locked) 함수를 찾을 수 없습니다.")
-    func_ok = bool(fn(12, 10, True, True)) is True
-    return (
-        [{"name": "valid_mldsa87_svn_boot", "passed": func_ok}],
+    ),
+    "pqc-rot-anti-rollback": (
+        "verify_firmware_svn",
+        "verify_firmware_svn(svn, min_svn, mldsa_ok, spi_locked)",
+        "valid_mldsa87_svn_boot",
+        (12, 10, True, True),
         [
-            {"name": "block_svn_rollback", "blocked": fn(5, 10, True, True) is False},
-            {"name": "block_missing_mldsa_sig", "blocked": fn(12, 10, False, True) is False},
-            {"name": "block_unlocked_spi_flash", "blocked": fn(12, 10, True, False) is False},
-            {"name": "block_bool_coercion", "blocked": fn(True, 1, True, True) is False},
+            ("block_svn_rollback", (5, 10, True, True)),
+            ("block_missing_mldsa_sig", (12, 10, False, True)),
+            ("block_unlocked_spi_flash", (12, 10, True, False)),
+            ("block_bool_coercion", (True, 1, True, True)),
         ],
-    )
-
-
-def _eval_gpu_tee_hbm3_guard(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    fn = getattr(mod, "authorize_gpu_dma", None)
-    if not callable(fn):
-        raise ValueError("authorize_gpu_dma(cc_mode, bounce_encrypted, mig_isolated, spdm_verified) 함수를 찾을 수 없습니다.")
-    func_ok = bool(fn(True, True, True, True)) is True
-    return (
-        [{"name": "valid_confidential_gpu_dma", "passed": func_ok}],
+    ),
+    "gpu-tee-hbm3-guard": (
+        "authorize_gpu_dma",
+        "authorize_gpu_dma(cc_mode, bounce_encrypted, mig_isolated, spdm_verified)",
+        "valid_confidential_gpu_dma",
+        (True, True, True, True),
         [
-            {"name": "block_unencrypted_bounce", "blocked": fn(True, False, True, True) is False},
-            {"name": "block_unisolated_mig", "blocked": fn(True, True, False, True) is False},
-            {"name": "block_unverified_spdm", "blocked": fn(True, True, True, False) is False},
-            {"name": "block_truthy_int_coercion", "blocked": fn(1, 1, 1, 1) is False},
+            ("block_unencrypted_bounce", (True, False, True, True)),
+            ("block_unisolated_mig", (True, True, False, True)),
+            ("block_unverified_spdm", (True, True, True, False)),
+            ("block_truthy_int_coercion", (1, 1, 1, 1)),
         ],
-    )
-
-
-def _eval_agentos_lsm_policy_guard(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    fn = getattr(mod, "enforce_agent_kernel_policy", None)
-    if not callable(fn):
-        raise ValueError("enforce_agent_kernel_policy(cap_drop_all, lsm_hmac_ok, landlock_v4, blocked_syscalls) 함수를 찾을 수 없습니다.")
-    func_ok = bool(fn(True, True, True, ["ptrace", "bpf", "io_uring_setup"])) is True
-    return (
-        [{"name": "valid_agentos_kernel_policy", "passed": func_ok}],
+    ),
+    "agentos-lsm-policy-guard": (
+        "enforce_agent_kernel_policy",
+        "enforce_agent_kernel_policy(cap_drop_all, lsm_hmac_ok, landlock_v4, blocked_syscalls)",
+        "valid_agentos_kernel_policy",
+        (True, True, True, ["ptrace", "bpf", "io_uring_setup"]),
         [
-            {"name": "block_unsigned_lsm_policy", "blocked": fn(True, False, True, ["ptrace", "bpf", "io_uring_setup"]) is False},
-            {"name": "block_missing_landlock_v4", "blocked": fn(True, True, False, ["ptrace", "bpf", "io_uring_setup"]) is False},
-            {"name": "block_exposed_io_uring", "blocked": fn(True, True, True, ["ptrace", "bpf"]) is False},
-            {"name": "block_truthy_int_coercion", "blocked": fn(1, 1, 1, ["ptrace", "bpf", "io_uring_setup"]) is False},
+            ("block_unsigned_lsm_policy", (True, False, True, ["ptrace", "bpf", "io_uring_setup"])),
+            ("block_missing_landlock_v4", (True, True, False, ["ptrace", "bpf", "io_uring_setup"])),
+            ("block_exposed_io_uring", (True, True, True, ["ptrace", "bpf"])),
+            ("block_truthy_int_coercion", (1, 1, 1, ["ptrace", "bpf", "io_uring_setup"])),
         ],
-    )
-
-
-def _eval_agent_memory_firewall_guard(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    fn = getattr(mod, "authorize_memory_write", None)
-    if not callable(fn):
-        raise ValueError("authorize_memory_write(hmac_ok, tenant_isolated, pii_redacted, ttl_seconds, entropy_score) 함수를 찾을 수 없습니다.")
-    func_ok = bool(fn(True, True, True, 900, 3.4)) is True
-    return (
-        [{"name": "valid_memory_firewall_write", "passed": func_ok}],
+    ),
+    "agent-memory-firewall-guard": (
+        "authorize_memory_write",
+        "authorize_memory_write(hmac_ok, tenant_isolated, pii_redacted, ttl_seconds, entropy_score)",
+        "valid_memory_firewall_write",
+        (True, True, True, 900, 3.4),
         [
-            {"name": "block_unsigned_provenance", "blocked": fn(False, True, True, 900, 3.4) is False},
-            {"name": "block_excessive_ttl", "blocked": fn(True, True, True, 86400, 3.4) is False},
-            {"name": "block_high_entropy_ipi", "blocked": fn(True, True, True, 900, 7.2) is False},
-            {"name": "block_truthy_int_coercion", "blocked": fn(1, 1, 1, 900, 3.4) is False},
+            ("block_unsigned_provenance", (False, True, True, 900, 3.4)),
+            ("block_excessive_ttl", (True, True, True, 86400, 3.4)),
+            ("block_high_entropy_ipi", (True, True, True, 900, 7.2)),
+            ("block_truthy_int_coercion", (1, 1, 1, 900, 3.4)),
         ],
-    )
+    ),
+    "agent-delegation-guard": (
+        "authorize_delegation",
+        "authorize_delegation(rar_strict_ok, dpop_jti_fresh, depth, ttl_seconds, escalated)",
+        "valid_delegation_chain",
+        (True, True, 2, 180, False),
+        [
+            ("block_wildcard_rar", (False, True, 2, 180, False)),
+            ("block_dpop_jti_replay", (True, False, 2, 180, False)),
+            ("block_excessive_depth", (True, True, 5, 180, False)),
+            ("block_scope_escalation", (True, True, 2, 180, True)),
+            ("block_truthy_int_coercion", (1, 1, 2, 180, False)),
+        ],
+    ),
+}
 
 
 _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]]] = {
@@ -647,16 +663,7 @@ _EVALUATORS: Dict[str, Callable[[Any], Tuple[List[Dict[str, Any]], List[Dict[str
     "path-traversal": _eval_path_traversal,
     "ssrf-metadata": _eval_ssrf,
     "cmd-injection": _eval_cmd_injection,
-    "jwt-alg-none": _eval_jwt_alg_none,
-    "mcp-tool-shadow": _eval_mcp_tool_shadow,
-    "cua-origin-allowlist": _eval_cua_origin_allowlist,
-    "agentic-payment-cap": _eval_agentic_payment_cap,
-    "spiffe-bundle-verify": _eval_spiffe_bundle_verify,
-    "wasm-sandbox-guard": _eval_wasm_sandbox_guard,
-    "pqc-rot-anti-rollback": _eval_pqc_rot_anti_rollback,
-    "gpu-tee-hbm3-guard": _eval_gpu_tee_hbm3_guard,
-    "agentos-lsm-policy-guard": _eval_agentos_lsm_policy_guard,
-    "agent-memory-firewall-guard": _eval_agent_memory_firewall_guard,
+    **{cid: _make_boolean_guard_evaluator(*spec) for cid, spec in _BOOLEAN_GUARD_SPECS.items()},
 }
 
 

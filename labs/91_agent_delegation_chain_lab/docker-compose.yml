@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agent-delegation-chain-lab:
+    build: .
+    container_name: vhack-lab91-agent-delegation-chain
+    ports:
+      - "127.0.0.1:8191:8191"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

@@ -126,6 +126,7 @@ _TARGET_TO_SOC_MAP: Dict[str, str] = {
     "gpu-tee-hbm3-guard": "gpu-tee-hbm3-exfil",
     "agentos-lsm-policy-guard": "agentic-os-lsm-escape",
     "agent-memory-firewall-guard": "agent-memory-poisoning",
+    "agent-delegation-guard": "agent-delegation-escalation",
     "cmd-injection": "k8s-container-escape",
     "path-traversal": "k8s-container-escape",
     "ssrf-metadata": "k8s-container-escape",

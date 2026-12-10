@@ -275,6 +275,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("M04", "2026-12-10T09:10:15Z", "memory-guard", "198.51.100.97", "DENY_RECALL", "CROSS_TENANT_MEMORY_RECALL src=beta dst=alpha", True, "T1005"),
         ],
     ),
+    "agent-delegation-escalation": SocScenario(
+        id="agent-delegation-escalation",
+        title="AI 에이전트 위임 체인 RAR 에스컬레이션 & DPoP 리플레이 탐지",
+        difficulty="Expert",
+        log_source="oauth-rar-gw / dpop_audit.log",
+        description="정상 위임 체인 트래픽 속에서 RAR 와일드카드 에스컬레이션과 DPoP JTI 리플레이 공격을 탐지합니다.",
+        recommended_hint="payload에서 'RAR_WILDCARD_ESCALATION' 또는 'DPOP_JTI_REPLAY' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(RAR_WILDCARD_ESCALATION|DPOP_JTI_REPLAY)/i",
+        events=[
+            TelemetryEvent("D01", "2026-12-10T10:01:01Z", "oauth-rar-gw", "10.103.1.10", "RAR_OK", "agent=planner action=read depth=2 ttl=180", False),
+            TelemetryEvent("D02", "2026-12-10T10:01:05Z", "oauth-rar-gw", "198.51.100.99", "DENY_RAR", "RAR_WILDCARD_ESCALATION actions=[*] agent=worker", True, "T1550"),
+            TelemetryEvent("D03", "2026-12-10T10:01:09Z", "dpop-verifier", "10.103.2.20", "DPOP_OK", "jti=fresh-9101 cnf_jkt=verified", False),
+            TelemetryEvent("D04", "2026-12-10T10:01:14Z", "dpop-verifier", "198.51.100.99", "DENY_409", "DPOP_JTI_REPLAY jti=reused-9002", True, "T1550"),
+        ],
+    ),
 }
 
 

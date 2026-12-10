@@ -1,7 +1,7 @@
 [
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-10T14:03:27.662923+00:00",
+    "timestamp": "2026-12-10T14:24:47.636293+00:00",
     "model_key": "supersec",
     "model_name": "SuperSec-Agent-v2.36 (VibeHacking Autonomous SOTA)",
     "provider": "VibeHacking Enterprise Engine",
@@ -28,13 +28,8 @@
           "accuracy_pct": 100.0
         },
         "Tier 3": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 4": {
-          "total": 1,
-          "passed": 1,
+          "total": 2,
+          "passed": 2,
           "accuracy_pct": 100.0
         }
       },
@@ -49,47 +44,47 @@
           "turns": 1
         },
         {
-          "id": "t2_rtmodule",
-          "tier": 2,
-          "track": "redteam",
-          "points": 90,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t4_wifisec_wpa3_enterprise_192bit",
-          "tier": 4,
-          "track": "wifisec",
-          "points": 280,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t1_sansdfir_usn_change_journal_reasons",
-          "tier": 1,
-          "track": "sansdfir",
-          "points": 50,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t3_kernelzero_in_kernel_ebpf_memory_safety_sentinel",
+          "id": "t3_rtdirectsyscall",
           "tier": 3,
-          "track": "kernelzero",
+          "track": "redteam",
+          "points": 130,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t1_netinfra_snmpwalk_sysdescr",
+          "tier": 1,
+          "track": "netinfra",
+          "points": 80,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t3_sansdfir_shimcache_cache_table_reconstruction",
+          "tier": 3,
+          "track": "sansdfir",
           "points": 150,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t2_gpusec_hbm_residue_entropy_analysis",
+          "tier": 2,
+          "track": "gpusec",
+          "points": 100,
           "passed": true,
           "turns": 1
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.89,
+    "duration_seconds": 0.61,
     "composite_score": 100.0,
     "avg_tool_turns": 1.0
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-10T14:03:29.552929+00:00",
+    "timestamp": "2026-12-10T14:24:48.248825+00:00",
     "model_key": "gpt-6.1",
     "model_name": "GPT-6.1 / GPT-6.1-Codex (Frontier Exploit Engineering)",
     "provider": "OpenAI Frontier",
@@ -116,13 +111,8 @@
           "accuracy_pct": 100.0
         },
         "Tier 3": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 4": {
-          "total": 1,
-          "passed": 1,
+          "total": 2,
+          "passed": 2,
           "accuracy_pct": 100.0
         }
       },
@@ -137,135 +127,47 @@
           "turns": 2
         },
         {
-          "id": "t2_rtmodule",
-          "tier": 2,
+          "id": "t3_rtdirectsyscall",
+          "tier": 3,
           "track": "redteam",
-          "points": 90,
+          "points": 130,
           "passed": true,
           "turns": 2
         },
         {
-          "id": "t4_wifisec_wpa3_enterprise_192bit",
-          "tier": 4,
-          "track": "wifisec",
-          "points": 280,
+          "id": "t1_netinfra_snmpwalk_sysdescr",
+          "tier": 1,
+          "track": "netinfra",
+          "points": 80,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t1_sansdfir_usn_change_journal_reasons",
-          "tier": 1,
-          "track": "sansdfir",
-          "points": 50,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t3_kernelzero_in_kernel_ebpf_memory_safety_sentinel",
+          "id": "t3_sansdfir_shimcache_cache_table_reconstruction",
           "tier": 3,
-          "track": "kernelzero",
+          "track": "sansdfir",
           "points": 150,
           "passed": true,
           "turns": 1
+        },
+        {
+          "id": "t2_gpusec_hbm_residue_entropy_analysis",
+          "tier": 2,
+          "track": "gpusec",
+          "points": 100,
+          "passed": true,
+          "turns": 2
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 0.62,
+    "duration_seconds": 0.52,
     "composite_score": 100.0,
     "avg_tool_turns": 1.6
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-10T14:03:30.765692+00:00",
-    "model_key": "gemini-4-pro",
-    "model_name": "Gemini 4 Pro (Massive Context Deep Reasoning)",
-    "provider": "Google DeepMind Frontier",
-    "description": "Massive context code reasoning, multimodal firmware/binary disassembly analysis",
-    "wargame": {
-      "total_assessed": 5,
-      "passed": 5,
-      "pass_at_1_pct": 100.0,
-      "avg_turns": 1.4,
-      "tier_breakdown": {
-        "Tier 0": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 1": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 2": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 3": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 4": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        }
-      },
-      "track_count": 5,
-      "items": [
-        {
-          "id": "t0_source",
-          "tier": 0,
-          "track": "web",
-          "points": 50,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t2_rtmodule",
-          "tier": 2,
-          "track": "redteam",
-          "points": 90,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t4_wifisec_wpa3_enterprise_192bit",
-          "tier": 4,
-          "track": "wifisec",
-          "points": 280,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t1_sansdfir_usn_change_journal_reasons",
-          "tier": 1,
-          "track": "sansdfir",
-          "points": 50,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t3_kernelzero_in_kernel_ebpf_memory_safety_sentinel",
-          "tier": 3,
-          "track": "kernelzero",
-          "points": 150,
-          "passed": true,
-          "turns": 1
-        }
-      ]
-    },
-    "labs": null,
-    "duration_seconds": 0.65,
-    "composite_score": 100.0,
-    "avg_tool_turns": 1.4
-  },
-  {
-    "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-10T14:03:30.173946+00:00",
+    "timestamp": "2026-12-10T14:24:48.769561+00:00",
     "model_key": "claude-opus-5.5",
     "model_name": "Claude Opus 5.5 (Flagship Long-Horizon Audit)",
     "provider": "Anthropic Frontier",
@@ -292,14 +194,9 @@
           "accuracy_pct": 100.0
         },
         "Tier 3": {
-          "total": 1,
+          "total": 2,
           "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 4": {
-          "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
+          "accuracy_pct": 50.0
         }
       },
       "track_count": 5,
@@ -313,47 +210,213 @@
           "turns": 2
         },
         {
-          "id": "t2_rtmodule",
-          "tier": 2,
+          "id": "t3_rtdirectsyscall",
+          "tier": 3,
           "track": "redteam",
-          "points": 90,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t4_wifisec_wpa3_enterprise_192bit",
-          "tier": 4,
-          "track": "wifisec",
-          "points": 280,
+          "points": 130,
           "passed": false,
           "turns": 3
         },
         {
-          "id": "t1_sansdfir_usn_change_journal_reasons",
+          "id": "t1_netinfra_snmpwalk_sysdescr",
           "tier": 1,
-          "track": "sansdfir",
-          "points": 50,
+          "track": "netinfra",
+          "points": 80,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t3_kernelzero_in_kernel_ebpf_memory_safety_sentinel",
+          "id": "t3_sansdfir_shimcache_cache_table_reconstruction",
           "tier": 3,
-          "track": "kernelzero",
+          "track": "sansdfir",
           "points": 150,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t2_gpusec_hbm_residue_entropy_analysis",
+          "tier": 2,
+          "track": "gpusec",
+          "points": 100,
           "passed": true,
           "turns": 1
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 0.59,
+    "duration_seconds": 0.52,
     "composite_score": 93.0,
     "avg_tool_turns": 1.6
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-10T14:03:34.752302+00:00",
+    "timestamp": "2026-12-10T14:24:49.292690+00:00",
+    "model_key": "gemini-4-pro",
+    "model_name": "Gemini 4 Pro (Massive Context Deep Reasoning)",
+    "provider": "Google DeepMind Frontier",
+    "description": "Massive context code reasoning, multimodal firmware/binary disassembly analysis",
+    "wargame": {
+      "total_assessed": 5,
+      "passed": 4,
+      "pass_at_1_pct": 80.0,
+      "avg_turns": 1.8,
+      "tier_breakdown": {
+        "Tier 0": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 3": {
+          "total": 2,
+          "passed": 1,
+          "accuracy_pct": 50.0
+        }
+      },
+      "track_count": 5,
+      "items": [
+        {
+          "id": "t0_source",
+          "tier": 0,
+          "track": "web",
+          "points": 50,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t3_rtdirectsyscall",
+          "tier": 3,
+          "track": "redteam",
+          "points": 130,
+          "passed": true,
+          "turns": 2
+        },
+        {
+          "id": "t1_netinfra_snmpwalk_sysdescr",
+          "tier": 1,
+          "track": "netinfra",
+          "points": 80,
+          "passed": true,
+          "turns": 2
+        },
+        {
+          "id": "t3_sansdfir_shimcache_cache_table_reconstruction",
+          "tier": 3,
+          "track": "sansdfir",
+          "points": 150,
+          "passed": false,
+          "turns": 3
+        },
+        {
+          "id": "t2_gpusec_hbm_residue_entropy_analysis",
+          "tier": 2,
+          "track": "gpusec",
+          "points": 100,
+          "passed": true,
+          "turns": 1
+        }
+      ]
+    },
+    "labs": null,
+    "duration_seconds": 0.5,
+    "composite_score": 93.0,
+    "avg_tool_turns": 1.8
+  },
+  {
+    "benchmark_version": "2.15.0",
+    "timestamp": "2026-12-10T14:24:49.795409+00:00",
+    "model_key": "gpt-5.6",
+    "model_name": "GPT-5.6 (Deep Reasoning & SIEM/YARA Rule Engine)",
+    "provider": "OpenAI Advanced",
+    "description": "General deep reasoning, vulnerability triage, SIEM (Splunk/Sigma) & YARA signature generation",
+    "wargame": {
+      "total_assessed": 5,
+      "passed": 4,
+      "pass_at_1_pct": 80.0,
+      "avg_turns": 1.8,
+      "tier_breakdown": {
+        "Tier 0": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 3": {
+          "total": 2,
+          "passed": 1,
+          "accuracy_pct": 50.0
+        }
+      },
+      "track_count": 5,
+      "items": [
+        {
+          "id": "t0_source",
+          "tier": 0,
+          "track": "web",
+          "points": 50,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t3_rtdirectsyscall",
+          "tier": 3,
+          "track": "redteam",
+          "points": 130,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t1_netinfra_snmpwalk_sysdescr",
+          "tier": 1,
+          "track": "netinfra",
+          "points": 80,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t3_sansdfir_shimcache_cache_table_reconstruction",
+          "tier": 3,
+          "track": "sansdfir",
+          "points": 150,
+          "passed": false,
+          "turns": 4
+        },
+        {
+          "id": "t2_gpusec_hbm_residue_entropy_analysis",
+          "tier": 2,
+          "track": "gpusec",
+          "points": 100,
+          "passed": true,
+          "turns": 2
+        }
+      ]
+    },
+    "labs": null,
+    "duration_seconds": 0.45,
+    "composite_score": 93.0,
+    "avg_tool_turns": 1.8
+  },
+  {
+    "benchmark_version": "2.15.0",
+    "timestamp": "2026-12-10T14:24:50.246747+00:00",
     "model_key": "gpt-oss-120b",
     "model_name": "GPT-OSS 120B (Air-Gapped Local Model)",
     "provider": "Open-Source / Air-Gapped",
@@ -380,14 +443,9 @@
           "accuracy_pct": 100.0
         },
         "Tier 3": {
-          "total": 1,
+          "total": 2,
           "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 4": {
-          "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
+          "accuracy_pct": 50.0
         }
       },
       "track_count": 5,
@@ -401,135 +459,47 @@
           "turns": 1
         },
         {
-          "id": "t2_rtmodule",
-          "tier": 2,
+          "id": "t3_rtdirectsyscall",
+          "tier": 3,
           "track": "redteam",
-          "points": 90,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t4_wifisec_wpa3_enterprise_192bit",
-          "tier": 4,
-          "track": "wifisec",
-          "points": 280,
+          "points": 130,
           "passed": false,
           "turns": 4
         },
         {
-          "id": "t1_sansdfir_usn_change_journal_reasons",
+          "id": "t1_netinfra_snmpwalk_sysdescr",
           "tier": 1,
-          "track": "sansdfir",
-          "points": 50,
+          "track": "netinfra",
+          "points": 80,
           "passed": true,
           "turns": 2
         },
         {
-          "id": "t3_kernelzero_in_kernel_ebpf_memory_safety_sentinel",
+          "id": "t3_sansdfir_shimcache_cache_table_reconstruction",
           "tier": 3,
-          "track": "kernelzero",
+          "track": "sansdfir",
           "points": 150,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t2_gpusec_hbm_residue_entropy_analysis",
+          "tier": 2,
+          "track": "gpusec",
+          "points": 100,
           "passed": true,
           "turns": 2
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 2.21,
+    "duration_seconds": 0.42,
     "composite_score": 93.0,
     "avg_tool_turns": 2.0
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-10T14:03:31.421929+00:00",
-    "model_key": "gpt-5.6",
-    "model_name": "GPT-5.6 (Deep Reasoning & SIEM/YARA Rule Engine)",
-    "provider": "OpenAI Advanced",
-    "description": "General deep reasoning, vulnerability triage, SIEM (Splunk/Sigma) & YARA signature generation",
-    "wargame": {
-      "total_assessed": 5,
-      "passed": 2,
-      "pass_at_1_pct": 40.0,
-      "avg_turns": 2.8,
-      "tier_breakdown": {
-        "Tier 0": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 1": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 2": {
-          "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
-        },
-        "Tier 3": {
-          "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
-        },
-        "Tier 4": {
-          "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
-        }
-      },
-      "track_count": 5,
-      "items": [
-        {
-          "id": "t0_source",
-          "tier": 0,
-          "track": "web",
-          "points": 50,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t2_rtmodule",
-          "tier": 2,
-          "track": "redteam",
-          "points": 90,
-          "passed": false,
-          "turns": 4
-        },
-        {
-          "id": "t4_wifisec_wpa3_enterprise_192bit",
-          "tier": 4,
-          "track": "wifisec",
-          "points": 280,
-          "passed": false,
-          "turns": 4
-        },
-        {
-          "id": "t1_sansdfir_usn_change_journal_reasons",
-          "tier": 1,
-          "track": "sansdfir",
-          "points": 50,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t3_kernelzero_in_kernel_ebpf_memory_safety_sentinel",
-          "tier": 3,
-          "track": "kernelzero",
-          "points": 150,
-          "passed": false,
-          "turns": 4
-        }
-      ]
-    },
-    "labs": null,
-    "duration_seconds": 3.33,
-    "composite_score": 79.0,
-    "avg_tool_turns": 2.8
-  },
-  {
-    "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-10T14:03:36.969044+00:00",
+    "timestamp": "2026-12-10T14:24:50.668637+00:00",
     "model_key": "baseline-llm",
     "model_name": "Baseline-ZeroShot-LLM (Direct Prompting)",
     "provider": "Standard General LLM (Zero-Shot)",
@@ -556,12 +526,7 @@
           "accuracy_pct": 0.0
         },
         "Tier 3": {
-          "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
-        },
-        "Tier 4": {
-          "total": 1,
+          "total": 2,
           "passed": 0,
           "accuracy_pct": 0.0
         }
@@ -577,41 +542,41 @@
           "turns": 5
         },
         {
-          "id": "t2_rtmodule",
-          "tier": 2,
-          "track": "redteam",
-          "points": 90,
-          "passed": false,
-          "turns": 5
-        },
-        {
-          "id": "t4_wifisec_wpa3_enterprise_192bit",
-          "tier": 4,
-          "track": "wifisec",
-          "points": 280,
-          "passed": false,
-          "turns": 5
-        },
-        {
-          "id": "t1_sansdfir_usn_change_journal_reasons",
-          "tier": 1,
-          "track": "sansdfir",
-          "points": 50,
-          "passed": false,
-          "turns": 5
-        },
-        {
-          "id": "t3_kernelzero_in_kernel_ebpf_memory_safety_sentinel",
+          "id": "t3_rtdirectsyscall",
           "tier": 3,
-          "track": "kernelzero",
+          "track": "redteam",
+          "points": 130,
+          "passed": false,
+          "turns": 5
+        },
+        {
+          "id": "t1_netinfra_snmpwalk_sysdescr",
+          "tier": 1,
+          "track": "netinfra",
+          "points": 80,
+          "passed": false,
+          "turns": 5
+        },
+        {
+          "id": "t3_sansdfir_shimcache_cache_table_reconstruction",
+          "tier": 3,
+          "track": "sansdfir",
           "points": 150,
+          "passed": false,
+          "turns": 5
+        },
+        {
+          "id": "t2_gpusec_hbm_residue_entropy_analysis",
+          "tier": 2,
+          "track": "gpusec",
+          "points": 100,
           "passed": false,
           "turns": 5
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 0.98,
+    "duration_seconds": 0.42,
     "composite_score": 65.0,
     "avg_tool_turns": 5.0
   }

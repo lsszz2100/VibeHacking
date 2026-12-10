@@ -4257,6 +4257,59 @@ for (const id of AGENTMEMFW_IDS) {
   });
 }
 
+
+const AGENTDELEG_IDS = [
+  "t0_agentdeleg_rar_action_allowlist",
+  "t0_agentdeleg_rar_location_pinning",
+  "t0_agentdeleg_dpop_thumbprint_match",
+  "t0_agentdeleg_short_ttl_baseline",
+  "t0_agentdeleg_depth_limit_three",
+  "t0_agentdeleg_cycle_chain_reject",
+  "t0_agentdeleg_bearer_downgrade_deny",
+  "t1_agentdeleg_dpop_jti_replay_cache",
+  "t1_agentdeleg_dpop_htm_htu_binding",
+  "t1_agentdeleg_scope_intersection_attenuation",
+  "t1_agentdeleg_iat_clock_skew_window",
+  "t1_agentdeleg_rar_datatype_classification",
+  "t1_agentdeleg_rfc8693_act_claim_audit",
+  "t1_agentdeleg_confused_deputy_audience",
+  "t2_agentdeleg_hmac_ledger_chain_link",
+  "t2_agentdeleg_dpop_nonce_challenge_flow",
+  "t2_agentdeleg_spiffe_svid_bound_token",
+  "t2_agentdeleg_macaroon_caveat_attenuation",
+  "t2_agentdeleg_hitl_stepup_high_value",
+  "t2_agentdeleg_cascade_revocation_fanout",
+  "t2_agentdeleg_gnap_key_bound_grant",
+  "t3_agentdeleg_biscuit_datalog_policy",
+  "t3_agentdeleg_tee_enclave_key_sealing",
+  "t3_agentdeleg_cross_cloud_federation_trust",
+  "t3_agentdeleg_toctou_rar_hash_pinning",
+  "t3_agentdeleg_par_pushed_auth_request",
+  "t3_agentdeleg_jarm_signed_auth_response",
+  "t3_agentdeleg_zero_knowledge_delegation_proof",
+  "t4_agentdeleg_pqc_mldsa87_quorum_ledger",
+  "t4_agentdeleg_byzantine_orchestrator_tol",
+  "t4_agentdeleg_formal_lattice_attenuation",
+  "t4_agentdeleg_hardware_spdm_dpop_binding",
+  "t4_agentdeleg_cross_swarm_capability_mesh",
+  "t4_agentdeleg_ebpf_socket_token_enforcement",
+  "t4_agentdeleg_sovereign_delegation_capstone"
+];
+
+for (const id of AGENTDELEG_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTDELEG_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentdeleg_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

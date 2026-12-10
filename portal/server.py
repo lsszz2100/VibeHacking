@@ -7,6 +7,7 @@ import socket
 import shutil
 import re
 import json
+import logging
 try:
     import psutil
 except ImportError:
@@ -27,9 +28,10 @@ try:
     from vhack import LABS, VERSION as REPO_VERSION
 except ImportError:
     LABS = {}
-    REPO_VERSION = "2.38.0"
+    REPO_VERSION = "2.39.0"
 
 app = FastAPI(title="VibeHacking Unified Portal", version=REPO_VERSION)
+logger = logging.getLogger("vhack.portal")
 
 
 @app.middleware("http")
@@ -109,7 +111,7 @@ LAB_CATEGORIES: Dict[str, str] = {
     "53": "ad", "54": "ai", "55": "crypto", "56": "endpoint", "57": "reversing", "58": "cloud", "59": "cloud", "60": "crypto", "61": "zerotrust", "62": "ai", "63": "ai", "64": "cloud", "65": "crypto", "66": "ai", "67": "confidential", "68": "ai", "69": "ai",
     "70": "endpoint", "71": "confidential", "72": "ai", "73": "crypto", "74": "crypto", "75": "iot", "76": "iot", "77": "crypto", "78": "ai", "79": "network",
     "80": "confidential", "81": "ai", "82": "ai", "83": "zerotrust", "84": "ai", "85": "crypto",
-    "86": "confidential", "87": "supplychain", "88": "zerotrust", "89": "endpoint", "90": "ai",
+    "86": "confidential", "87": "supplychain", "88": "zerotrust", "89": "endpoint", "90": "ai", "91": "ai",
 }
 
 
@@ -318,7 +320,7 @@ DANGEROUS_REGEXES = [
     re.compile(r"\bchmod\s+(-R\s+)?777\s+/", re.IGNORECASE),
     re.compile(r"\beval\s+", re.IGNORECASE),
     re.compile(r"\bbase64\s+(-d|--decode)\b.*\|\s*(ba)?sh\b", re.IGNORECASE),
-    re.compile(r"\bpython3?\s+-c\s+.*(shutil\.rmtree|os\.system|subprocess\.)", re.IGNORECASE),
+    re.compile(r"\bpython3?\s+-c\s+.*(shutil\.rmtree|os\.system|os\.popen|os\.exec|pty\.spawn|__import__|subprocess\.)", re.IGNORECASE),
 ]
 
 
@@ -371,8 +373,9 @@ def exec_in_lab(lab_id: str, req: ExecRequest):
         }
     except subprocess.TimeoutExpired:
         return {"status": "timeout", "output": "Command timed out after 10s"}
-    except Exception as e:
-        return {"status": "error", "output": f"Execution error: {str(e)}"}
+    except Exception:
+        logger.exception("Lab command execution error for lab_id=%s", lab_id)
+        return {"status": "error", "output": "Execution error occurred"}
 
 
 @app.get("/api/labs/{lab_id}/solve")
@@ -387,8 +390,9 @@ def get_lab_solution(lab_id: str, step: int = 1):
         return res
     except HTTPException:
         raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Failed to solve lab_id=%s step=%s", lab_id, safe_step)
+        raise HTTPException(status_code=500, detail="Failed to retrieve lab solution")
 
 
 @app.get("/api/teams")
@@ -412,8 +416,9 @@ def get_teams_catalog():
             "total_teams": len(team_list),
             "teams": team_list,
         }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Failed to load teams catalog")
+        raise HTTPException(status_code=500, detail="Failed to load teams catalog")
 
 
 @app.get("/api/teams/{team_id}/labs")
@@ -451,8 +456,9 @@ def get_team_labs_status(team_id: str):
         }
     except HTTPException:
         raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Failed to get team labs status for team_id=%s", team_id)
+        raise HTTPException(status_code=500, detail="Failed to load team labs status")
 
 
 @app.get("/api/compliance/summary")
@@ -471,16 +477,23 @@ def get_compliance_summary():
             "kisa_mapped_count": len(stats.get("kisa_counts", {})),
             "nist_mapped_count": len(stats.get("nist_csf_counts", {})),
         }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Failed to compute compliance summary")
+        raise HTTPException(status_code=500, detail="Failed to generate compliance summary")
 
 
 @app.get("/api/compliance/report/download")
 def download_compliance_report(format: str = "html"):
     """엔터프라이즈 KISA ISMS-P, NIST CSF 2.0, OWASP Top 10 진단 보고서 다중 포맷 원클릭 다운로드"""
     fmt = format.lower().strip()
-    valid_formats = {"html", "csv", "json", "md", "markdown"}
-    if fmt not in valid_formats:
+    format_specs = {
+        "html": ("to_html", "text/html", "html"),
+        "csv": ("to_csv", "text/csv", "csv"),
+        "json": ("to_json", "application/json", "json"),
+        "md": ("to_markdown", "text/markdown", "md"),
+        "markdown": ("to_markdown", "text/markdown", "md"),
+    }
+    if fmt not in format_specs:
         raise HTTPException(
             status_code=400,
             detail=f"Unsupported format '{format}'. Supported formats: html, csv, json, md"
@@ -489,28 +502,17 @@ def download_compliance_report(format: str = "html"):
         from tools.report_generator import SecurityReportGenerator
         from fastapi.responses import Response
         gen = SecurityReportGenerator()
+        method_name, media_type, ext = format_specs[fmt]
+        content = getattr(gen, method_name)()
         sec_headers = {
             "Cache-Control": "no-cache, no-store, must-revalidate",
             "X-Content-Type-Options": "nosniff",
+            "Content-Disposition": f"attachment; filename=vibe_hacking_v{REPO_VERSION}_enterprise_audit.{ext}",
         }
-        if fmt == "html":
-            content = gen.to_html()
-            sec_headers["Content-Disposition"] = f"attachment; filename=vibe_hacking_v{REPO_VERSION}_enterprise_audit.html"
-            return Response(content=content, media_type="text/html", headers=sec_headers)
-        elif fmt == "csv":
-            content = gen.to_csv()
-            sec_headers["Content-Disposition"] = f"attachment; filename=vibe_hacking_v{REPO_VERSION}_enterprise_audit.csv"
-            return Response(content=content, media_type="text/csv", headers=sec_headers)
-        elif fmt == "json":
-            content = gen.to_json()
-            sec_headers["Content-Disposition"] = f"attachment; filename=vibe_hacking_v{REPO_VERSION}_enterprise_audit.json"
-            return Response(content=content, media_type="application/json", headers=sec_headers)
-        else:
-            content = gen.to_markdown()
-            sec_headers["Content-Disposition"] = f"attachment; filename=vibe_hacking_v{REPO_VERSION}_enterprise_audit.md"
-            return Response(content=content, media_type="text/markdown", headers=sec_headers)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        return Response(content=content, media_type=media_type, headers=sec_headers)
+    except Exception:
+        logger.exception("Failed to generate compliance report format=%s", fmt)
+        raise HTTPException(status_code=500, detail="Failed to generate compliance report")
 
 
 @app.post("/api/drill/run")
@@ -527,8 +529,9 @@ def run_team_drill_api(req: DrillRequest = DrillRequest()):
         return res
     except ValueError as ve:
         raise HTTPException(status_code=400, detail=str(ve))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Drill execution error: {str(e)}")
+    except Exception:
+        logger.exception("Drill execution error")
+        raise HTTPException(status_code=500, detail="Drill execution failed")
 
 
 class AgentBenchmarkRequest(BaseModel):
@@ -680,8 +683,9 @@ def trigger_arena_duel(req: ArenaDuelRequest = ArenaDuelRequest()):
         return {"status": "success", "duel": duel}
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Arena duel execution failed: {e}")
+    except Exception:
+        logger.exception("Arena duel execution failed")
+        raise HTTPException(status_code=500, detail="Arena duel execution failed")
 
 
 @app.post("/api/arena/soc/eval")
@@ -693,8 +697,9 @@ def evaluate_arena_soc(req: SocEvalRequest):
         return {"status": "success", "result": result}
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"SOC evaluation failed: {e}")
+    except Exception:
+        logger.exception("SOC evaluation failed")
+        raise HTTPException(status_code=500, detail="SOC evaluation failed")
 
 
 @app.post("/api/arena/patch/verify")
@@ -706,8 +711,9 @@ def verify_arena_patch(req: PatchVerifyRequest):
         return {"status": "success", "result": result}
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Patch verification failed: {e}")
+    except Exception:
+        logger.exception("Patch verification failed")
+        raise HTTPException(status_code=500, detail="Patch verification failed")
 
 
 @app.get("/api/arena/range/{range_id}")

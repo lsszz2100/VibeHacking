@@ -219,6 +219,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "MEM-QUORUM", "90", "agent-memory-quorum", "10.102.4.0/24", "10.102.4.40", None, "ML-DSA-87 Memory Quorum", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 메모리 쿼럼 원격 증명"),
         ],
     ),
+    "agent-delegation-chain": RangeScenario(
+        id="agent-delegation-chain",
+        title="AI 에이전트 위임 체인 & OAuth RAR/DPoP 권한 경계 킬체인",
+        difficulty="Expert",
+        description="OAuth 2.0 RAR 와일드카드 차단에서 시작해 DPoP JTI 리플레이 방어, 위임 깊이·스코프 감쇠, ML-DSA-87 3노드 위임 쿼럼까지 검증합니다.",
+        jumpbox_port=18014,
+        hops=[
+            RangeHop(1, "RAR-EDGE", "91", "oauth-rar-gateway", "10.103.1.0/24", "10.103.1.10", 18014, "OAuth RAR Guard", "T1550", "authorization_details 와일드카드(*) 차단 및 최소 권한 액션 화이트리스트 검증"),
+            RangeHop(2, "DPOP-PROOF", "31", "dpop-replay-verifier", "10.103.2.0/24", "10.103.2.20", None, "DPoP JTI Guard", "T1550", "cnf.jkt 공개키 지문 바인딩 및 JTI 일회성 리플레이 캐시 검증"),
+            RangeHop(3, "ATTENUATE", "82", "delegation-attenuator", "10.103.3.0/24", "10.103.3.30", None, "Scope Attenuation Ledger", "T1078", "위임 깊이<=3, 순환 금지, TTL<=300s 및 parent∩child 교집합 감쇠 검증"),
+            RangeHop(4, "DELEG-QUORUM", "91", "delegation-pqc-quorum", "10.103.4.0/24", "10.103.4.40", None, "ML-DSA-87 Delegation Quorum", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 위임 쿼럼 원격 증명"),
+        ],
+    ),
 }
 
 

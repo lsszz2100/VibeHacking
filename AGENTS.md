@@ -6,7 +6,7 @@
 
 ## 1. 프로젝트 개요 및 현재 상태 (Current Status)
 
-- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 502개 챕터)
+- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 503개 챕터)
   - **40대 심층 인제스천 챕터 완비**:
     1. `02_Network_Hacking/07_practical_packet_analysis_deepdive.md` (Wireshark 심층 해부, 패킷 분석, DNS 터널링, TLS 복호화)
     2. `06_Malware_Analysis/08_advanced_pdf_maldoc_structure_analysis_deepdive.md` (PDF 바이너리 객체, OLE/CFBF 매크로, CVE-2017-11882, CVE-2021-40444, 힙 스프레이)
@@ -50,7 +50,8 @@
     50. `69_LLM_Security/09_agentic_commerce_and_delegated_payment_security_deepdive.md` (AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 심층 분석: OAuth 2.0 RAR RFC 9396, DPoP RFC 9449, `NaN`/`Inf` 한도 우회 방어, TOCTOU 가격 변조 차단, 웹훅 멱등성 및 `X25519_MLKEM768` + `ML-DSA-87` 원장 증명)
   - **75개 전 챕터 웹 뷰어 / 온라인 리더 포털 구축**: Docsify 기반 다크 테마 웹 리더(`index.html`, `docs/`, `docs/vendor/` 오프라인 자산화 완비), `vhack docs [--port 3000]` 로컬 포털 CLI 완비
   - **75개 전 섹션 README.md 인덱스 동기화 완비**: [tools/sync_section_readmes.py](tools/sync_section_readmes.py)를 통한 자동 동기화 (26개 섹션 목차 테이블 코드 누출 전면 정제 완료)
-- **인터랙티브 실습 랩 (Docker Labs)**: **총 90개 골든 실전 랩 완비** (`labs/01` ~ `labs/90`)
+- **인터랙티브 실습 랩 (Docker Labs)**: **총 91개 골든 실전 랩 완비** (`labs/01` ~ `labs/91`)
+  - **Lab 91 (AgentDelegationChainLab)**: AI 에이전트 위임 체인 & OAuth RAR/DPoP 권한 경계 방어 랩 (포트: `8191`, `127.0.0.1` 루프백 격리)
   - **Lab 90 (AgentMemoryFirewallLab)**: AI 에이전트 메모리 방화벽 & RAG 컨텍스트 증명 랩 (포트: `8190`, `127.0.0.1` 루프백 격리)
   - **Lab 89 (AgenticOsKernelPolicyLab)**: 에이전틱 OS 커널 격리 & eBPF LSM 정책 랩 (포트: `8189`, `127.0.0.1` 루프백 격리)
   - **Lab 88 (SovereignZeroTrustMeshCapstoneLab)**: 소버린 제로 트러스트 메시 캡스톤 랩 (포트: `8188`, `127.0.0.1` 루프백 격리)
@@ -1009,6 +1010,12 @@ node wargame/scripts/solve-derivable.js
   - **Docsify 웹 뷰어 플러그인 고도화**: Mermaid 10 실시간 다이어그램 렌더링, `docsify-pagination` 챕터 이동 네비게이션, `docsify-copy-code` 코드 복사, `zoom-image` 이미지 확대, 상단 고정 네비게이션 바 & 실습 랩/워게임 원클릭 연동 배너 배치
   - **17개 랩 124개 무결성 테스트 통과**: `vhack lab test --all` -> 17개 랩 124개 테스트 100% All Green, 전체 Pytest 127개 테스트 통과
   - **원격 저장소 동기화**: `main` 브랜치 커밋(`64e82c1`, `4f0fdfc`) 원격 저장소(`https://github.com/lsszz2100/VibeHacking.git`) 푸시 완료
+- **2026-12-10 (v2.39.0 — 91번째 골든 랩 · 60대 심층 인제스천 · 코드리뷰/보안점검/리팩터링 완결 — 503챕터 · 91랩 · 103트랙 / 3,605제 · 57시뮬레이터)**:
+  - **코드리뷰·보안점검·리팩터링 수정**: `portal/server.py` 500 예외 내부 정보 노출(CWE-209) 차단 및 서버 로깅 전환, `download_compliance_report` 포맷 매핑 테이블 리팩터링, `exec_in_lab` `os.popen`/`os.exec`/`pty.spawn`/`__import__` 차단 강화; `tools/patch_arena.py` 10대 불리언 가드 평가기 `_make_boolean_guard_evaluator()` 팩토리로 통합 리팩터링
+  - **Lab 91 `AgentDelegationChainLab` 신설**: `labs/91_agent_delegation_chain_lab/` (OAuth 2.0 RAR RFC 9396 와일드카드 차단, DPoP RFC 9449 `cnf.jkt` 및 JTI 리플레이 방어, 위임 깊이 `<=3`·순환 금지·스코프 교집합 감쇠 원장, `X25519_MLKEM768` + `ML-DSA-87` 3노드 위임 쿼럼 원격 증명, 포트 `8191`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 6/6 단위 테스트 통과)
+  - **교재 503챕터(60대 심층 인제스천) & 워게임 103트랙 / 3,605제 · Simulator #57 완비**: `69_LLM_Security/13_agent_delegation_chain_and_dpop_rar_deepdive.md`, Track 103 `agentdeleg` (`tools/add_track_103_agentdeleg.py`), `wargame/simulators/agent_delegation_sim.html` 신설 및 4대 사전 감사 게이트(`verify`, `leakscan`, `solve-derivable`, `audit --strict`) 0결함 통과
+  - **4대 공방 아레나 & CTF 확장**: `cyber_range.py`(`agent-delegation-chain`), `soc_arena.py`(`agent-delegation-escalation`), `patch_arena.py`(`agent-delegation-guard`), `ai_duel_arena.py` 및 `ctf/server.py`(`LAB91_AGENT_DELEGATION_CHAIN`) 연동 완결
+  - **오프라인 번들 & 리포트**: `release/v2.39.0/vibe-hacking-v2.39.0-offline.tar.gz` (12.01MB, SHA-256 `30124eeff8f6dd2c2c94637cc3c37210c7dff5b0875410424c8176d673178020`), `reports/v2.39.0_enterprise_audit.{md,json}`, `reports/team_drill_latest.json`, `reports/agent_eval_latest.json` 갱신 완료
 - **2026-12-10 (v2.38.0 — 90번째 골든 랩 돌파 · 코드리뷰/보안점검/리팩터링 & 전사 감사 완결 — 502챕터 · 90랩 · 102트랙 / 3,570제 · 56시뮬레이터)**:
   - **코드리뷰·보안점검·리팩터링 수정**: `portal/server.py` 중복 경로 검증 헬퍼 `_get_validated_lab_dir()` 통합, `get_lab_solution` `HTTPException` 404 삼킴 버그 수정, `get_team_labs_status` 랩 이름(`meta.get("name")`) 매핑 수정, `exec_in_lab` `eval`/`base64 -d | sh`/`python -c` 우회 패턴 차단 강화; `portal/static/index.html` 오류 메시지 XSS 이스케이프(`escapeHtml(e.message)`) 및 동적 팀 수 표기; `tools/soc_arena.py` `_compile_rule()` 사전 컴파일 리팩터링(이벤트별 중복 정규식 컴파일 제거)
   - **Lab 90 `AgentMemoryFirewallLab` 신설**: `labs/90_agent_memory_firewall_lab/` (RAG 벡터 청크 IPI 방화벽 & 엔트로피 `<=4.5`, HMAC-SHA256 서명 메모리 출처 바인딩, 크로스 세션 TTL `<=3600s` & PII 마스킹, `X25519_MLKEM768` + `ML-DSA-87` 3노드 메모리 쿼럼 원격 증명, 포트 `8190`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)

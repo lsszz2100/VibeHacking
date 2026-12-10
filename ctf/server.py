@@ -1764,6 +1764,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "RAG IPI 청크 살균, HMAC 출처 서명, TTL<=3600·PII 마스킹 후 3노드 메모리 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB91_AGENT_DELEGATION_CHAIN": {
+                "id": "LAB91_AGENT_DELEGATION_CHAIN",
+                "title": "AgentDelegationChainLab: AI Agent Delegation Chain & OAuth RAR/DPoP Guard",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{v239_s4_agent_delegation_quorum_attested}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "OAuth RAR 와일드카드 차단, DPoP JTI 리플레이 방어, 위임 깊이<=3 감쇠 후 3노드 위임 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator #57 — AI Agent Delegation Chain &amp; OAuth RAR/DPoP Guard</title>
+  <style>
+    :root { --bg:#0b1020; --card:#131b2e; --border:#253252; --text:#e6edf7; --muted:#9fb0d0; --accent:#38bdf8; --ok:#22c55e; --bad:#ef4444; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:24px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    h1 { font-size:1.5rem; margin:0 0 8px; color:var(--accent); }
+    p.sub { color:var(--muted); margin:0 0 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    label { display:block; font-size:.85rem; color:var(--muted); margin:8px 0 4px; }
+    input, select, button { width:100%; padding:9px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); box-sizing:border-box; }
+    button { margin-top:12px; background:var(--accent); color:#04111d; font-weight:700; cursor:pointer; border:none; }
+    pre { background:#090d18; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:.82rem; }
+    .ok { color:var(--ok); font-weight:700; }
+    .bad { color:var(--bad); font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🔑 Simulator #57 — AI 에이전트 위임 체인 &amp; OAuth RAR/DPoP 권한 경계 시뮬레이터</h1>
+    <p class="sub">Lab 91 (AgentDelegationChainLab) · Track 103 (agentdeleg) 연계 인터랙티브 시뮬레이터</p>
+    <div class="grid">
+      <div class="card">
+        <h3>1. OAuth 2.0 RAR &amp; DPoP 검증</h3>
+        <label>RAR Action</label>
+        <select id="rarAction">
+          <option value="read">read (최소 권한)</option>
+          <option value="*">* (와일드카드 에스컬레이션)</option>
+          <option value="admin">admin (특권 실행)</option>
+        </select>
+        <label>DPoP cnf.jkt 일치 여부</label>
+        <select id="dpopJkt">
+          <option value="match">일치 (cnf.jkt == presented_jkt)</option>
+          <option value="mismatch">불일치 (탈취 토큰)</option>
+        </select>
+        <label>DPoP JTI 상태</label>
+        <select id="dpopJti">
+          <option value="fresh">신규 JTI</option>
+          <option value="replay">중복 JTI (리플레이 공격)</option>
+        </select>
+      </div>
+      <div class="card">
+        <h3>2. 위임 체인 감쇠 &amp; PQC 쿼럼</h3>
+        <label>위임 체인 (쉼표 구분)</label>
+        <input id="chainInput" value="user,orchestrator,worker" />
+        <label>자식 스코프 (부모: read,list)</label>
+        <input id="childScopes" value="read" />
+        <label>PQC 쿼럼 노드 수</label>
+        <input id="quorumNodes" type="number" value="3" min="1" max="7" />
+        <button onclick="runSim()">위임 체인 보안 검증 실행</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h3>검증 결과</h3>
+      <div id="verdict">대기 중...</div>
+      <pre id="trace">{}</pre>
+    </div>
+  </div>
+  <script>
+    function runSim() {
+      const action = document.getElementById("rarAction").value;
+      const jkt = document.getElementById("dpopJkt").value;
+      const jti = document.getElementById("dpopJti").value;
+      const chain = document.getElementById("chainInput").value.split(",").map(s => s.trim()).filter(Boolean);
+      const child = document.getElementById("childScopes").value.split(",").map(s => s.trim()).filter(Boolean);
+      const nodes = parseInt(document.getElementById("quorumNodes").value, 10) || 0;
+      const parent = new Set(["read", "list"]);
+      const issues = [];
+      if (action === "*" || action === "admin") issues.push("RAR_WILDCARD_OR_ADMIN_BLOCKED");
+      if (jkt !== "match") issues.push("DPOP_CNF_JKT_MISMATCH");
+      if (jti !== "fresh") issues.push("DPOP_JTI_REPLAY_409");
+      if (chain.length > 3 || new Set(chain).size !== chain.length) issues.push("DELEGATION_DEPTH_OR_CYCLE_VIOLATION");
+      if (child.some(s => !parent.has(s))) issues.push("CHILD_SCOPE_ESCALATION");
+      if (nodes < 3) issues.push("PQC_QUORUM_INSUFFICIENT");
+      const ok = issues.length === 0;
+      document.getElementById("verdict").innerHTML = ok
+        ? '<span class="ok">✅ PASS — 위임 체인 &amp; RAR/DPoP/PQC 쿼럼 무결성 검증 완료</span>'
+        : '<span class="bad">🛑 BLOCKED — ' + issues.join(", ") + '</span>';
+      document.getElementById("trace").textContent = JSON.stringify({
+        allowed: ok,
+        chain_depth: chain.length,
+        attenuated_scopes: child.filter(s => parent.has(s)),
+        pqc_suite: "X25519_MLKEM768 + ML-DSA-87",
+        quorum_nodes: nodes,
+        violations: issues
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

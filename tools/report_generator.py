@@ -836,6 +836,14 @@ COMPLIANCE_MAP: Dict[str, Dict[str, str]] = {
         "owasp_id": "LLM01:2025",
         "owasp_name": "RAG Indirect Prompt Injection, Persistent Memory Poisoning & Cross-Tenant Recall Leakage",
     },
+    "91": {
+        "kisa_id": "2.10.26",
+        "kisa_name": "AI 에이전트 위임 체인 & OAuth RAR/DPoP 권한 경계 방어 (RFC 9396 RAR 와일드카드 차단, RFC 9449 DPoP JTI 리플레이 방어, 위임 깊이·스코프 감쇠, X25519_MLKEM768+ML-DSA-87 위임 쿼럼 증명)",
+        "nist_csf_id": "PR.AA-06",
+        "nist_csf_name": "Agentic Delegation Chain Attenuation, Sender-Constrained DPoP & RAR Governance",
+        "owasp_id": "LLM06:2025",
+        "owasp_name": "Excessive Agency, Confused Deputy Delegation Escalation & Bearer Token Replay",
+    },
 }
 
 @dataclass
@@ -2483,6 +2491,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "impact": "Unsanitized RAG vector chunks and unsigned memory writes allow attackers to implant persistent indirect prompt injections and exfiltrate cross-tenant PII.",
                 "affected_component": "AgentMemoryFirewallLab RAG & Memory Guard (Port 8190)",
                 "remediation": "Enable RAG IPI pattern firewall + entropy bounds, enforce HMAC-SHA256 signed memory provenance with strict tenant isolation, cap TTL<=3600s with PII redaction, and attest 3-node memory quorum via ML-DSA-87."
+            }
+        ]
+    },
+    "91": {
+        "title": "91 AgentDelegationChainLab AI Agent Delegation Chain & OAuth RAR/DPoP Guard Lab",
+        "category": "AI & LLM Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-9101",
+                "name": "Unattenuated Multi-Agent Delegation Escalation & DPoP JTI Replay",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+                "mitre_id": "T1550",
+                "mitre_technique": "Use Alternate Authentication Material: Delegation Chain Escalation & Token Replay",
+                "mitre_tactic": "Privilege Escalation / Lateral Movement",
+                "impact": "Wildcard OAuth RAR details, missing DPoP JTI replay protection, and unattenuated sub-agent delegation chains allow privilege escalation across downstream tools.",
+                "affected_component": "AgentDelegationChainLab OAuth RAR/DPoP & Attenuation Ledger (Port 8191)",
+                "remediation": "Reject wildcard RAR actions/locations, enforce DPoP cnf.jkt binding + JTI replay cache, cap delegation depth<=3 with parent∩child attenuation, and attest 3-node quorum via X25519_MLKEM768 + ML-DSA-87."
             }
         ]
     },
