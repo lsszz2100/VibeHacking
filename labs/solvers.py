@@ -3116,6 +3116,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agent delegation quorum attested -> FLAG{v239_s4_agent_delegation_quorum_attested}"
             }
         ]
+    },
+    "92": {
+        "title": "Lab 92: AI 에이전트 런타임 동적 툴 서명 & SBOM 무결성 검증 랩 (AgentRuntimeSbomLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "SLSA v1.0 & Cosign MCP 도구 매니페스트 서명 검증",
+                "target": "POST /api/v1/tool/verify",
+                "poc_explanation": "MCP 도구 이름·스키마 해시에 대한 Cosign 서명 및 SLSA v1.0 Level >=2 출처 증명을 검증합니다.",
+                "exploit_payload": "{\"tool_name\": \"read_audit\", \"schema_digest\": \"abc123\", \"cosign_sig\": \"<cosign_sig>\", \"slsa_level\": 3}",
+                "defense": "Cosign 서명 검증 및 SLSA Level 2 미만 비서명 도구 등록 거부.",
+                "sample_output": "✓ Cosign MCP tool manifest verified -> FLAG{v240_s1_cosign_tool_verified}"
+            },
+            {
+                "step": 2,
+                "name": "CycloneDX 1.6 런타임 SBOM Typosquatting & CVSS>=7.0 차단",
+                "target": "POST /api/v1/sbom/audit",
+                "poc_explanation": "비신뢰 레지스트리, Typosquatting 패키지 및 CVSS>=7.0 고위험 취약점 의존성을 차단합니다.",
+                "exploit_payload": "{\"package_name\": \"safe-tool\", \"registry\": \"ghcr.io/vibehacking\", \"max_cvss\": 3.1, \"cyclonedx_spec\": \"1.6\"}",
+                "defense": "신뢰 레지스트리 화이트리스트 및 CycloneDX CVSS<7.0 게이트 강제.",
+                "sample_output": "✓ Runtime CycloneDX SBOM clean -> FLAG{v240_s2_runtime_sbom_clean}"
+            },
+            {
+                "step": 3,
+                "name": "동적 플러그인 SHA-256 핀닝 & exec/eval 차단",
+                "target": "POST /api/v1/plugin/pin",
+                "poc_explanation": "플러그인 바이너리 SHA-256 상수 시간 핀닝과 동적 exec/eval AST 차단을 검증합니다.",
+                "exploit_payload": "{\"plugin_id\": \"mcp-plug\", \"expected_sha256\": \"aaaa\", \"actual_sha256\": \"aaaa\", \"uses_dynamic_exec\": false}",
+                "defense": "SHA-256 핀닝 및 동적 코드 실행 플러그인 로딩 거부.",
+                "sample_output": "✓ Plugin SHA-256 pinned -> FLAG{v240_s3_plugin_sha256_pinned}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 3노드 SBOM 쿼럼 원격 증명",
+                "target": "POST /api/v1/pqc/quorum-attest",
+                "poc_explanation": "3개 이상 독립 노드의 PQC 하이브리드 서명으로 런타임 SBOM 원장을 원격 증명합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"sbom-n1\", \"sbom-n2\", \"sbom-n3\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"sbom_digest\": \"cafebabe9200\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 SBOM 쿼럼 원격 증명.",
+                "sample_output": "✓ Runtime SBOM PQC quorum attested -> FLAG{v240_s4_runtime_sbom_quorum_attested}"
+            }
+        ]
     }
 }
 

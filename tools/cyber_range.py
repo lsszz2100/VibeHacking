@@ -232,6 +232,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "DELEG-QUORUM", "91", "delegation-pqc-quorum", "10.103.4.0/24", "10.103.4.40", None, "ML-DSA-87 Delegation Quorum", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 위임 쿼럼 원격 증명"),
         ],
     ),
+    "agent-runtime-sbom": RangeScenario(
+        id="agent-runtime-sbom",
+        title="AI 에이전트 런타임 툴 서명 & CycloneDX SBOM 킬체인",
+        difficulty="Expert",
+        description="SLSA Cosign 매니페스트 검증에서 시작해 CycloneDX SBOM Typosquatting/CVSS 차단, SHA-256 핀닝, ML-DSA-87 3노드 SBOM 쿼럼까지 검증합니다.",
+        jumpbox_port=18015,
+        hops=[
+            RangeHop(1, "COSIGN-EDGE", "92", "cosign-tool-gateway", "10.104.1.0/24", "10.104.1.10", 18015, "SLSA Cosign Verify", "T1195", "MCP 도구 매니페스트 Cosign 서명 및 SLSA v1.0 Level>=2 검증"),
+            RangeHop(2, "SBOM-GATE", "87", "cyclonedx-sbom-auditor", "10.104.2.0/24", "10.104.2.20", None, "CycloneDX CVSS Gate", "T1195", "신뢰 레지스트리 화이트리스트, Typosquatting 및 CVSS>=7.0 차단"),
+            RangeHop(3, "PLUGIN-PIN", "66", "plugin-sha256-broker", "10.104.3.0/24", "10.104.3.30", None, "SHA-256 Pinning & AST Guard", "T1059", "플러그인 SHA-256 핀닝 및 동적 exec/eval AST 차단 검증"),
+            RangeHop(4, "SBOM-QUORUM", "92", "sbom-pqc-quorum", "10.104.4.0/24", "10.104.4.40", None, "ML-DSA-87 SBOM Quorum", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 SBOM 쿼럼 원격 증명"),
+        ],
+    ),
 }
 
 

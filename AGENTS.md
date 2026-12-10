@@ -6,7 +6,7 @@
 
 ## 1. 프로젝트 개요 및 현재 상태 (Current Status)
 
-- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 503개 챕터)
+- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 504개 챕터)
   - **40대 심층 인제스천 챕터 완비**:
     1. `02_Network_Hacking/07_practical_packet_analysis_deepdive.md` (Wireshark 심층 해부, 패킷 분석, DNS 터널링, TLS 복호화)
     2. `06_Malware_Analysis/08_advanced_pdf_maldoc_structure_analysis_deepdive.md` (PDF 바이너리 객체, OLE/CFBF 매크로, CVE-2017-11882, CVE-2021-40444, 힙 스프레이)
@@ -50,7 +50,8 @@
     50. `69_LLM_Security/09_agentic_commerce_and_delegated_payment_security_deepdive.md` (AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 심층 분석: OAuth 2.0 RAR RFC 9396, DPoP RFC 9449, `NaN`/`Inf` 한도 우회 방어, TOCTOU 가격 변조 차단, 웹훅 멱등성 및 `X25519_MLKEM768` + `ML-DSA-87` 원장 증명)
   - **75개 전 챕터 웹 뷰어 / 온라인 리더 포털 구축**: Docsify 기반 다크 테마 웹 리더(`index.html`, `docs/`, `docs/vendor/` 오프라인 자산화 완비), `vhack docs [--port 3000]` 로컬 포털 CLI 완비
   - **75개 전 섹션 README.md 인덱스 동기화 완비**: [tools/sync_section_readmes.py](tools/sync_section_readmes.py)를 통한 자동 동기화 (26개 섹션 목차 테이블 코드 누출 전면 정제 완료)
-- **인터랙티브 실습 랩 (Docker Labs)**: **총 91개 골든 실전 랩 완비** (`labs/01` ~ `labs/91`)
+- **인터랙티브 실습 랩 (Docker Labs)**: **총 92개 골든 실전 랩 완비** (`labs/01` ~ `labs/92`)
+  - **Lab 92 (AgentRuntimeSbomLab)**: AI 에이전트 런타임 동적 툴 서명 & SBOM 무결성 검증 랩 (포트: `8192`, `127.0.0.1` 루프백 격리)
   - **Lab 91 (AgentDelegationChainLab)**: AI 에이전트 위임 체인 & OAuth RAR/DPoP 권한 경계 방어 랩 (포트: `8191`, `127.0.0.1` 루프백 격리)
   - **Lab 90 (AgentMemoryFirewallLab)**: AI 에이전트 메모리 방화벽 & RAG 컨텍스트 증명 랩 (포트: `8190`, `127.0.0.1` 루프백 격리)
   - **Lab 89 (AgenticOsKernelPolicyLab)**: 에이전틱 OS 커널 격리 & eBPF LSM 정책 랩 (포트: `8189`, `127.0.0.1` 루프백 격리)
@@ -1010,6 +1011,12 @@ node wargame/scripts/solve-derivable.js
   - **Docsify 웹 뷰어 플러그인 고도화**: Mermaid 10 실시간 다이어그램 렌더링, `docsify-pagination` 챕터 이동 네비게이션, `docsify-copy-code` 코드 복사, `zoom-image` 이미지 확대, 상단 고정 네비게이션 바 & 실습 랩/워게임 원클릭 연동 배너 배치
   - **17개 랩 124개 무결성 테스트 통과**: `vhack lab test --all` -> 17개 랩 124개 테스트 100% All Green, 전체 Pytest 127개 테스트 통과
   - **원격 저장소 동기화**: `main` 브랜치 커밋(`64e82c1`, `4f0fdfc`) 원격 저장소(`https://github.com/lsszz2100/VibeHacking.git`) 푸시 완료
+- **2026-12-10 (v2.40.0 — 92번째 골든 랩 · 61대 심층 인제스천 · 런타임 툴 서명/SBOM & 코드품질 개선 완결 — 504챕터 · 92랩 · 104트랙 / 3,640제 · 58시뮬레이터)**:
+  - **코드리뷰·버그수정·보안점검**: `tools/ai_duel_arena.py` 단독 실행 시 `ModuleNotFoundError: No module named 'tools'` 수정(`REPO_ROOT` `sys.path` 보강); `labs/91_agent_delegation_chain_lab/app/main.py` 장기 가동 시 `seen_jtis` 상한(10,000)·`events` `deque(maxlen=1000)` 메모리 고갈 방어 및 RAR `actions`/`locations` 타입 정규화
+  - **Lab 92 `AgentRuntimeSbomLab` 신설**: `labs/92_agent_runtime_sbom_lab/` (SLSA v1.0 & Cosign MCP 도구 매니페스트 서명, CycloneDX 1.6 Typosquatting/CVSS>=7.0 차단, 동적 플러그인 SHA-256 핀닝 & `exec`/`eval` AST 차단, `X25519_MLKEM768` + `ML-DSA-87` 3노드 SBOM 쿼럼 원격 증명, 포트 `8192`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
+  - **교재 504챕터(61대 심층 인제스천) & 워게임 104트랙 / 3,640제 · Simulator #58 완비**: `35_Supply_Chain_Attacks/09_agent_runtime_sbom_and_tool_signing_deepdive.md`, Track 104 `agentsig` (`tools/add_track_104_agentsig.py`), `wargame/simulators/agent_runtime_sbom_sim.html` 신설 및 4대 사전 감사 게이트(`verify`, `leakscan`, `solve-derivable`, `audit --strict`) 0결함 통과
+  - **4대 공방 아레나 & CTF 확장**: `cyber_range.py`(`agent-runtime-sbom`), `soc_arena.py`(`agent-runtime-sbom-tamper`), `patch_arena.py`(`agent-runtime-sbom-guard`), `ai_duel_arena.py` 및 `ctf/server.py`(`LAB92_AGENT_RUNTIME_SBOM`) 연동 완결
+  - **오프라인 번들 & 리포트**: `release/v2.40.0/vibe-hacking-v2.40.0-offline.tar.gz` (12.03MB, SHA-256 `9fa604e7d93523d31415151f8fa17466a0de382a109cd27bcb1e1ae9d81eb4c5`), `reports/v2.40.0_enterprise_audit.{md,json}`, `reports/team_drill_latest.json`, `reports/agent_eval_latest.json` 갱신 완료
 - **2026-12-10 (v2.39.0 — 91번째 골든 랩 · 60대 심층 인제스천 · 코드리뷰/보안점검/리팩터링 완결 — 503챕터 · 91랩 · 103트랙 / 3,605제 · 57시뮬레이터)**:
   - **코드리뷰·보안점검·리팩터링 수정**: `portal/server.py` 500 예외 내부 정보 노출(CWE-209) 차단 및 서버 로깅 전환, `download_compliance_report` 포맷 매핑 테이블 리팩터링, `exec_in_lab` `os.popen`/`os.exec`/`pty.spawn`/`__import__` 차단 강화; `tools/patch_arena.py` 10대 불리언 가드 평가기 `_make_boolean_guard_evaluator()` 팩토리로 통합 리팩터링
   - **Lab 91 `AgentDelegationChainLab` 신설**: `labs/91_agent_delegation_chain_lab/` (OAuth 2.0 RAR RFC 9396 와일드카드 차단, DPoP RFC 9449 `cnf.jkt` 및 JTI 리플레이 방어, 위임 깊이 `<=3`·순환 금지·스코프 교집합 감쇠 원장, `X25519_MLKEM768` + `ML-DSA-87` 3노드 위임 쿼럼 원격 증명, 포트 `8191`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 6/6 단위 테스트 통과)

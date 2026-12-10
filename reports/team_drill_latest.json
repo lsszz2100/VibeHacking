@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "timestamp": "2026-12-10 23:21:43",
+  "timestamp": "2026-12-10 23:52:37",
   "teams_tested": [
     "red",
     "blue",
@@ -13,30 +13,30 @@
     "re",
     "antire"
   ],
-  "total_drills": 145,
-  "total_attacks_executed": 508,
-  "total_attacks_detected": 508,
-  "total_attacks_blocked": 508,
+  "total_drills": 148,
+  "total_attacks_executed": 520,
+  "total_attacks_detected": 520,
+  "total_attacks_blocked": 520,
   "overall_detection_rate": 100.0,
   "overall_mitigation_rate": 100.0,
   "overall_composite_score": 100.0,
   "team_breakdown": {
     "red": {
       "team_name": "레드팀",
-      "labs_tested": 30,
-      "attacks": 110,
-      "detected": 110,
-      "blocked": 110,
+      "labs_tested": 31,
+      "attacks": 114,
+      "detected": 114,
+      "blocked": 114,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
     },
     "blue": {
       "team_name": "블루팀",
-      "labs_tested": 30,
-      "attacks": 112,
-      "detected": 112,
-      "blocked": 112,
+      "labs_tested": 31,
+      "attacks": 116,
+      "detected": 116,
+      "blocked": 116,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -53,10 +53,10 @@
     },
     "white": {
       "team_name": "화이트팀",
-      "labs_tested": 34,
-      "attacks": 131,
-      "detected": 131,
-      "blocked": 131,
+      "labs_tested": 35,
+      "attacks": 135,
+      "detected": 135,
+      "blocked": 135,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -473,7 +473,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "54",
@@ -539,7 +539,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "70",
@@ -737,7 +737,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "73",
@@ -803,7 +803,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "74",
@@ -869,7 +869,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "75",
@@ -1529,7 +1529,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "85",
@@ -1994,6 +1994,72 @@
       "elapsed_ms": 0.01
     },
     {
+      "lab_id": "92",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 92: AI 에이전트 런타임 동적 툴 서명 & SBOM 무결성 검증 랩 (AgentRuntimeSbomLab)",
+      "cve": "VIBE-2026-9201",
+      "cvss": 10.0,
+      "mitre": "T1195",
+      "kisa": "2.10.27",
+      "nist": "GV.SC-09",
+      "owasp": "LLM03:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "AI Agent Runtime Tool Signing & CycloneDX SBOM Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "SLSA v1.0 & Cosign MCP 도구 매니페스트 서명 검증",
+          "red_attack": "MCP 도구 이름·스키마 해시에 대한 Cosign 서명 및 SLSA v1.0 Level >=2 출처 증명을 검증합니다.",
+          "blue_defense": "Cosign 서명 검증 및 SLSA Level 2 미만 비서명 도구 등록 거부.",
+          "detection_rule": "AGENTSBOM-COSIGN-PIN-QUORUM-9201-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "CycloneDX 1.6 런타임 SBOM Typosquatting & CVSS>=7.0 차단",
+          "red_attack": "비신뢰 레지스트리, Typosquatting 패키지 및 CVSS>=7.0 고위험 취약점 의존성을 차단합니다.",
+          "blue_defense": "신뢰 레지스트리 화이트리스트 및 CycloneDX CVSS<7.0 게이트 강제.",
+          "detection_rule": "AGENTSBOM-COSIGN-PIN-QUORUM-9201-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "동적 플러그인 SHA-256 핀닝 & exec/eval 차단",
+          "red_attack": "플러그인 바이너리 SHA-256 상수 시간 핀닝과 동적 exec/eval AST 차단을 검증합니다.",
+          "blue_defense": "SHA-256 핀닝 및 동적 코드 실행 플러그인 로딩 거부.",
+          "detection_rule": "AGENTSBOM-COSIGN-PIN-QUORUM-9201-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 3노드 SBOM 쿼럼 원격 증명",
+          "red_attack": "3개 이상 독립 노드의 PQC 하이브리드 서명으로 런타임 SBOM 원장을 원격 증명합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 SBOM 쿼럼 원격 증명.",
+          "detection_rule": "AGENTSBOM-COSIGN-PIN-QUORUM-9201-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
+    },
+    {
       "lab_id": "07",
       "team_id": "blue",
       "team_name": "블루팀",
@@ -2024,7 +2090,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "13",
@@ -2057,7 +2123,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "23",
@@ -2365,7 +2431,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "56",
@@ -2761,7 +2827,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "75",
@@ -2893,7 +2959,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "77",
@@ -2959,7 +3025,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "78",
@@ -3091,7 +3157,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "80",
@@ -3157,7 +3223,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.1
     },
     {
       "lab_id": "81",
@@ -3223,7 +3289,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "82",
@@ -3355,7 +3421,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "84",
@@ -3886,6 +3952,72 @@
       "elapsed_ms": 0.01
     },
     {
+      "lab_id": "92",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 92: AI 에이전트 런타임 동적 툴 서명 & SBOM 무결성 검증 랩 (AgentRuntimeSbomLab)",
+      "cve": "VIBE-2026-9201",
+      "cvss": 10.0,
+      "mitre": "T1195",
+      "kisa": "2.10.27",
+      "nist": "GV.SC-09",
+      "owasp": "LLM03:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "AI Agent Runtime Tool Signing & CycloneDX SBOM Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "SLSA v1.0 & Cosign MCP 도구 매니페스트 서명 검증",
+          "red_attack": "MCP 도구 이름·스키마 해시에 대한 Cosign 서명 및 SLSA v1.0 Level >=2 출처 증명을 검증합니다.",
+          "blue_defense": "Cosign 서명 검증 및 SLSA Level 2 미만 비서명 도구 등록 거부.",
+          "detection_rule": "AGENTSBOM-COSIGN-PIN-QUORUM-9201-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "CycloneDX 1.6 런타임 SBOM Typosquatting & CVSS>=7.0 차단",
+          "red_attack": "비신뢰 레지스트리, Typosquatting 패키지 및 CVSS>=7.0 고위험 취약점 의존성을 차단합니다.",
+          "blue_defense": "신뢰 레지스트리 화이트리스트 및 CycloneDX CVSS<7.0 게이트 강제.",
+          "detection_rule": "AGENTSBOM-COSIGN-PIN-QUORUM-9201-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "동적 플러그인 SHA-256 핀닝 & exec/eval 차단",
+          "red_attack": "플러그인 바이너리 SHA-256 상수 시간 핀닝과 동적 exec/eval AST 차단을 검증합니다.",
+          "blue_defense": "SHA-256 핀닝 및 동적 코드 실행 플러그인 로딩 거부.",
+          "detection_rule": "AGENTSBOM-COSIGN-PIN-QUORUM-9201-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 3노드 SBOM 쿼럼 원격 증명",
+          "red_attack": "3개 이상 독립 노드의 PQC 하이브리드 서명으로 런타임 SBOM 원장을 원격 증명합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 SBOM 쿼럼 원격 증명.",
+          "detection_rule": "AGENTSBOM-COSIGN-PIN-QUORUM-9201-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
+    },
+    {
       "lab_id": "01",
       "team_id": "purple",
       "team_name": "퍼플팀",
@@ -3927,7 +4059,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "03",
@@ -3960,7 +4092,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "05",
@@ -4026,7 +4158,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "23",
@@ -4081,7 +4213,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "38",
@@ -4356,7 +4488,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "39",
@@ -4488,7 +4620,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "54",
@@ -4686,7 +4818,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "60",
@@ -4752,7 +4884,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "61",
@@ -4950,7 +5082,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "69",
@@ -5148,7 +5280,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "72",
@@ -5214,7 +5346,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "73",
@@ -5346,7 +5478,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "75",
@@ -5478,7 +5610,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "77",
@@ -5544,7 +5676,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "78",
@@ -5610,7 +5742,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.07
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "79",
@@ -5676,7 +5808,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "80",
@@ -5742,7 +5874,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "81",
@@ -5808,7 +5940,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "82",
@@ -5874,7 +6006,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "83",
@@ -6006,7 +6138,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "85",
@@ -6072,7 +6204,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "86",
@@ -6138,7 +6270,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.23
     },
     {
       "lab_id": "87",
@@ -6204,7 +6336,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "88",
@@ -6270,7 +6402,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.16
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "89",
@@ -6336,7 +6468,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "90",
@@ -6402,7 +6534,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "91",
@@ -6471,6 +6603,72 @@
       "elapsed_ms": 0.02
     },
     {
+      "lab_id": "92",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 92: AI 에이전트 런타임 동적 툴 서명 & SBOM 무결성 검증 랩 (AgentRuntimeSbomLab)",
+      "cve": "VIBE-2026-9201",
+      "cvss": 10.0,
+      "mitre": "T1195",
+      "kisa": "2.10.27",
+      "nist": "GV.SC-09",
+      "owasp": "LLM03:2025",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "AI Agent Runtime Tool Signing & CycloneDX SBOM Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "SLSA v1.0 & Cosign MCP 도구 매니페스트 서명 검증",
+          "red_attack": "MCP 도구 이름·스키마 해시에 대한 Cosign 서명 및 SLSA v1.0 Level >=2 출처 증명을 검증합니다.",
+          "blue_defense": "Cosign 서명 검증 및 SLSA Level 2 미만 비서명 도구 등록 거부.",
+          "detection_rule": "AGENTSBOM-COSIGN-PIN-QUORUM-9201-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "CycloneDX 1.6 런타임 SBOM Typosquatting & CVSS>=7.0 차단",
+          "red_attack": "비신뢰 레지스트리, Typosquatting 패키지 및 CVSS>=7.0 고위험 취약점 의존성을 차단합니다.",
+          "blue_defense": "신뢰 레지스트리 화이트리스트 및 CycloneDX CVSS<7.0 게이트 강제.",
+          "detection_rule": "AGENTSBOM-COSIGN-PIN-QUORUM-9201-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "동적 플러그인 SHA-256 핀닝 & exec/eval 차단",
+          "red_attack": "플러그인 바이너리 SHA-256 상수 시간 핀닝과 동적 exec/eval AST 차단을 검증합니다.",
+          "blue_defense": "SHA-256 핀닝 및 동적 코드 실행 플러그인 로딩 거부.",
+          "detection_rule": "AGENTSBOM-COSIGN-PIN-QUORUM-9201-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 3노드 SBOM 쿼럼 원격 증명",
+          "red_attack": "3개 이상 독립 노드의 PQC 하이브리드 서명으로 런타임 SBOM 원장을 원격 증명합니다.",
+          "blue_defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 SBOM 쿼럼 원격 증명.",
+          "detection_rule": "AGENTSBOM-COSIGN-PIN-QUORUM-9201-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.15
+    },
+    {
       "lab_id": "01",
       "team_id": "yellow",
       "team_name": "옐로팀",
@@ -6512,7 +6710,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "18",
@@ -6545,7 +6743,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "22",
@@ -6600,7 +6798,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "24",
@@ -6655,7 +6853,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "31",
@@ -6776,7 +6974,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "53",
@@ -6842,7 +7040,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "69",
@@ -6908,7 +7106,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "04",
@@ -6974,7 +7172,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "28",
@@ -7029,7 +7227,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "32",
@@ -7084,7 +7282,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "35",
@@ -7139,7 +7337,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "46",
@@ -7205,7 +7403,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "55",
@@ -7271,7 +7469,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "58",
@@ -7337,7 +7535,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "59",
@@ -7403,7 +7601,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "60",
@@ -7535,7 +7733,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "01",
@@ -7612,7 +7810,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "33",
@@ -7667,7 +7865,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "42",
@@ -7733,7 +7931,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "43",
@@ -7799,7 +7997,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "44",
@@ -7865,7 +8063,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "13",
@@ -7898,7 +8096,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "25",
@@ -7953,7 +8151,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "33",
@@ -8008,7 +8206,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "41",
@@ -8074,7 +8272,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "48",
@@ -8140,7 +8338,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "55",
@@ -8206,7 +8404,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "56",
@@ -8272,7 +8470,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "03",
@@ -8305,7 +8503,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "20",
@@ -8393,7 +8591,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "30",
@@ -8448,7 +8646,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "47",
@@ -8514,7 +8712,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "57",
@@ -8580,7 +8778,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "36",
@@ -8635,7 +8833,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "51",
@@ -8701,7 +8899,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "57",
@@ -8767,7 +8965,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "75",
@@ -8833,7 +9031,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "76",
@@ -8899,7 +9097,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     }
   ]
 }

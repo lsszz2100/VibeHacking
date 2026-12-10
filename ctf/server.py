@@ -1776,6 +1776,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "OAuth RAR 와일드카드 차단, DPoP JTI 리플레이 방어, 위임 깊이<=3 감쇠 후 3노드 위임 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB92_AGENT_RUNTIME_SBOM": {
+                "id": "LAB92_AGENT_RUNTIME_SBOM",
+                "title": "AgentRuntimeSbomLab: AI Agent Runtime Tool Signing & SBOM Integrity",
+                "category": "supplychain",
+                "initial_points": 500,
+                "flag": "FLAG{v240_s4_runtime_sbom_quorum_attested}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "SLSA Cosign 서명, CycloneDX SBOM CVSS<7.0 게이트, SHA-256 핀닝 후 3노드 SBOM 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

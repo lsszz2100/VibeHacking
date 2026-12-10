@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agent-runtime-sbom-lab:
+    build: .
+    container_name: vhack-lab92-agent-runtime-sbom
+    ports:
+      - "127.0.0.1:8192:8192"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

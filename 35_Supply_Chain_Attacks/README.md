@@ -163,6 +163,7 @@ source /tmp/supply-chain-lab/bin/activate
 | [06_supply_chain_ctf_lab.md](./06_supply_chain_ctf_lab.md) | **공급망 공격 CTF 실습 랩** — version: "3.9" |
 | [07_advanced_software_supply_chain_and_slsa_deepdive.md](./07_advanced_software_supply_chain_and_slsa_deepdive.md) | **소프트웨어 공급망 보안 심층 분석: SLSA v1.0, Sigstore, CycloneDX SBOM 및 빌드 파이프라인 방어 아키텍처** — 현대 애플리케이션의 80%~90% 이상은 오픈소스 라이브러리와 서드파티 패키지로 구성됩니다. 개발자가 직접 작성하는 코드는 전체 코드베이스의 일부분에 불과하며, 애플리케이션의 런타임 ... |
 | [08_agentic_supply_chain_slsa_cosign_deepdive.md](./08_agentic_supply_chain_slsa_cosign_deepdive.md) | **AI 에이전트 공급망 SLSA v1.0 & Sigstore Cosign 보안 심층 해부** — 자율 코딩·배포 AI 에이전트는 스스로 패키지를 검색·설치하고 외부 MCP(Model Context Protocol) 도구를 동적으로 연결합니다. 이로 인해 LLM ... |
+| [09_agent_runtime_sbom_and_tool_signing_deepdive.md](./09_agent_runtime_sbom_and_tool_signing_deepdive.md) | **AI 에이전트 런타임 동적 툴 서명 & CycloneDX SBOM 무결성 검증 심층 해부 (Deep Dive)** — 자율 AI 에이전트는 실행 중 외부 MCP 서버, Python 플러그인, 동적 패키지를 불러와 도구를 확장합니다. 빌드 시점(Build-time) 서명만으로는 런타임... |
 
 ---
 

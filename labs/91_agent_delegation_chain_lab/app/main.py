@@ -4,7 +4,8 @@ import hashlib
 import hmac
 import secrets
 import time
-from typing import Any, Dict, List, Set
+from collections import deque
+from typing import Any, Deque, Dict, List, Set
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -20,6 +21,7 @@ _MAX_DELEGATION_DEPTH = 3
 _MAX_TTL_SECONDS = 300
 _ALLOWED_ACTIONS = {"read", "list", "summarize", "query_readonly"}
 
+_MAX_SEEN_JTIS = 10000
 _STATE: Dict[str, Any] = {
     "hardened": False,
     "rar_strict_mode": False,
@@ -27,7 +29,7 @@ _STATE: Dict[str, Any] = {
     "attenuation_enforced": False,
     "pqc_quorum_attested": False,
     "seen_jtis": set(),
-    "events": [],
+    "events": deque(maxlen=1000),
 }
 
 
@@ -101,8 +103,10 @@ def verify_rar_authorization(req: RarVerifyRequest) -> Dict[str, Any]:
         raise HTTPException(status_code=400, detail="authorization_details must not be empty")
 
     for detail in req.authorization_details:
-        actions = detail.get("actions", [])
-        locations = detail.get("locations", [])
+        raw_actions = detail.get("actions", [])
+        raw_locations = detail.get("locations", [])
+        actions = raw_actions if isinstance(raw_actions, list) else [raw_actions]
+        locations = raw_locations if isinstance(raw_locations, list) else [raw_locations]
         if "*" in actions or "*" in locations or "admin" in actions:
             if _STATE["rar_strict_mode"] or _STATE["hardened"]:
                 _STATE["events"].append({"stage": "rar", "blocked": True, "reason": "wildcard_or_admin"})
@@ -141,6 +145,8 @@ def verify_dpop_proof(req: DpopVerifyRequest) -> Dict[str, Any]:
             "flag": _derive_flag("dpop_replay"),
         }
 
+    if len(seen) >= _MAX_SEEN_JTIS:
+        seen.clear()
     seen.add(req.jti)
     return {"accepted": True, "jti": req.jti, "htm": req.htm.upper(), "htu": req.htu}
 

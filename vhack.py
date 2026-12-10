@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.39.0"
+VERSION = "2.40.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -882,6 +882,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 에이전트 위임 체인 관제기: http://localhost:8191",
         "difficulty": "★★★★★",
         "related": [31, 47, 66, 82, 83, 88, 89, 90],
+    },
+    "92": {
+        "name": "AI 에이전트 런타임 동적 툴 서명 & SBOM 무결성 검증 랩",
+        "dir":  "92_agent_runtime_sbom_lab",
+        "desc": "AgentRuntimeSbomLab: SLSA v1.0 & Cosign MCP 도구 매니페스트 서명 검증 · CycloneDX 1.6 런타임 SBOM Typosquatting & CVSS>=7.0 차단 · 동적 플러그인 SHA-256 핀닝 & exec/eval 차단 · X25519_MLKEM768 + ML-DSA-87 3노드 SBOM 쿼럼 원격 증명",
+        "url":  "웹 콘솔 & 에이전트 런타임 SBOM 관제기: http://localhost:8192",
+        "difficulty": "★★★★★",
+        "related": [41, 47, 66, 87, 88, 90, 91],
     },
 }
 

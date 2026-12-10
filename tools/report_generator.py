@@ -844,6 +844,14 @@ COMPLIANCE_MAP: Dict[str, Dict[str, str]] = {
         "owasp_id": "LLM06:2025",
         "owasp_name": "Excessive Agency, Confused Deputy Delegation Escalation & Bearer Token Replay",
     },
+    "92": {
+        "kisa_id": "2.10.27",
+        "kisa_name": "AI 에이전트 런타임 동적 툴 서명 & SBOM 무결성 검증 (SLSA v1.0 Cosign 서명, CycloneDX 1.6 Typosquatting/CVSS 차단, SHA-256 핀닝, X25519_MLKEM768+ML-DSA-87 SBOM 쿼럼 증명)",
+        "nist_csf_id": "GV.SC-09",
+        "nist_csf_name": "Runtime Agentic Tool Signing, CycloneDX SBOM & PQC Quorum Attestation",
+        "owasp_id": "LLM03:2025",
+        "owasp_name": "Supply Chain Vulnerabilities, Unsigned MCP Tool Rug-Pull & Unpinned Dynamic Plugins",
+    },
 }
 
 @dataclass
@@ -2508,6 +2516,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "impact": "Wildcard OAuth RAR details, missing DPoP JTI replay protection, and unattenuated sub-agent delegation chains allow privilege escalation across downstream tools.",
                 "affected_component": "AgentDelegationChainLab OAuth RAR/DPoP & Attenuation Ledger (Port 8191)",
                 "remediation": "Reject wildcard RAR actions/locations, enforce DPoP cnf.jkt binding + JTI replay cache, cap delegation depth<=3 with parent∩child attenuation, and attest 3-node quorum via X25519_MLKEM768 + ML-DSA-87."
+            }
+        ]
+    },
+    "92": {
+        "title": "92 AgentRuntimeSbomLab AI Agent Runtime Tool Signing & SBOM Integrity Lab",
+        "category": "Supply Chain Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-9201",
+                "name": "Unsigned MCP Tool Rug-Pull & Unpinned Runtime SBOM Dependency Poisoning",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1195",
+                "mitre_technique": "Supply Chain Compromise: Runtime Tool Signing & CycloneDX SBOM Bypass",
+                "mitre_tactic": "Initial Access / Execution",
+                "impact": "Unsigned MCP tool manifests, typosquatted packages from untrusted registries, and unpinned dynamic plugins enable arbitrary code execution in autonomous agent runtimes.",
+                "affected_component": "AgentRuntimeSbomLab Cosign & CycloneDX Gate (Port 8192)",
+                "remediation": "Mandate SLSA v1.0 >=2 + Cosign tool manifest signatures, enforce trusted-registry CycloneDX 1.6 SBOM CVSS<7.0 gates, pin plugin SHA-256 digests without dynamic exec, and attest 3-node SBOM quorum via X25519_MLKEM768 + ML-DSA-87."
             }
         ]
     },

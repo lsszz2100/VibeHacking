@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator #58 — AI Agent Runtime Tool Signing &amp; SBOM Guard</title>
+  <style>
+    :root { --bg:#0b1020; --card:#131b2e; --border:#253252; --text:#e6edf7; --muted:#9fb0d0; --accent:#38bdf8; --ok:#22c55e; --bad:#ef4444; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:24px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    h1 { font-size:1.5rem; margin:0 0 8px; color:var(--accent); }
+    p.sub { color:var(--muted); margin:0 0 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    label { display:block; font-size:.85rem; color:var(--muted); margin:8px 0 4px; }
+    input, select, button { width:100%; padding:9px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); box-sizing:border-box; }
+    button { margin-top:12px; background:var(--accent); color:#04111d; font-weight:700; cursor:pointer; border:none; }
+    pre { background:#090d18; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:.82rem; }
+    .ok { color:var(--ok); font-weight:700; }
+    .bad { color:var(--bad); font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>📦 Simulator #58 — AI 에이전트 런타임 툴 서명 &amp; CycloneDX SBOM 시뮬레이터</h1>
+    <p class="sub">Lab 92 (AgentRuntimeSbomLab) · Track 104 (agentsig) 연계 인터랙티브 시뮬레이터</p>
+    <div class="grid">
+      <div class="card">
+        <h3>1. SLSA / Cosign &amp; CycloneDX SBOM</h3>
+        <label>도구 매니페스트 Cosign 서명</label>
+        <select id="cosignOk">
+          <option value="valid">유효한 Cosign 서명 (SLSA v1.0 L3)</option>
+          <option value="forged">비서명 / 위조 매니페스트</option>
+        </select>
+        <label>패키지 이름 &amp; 레지스트리</label>
+        <select id="pkgState">
+          <option value="clean">safe-tool @ ghcr.io/vibehacking (CVSS 3.1)</option>
+          <option value="typosquat">mcp-shad0w (Typosquatting)</option>
+          <option value="highcvss">legacy-parser (CVSS 8.8)</option>
+        </select>
+      </div>
+      <div class="card">
+        <h3>2. SHA-256 핀닝 &amp; PQC 쿼럼</h3>
+        <label>플러그인 SHA-256 &amp; 동적 exec</label>
+        <select id="pinState">
+          <option value="pinned">SHA-256 일치 &amp; exec/eval 없음</option>
+          <option value="mismatch">SHA-256 불일치</option>
+          <option value="dynexec">동적 exec/eval 포함</option>
+        </select>
+        <label>PQC 쿼럼 노드 수</label>
+        <input id="quorumNodes" type="number" value="3" min="1" max="7" />
+        <button onclick="runSim()">런타임 SBOM 무결성 검증</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h3>검증 결과</h3>
+      <div id="verdict">대기 중...</div>
+      <pre id="trace">{}</pre>
+    </div>
+  </div>
+  <script>
+    function runSim() {
+      const cosign = document.getElementById("cosignOk").value;
+      const pkg = document.getElementById("pkgState").value;
+      const pin = document.getElementById("pinState").value;
+      const nodes = parseInt(document.getElementById("quorumNodes").value, 10) || 0;
+      const issues = [];
+      if (cosign !== "valid") issues.push("COSIGN_SIGNATURE_INVALID");
+      if (pkg === "typosquat") issues.push("TYPOSQUAT_PACKAGE_BLOCKED");
+      if (pkg === "highcvss") issues.push("SBOM_CVSS_GE_7_BLOCKED");
+      if (pin === "mismatch") issues.push("PLUGIN_SHA256_MISMATCH");
+      if (pin === "dynexec") issues.push("DYNAMIC_EXEC_AST_BLOCKED");
+      if (nodes < 3) issues.push("PQC_SBOM_QUORUM_INSUFFICIENT");
+      const ok = issues.length === 0;
+      document.getElementById("verdict").innerHTML = ok
+        ? '<span class="ok">✅ PASS — 런타임 툴 서명 &amp; CycloneDX SBOM 무결성 검증 완료</span>'
+        : '<span class="bad">🛑 BLOCKED — ' + issues.join(", ") + '</span>';
+      document.getElementById("trace").textContent = JSON.stringify({
+        approved: ok,
+        cyclonedx_spec: "1.6",
+        pqc_suite: "X25519_MLKEM768 + ML-DSA-87",
+        quorum_nodes: nodes,
+        violations: issues
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

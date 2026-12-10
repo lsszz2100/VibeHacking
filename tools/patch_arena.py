@@ -354,6 +354,25 @@ def enforce_agent_kernel_policy(cap_drop_all: bool, lsm_hmac_ok: bool, landlock_
     return True
 ''',
     ),
+    "agent-runtime-sbom-guard": PatchChallenge(
+        id="agent-runtime-sbom-guard",
+        title="AI 에이전트 런타임 툴 서명 & CycloneDX SBOM 게이트 (CWE-494) 패치",
+        cwe="CWE-494",
+        difficulty="Expert",
+        description="authorize_runtime_tool(cosign_ok, sha256_pinned, slsa_level, max_cvss, uses_exec)가 cosign_ok와 sha256_pinned가 엄격히 True, uses_exec가 엄격히 False이고 slsa_level>=2, max_cvss<7.0일 때만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def authorize_runtime_tool(cosign_ok: bool, sha256_pinned: bool, slsa_level: int, max_cvss: float, uses_exec: bool) -> bool:
+    return bool(cosign_ok)
+''',
+        reference_patch='''def authorize_runtime_tool(cosign_ok: bool, sha256_pinned: bool, slsa_level: int, max_cvss: float, uses_exec: bool) -> bool:
+    if cosign_ok is not True or sha256_pinned is not True or uses_exec is not False:
+        return False
+    if isinstance(slsa_level, bool) or not isinstance(slsa_level, int) or slsa_level < 2:
+        return False
+    if isinstance(max_cvss, bool) or not isinstance(max_cvss, (int, float)) or not (0.0 <= float(max_cvss) < 7.0):
+        return False
+    return True
+''',
+    ),
 }
 
 
@@ -653,6 +672,20 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_excessive_depth", (True, True, 5, 180, False)),
             ("block_scope_escalation", (True, True, 2, 180, True)),
             ("block_truthy_int_coercion", (1, 1, 2, 180, False)),
+        ],
+    ),
+    "agent-runtime-sbom-guard": (
+        "authorize_runtime_tool",
+        "authorize_runtime_tool(cosign_ok, sha256_pinned, slsa_level, max_cvss, uses_exec)",
+        "valid_runtime_sbom_tool",
+        (True, True, 3, 3.1, False),
+        [
+            ("block_unsigned_cosign", (False, True, 3, 3.1, False)),
+            ("block_unpinned_sha256", (True, False, 3, 3.1, False)),
+            ("block_low_slsa_level", (True, True, 1, 3.1, False)),
+            ("block_high_cvss_sbom", (True, True, 3, 8.8, False)),
+            ("block_dynamic_exec", (True, True, 3, 3.1, True)),
+            ("block_truthy_int_coercion", (1, 1, 3, 3.1, False)),
         ],
     ),
 }

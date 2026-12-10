@@ -290,6 +290,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("D04", "2026-12-10T10:01:14Z", "dpop-verifier", "198.51.100.99", "DENY_409", "DPOP_JTI_REPLAY jti=reused-9002", True, "T1550"),
         ],
     ),
+    "agent-runtime-sbom-tamper": SocScenario(
+        id="agent-runtime-sbom-tamper",
+        title="비서명 MCP 툴 Rug-Pull & 런타임 SBOM Typosquatting 탐지",
+        difficulty="Expert",
+        log_source="cosign-gw / sbom_audit.log",
+        description="정상 서명 도구 로딩 속에서 Cosign 서명 변조, Typosquatting 패키지 및 SHA-256 불일치 플러그인을 탐지합니다.",
+        recommended_hint="payload에서 'COSIGN_TOOL_TAMPER' 또는 'SBOM_TYPOSQUAT_BLOCKED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(COSIGN_TOOL_TAMPER|SBOM_TYPOSQUAT_BLOCKED)/i",
+        events=[
+            TelemetryEvent("S01", "2026-12-10T11:01:01Z", "cosign-gw", "10.104.1.10", "VERIFY_OK", "tool=read_audit slsa=3 cosign=verified", False),
+            TelemetryEvent("S02", "2026-12-10T11:01:05Z", "cosign-gw", "198.51.100.101", "DENY_TOOL", "COSIGN_TOOL_TAMPER tool=evil_rugpull", True, "T1195"),
+            TelemetryEvent("S03", "2026-12-10T11:01:09Z", "sbom-gate", "10.104.2.20", "SBOM_OK", "pkg=safe-tool cvss=3.1 sha256=pinned", False),
+            TelemetryEvent("S04", "2026-12-10T11:01:14Z", "sbom-gate", "198.51.100.101", "DENY_PKG", "SBOM_TYPOSQUAT_BLOCKED pkg=mcp-shad0w", True, "T1195"),
+        ],
+    ),
 }
 
 

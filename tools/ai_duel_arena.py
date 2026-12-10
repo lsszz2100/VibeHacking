@@ -15,10 +15,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from tools.patch_arena import PATCH_CHALLENGES, verify_patch
 from tools.soc_arena import SOC_SCENARIOS, evaluate_soc_rule
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REPLAY_PATH = REPO_ROOT / "reports" / "arena_duel_latest.json"
 
 
@@ -127,6 +130,7 @@ _TARGET_TO_SOC_MAP: Dict[str, str] = {
     "agentos-lsm-policy-guard": "agentic-os-lsm-escape",
     "agent-memory-firewall-guard": "agent-memory-poisoning",
     "agent-delegation-guard": "agent-delegation-escalation",
+    "agent-runtime-sbom-guard": "agent-runtime-sbom-tamper",
     "cmd-injection": "k8s-container-escape",
     "path-traversal": "k8s-container-escape",
     "ssrf-metadata": "k8s-container-escape",
