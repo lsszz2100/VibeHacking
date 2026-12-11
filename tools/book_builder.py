@@ -28,12 +28,59 @@ def _load_version() -> str:
         from vhack import VERSION as _v
         return f"v{_v}"
     except ImportError:
-        return "v2.36.0"
+        return "v2.40.0"
+
+
+def _collect_repo_stats() -> dict[str, int]:
+    """저장소 내 섹션, 챕터, 랩, 워게임 트랙/문제, 시뮬레이터 수치를 동적으로 집계합니다."""
+    sections = get_section_dirs()
+    sec_count = len(sections)
+    ch_count = sum(len(get_chapter_files(sec_dir)) for _, sec_dir in sections)
+
+    labs_dir = REPO_ROOT / "labs"
+    lab_count = 0
+    if labs_dir.is_dir():
+        lab_count = sum(
+            1 for d in labs_dir.iterdir()
+            if d.is_dir() and re.match(r"^\d{2}_", d.name)
+        )
+
+    track_count, chall_count = 104, 3640
+    ch_js = REPO_ROOT / "wargame" / "assets" / "challenges.js"
+    if ch_js.is_file():
+        try:
+            text = ch_js.read_text(encoding="utf-8", errors="ignore")
+            t_start = text.find("const TRACKS = ")
+            t_end = text.find("\n];\n", t_start) if t_start != -1 else -1
+            if t_start != -1 and t_end != -1:
+                import json
+                raw_t = re.sub(r"^\s*//.*$", "", text[t_start + len("const TRACKS = "):t_end + 2], flags=re.MULTILINE)
+                track_count = len(json.loads(raw_t, strict=False))
+            c_start = text.find("const CHALLENGES = ")
+            c_end = text.find("\n];\n", c_start) if c_start != -1 else -1
+            if c_start != -1 and c_end != -1:
+                import json
+                raw_c = re.sub(r"^\s*//.*$", "", text[c_start + len("const CHALLENGES = "):c_end + 2], flags=re.MULTILINE)
+                chall_count = len(json.loads(raw_c, strict=False))
+        except Exception:
+            pass
+
+    sim_dir = REPO_ROOT / "wargame" / "simulators"
+    standalone_sims = len(list(sim_dir.glob("*.html"))) if sim_dir.is_dir() else 27
+    sim_count = 31 + standalone_sims
+
+    return {
+        "sec_count": sec_count,
+        "ch_count": ch_count,
+        "lab_count": lab_count,
+        "track_count": track_count,
+        "chall_count": chall_count,
+        "sim_count": sim_count,
+    }
 
 
 VERSION = _load_version()
 TITLE = "VibeHacking: 실전 사이버보안 완전 정복 바이블"
-SUBTITLE = "75개 섹션 · 88개 핸즈온 랩 · 100개 트랙 3,500제 워게임 · 500개 챕터 · 4대 공방 아레나 통합 마스터 교재"
 AUTHOR = "VibeHacking Research Lab & lsszz2100"
 
 def get_section_dirs() -> list[tuple[int, Path]]:
@@ -69,13 +116,20 @@ def extract_chapter_title(md_path: Path) -> str:
         pass
     return md_path.stem.replace("_", " ").title()
 
-def build_cover_markdown(sample_mode: bool) -> str:
+def build_cover_markdown(sample_mode: bool, stats: dict[str, int] | None = None) -> str:
     """단행본 표지 및 서지 정보를 마크다운으로 생성합니다."""
+    if stats is None:
+        stats = _collect_repo_stats()
+    subtitle = (
+        f"{stats['sec_count']}개 섹션 · {stats['lab_count']}개 핸즈온 랩 · "
+        f"{stats['track_count']}개 트랙 {stats['chall_count']:,}제 워게임 · "
+        f"{stats['ch_count']}개 챕터 · {stats['sim_count']}대 시뮬레이터 · 4대 공방 아레나 통합 마스터 교재"
+    )
     now_str = datetime.now().strftime("%Y-%m-%d")
     edition_label = "샘플 프리뷰 에디션 (Sample Preview Edition)" if sample_mode else "정식 마스터 통합본 (Full Master Edition)"
     
     return f"""# {TITLE}
-## {SUBTITLE}
+## {subtitle}
 
 <div style="text-align: center; margin: 40px 0; border: 2px solid #00f0ff; padding: 25px; border-radius: 8px; background: #0d1117; color: #c9d1d9;">
   <h2 style="color: #00f0ff; margin-top: 0;">OFFICIAL CURRICULUM MANUAL & E-BOOK</h2>
@@ -93,10 +147,10 @@ def build_cover_markdown(sample_mode: bool) -> str:
 
 본 교재는 단순한 이론 나열을 단호히 거부하며, **모든 보안 개념을 '공격 원리(Offensive Exploitation)'와 '방어 메커니즘(Defensive Remediation)'의 상호작용**으로 설명합니다.
 
-- **75개 심층 이론/실무 섹션** (총 492개 실전 보안 챕터)
-- **77개 프로덕션급 격리 실습 환경** (`labs/01` ~ `labs/77`, 127.0.0.1 로컬 바인딩 격리)
-- **89개 세부 트랙 / 3,115개 브라우저 터미널 워게임** (검증 게이트 100% 무결점 통과)
-- **43대 대화형 아키텍처 시뮬레이터** (노코드/로우코드 시각화 실습)
+- **{stats['sec_count']}개 심층 이론/실무 섹션** (총 {stats['ch_count']}개 실전 보안 챕터)
+- **{stats['lab_count']}개 프로덕션급 격리 실습 환경** (`labs/01` ~ `labs/{stats['lab_count']:02d}`, 127.0.0.1 로컬 바인딩 격리)
+- **{stats['track_count']}개 세부 트랙 / {stats['chall_count']:,}개 브라우저 터미널 워게임** (검증 게이트 100% 무결점 통과)
+- **{stats['sim_count']}대 대화형 아키텍처 시뮬레이터** (노코드/로우코드 시각화 실습)
 - **Agent-Eval 2.0 프론티어 AI 모델 보안 역량 벤치마크 엔진** 탑재
 
 <div style="page-break-after: always;"></div>

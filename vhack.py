@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.40.0"
+VERSION = "2.41.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -890,6 +890,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 에이전트 런타임 SBOM 관제기: http://localhost:8192",
         "difficulty": "★★★★★",
         "related": [41, 47, 66, 87, 88, 90, 91],
+    },
+    "93": {
+        "name": "AI 에이전트 불변 감사 원장 & 포렌식 트리아지 랩",
+        "dir":  "93_agent_immutable_audit_lab",
+        "desc": "AgentImmutableAuditLab: SHA-256 머클 해시 체인 불변 감사 원장 · CoT 추론 트레이스 HMAC-SHA256 서명 & 단조 시계 고정 · WORM 포렌식 볼트 & PII 자동 마스킹 · X25519_MLKEM768 + ML-DSA-87 3노드 불변 감사 쿼럼 원격 증명",
+        "url":  "웹 콘솔 & 에이전트 불변 감사 관제기: http://localhost:8193",
+        "difficulty": "★★★★★",
+        "related": [40, 47, 50, 88, 89, 90, 91, 92],
     },
 }
 

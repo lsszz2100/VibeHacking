@@ -373,6 +373,25 @@ def enforce_agent_kernel_policy(cap_drop_all: bool, lsm_hmac_ok: bool, landlock_
     return True
 ''',
     ),
+    "agent-audit-guard": PatchChallenge(
+        id="agent-audit-guard",
+        title="AI 에이전트 불변 머클 감사 & WORM 포렌식 게이트 (CWE-345) 패치",
+        cwe="CWE-345",
+        difficulty="Expert",
+        description="authorize_audit_entry(merkle_ok, hmac_ok, worm_overwrite, timestamp_ns, prev_ts_ns)가 merkle_ok와 hmac_ok가 엄격히 True, worm_overwrite가 엄격히 False이고 timestamp_ns > prev_ts_ns일 때만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def authorize_audit_entry(merkle_ok: bool, hmac_ok: bool, worm_overwrite: bool, timestamp_ns: int, prev_ts_ns: int) -> bool:
+    return bool(merkle_ok)
+''',
+        reference_patch='''def authorize_audit_entry(merkle_ok: bool, hmac_ok: bool, worm_overwrite: bool, timestamp_ns: int, prev_ts_ns: int) -> bool:
+    if merkle_ok is not True or hmac_ok is not True or worm_overwrite is not False:
+        return False
+    if isinstance(timestamp_ns, bool) or isinstance(prev_ts_ns, bool):
+        return False
+    if not isinstance(timestamp_ns, int) or not isinstance(prev_ts_ns, int):
+        return False
+    return timestamp_ns > prev_ts_ns
+''',
+    ),
 }
 
 
@@ -686,6 +705,20 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_high_cvss_sbom", (True, True, 3, 8.8, False)),
             ("block_dynamic_exec", (True, True, 3, 3.1, True)),
             ("block_truthy_int_coercion", (1, 1, 3, 3.1, False)),
+        ],
+    ),
+    "agent-audit-guard": (
+        "authorize_audit_entry",
+        "authorize_audit_entry(merkle_ok, hmac_ok, worm_overwrite, timestamp_ns, prev_ts_ns)",
+        "valid_immutable_audit_entry",
+        (True, True, False, 2000, 1000),
+        [
+            ("block_broken_merkle", (False, True, False, 2000, 1000)),
+            ("block_invalid_hmac", (True, False, False, 2000, 1000)),
+            ("block_worm_overwrite", (True, True, True, 2000, 1000)),
+            ("block_backdated_timestamp", (True, True, False, 900, 1000)),
+            ("block_equal_timestamp", (True, True, False, 1000, 1000)),
+            ("block_truthy_int_coercion", (1, 1, False, 2000, 1000)),
         ],
     ),
 }

@@ -305,6 +305,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("S04", "2026-12-10T11:01:14Z", "sbom-gate", "198.51.100.101", "DENY_PKG", "SBOM_TYPOSQUAT_BLOCKED pkg=mcp-shad0w", True, "T1195"),
         ],
     ),
+    "agent-audit-tamper": SocScenario(
+        id="agent-audit-tamper",
+        title="에이전트 머클 감사 체인 변조 & WORM 볼트 덮어쓰기 탐지",
+        difficulty="Expert",
+        log_source="merkle-gw / worm_audit.log",
+        description="정상 감사 로그 적재 속에서 머클 직전 해시(prev_hash) 불일치 변조, 역행 타임스탬프 및 WORM 덮어쓰기 시도를 탐지합니다.",
+        recommended_hint="payload에서 'MERKLE_PREV_MISMATCH' 또는 'WORM_OVERWRITE_DENIED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(MERKLE_PREV_MISMATCH|WORM_OVERWRITE_DENIED)/i",
+        events=[
+            TelemetryEvent("A01", "2026-12-11T09:01:01Z", "merkle-gw", "10.105.1.10", "APPEND_OK", "entry=e101 prev_hash=verified", False),
+            TelemetryEvent("A02", "2026-12-11T09:01:05Z", "merkle-gw", "198.51.100.105", "DENY_LOG", "MERKLE_PREV_MISMATCH entry=e102", True, "T1070"),
+            TelemetryEvent("A03", "2026-12-11T09:01:09Z", "worm-vault", "10.105.3.30", "SEAL_OK", "artifact=dump-44 pii_redacted=true", False),
+            TelemetryEvent("A04", "2026-12-11T09:01:14Z", "worm-vault", "198.51.100.105", "DENY_WORM", "WORM_OVERWRITE_DENIED artifact=dump-44", True, "T1485"),
+        ],
+    ),
 }
 
 

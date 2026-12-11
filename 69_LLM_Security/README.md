@@ -20,6 +20,7 @@
 | [11_cua_browser_isolation_and_visual_ipi_deepdive.md](./11_cua_browser_isolation_and_visual_ipi_deepdive.md) | **AI Computer-Use Agent(CUA) 브라우저 격리 & 시각적 IPI 방어 심층 해부** — 화면 스크린샷을 보고 마우스·키보드를 직접 조작하는 CUA(Computer-Use Agent) 는 웹페이지 내 투명 DOM 오버레이, 1px 숨겨진 텍스트, 악성 이... |
 | [12_agent_memory_firewall_and_rag_attestation_deepdive.md](./12_agent_memory_firewall_and_rag_attestation_deepdive.md) | **AI 에이전트 메모리 방화벽 & RAG 컨텍스트 증명 심층 해부** — 장기 메모리 오염(Memory Poisoning)과 RAG 간접 프롬프트 주입 방어, HMAC-SHA256 출처 서명, 크로스 세션 TTL·PII 마스킹 및 PQC 3노드 쿼럼 증명 |
 | [13_agent_delegation_chain_and_dpop_rar_deepdive.md](./13_agent_delegation_chain_and_dpop_rar_deepdive.md) | **AI 에이전트 위임 체인 보안 & OAuth 2.0 RAR/DPoP 권한 경계 방어 심층 해부 (Deep Dive)** — 다중 AI 에이전트 시스템(Multi-Agent Orchestrator → Planner → Tool Worker)에서는 사용자(Principal)의 초기 권한이 하... |
+| [14_agent_immutable_audit_and_forensic_triage_deepdive.md](./14_agent_immutable_audit_and_forensic_triage_deepdive.md) | **AI 에이전트 불변 감사 원장 & 포렌식 트리아지 심층 해부 (Deepdive #62)** — 자율 AI 에이전트가 코드 실행, API 호출, 결제, 권한 위임을 수행할 때 감사 로그(Audit Ledger)와 추론 트레이스(Reasoning Trace)는 침... |
 
 ## 🎯 학습 목표
 

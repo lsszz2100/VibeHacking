@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agent-immutable-audit-lab:
+    build: .
+    container_name: vhack-lab93-agent-immutable-audit
+    ports:
+      - "127.0.0.1:8193:8193"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

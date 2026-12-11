@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator #59 — AI Agent Immutable Audit &amp; Forensic Triage</title>
+  <style>
+    :root { --bg:#0b1020; --card:#131b2e; --border:#253252; --text:#e6edf7; --muted:#9fb0d0; --accent:#38bdf8; --ok:#22c55e; --bad:#ef4444; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:24px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    h1 { font-size:1.5rem; margin:0 0 8px; color:var(--accent); }
+    p.sub { color:var(--muted); margin:0 0 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    label { display:block; font-size:.85rem; color:var(--muted); margin:8px 0 4px; }
+    input, select, button { width:100%; padding:9px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); box-sizing:border-box; }
+    button { margin-top:12px; background:var(--accent); color:#04111d; font-weight:700; cursor:pointer; border:none; }
+    pre { background:#090d18; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:.82rem; }
+    .ok { color:var(--ok); font-weight:700; }
+    .bad { color:var(--bad); font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>📜 Simulator #59 — AI 에이전트 불변 감사 원장 &amp; 포렌식 트리아지 시뮬레이터</h1>
+    <p class="sub">Lab 93 (AgentImmutableAuditLab) · Track 105 (agentaudit) 연계 인터랙티브 시뮬레이터</p>
+    <div class="grid">
+      <div class="card">
+        <h3>1. 머클 감사 체인 &amp; CoT 서명</h3>
+        <label>머클 직전 해시(prev_hash) 연속성</label>
+        <select id="merkleState">
+          <option value="valid">직전 해시 일치 (불변 체인 유지)</option>
+          <option value="tampered">직전 해시 불일치 (로그 변조 시도)</option>
+        </select>
+        <label>CoT 추론 트레이스 HMAC &amp; 시계</label>
+        <select id="traceState">
+          <option value="valid">HMAC-SHA256 일치 &amp; 단조 시계</option>
+          <option value="backdated">역행 타임스탬프 (Backdating)</option>
+          <option value="forged">위조된 HMAC 서명</option>
+        </select>
+      </div>
+      <div class="card">
+        <h3>2. WORM 볼트 &amp; PQC 쿼럼</h3>
+        <label>포렌식 WORM 볼트 &amp; PII 정책</label>
+        <select id="wormState">
+          <option value="sealed">WORM 잠금 &amp; PII 자동 마스킹</option>
+          <option value="overwrite">기존 아티팩트 덮어쓰기 시도</option>
+        </select>
+        <label>PQC 감사 쿼럼 노드 수 (ML-DSA-87)</label>
+        <input id="quorumNodes" type="number" value="3" min="1" max="7" />
+        <button onclick="runSim()">불변 감사 원장 무결성 검증</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h3>검증 결과</h3>
+      <div id="verdict">대기 중...</div>
+      <pre id="trace">{}</pre>
+    </div>
+  </div>
+  <script>
+    function runSim() {
+      const merkle = document.getElementById('merkleState').value;
+      const trace = document.getElementById('traceState').value;
+      const worm = document.getElementById('wormState').value;
+      const nodes = parseInt(document.getElementById('quorumNodes').value, 10) || 0;
+      const checks = {
+        merkle_chain_valid: merkle === 'valid',
+        trace_hmac_monotonic: trace === 'valid',
+        worm_vault_sealed: worm === 'sealed',
+        pqc_quorum_ok: nodes >= 3
+      };
+      const pass = Object.values(checks).every(Boolean);
+      const verdict = document.getElementById('verdict');
+      verdict.className = pass ? 'ok' : 'bad';
+      verdict.textContent = pass
+        ? '✅ PASS — 4대 불변 감사 원장 & 포렌식 트리아지 통제 모두 통과 (X25519_MLKEM768 + ML-DSA-87)'
+        : '🚨 BLOCKED — 감사 원장 변조 또는 WORM/쿼럼 위반 탐지';
+      document.getElementById('trace').textContent = JSON.stringify({
+        lab: '93_agent_immutable_audit_lab',
+        track: 'agentaudit',
+        quorum_nodes: nodes,
+        checks,
+        verdict: pass ? 'ATTESTED' : 'BLOCKED_403'
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

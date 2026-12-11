@@ -1,6 +1,6 @@
 """
 VibeHacking Terminal Native Wargame Client (TUI / CLI).
-Allows playing all 58 tracks and 2,030 challenges directly in terminal.
+Allows playing all tracks and challenges directly in terminal.
 """
 
 from __future__ import annotations
@@ -9,6 +9,7 @@ import sys
 import json
 import re
 import hashlib
+import secrets
 import time
 from pathlib import Path
 from typing import Dict, List, Any, Optional, Tuple
@@ -30,32 +31,31 @@ def dim(t: str) -> str: return _c("2", t)
 def magenta(t: str) -> str: return _c("35", t)
 
 
+def _extract_js_array(content: str, var_name: str) -> list[dict]:
+    """challenges.js에서 const <var_name> = [...] 배열을 안전하게 파싱합니다."""
+    marker = f"const {var_name} = "
+    start = content.find(marker)
+    if start == -1:
+        raise ValueError(f"Could not find '{marker}' in challenges DB")
+    start += len(marker)
+    end = content.find("\n];", start)
+    if end == -1:
+        raise ValueError(f"Could not find end of '{var_name}' array in challenges DB")
+    raw = re.sub(r"^\s*//.*$", "", content[start:end + 2].strip(), flags=re.MULTILINE)
+    return json.loads(raw, strict=False)
+
+
 def load_wargame_db() -> Tuple[List[dict], List[dict], List[dict]]:
     """challenges.js 파일에서 TIERS, TRACKS, CHALLENGES 로드"""
     if not CHALLENGES_JS.exists():
         raise FileNotFoundError(f"Challenges DB not found: {CHALLENGES_JS}")
 
     content = CHALLENGES_JS.read_text(encoding="utf-8")
-
-    # Extract TIERS
-    t_start = content.find("const TIERS = ") + len("const TIERS = ")
-    t_end = content.find("\n];\n", t_start)
-    raw_tiers = re.sub(r"^\s*//.*$", "", content[t_start:t_end + 2].strip(), flags=re.MULTILINE)
-    tiers = json.loads(raw_tiers, strict=False)
-
-    # Extract TRACKS
-    tr_start = content.find("const TRACKS = ") + len("const TRACKS = ")
-    tr_end = content.find("\n];\n", tr_start)
-    raw_tracks = re.sub(r"^\s*//.*$", "", content[tr_start:tr_end + 2].strip(), flags=re.MULTILINE)
-    tracks = json.loads(raw_tracks, strict=False)
-
-    # Extract CHALLENGES
-    c_start = content.find("const CHALLENGES = ") + len("const CHALLENGES = ")
-    c_end = content.find("\n];", c_start)
-    raw_challenges = re.sub(r"^\s*//.*$", "", content[c_start:c_end + 2].strip(), flags=re.MULTILINE)
-    challenges = json.loads(raw_challenges, strict=False)
-
-    return tiers, tracks, challenges
+    return (
+        _extract_js_array(content, "TIERS"),
+        _extract_js_array(content, "TRACKS"),
+        _extract_js_array(content, "CHALLENGES"),
+    )
 
 
 def load_user_progress() -> dict:
@@ -95,7 +95,7 @@ def verify_flag(challenge: dict, flag_input: str) -> bool:
 
     for c in candidates:
         h = hashlib.sha256(c.encode("utf-8")).hexdigest()
-        if h == expected_hash:
+        if secrets.compare_digest(h, expected_hash):
             return True
 
     return False

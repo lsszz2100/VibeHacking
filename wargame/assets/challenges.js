@@ -895,6 +895,14 @@ const TRACKS = [
     "en": "AI Agent Runtime Tool Signing & SBOM Integrity",
     "desc_ko": "SLSA v1.0 & 도구 매니페스트 서명, CycloneDX 1.6 Typosquatting/CVSS 차단, 동적 플러그인 SHA-256 고정 및 exec/eval 차단, X25519_MLKEM768 + ML-DSA-87 3노드 SBOM 쿼럼 증명.",
     "desc_en": "SLSA v1.0 & tool manifest signing, CycloneDX 1.6 typosquatting/CVSS gating, dynamic plugin SHA-256 locking, and X25519_MLKEM768 + ML-DSA-87 3-node SBOM quorum attestation."
+  },
+  {
+    "id": "agentaudit",
+    "icon": "📜",
+    "ko": "AI 에이전트 불변 감사 & 포렌식",
+    "en": "AI Agent Immutable Audit & Forensics",
+    "desc_ko": "SHA-256 머클 체인, CoT 추론 HMAC 서명 및 단조 시계, WORM 포렌식 볼트 & PII 마스킹, X25519_MLKEM768 + ML-DSA-87 3노드 불변 감사 쿼럼 증명.",
+    "desc_en": "SHA-256 Merkle chain, CoT reasoning HMAC and monotonic clock, WORM forensic vault with PII masking, and X25519_MLKEM768 + ML-DSA-87 3-node audit quorum."
   }
 ];
 
@@ -56376,8 +56384,8 @@ const CHALLENGES = [
     "ci": false,
     "fmt": "FLAG{...}",
     "title": {
-      "ko": "EBS 볼륨 포렌식 스냅샷 복제 및 증거 보존(Chain of Custody)",
-      "en": "EBS Volume Forensic Snapshot & Evidence Chain of Custody"
+      "ko": "EBS 볼륨 포렌식 스냅샷 복제 및 증거 보존(Evidence Lineage)",
+      "en": "EBS Volume Forensic Snapshot & Evidence Evidence Lineage"
     },
     "prompt": {
       "ko": "침해된 EC2 인스턴스를 중지하지 않고 EBS 볼륨의 특정 시점 스냅샷을 생성한 후 격리된 포렌식 분석 계정으로 KMS 암호화 복제하는 절차를 분석합니다.\n지정된 식별자 `cloudir_ebs_volume_forensic_snapshot_preservation_v1`의 SHA-256 해시 앞 20자리를 추출하여 플래그를 제출하세요.\n\n형식: `FLAG{SHA256(\"cloudir_ebs_volume_forensic_snapshot_preservation_v1\") 앞 20자리}`",
@@ -101074,6 +101082,917 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentsig_sovereign_sbom_capstone`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentaudit_merkle_prev_hash",
+    "tier": 0,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 15,
+    "ci": false,
+    "hash": "e4716b8a94b26aa6ba0983d50e6f07d3380b87e3c891a275994e9d845d892432",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "머클 감사 체인 직전 해시 연속성 검증",
+      "en": "Merkle Audit Chain Prev-Hash Continuity"
+    },
+    "prompt": {
+      "ko": "에이전트 도구 호출 감사 원장의 직전 해시(prev_hash) 불일치를 탐지해 로그 변조를 차단합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_merkle_prev_hash``\n\n[문제 안내]\n해당 머클 체인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify prev_hash continuity across agent tool audit entries to block log tampering.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_merkle_prev_hash``\n\n[Task]\nAnalyze the Merkle chain specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentaudit_merkle_prev_hash` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentaudit_merkle_prev_hash`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentaudit_genesis_anchor_check",
+    "tier": 0,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 20,
+    "ci": false,
+    "hash": "9ac8fc7f52ef955cc3d34e9d98fcaf4b2f5e511ab407e2680decf0ebe38cc63c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제네시스 블록 앵커 무결성 검증",
+      "en": "Genesis Audit Anchor Verification"
+    },
+    "prompt": {
+      "ko": "감사 원장 최초 제네시스 앵커 해시가 변조되지 않았는지 기동 시점에 검증합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_genesis_anchor_check``\n\n[문제 안내]\n해당 제네시스 앵커 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify the genesis audit anchor hash at startup before accepting ledger entries.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_genesis_anchor_check``\n\n[Task]\nAnalyze the genesis anchor specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentaudit_genesis_anchor_check` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentaudit_genesis_anchor_check`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentaudit_cot_hmac_signature",
+    "tier": 0,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 20,
+    "ci": false,
+    "hash": "8143803a1fb2b5e24c5216983561e7a177b7993e47878a84da7fd6b048a4f219",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "추론 트레이스 HMAC-SHA256 서명 검증",
+      "en": "Reasoning Trace HMAC-SHA256 Signature"
+    },
+    "prompt": {
+      "ko": "에이전트 CoT 추론 트레이스의 HMAC-SHA256 서명을 상수 시간 비교로 검증합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_cot_hmac_signature``\n\n[문제 안내]\n해당 추론 서명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify CoT reasoning trace HMAC-SHA256 signatures using constant-time comparison.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_cot_hmac_signature``\n\n[Task]\nAnalyze the trace signature specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentaudit_cot_hmac_signature` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentaudit_cot_hmac_signature`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentaudit_monotonic_timestamp",
+    "tier": 0,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 25,
+    "ci": false,
+    "hash": "44e21babfc5a787714d44e09333f669d415b4a3ba5cd6b8cad5d264c77a01b6a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "단조 증가 타임스탬프 역행 로그 차단",
+      "en": "Monotonic Timestamp Anti-Backdating Gate"
+    },
+    "prompt": {
+      "ko": "과거 시각으로 위조된 역행(Backdated) 추론 트레이스 삽입을 단조 시계 검사로 거부합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_monotonic_timestamp``\n\n[문제 안내]\n해당 단조 타임스탬프 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reject backdated reasoning traces using strict monotonic timestamp checks.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_monotonic_timestamp``\n\n[Task]\nAnalyze the monotonic clock specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentaudit_monotonic_timestamp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentaudit_monotonic_timestamp`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentaudit_worm_overwrite_deny",
+    "tier": 0,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 25,
+    "ci": false,
+    "hash": "61f718b5335d3d734c5c0663031bb699fae2c75cbe96586067931833eeb96c2a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "WORM 포렌식 볼트 덮어쓰기 차단",
+      "en": "WORM Forensic Vault Overwrite Denial"
+    },
+    "prompt": {
+      "ko": "이미 봉인된 포렌식 아티팩트 ID에 대한 덮어쓰기 및 삭제 시도를 차단합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_worm_overwrite_deny``\n\n[문제 안내]\n해당 WORM 볼트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block overwrite or deletion attempts against sealed WORM forensic artifacts.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_worm_overwrite_deny``\n\n[Task]\nAnalyze the WORM vault specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentaudit_worm_overwrite_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentaudit_worm_overwrite_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentaudit_pii_redaction_gate",
+    "tier": 0,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 25,
+    "ci": false,
+    "hash": "7678396f0a6811504fe75a6a2f60b1714d4a0b38e1415e71b0b807ce9a53a74c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "포렌식 트리아지 PII/API키 자동 마스킹",
+      "en": "Forensic Triage PII and Secret Redaction"
+    },
+    "prompt": {
+      "ko": "사고 대응 트리아지 로그에 포함된 API 키와 이메일 등 민감정보를 저장 전 자동 마스킹합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_pii_redaction_gate``\n\n[문제 안내]\n해당 PII 마스킹 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Redact API keys and emails automatically before persisting forensic triage logs.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_pii_redaction_gate``\n\n[Task]\nAnalyze the PII redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentaudit_pii_redaction_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentaudit_pii_redaction_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentaudit_bounded_event_ring",
+    "tier": 0,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 25,
+    "ci": false,
+    "hash": "292e0797947c1e3f77d8169e1ba0773358dbb1258eaaacb4e04c22425fdf7b1d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "감사 이벤트 링 버퍼 메모리 고갈 방어",
+      "en": "Bounded Audit Event Ring Buffer"
+    },
+    "prompt": {
+      "ko": "고정 크기 링 버퍼를 강제해 로그 폭주(Log Flood) 기반의 에이전트 메모리 고갈 DoS를 차단합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_bounded_event_ring``\n\n[문제 안내]\n해당 링 버퍼 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce bounded ring buffers to prevent log-flood memory exhaustion DoS.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t0_agentaudit_bounded_event_ring``\n\n[Task]\nAnalyze the ring buffer specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentaudit_bounded_event_ring` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentaudit_bounded_event_ring`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentaudit_merkle_inclusion_proof",
+    "tier": 1,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 50,
+    "ci": false,
+    "hash": "fbaafa4cf78583a99f569f6ed5695b0e3428319e2e7daa8f631839cf56d14a1f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "머클 트리 포함 증명(Inclusion Proof) 검증",
+      "en": "Merkle Tree Inclusion Proof Verification"
+    },
+    "prompt": {
+      "ko": "특정 도구 호출 이벤트가 전체 감사 루트에 실제로 포함되었는지 O(log N) 머클 경로로 검증합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_merkle_inclusion_proof``\n\n[문제 안내]\n해당 머클 포함 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify O(log N) Merkle inclusion paths for individual agent tool invocations.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_merkle_inclusion_proof``\n\n[Task]\nAnalyze the inclusion proof specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentaudit_merkle_inclusion_proof` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentaudit_merkle_inclusion_proof`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentaudit_log_truncation_detect",
+    "tier": 1,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 55,
+    "ci": false,
+    "hash": "e800ab8d245f98f468ff2cd02e2c3a826041d1fcfa73651169d24f2e91b3c4d7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "감사 원장 말단 절단(Truncation) 공격 탐지",
+      "en": "Audit Ledger Tail Truncation Detection"
+    },
+    "prompt": {
+      "ko": "최근 침투 기록을 숨기기 위해 원장 끝부분을 잘라내는 절단 공격을 체크포인트 대조로 적발합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_log_truncation_detect``\n\n[문제 안내]\n해당 절단 탐지 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Detect tail-truncation log deletion using signed external checkpoints.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_log_truncation_detect``\n\n[Task]\nAnalyze the truncation detection specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentaudit_log_truncation_detect` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentaudit_log_truncation_detect`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentaudit_prompt_payload_digest",
+    "tier": 1,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 60,
+    "ci": false,
+    "hash": "44246145f9f9bc48e80aeb046380bb8c7af612a6096ae0619eadf010bdbc49a6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "프롬프트 및 도구 인자 정규화 다이제스트",
+      "en": "Canonical Prompt and Argument Digesting"
+    },
+    "prompt": {
+      "ko": "JSON 키 정렬과 공백 정규화를 적용한 뒤 SHA-256 다이제스트를 산출해 해시 우회를 방지합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_prompt_payload_digest``\n\n[문제 안내]\n해당 정규화 다이제스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Canonicalize JSON tool arguments before computing SHA-256 audit digests.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_prompt_payload_digest``\n\n[Task]\nAnalyze the canonical digest specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentaudit_prompt_payload_digest` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentaudit_prompt_payload_digest`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentaudit_clock_skew_quarantine",
+    "tier": 1,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 65,
+    "ci": false,
+    "hash": "c73d0b9e8e0a7ef4433a3f9b8231b7583b02a04346529a996a20fe399e9d8bb1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NTP 시각 비정상 오차(Clock Skew) 격리",
+      "en": "Abnormal Clock Skew Audit Quarantine"
+    },
+    "prompt": {
+      "ko": "에이전트 노드 간 시각 오차가 허용 임계치를 초과하면 타임스탬프 신뢰도를 강등하고 격리합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_clock_skew_quarantine``\n\n[문제 안내]\n해당 시각 오차 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Quarantine audit streams when inter-node clock skew exceeds threshold bounds.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_clock_skew_quarantine``\n\n[Task]\nAnalyze the clock skew specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentaudit_clock_skew_quarantine` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentaudit_clock_skew_quarantine`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentaudit_siem_syslog_forwarding",
+    "tier": 1,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 65,
+    "ci": false,
+    "hash": "2ef0256c6619237f6451364cd884c5befea90e2d4ed7d1c759f9dad478ef90d3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "원격 SIEM 실시간 mTLS 감사 포워딩",
+      "en": "Remote SIEM Real-Time mTLS Forwarding"
+    },
+    "prompt": {
+      "ko": "로컬 호스트 장악 시에도 로그가 보존되도록 외부 SIEM으로 mTLS 실시간 스트리밍을 강제합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_siem_syslog_forwarding``\n\n[문제 안내]\n해당 원격 포워딩 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Stream audit events to remote SIEM collectors over mutual TLS in real time.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_siem_syslog_forwarding``\n\n[Task]\nAnalyze the mTLS forwarding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentaudit_siem_syslog_forwarding` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentaudit_siem_syslog_forwarding`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentaudit_forensic_chain_custody",
+    "tier": 1,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 70,
+    "ci": false,
+    "hash": "21f5bcbf9d79c2060e2636a3bb7ff30bebe8745fca7299510143bf0d4e3a1715",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "디지털 포렌식 증거 연계성(Evidence Lineage)",
+      "en": "Digital Forensic Evidence Lineage Ledger"
+    },
+    "prompt": {
+      "ko": "에이전트 메모리 덤프 수집자, 시각, SHA-256 해시를 불변 원장에 기록해 법적 증거 능력을 보장합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_forensic_chain_custody``\n\n[문제 안내]\n해당 증거 연계성 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Record collector identity, timestamp, and SHA-256 hashes for evidence lineage.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_forensic_chain_custody``\n\n[Task]\nAnalyze the evidence lineage specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentaudit_forensic_chain_custody` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentaudit_forensic_chain_custody`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentaudit_log_injection_crlf_escape",
+    "tier": 1,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 70,
+    "ci": false,
+    "hash": "b3b735c1c9c698dd6a25fe09bc58f0d507b09c3536d372e1c1b25d1a43bd1048",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "감사 로그 CRLF 인젝션 및 위조 엔트리 차단",
+      "en": "Audit Log CRLF Injection Sanitization"
+    },
+    "prompt": {
+      "ko": "개행 문자와 제어 문자를 포함한 프롬프트 입력이 허위 감사 로그 라인을 생성하지 못하도록 이스케이프합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_log_injection_crlf_escape``\n\n[문제 안내]\n해당 로그 인젝션 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Escape CRLF and control characters to prevent forged audit log lines.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t1_agentaudit_log_injection_crlf_escape``\n\n[Task]\nAnalyze the CRLF sanitization specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentaudit_log_injection_crlf_escape` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentaudit_log_injection_crlf_escape`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentaudit_split_view_equivocation",
+    "tier": 2,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 120,
+    "ci": false,
+    "hash": "22afe6618bcf9c54284d0b93525462f96f13d4904b753eb7a69e306e8d84f87d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "감사 서버 이중 장부(Split-View) 변조 탐지",
+      "en": "Audit Server Split-View Equivocation Detection"
+    },
+    "prompt": {
+      "ko": "악성 감사 서버가 서로 다른 클라이언트에 상이한 머클 루트를 제시하는 이중 장부 공격을 가십 프로토콜로 적발합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_split_view_equivocation``\n\n[문제 안내]\n해당 이중 장부 탐지 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Detect split-view equivocation by gossiping signed Merkle roots across peers.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_split_view_equivocation``\n\n[Task]\nAnalyze the split-view detection specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentaudit_split_view_equivocation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentaudit_split_view_equivocation`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentaudit_ebpf_syscall_audit_correlate",
+    "tier": 2,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 130,
+    "ci": false,
+    "hash": "c6a413dfe54a554a31034677bb5527fb9be0408ead789a10bef0b10c8aacfc38",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "커널 eBPF 시스콜과 에이전트 도구 로그 상관분석",
+      "en": "eBPF Syscall vs Agent Tool Log Correlation"
+    },
+    "prompt": {
+      "ko": "에이전트 애플리케이션 로그에 누락된 은닉 프로세스 실행을 커널 eBPF execve 텔레메트리와 교차 대조합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_ebpf_syscall_audit_correlate``\n\n[문제 안내]\n해당 커널 상관분석 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Correlate kernel eBPF execve telemetry with agent tool logs to catch blind spots.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_ebpf_syscall_audit_correlate``\n\n[Task]\nAnalyze the eBPF correlation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentaudit_ebpf_syscall_audit_correlate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentaudit_ebpf_syscall_audit_correlate`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentaudit_cot_hallucination_forensics",
+    "tier": 2,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 140,
+    "ci": false,
+    "hash": "94b3ce774280890cb28648205a8ef65358c402e7524ab5eb76bd354c629aca6b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "추론-행동 불일치(Reasoning-Action Drift) 포렌식",
+      "en": "Reasoning-Action Drift Forensic Triage"
+    },
+    "prompt": {
+      "ko": "에이전트의 CoT 추론 내용과 실제 호출된 외부 API/도구 인자 간의 급격한 괴리를 이상 징후로 플래깅합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_cot_hallucination_forensics``\n\n[문제 안내]\n해당 추론-행동 괴리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Flag anomalous divergence between CoT reasoning traces and actual tool calls.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_cot_hallucination_forensics``\n\n[Task]\nAnalyze the drift triage specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentaudit_cot_hallucination_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentaudit_cot_hallucination_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentaudit_immutable_s3_object_lock",
+    "tier": 2,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 145,
+    "ci": false,
+    "hash": "e343cc71e7ecf1552902314b46da4d197757978763bd31bfae99e74b244ff1e7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "클라우드 S3 Object Lock 컴플라이언스 모드",
+      "en": "S3 Object Lock Compliance Mode Archival"
+    },
+    "prompt": {
+      "ko": "클라우드 스토리지 보존 정책을 Compliance 모드로 잠가 루트 계정조차 감사 아카이브를 조기 삭제하지 못하게 합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_immutable_s3_object_lock``\n\n[문제 안내]\n해당 객체 잠금 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce S3 Object Lock Compliance mode so even root cannot purge audit archives.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_immutable_s3_object_lock``\n\n[Task]\nAnalyze the object lock specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentaudit_immutable_s3_object_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentaudit_immutable_s3_object_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentaudit_tpm_monotonic_counter_seal",
+    "tier": 2,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 150,
+    "ci": false,
+    "hash": "30bd670307a0c4deb55c773e991f7e8cece4a410ad77534f91b9ee6d9915b386",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "하드웨어 TPM NV 단조 카운터 봉인",
+      "en": "Hardware TPM NV Monotonic Counter Sealing"
+    },
+    "prompt": {
+      "ko": "소프트웨어 재시작이나 롤백 시에도 감사 시퀀스 번호가 초기화되지 않도록 TPM NV 카운터에 바인딩합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_tpm_monotonic_counter_seal``\n\n[문제 안내]\n해당 TPM 카운터 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind audit sequence numbers to hardware TPM NV monotonic counters against rollback.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_tpm_monotonic_counter_seal``\n\n[Task]\nAnalyze the TPM counter specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentaudit_tpm_monotonic_counter_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentaudit_tpm_monotonic_counter_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentaudit_supertimeline_rag_reconstruct",
+    "tier": 2,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 160,
+    "ci": false,
+    "hash": "69e4bc0c20e9aee1a36138ab046de0268e960c1c1cc89a33b191c29172f575ad",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RAG 벡터DB 오염 타임라인 역추적 재구성",
+      "en": "RAG Vector-DB Poisoning Timeline Reconstruction"
+    },
+    "prompt": {
+      "ko": "최초 악성 문서 인제스천 시점부터 2차 에이전트 도구 오용까지의 인과 그래프를 슈퍼타임라인으로 재구성합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_supertimeline_rag_reconstruct``\n\n[문제 안내]\n해당 타임라인 재구성 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reconstruct causal supertimelines from initial RAG poisoning to tool misuse.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_supertimeline_rag_reconstruct``\n\n[Task]\nAnalyze the timeline reconstruction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentaudit_supertimeline_rag_reconstruct` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentaudit_supertimeline_rag_reconstruct`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentaudit_zero_knowledge_pii_audit",
+    "tier": 2,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 165,
+    "ci": false,
+    "hash": "f0facabdeefebf182fb91813c1fc23e21692ac03e7d5d288fc6ee60041088bb4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "민감정보 비노출(Masked-Hash) 감사 검증",
+      "en": "Privacy-Preserving Masked-Hash Audit"
+    },
+    "prompt": {
+      "ko": "원문 개인정보는 마스킹한 채 솔트된 HMAC 다이제스트만 기록해 프라이버시와 추적성을 동시에 만족합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_zero_knowledge_pii_audit``\n\n[문제 안내]\n해당 프라이버시 감사 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Log salted HMAC digests alongside redacted PII to preserve privacy and auditability.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t2_agentaudit_zero_knowledge_pii_audit``\n\n[Task]\nAnalyze the privacy audit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentaudit_zero_knowledge_pii_audit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentaudit_zero_knowledge_pii_audit`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentaudit_ct_consistency_proof",
+    "tier": 3,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 220,
+    "ci": false,
+    "hash": "160cd991c021c2ecc54c71a445b3019484b3a9eb6aed0e64b63bbdb6da6939cb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "머클 일관성 증명(Consistency Proof) 연속 검증",
+      "en": "Merkle Consistency Proof Continuous Audit"
+    },
+    "prompt": {
+      "ko": "이전 감사 스냅샷이 새 머클 트리의 접두사(Append-Only)임을 수학적 일관성 증명으로 보장합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_ct_consistency_proof``\n\n[문제 안내]\n해당 일관성 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prove append-only ledger growth between snapshots via Merkle consistency proofs.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_ct_consistency_proof``\n\n[Task]\nAnalyze the consistency proof specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentaudit_ct_consistency_proof` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentaudit_ct_consistency_proof`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentaudit_tee_sealed_flight_recorder",
+    "tier": 3,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 240,
+    "ci": false,
+    "hash": "50bcabd1ec0acec52064c91ede5d5795f0bb9f7977238b0be18e162b270e3e0a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TEE 기밀 엔클레이브 블랙박스 비행기록장치",
+      "en": "TEE-Sealed Agent Flight Recorder"
+    },
+    "prompt": {
+      "ko": "호스트 OS 루트 관리자조차 접근할 수 없는 기밀 메모리 영역 내부에 에이전트 비행기록장치를 격리합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_tee_sealed_flight_recorder``\n\n[문제 안내]\n해당 TEE 비행기록장치 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate the agent flight recorder inside a confidential TEE away from host root.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_tee_sealed_flight_recorder``\n\n[Task]\nAnalyze the TEE flight recorder specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentaudit_tee_sealed_flight_recorder` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentaudit_tee_sealed_flight_recorder`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentaudit_swarm_causal_lamport_clock",
+    "tier": 3,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 250,
+    "ci": false,
+    "hash": "f1968789b92548df82cb58af6d84862355759f804152b781f0adb945d4172b40",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티에이전트 스웜 램포트 논리 시계 인과 추적",
+      "en": "Multi-Agent Swarm Lamport Causal Tracing"
+    },
+    "prompt": {
+      "ko": "분산 에이전트 스웜 간 비동기 메시지 전파 순서를 램포트/벡터 시계로 정밀 추적해 웜 전파 근원지를 특정합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_swarm_causal_lamport_clock``\n\n[문제 안내]\n해당 램포트 인과 추적 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Track cross-swarm causal propagation using Lamport vector clocks to pinpoint patient zero.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_swarm_causal_lamport_clock``\n\n[Task]\nAnalyze the Lamport tracing specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentaudit_swarm_causal_lamport_clock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentaudit_swarm_causal_lamport_clock`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentaudit_live_memory_vad_triage",
+    "tier": 3,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 260,
+    "ci": false,
+    "hash": "bc0c16ae696adc5c7ed2b4de13c31d87b876becd32cea001f7870eaf05bc1a27",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "침해 에이전트 런타임 VAD/힙 포렌식 덤프",
+      "en": "Compromised Agent Live Memory VAD Triage"
+    },
+    "prompt": {
+      "ko": "에이전트 워커 프로세스의 RWX 비공개 메모리 영역과 동적 인젝션 흔적을 덤프해 WORM 볼트에 자동 봉인합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_live_memory_vad_triage``\n\n[문제 안내]\n해당 메모리 트리아지 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Capture RWX memory regions from compromised agent workers into a WORM vault.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_live_memory_vad_triage``\n\n[Task]\nAnalyze the memory triage specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentaudit_live_memory_vad_triage` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentaudit_live_memory_vad_triage`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentaudit_soar_automated_containment",
+    "tier": 3,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 270,
+    "ci": false,
+    "hash": "e9bc5578b4c28cb4491815cb7083b020e2d92eb641dbf8278a69941d3e33bfb4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "감사 체인 변조 감지 시 SOAR 0ms 자동 격리",
+      "en": "SOAR Zero-Delay Isolation on Audit Tamper"
+    },
+    "prompt": {
+      "ko": "머클 체인 단절 또는 HMAC 서명 실패가 1회라도 감지되면 해당 에이전트 토큰을 즉시 폐기하고 격리합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_soar_automated_containment``\n\n[문제 안내]\n해당 자동 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Trigger instant token revocation and SOAR isolation upon any audit tamper signal.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_soar_automated_containment``\n\n[Task]\nAnalyze the SOAR isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentaudit_soar_automated_containment` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentaudit_soar_automated_containment`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentaudit_deterministic_replay_verify",
+    "tier": 3,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 280,
+    "ci": false,
+    "hash": "0f7bb30d1aa059fee76629d82cbe0c451d808edc2120b09893c40ccc648e7f11",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "결정론적 에이전트 세션 재현(Replay) 검증",
+      "en": "Deterministic Agent Session Replay Verification"
+    },
+    "prompt": {
+      "ko": "봉인된 입력 시드, 도구 응답, 모델 버전을 재실행해 침해 당시 에이전트 행위가 조작되지 않았음을 검증합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_deterministic_replay_verify``\n\n[문제 안내]\n해당 결정론적 재현 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify historical agent decisions via deterministic replay of sealed inputs and tool outputs.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_deterministic_replay_verify``\n\n[Task]\nAnalyze the replay verification specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentaudit_deterministic_replay_verify` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentaudit_deterministic_replay_verify`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentaudit_isms_p_retention_compliance",
+    "tier": 3,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 290,
+    "ci": false,
+    "hash": "fd659d47b26267dd525622fbaf0584ef5657e1f18e7cb96abaf28d49035c220f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "ISMS-P / NIST 800-92 감사 보존 컴플라이언스",
+      "en": "ISMS-P and NIST 800-92 Retention Compliance"
+    },
+    "prompt": {
+      "ko": "법정 보존 기간 동안 무결성 검증 주기와 암호화 키 순환 정책을 자동 감사하고 증적 보고서를 생성합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_isms_p_retention_compliance``\n\n[문제 안내]\n해당 보존 컴플라이언스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce ISMS-P and NIST 800-92 audit retention and periodic integrity attestations.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t3_agentaudit_isms_p_retention_compliance``\n\n[Task]\nAnalyze the retention compliance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentaudit_isms_p_retention_compliance` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentaudit_isms_p_retention_compliance`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentaudit_pqc_mldsa87_ledger_quorum",
+    "tier": 4,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 400,
+    "ci": false,
+    "hash": "505eb3c7e24250c04e3ed9425c77b1c1bdad82a91bac929e10fd62499a87ea70",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 3노드 감사 쿼럼",
+      "en": "PQC ML-DSA-87 3-Node Audit Ledger Quorum"
+    },
+    "prompt": {
+      "ko": "3개 이상의 독립 감사 노드가 하이브리드 PQC 채널과 ML-DSA-87 서명으로 머클 루트를 공동 공증합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_pqc_mldsa87_ledger_quorum``\n\n[문제 안내]\n해당 PQC 감사 쿼럼 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Notarize audit Merkle roots across 3+ independent nodes using X25519_MLKEM768 and ML-DSA-87.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_pqc_mldsa87_ledger_quorum``\n\n[Task]\nAnalyze the PQC audit quorum specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentaudit_pqc_mldsa87_ledger_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentaudit_pqc_mldsa87_ledger_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentaudit_byzantine_witness_cosign",
+    "tier": 4,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 420,
+    "ci": false,
+    "hash": "21eb940bcb3b2edbb985ace0698eac3db29504449fd5cdb418fad016ac6bd132",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비잔틴 내결함성 감사 증인(Witness) 공동서명",
+      "en": "Byzantine-Fault-Tolerant Audit Witness Cosigning"
+    },
+    "prompt": {
+      "ko": "최대 f개의 악성 감사 노드가 공모하더라도 3f+1 BFT 쿼럼 합의로 정직한 감사 원장을 보존합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_byzantine_witness_cosign``\n\n[문제 안내]\n해당 비잔틴 증인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Preserve honest audit checkpoints under up to f colluding nodes via 3f+1 BFT quorum.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_byzantine_witness_cosign``\n\n[Task]\nAnalyze the BFT witness specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentaudit_byzantine_witness_cosign` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentaudit_byzantine_witness_cosign`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentaudit_hardware_rot_log_anchor",
+    "tier": 4,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 430,
+    "ci": false,
+    "hash": "fe7f549e47602fc441621a0161e7300f0699937f1a8fe5c5e0104f097a3c3fab",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "하드웨어 DICE/TPM RoT 외부 원장 앵커링",
+      "en": "Hardware RoT External Audit Anchoring"
+    },
+    "prompt": {
+      "ko": "DICE/TPM 하드웨어 Root-of-Trust 서명과 외부 불변 투명성 로그를 주기적으로 교차 앵커링합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_hardware_rot_log_anchor``\n\n[문제 안내]\n해당 하드웨어 앵커링 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Cross-anchor DICE/TPM hardware RoT signatures into external transparency logs.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_hardware_rot_log_anchor``\n\n[Task]\nAnalyze the hardware anchoring specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentaudit_hardware_rot_log_anchor` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentaudit_hardware_rot_log_anchor`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentaudit_cross_cloud_dfir_federation",
+    "tier": 4,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 440,
+    "ci": false,
+    "hash": "ec0367fcb2b744af036b630aa73414acf8bf056b95552ea9e1749e40fc3d1fb8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티클라우드 에이전트 DFIR 포렌식 연합",
+      "en": "Cross-Cloud Agentic DFIR Federation"
+    },
+    "prompt": {
+      "ko": "AWS, GCP, 온프레미스 간 분산 실행된 에이전트의 아티팩트를 단일 WORM 포렌식 타임라인으로 통합합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_cross_cloud_dfir_federation``\n\n[문제 안내]\n해당 멀티클라우드 DFIR 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Federate forensic artifacts across multi-cloud agent deployments into one WORM timeline.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_cross_cloud_dfir_federation``\n\n[Task]\nAnalyze the multi-cloud DFIR specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentaudit_cross_cloud_dfir_federation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentaudit_cross_cloud_dfir_federation`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentaudit_zk_compliance_audit_proof",
+    "tier": 4,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 450,
+    "ci": false,
+    "hash": "d5dc70b0e5e514696b38fbea362297b417f6a2d499d5e25295a1aa968555e401",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "영지식(ZK) 기반 규제 준수 무결성 증명",
+      "en": "Zero-Knowledge Regulatory Audit Proof"
+    },
+    "prompt": {
+      "ko": "영업비밀 프롬프트와 고객 데이터를 공개하지 않고도 보안 정책 준수 여부를 영지식 증명으로 입증합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_zk_compliance_audit_proof``\n\n[문제 안내]\n해당 영지식 감사 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prove policy compliance to auditors via zero-knowledge proofs without exposing prompts.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_zk_compliance_audit_proof``\n\n[Task]\nAnalyze the ZK audit proof specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentaudit_zk_compliance_audit_proof` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentaudit_zk_compliance_audit_proof`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentaudit_autonomous_rootcause_graph",
+    "tier": 4,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 475,
+    "ci": false,
+    "hash": "31366aaca038d45ee5a60b416a100f5f9e9e087752d9b72f464db9b0da42f35c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 침해사고 근본원인(RCA) 인과 그래프 엔진",
+      "en": "Autonomous Root-Cause Incident Graph Engine"
+    },
+    "prompt": {
+      "ko": "머클 원장, CoT 트레이스, eBPF 커널 이벤트를 자동 결합해 1초 이내에 공격자 최초 침투 경로를 산출합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_autonomous_rootcause_graph``\n\n[문제 안내]\n해당 자율 RCA 그래프 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Synthesize Merkle logs, CoT traces, and eBPF events into sub-second RCA graphs.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_autonomous_rootcause_graph``\n\n[Task]\nAnalyze the autonomous RCA specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentaudit_autonomous_rootcause_graph` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentaudit_autonomous_rootcause_graph`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentaudit_sovereign_audit_capstone",
+    "tier": 4,
+    "cat": "dfir",
+    "track": "agentaudit",
+    "points": 500,
+    "ci": false,
+    "hash": "31b3d045ee0e7fd2204760a3b5d0560e8076a1a5703ba7aad2bca11a33a07ec4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "소버린 AI 에이전트 불변 감사 & DFIR 마스터 캡스톤",
+      "en": "Sovereign Agentic Immutable Audit Capstone"
+    },
+    "prompt": {
+      "ko": "SHA-256 머클 체인, CoT HMAC 단조 시계, WORM PII 볼트, eBPF 상관분석 및 PQC 3노드 쿼럼을 통합 완성합니다.\n\n[챌린지 식별자]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_sovereign_audit_capstone``\n\n[문제 안내]\n해당 마스터 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Complete the sovereign Merkle + CoT HMAC + WORM + eBPF + PQC Quorum audit architecture.\n\n[Challenge Identifier]\n`AGENTAUDIT_CHALLENGE_ID: `t4_agentaudit_sovereign_audit_capstone``\n\n[Task]\nAnalyze the master capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentaudit_sovereign_audit_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentaudit_sovereign_audit_capstone`."
       ]
     }
   }

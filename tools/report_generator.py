@@ -852,6 +852,14 @@ COMPLIANCE_MAP: Dict[str, Dict[str, str]] = {
         "owasp_id": "LLM03:2025",
         "owasp_name": "Supply Chain Vulnerabilities, Unsigned MCP Tool Rug-Pull & Unpinned Dynamic Plugins",
     },
+    "93": {
+        "kisa_id": "2.5.3",
+        "kisa_name": "AI 에이전트 불변 감사 원장 & 포렌식 트리아지 (SHA-256 머클 체인, CoT HMAC 단조 시계, WORM PII 볼트, X25519_MLKEM768+ML-DSA-87 감사 쿼럼 증명)",
+        "nist_csf_id": "DE.AE-06",
+        "nist_csf_name": "Immutable Agentic Merkle Audit Ledger, WORM Forensics & PQC Quorum Attestation",
+        "owasp_id": "LLM09:2025",
+        "owasp_name": "Audit Log Tampering, Backdated Reasoning Trace & Forensic Artifact Exposure",
+    },
 }
 
 @dataclass
@@ -2533,6 +2541,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "impact": "Unsigned MCP tool manifests, typosquatted packages from untrusted registries, and unpinned dynamic plugins enable arbitrary code execution in autonomous agent runtimes.",
                 "affected_component": "AgentRuntimeSbomLab Cosign & CycloneDX Gate (Port 8192)",
                 "remediation": "Mandate SLSA v1.0 >=2 + Cosign tool manifest signatures, enforce trusted-registry CycloneDX 1.6 SBOM CVSS<7.0 gates, pin plugin SHA-256 digests without dynamic exec, and attest 3-node SBOM quorum via X25519_MLKEM768 + ML-DSA-87."
+            }
+        ]
+    },
+    "93": {
+        "title": "93 AgentImmutableAuditLab AI Agent Immutable Audit & Forensic Triage Lab",
+        "category": "Digital Forensics & DFIR",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-9301",
+                "name": "Agent Audit Ledger Tampering, Backdated Reasoning Trace & WORM Forensic Overwrite",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                "mitre_id": "T1070",
+                "mitre_technique": "Indicator Removal: Agent Merkle Log Tampering & Forensic Artifact Overwrite",
+                "mitre_tactic": "Defense Evasion / Impact",
+                "impact": "Unchained tool audit logs, unsigned CoT reasoning traces, and mutable forensic storage allow attackers to erase intrusion trails and leak PII during triage.",
+                "affected_component": "AgentImmutableAuditLab Merkle & WORM Gate (Port 8193)",
+                "remediation": "Enforce SHA-256 Merkle prev_hash continuity, HMAC-SHA256 reasoning trace signatures with monotonic timestamps, WORM forensic vaults with PII redaction, and 3-node PQC quorum attestation via X25519_MLKEM768 + ML-DSA-87."
             }
         ]
     },

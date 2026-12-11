@@ -3157,6 +3157,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Runtime SBOM PQC quorum attested -> FLAG{v240_s4_runtime_sbom_quorum_attested}"
             }
         ]
+    },
+    "93": {
+        "title": "Lab 93: AgentImmutableAuditLab (AI 에이전트 불변 감사 원장 & 포렌식 트리아지 랩)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "SHA-256 머클 해시 체인 불변 원장 검증",
+                "target": "POST /api/v1/audit/append",
+                "poc_explanation": "직전 해시(prev_hash) 불일치 변조를 차단하고 SHA-256 머클 체인 연속성을 검증합니다.",
+                "exploit_payload": "{\"entry_id\": \"e1\", \"tool_name\": \"read_file\", \"prev_hash\": \"0000...\", \"payload_digest\": \"bbbb...\"}",
+                "defense": "상수 시간 prev_hash 대조 및 Append-Only 머클 체인 강제.",
+                "sample_output": "✓ Merkle audit chain verified -> FLAG{v241_s1_merkle_audit_verified}"
+            },
+            {
+                "step": 2,
+                "name": "CoT 추론 트레이스 HMAC 서명 & 단조 시계 검증",
+                "target": "POST /api/v1/trace/verify",
+                "poc_explanation": "HMAC-SHA256 서명 누락 및 과거 시점 역행(Backdating) 추론 트레이스를 차단합니다.",
+                "exploit_payload": "{\"trace_id\": \"tr-1\", \"timestamp_ns\": 1000, \"reasoning_digest\": \"cccc...\", \"hmac_sig\": \"valid_hmac\"}",
+                "defense": "HMAC-SHA256 트레이스 서명 및 단조 증가 타임스탬프 고정.",
+                "sample_output": "✓ CoT reasoning trace pinned -> FLAG{v241_s2_cot_trace_pinned}"
+            },
+            {
+                "step": 3,
+                "name": "WORM 포렌식 볼트 격리 & PII 자동 마스킹",
+                "target": "POST /api/v1/forensics/triage",
+                "poc_explanation": "아티팩트 덮어쓰기를 금지하고 API 키·이메일 등 민감정보를 [REDACTED_PII]로 마스킹합니다.",
+                "exploit_payload": "{\"artifact_id\": \"art-1\", \"content\": \"forensic dump\", \"overwrite\": false}",
+                "defense": "WORM 불변 볼트 잠금 및 저장 전 PII 정규식 마스킹 파이프라인.",
+                "sample_output": "✓ WORM forensic vault sealed -> FLAG{v241_s3_worm_vault_sealed}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 3노드 불변 감사 쿼럼 원격 증명",
+                "target": "POST /api/v1/pqc/quorum",
+                "poc_explanation": "3개 이상 독립 감사 노드의 하이브리드 PQC 서명으로 머클 루트를 원격 증명합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"audit-n1\", \"audit-n2\", \"audit-n3\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"merkle_root\": \"dddd...\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 불변 감사 쿼럼 원격 증명.",
+                "sample_output": "✓ Immutable audit PQC quorum attested -> FLAG{v241_s4_audit_pqc_quorum_attested}"
+            }
+        ]
     }
 }
 

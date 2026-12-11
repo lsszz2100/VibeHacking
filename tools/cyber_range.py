@@ -245,6 +245,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "SBOM-QUORUM", "92", "sbom-pqc-quorum", "10.104.4.0/24", "10.104.4.40", None, "ML-DSA-87 SBOM Quorum", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 SBOM 쿼럼 원격 증명"),
         ],
     ),
+    "agent-immutable-audit": RangeScenario(
+        id="agent-immutable-audit",
+        title="AI 에이전트 불변 감사 원장 & WORM 포렌식 킬체인",
+        difficulty="Expert",
+        description="SHA-256 머클 해시 체인 검증에서 시작해 CoT HMAC 단조 시계 고정, WORM PII 볼트, ML-DSA-87 3노드 감사 쿼럼까지 검증합니다.",
+        jumpbox_port=18016,
+        hops=[
+            RangeHop(1, "MERKLE-EDGE", "93", "merkle-audit-gateway", "10.105.1.0/24", "10.105.1.10", 18016, "Merkle Prev-Hash Chain", "T1070", "SHA-256 머클 해시 체인 prev_hash 연속성 검증"),
+            RangeHop(2, "TRACE-PIN", "91", "cot-trace-verifier", "10.105.2.0/24", "10.105.2.20", None, "CoT HMAC & Monotonic Clock", "T1070", "추론 트레이스 HMAC-SHA256 서명 및 단조 시계 역행 차단"),
+            RangeHop(3, "WORM-VAULT", "50", "worm-forensic-vault", "10.105.3.0/24", "10.105.3.30", None, "WORM Lock & PII Redaction", "T1485", "WORM 포렌식 볼트 덮어쓰기 차단 및 PII 자동 마스킹"),
+            RangeHop(4, "AUDIT-QUORUM", "93", "audit-pqc-quorum", "10.105.4.0/24", "10.105.4.40", None, "ML-DSA-87 Audit Quorum", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 불변 감사 쿼럼 원격 증명"),
+        ],
+    ),
 }
 
 

@@ -28,7 +28,7 @@ try:
     from vhack import LABS, VERSION as REPO_VERSION
 except ImportError:
     LABS = {}
-    REPO_VERSION = "2.40.0"
+    REPO_VERSION = "2.41.0"
 
 app = FastAPI(title="VibeHacking Unified Portal", version=REPO_VERSION)
 logger = logging.getLogger("vhack.portal")
@@ -111,7 +111,7 @@ LAB_CATEGORIES: Dict[str, str] = {
     "53": "ad", "54": "ai", "55": "crypto", "56": "endpoint", "57": "reversing", "58": "cloud", "59": "cloud", "60": "crypto", "61": "zerotrust", "62": "ai", "63": "ai", "64": "cloud", "65": "crypto", "66": "ai", "67": "confidential", "68": "ai", "69": "ai",
     "70": "endpoint", "71": "confidential", "72": "ai", "73": "crypto", "74": "crypto", "75": "iot", "76": "iot", "77": "crypto", "78": "ai", "79": "network",
     "80": "confidential", "81": "ai", "82": "ai", "83": "zerotrust", "84": "ai", "85": "crypto",
-    "86": "confidential", "87": "supplychain", "88": "zerotrust", "89": "endpoint", "90": "ai", "91": "ai", "92": "supplychain",
+    "86": "confidential", "87": "supplychain", "88": "zerotrust", "89": "endpoint", "90": "ai", "91": "ai", "92": "supplychain", "93": "dfir",
 }
 
 
@@ -285,8 +285,9 @@ def get_lab_logs(lab_id: str, tail: int = 100):
         proc = subprocess.run(cmd, cwd=str(target_dir), capture_output=True, text=True, timeout=10)
         logs = proc.stdout or proc.stderr or "[No logs available yet]"
         return {"status": "success", "logs": logs}
-    except Exception as e:
-        return {"status": "error", "logs": f"[ERROR] Failed to fetch docker logs: {str(e)}"}
+    except Exception:
+        logger.exception("Failed to fetch docker logs for lab_id=%s", lab_id)
+        return {"status": "error", "logs": "[ERROR] Failed to fetch docker logs"}
 
 
 class ExecRequest(BaseModel):
@@ -551,8 +552,9 @@ def get_agent_eval_benchmark():
             from tools.agent_eval_bench import run_comparator, export_reports
             data = run_comparator(target="all", wargame_samples=15, lab_samples=5)
             export_reports(data, report_json_path, report_md_path)
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Failed to generate benchmark: {e}")
+        except Exception:
+            logger.exception("Failed to generate agent-eval benchmark")
+            raise HTTPException(status_code=500, detail="Failed to generate benchmark")
 
     try:
         with open(report_json_path, "r", encoding="utf-8") as f:
@@ -573,8 +575,9 @@ def get_agent_eval_benchmark():
             "benchmark": norm_benchmark,
             "markdown": md_text
         }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to read benchmark report: {e}")
+    except Exception:
+        logger.exception("Failed to read agent-eval benchmark report")
+        raise HTTPException(status_code=500, detail="Failed to read benchmark report")
 
 
 @app.post("/api/benchmarks/run")
@@ -600,8 +603,9 @@ def run_agent_eval_benchmark(req: AgentBenchmarkRequest = AgentBenchmarkRequest(
             "message": f"Successfully evaluated {len(leaderboard)} models on target '{req.target}'",
             "leaderboard": leaderboard
         }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Benchmark execution failed: {e}")
+    except Exception:
+        logger.exception("Benchmark execution failed for target=%s", req.target)
+        raise HTTPException(status_code=500, detail="Benchmark execution failed")
 
 
 @app.get("/")

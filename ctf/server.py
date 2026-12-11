@@ -1788,6 +1788,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "SLSA Cosign 서명, CycloneDX SBOM CVSS<7.0 게이트, SHA-256 핀닝 후 3노드 SBOM 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB93_AGENT_IMMUTABLE_AUDIT": {
+                "id": "LAB93_AGENT_IMMUTABLE_AUDIT",
+                "title": "AgentImmutableAuditLab: AI Agent Immutable Audit & Forensic Triage",
+                "category": "dfir",
+                "initial_points": 500,
+                "flag": "FLAG{v241_s4_audit_pqc_quorum_attested}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "머클 해시 체인, CoT HMAC 단조 시계, WORM PII 볼트 잠금 후 3노드 감사 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []
