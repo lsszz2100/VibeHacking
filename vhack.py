@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.41.0"
+VERSION = "2.42.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -898,6 +898,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 에이전트 불변 감사 관제기: http://localhost:8193",
         "difficulty": "★★★★★",
         "related": [40, 47, 50, 88, 89, 90, 91, 92],
+    },
+    "94": {
+        "name": "AI 에이전트 비잔틴 합의 & 자율 Kill-Switch 방어 랩",
+        "dir":  "94_agent_byzantine_consensus_lab",
+        "desc": "AgentByzantineConsensusLab: 3f+1 비잔틴 정족수 & Sybil/HMAC 투표 검증 · 행동 이탈(>=0.75) 0ms 자율 Kill-Switch 격리 · Blast-Radius 서킷 브레이커 · X25519_MLKEM768 + ML-DSA-87 4노드 PQC 합의 봉인",
+        "url":  "웹 콘솔 & 에이전트 BFT 합의 관제기: http://localhost:8194",
+        "difficulty": "★★★★★",
+        "related": [47, 68, 88, 89, 90, 91, 92, 93],
     },
 }
 

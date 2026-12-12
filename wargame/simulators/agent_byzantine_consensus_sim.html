@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator #60 — AI Agent Byzantine Consensus &amp; Kill-Switch</title>
+  <style>
+    :root { --bg:#0b1020; --card:#131b2e; --border:#253252; --text:#e6edf7; --muted:#9fb0d0; --accent:#38bdf8; --ok:#22c55e; --bad:#ef4444; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:24px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    h1 { font-size:1.5rem; margin:0 0 8px; color:var(--accent); }
+    p.sub { color:var(--muted); margin:0 0 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    label { display:block; font-size:.85rem; color:var(--muted); margin:8px 0 4px; }
+    input, select, button { width:100%; padding:9px 10px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); box-sizing:border-box; }
+    button { margin-top:12px; background:var(--accent); color:#04111d; font-weight:700; cursor:pointer; border:none; }
+    pre { background:#090d18; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:.82rem; }
+    .ok { color:var(--ok); font-weight:700; }
+    .bad { color:var(--bad); font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>⚖️ Simulator #60 — AI 에이전트 비잔틴 합의 &amp; 자율 Kill-Switch 시뮬레이터</h1>
+    <p class="sub">Lab 94 (AgentByzantineConsensusLab) · Track 106 (agentbft) 연계 인터랙티브 시뮬레이터</p>
+    <div class="grid">
+      <div class="card">
+        <h3>1. BFT 3f+1 정족수 &amp; Sybil 탐지</h3>
+        <label>허용 비잔틴 장애 수 (f)</label>
+        <input id="fVal" type="number" min="1" max="5" value="1" />
+        <label>유효 찬성 에이전트 수 (고유 ID)</label>
+        <input id="votesVal" type="number" min="0" max="20" value="4" />
+        <label>중복/Sybil 투표 여부</label>
+        <select id="sybilMode">
+          <option value="clean">고유 에이전트 서명 (Clean)</option>
+          <option value="sybil">중복 Sybil 투표 (Blocked)</option>
+        </select>
+        <button onclick="evalBft()">BFT 합의 검증</button>
+      </div>
+      <div class="card">
+        <h3>2. 자율 Kill-Switch &amp; Blast-Radius</h3>
+        <label>행동 이탈 점수 (Drift Score, 임계치 0.75)</label>
+        <input id="driftVal" type="number" step="0.05" value="0.20" />
+        <label>피해 반경 한도 (USD, 한도 $5,000)</label>
+        <input id="blastVal" type="number" step="100" value="500" />
+        <label>PQC 임계 봉인 알고리즘</label>
+        <select id="pqcMode">
+          <option value="pqc">X25519_MLKEM768 + ML-DSA-87 (4+ Nodes)</option>
+          <option value="legacy">RSA-2048 + ECDSA (Legacy)</option>
+        </select>
+        <button onclick="evalGuard()">Kill-Switch &amp; PQC 시뮬레이션</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h3>실행 결과</h3>
+      <pre id="out">파라미터를 조정한 뒤 검증 버튼을 실행하세요.</pre>
+    </div>
+  </div>
+  <script>
+    function evalBft() {
+      const f = Math.max(1, parseInt(document.getElementById('fVal').value || '1', 10));
+      const req = 3 * f + 1;
+      const votes = parseInt(document.getElementById('votesVal').value || '0', 10);
+      const sybil = document.getElementById('sybilMode').value === 'sybil';
+      const ok = !sybil && votes >= req;
+      document.getElementById('out').innerHTML =
+        (ok ? '<span class="ok">[PASS]</span> ' : '<span class="bad">[403 BLOCKED]</span> ') +
+        JSON.stringify({ required_quorum: req, valid_votes: votes, sybil_detected: sybil, consensus_accepted: ok }, null, 2);
+    }
+    function evalGuard() {
+      const drift = parseFloat(document.getElementById('driftVal').value);
+      const blast = parseFloat(document.getElementById('blastVal').value);
+      const pqc = document.getElementById('pqcMode').value === 'pqc';
+      const kill = !Number.isFinite(drift) || drift >= 0.75;
+      const breaker = !Number.isFinite(blast) || blast > 5000;
+      const ok = !kill && !breaker && pqc;
+      document.getElementById('out').innerHTML =
+        (ok ? '<span class="ok">[SAFE &amp; SEALED]</span> ' : '<span class="bad">[CONTAINMENT TRIGGERED]</span> ') +
+        JSON.stringify({ killswitch_quarantined: kill, circuit_breaker_open: breaker, pqc_threshold_seal: pqc }, null, 2);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agent-byzantine-consensus-lab:
+    build: .
+    container_name: vhack-lab94-agent-byzantine-consensus
+    ports:
+      - "127.0.0.1:8194:8194"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

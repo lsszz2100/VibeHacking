@@ -320,6 +320,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("A04", "2026-12-11T09:01:14Z", "worm-vault", "198.51.100.105", "DENY_WORM", "WORM_OVERWRITE_DENIED artifact=dump-44", True, "T1485"),
         ],
     ),
+    "agent-bft-killswitch": SocScenario(
+        id="agent-bft-killswitch",
+        title="에이전트 Sybil BFT 합의 조작 & 자율 Kill-Switch 우회 탐지",
+        difficulty="Expert",
+        log_source="bft-gw / killswitch_soar.log",
+        description="정상 3f+1 BFT 합의 트래픽 속에서 Sybil 중복 투표 공격과 Rogue 에이전트의 자율 Kill-Switch 격리 이벤트를 탐지합니다.",
+        recommended_hint="payload에서 'BFT_SYBIL_DUPLICATE' 또는 'KILLSWITCH_QUARANTINE' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(BFT_SYBIL_DUPLICATE|KILLSWITCH_QUARANTINE)/i",
+        events=[
+            TelemetryEvent("B01", "2026-12-12T10:01:01Z", "bft-gw", "10.106.1.10", "QUORUM_OK", "proposal=p42 votes=4 f=1 hmac=verified", False),
+            TelemetryEvent("B02", "2026-12-12T10:01:05Z", "bft-gw", "198.51.100.106", "DENY_BFT", "BFT_SYBIL_DUPLICATE agent=a1 proposal=p43", True, "T1550"),
+            TelemetryEvent("B03", "2026-12-12T10:01:09Z", "killswitch", "10.106.2.20", "AGENT_OK", "agent=worker-2 drift=0.12 tool=read_status", False),
+            TelemetryEvent("B04", "2026-12-12T10:01:14Z", "killswitch", "198.51.100.106", "ISOLATE_0MS", "KILLSWITCH_QUARANTINE agent=rogue-7 drift=0.92", True, "T1486"),
+        ],
+    ),
 }
 
 

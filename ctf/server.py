@@ -1800,6 +1800,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "머클 해시 체인, CoT HMAC 단조 시계, WORM PII 볼트 잠금 후 3노드 감사 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB94_AGENT_BYZANTINE_CONSENSUS": {
+                "id": "LAB94_AGENT_BYZANTINE_CONSENSUS",
+                "title": "AgentByzantineConsensusLab: AI Agent BFT Consensus & Kill-Switch",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{v242_s4_bft_pqc_threshold_sealed}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "3f+1 BFT 정족수, 0ms 자율 Kill-Switch, Blast-Radius 서킷 브레이커 후 4노드 PQC 합의를 봉인하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

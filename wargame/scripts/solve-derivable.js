@@ -4416,6 +4416,59 @@ for (const id of AGENTAUDIT_IDS) {
   });
 }
 
+
+const AGENTBFT_IDS = [
+  "t0_agentbft_quorum_3f_plus_1",
+  "t0_agentbft_sybil_duplicate_vote",
+  "t0_agentbft_vote_hmac_verify",
+  "t0_agentbft_drift_killswitch_gate",
+  "t0_agentbft_quarantine_reentry_deny",
+  "t0_agentbft_nan_drift_bypass_block",
+  "t0_agentbft_blast_radius_breaker",
+  "t1_agentbft_view_change_liveness",
+  "t1_agentbft_equivocation_slash_proof",
+  "t1_agentbft_forbidden_tool_intercept",
+  "t1_agentbft_proposal_nonce_replay",
+  "t1_agentbft_quorum_cert_aggregation",
+  "t1_agentbft_soar_webhook_isolation",
+  "t1_agentbft_epoch_key_rotation",
+  "t2_agentbft_hotstuff_three_phase",
+  "t2_agentbft_collusion_entropy_detect",
+  "t2_agentbft_ebpf_cgroup_freeze",
+  "t2_agentbft_threshold_bls_verify",
+  "t2_agentbft_asymmetric_network_partition",
+  "t2_agentbft_canary_rollback_trigger",
+  "t2_agentbft_human_in_loop_escalation",
+  "t3_agentbft_vrf_committee_sortition",
+  "t3_agentbft_tee_enclave_bft_attestation",
+  "t3_agentbft_adaptive_adversary_reshard",
+  "t3_agentbft_dkg_threshold_key_ceremony",
+  "t3_agentbft_deadman_switch_heartbeat",
+  "t3_agentbft_cross_model_diversity_quorum",
+  "t3_agentbft_formal_tla_invariant_check",
+  "t4_agentbft_pqc_mldsa87_threshold_seal",
+  "t4_agentbft_byzantine_fl_gradient_bft",
+  "t4_agentbft_zero_trust_soar_playbook",
+  "t4_agentbft_asynchronous_honeybadger_bft",
+  "t4_agentbft_hw_rot_quorum_anchoring",
+  "t4_agentbft_cross_cloud_swarm_federation",
+  "t4_agentbft_sovereign_bft_capstone"
+];
+
+for (const id of AGENTBFT_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTBFT_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentbft_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

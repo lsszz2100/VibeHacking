@@ -28,7 +28,7 @@ try:
     from vhack import LABS, VERSION as REPO_VERSION
 except ImportError:
     LABS = {}
-    REPO_VERSION = "2.41.0"
+    REPO_VERSION = "2.42.0"
 
 app = FastAPI(title="VibeHacking Unified Portal", version=REPO_VERSION)
 logger = logging.getLogger("vhack.portal")
@@ -192,8 +192,9 @@ def _run_batch_compose(req: BatchLabRequest, compose_args: List[str], missing_ms
         try:
             proc = subprocess.run(["docker", "compose", *compose_args], cwd=str(target_dir), capture_output=True, text=True, timeout=30)
             results[lid] = {"status": "success" if proc.returncode == 0 else "error"}
-        except Exception as e:
-            results[lid] = {"status": "error", "error": str(e)}
+        except Exception:
+            logger.exception("Batch docker compose failed for lab %s", lid)
+            results[lid] = {"status": "error", "error": "Docker compose execution failed"}
     return {"status": "completed", "targeted_count": len(target_ids), "results": results}
 
 
@@ -220,8 +221,9 @@ def _run_single_compose(lab_id: str, compose_args: List[str], missing_msg: str) 
             "stdout": proc.stdout,
             "stderr": proc.stderr,
         }
-    except Exception as e:
-        return {"status": "error", "error": str(e)}
+    except Exception:
+        logger.exception("Single docker compose failed for lab %s", lab_id)
+        return {"status": "error", "error": "Docker compose execution failed"}
 
 
 @app.post("/api/labs/batch/start")
@@ -264,8 +266,9 @@ def test_lab(lab_id: str):
             "output": proc.stdout or proc.stderr,
             "success": (proc.returncode == 0),
         }
-    except Exception as e:
-        return {"status": "error", "error": str(e), "success": False}
+    except Exception:
+        logger.exception("Lab test execution failed for lab %s", lab_id)
+        return {"status": "error", "error": "Lab test execution failed", "success": False}
 
 
 @app.get("/api/labs/{lab_id}/logs")

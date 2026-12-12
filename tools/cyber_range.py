@@ -258,6 +258,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "AUDIT-QUORUM", "93", "audit-pqc-quorum", "10.105.4.0/24", "10.105.4.40", None, "ML-DSA-87 Audit Quorum", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 3노드 불변 감사 쿼럼 원격 증명"),
         ],
     ),
+    "agent-byzantine-consensus": RangeScenario(
+        id="agent-byzantine-consensus",
+        title="AI 에이전트 비잔틴 합의(3f+1) & 자율 Kill-Switch 킬체인",
+        difficulty="Expert",
+        description="3f+1 BFT 정족수 및 Sybil 방어에서 시작해 0ms 자율 Kill-Switch 격리, Blast-Radius 서킷 브레이커, ML-DSA-87 4노드 합의 봉인까지 검증합니다.",
+        jumpbox_port=18017,
+        hops=[
+            RangeHop(1, "BFT-QUORUM", "94", "bft-quorum-gateway", "10.106.1.0/24", "10.106.1.10", 18017, "BFT 3f+1 & Sybil Guard", "T1550", "3f+1 정족수 검증, Sybil 중복 투표 차단 및 HMAC-SHA256 상수 시간 서명 검증"),
+            RangeHop(2, "KILLSWITCH", "94", "autonomous-killswitch", "10.106.2.0/24", "10.106.2.20", None, "0ms Autonomous Kill-Switch", "T1486", "행동 이탈 점수 >=0.75 및 금지 도구 호출 시 0ms 격리 및 재진입 차단 검증"),
+            RangeHop(3, "BLAST-CAP", "90", "blast-radius-breaker", "10.106.3.0/24", "10.106.3.30", None, "Blast-Radius Circuit Breaker", "T1499", "파괴적 도구 호출 폭주 및 피해 반경 한도 초과 시 서킷 브레이커 자동 차단 검증"),
+            RangeHop(4, "BFT-SEAL", "94", "bft-pqc-threshold-seal", "10.106.4.0/24", "10.106.4.40", None, "ML-DSA-87 Threshold Seal", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드(3f+1) 합의 봉인 원격 증명"),
+        ],
+    ),
 }
 
 

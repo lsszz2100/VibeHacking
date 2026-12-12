@@ -2561,6 +2561,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "94": {
+        "title": "94 AgentByzantineConsensusLab AI Agent Byzantine Consensus & Kill-Switch Lab",
+        "category": "AI & LLM Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-9401",
+                "name": "Sybil Consensus Quorum Manipulation, Rogue Agent Drift & Unbounded Blast Radius",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                "mitre_id": "T1550",
+                "mitre_technique": "Multi-Agent Sybil Quorum Spoofing & Uncontained Tool Blast Radius",
+                "mitre_tactic": "Impact / Defense Evasion",
+                "impact": "Duplicate agent votes, uncontained behavioral drift (including NaN/Inf bypasses), and unbounded destructive tool calls allow compromised agents to hijack swarm consensus.",
+                "affected_component": "AgentByzantineConsensusLab BFT & Kill-Switch Gate (Port 8194)",
+                "remediation": "Enforce 3f+1 Byzantine quorum with Sybil deduplication and constant-time HMAC verification, 0ms autonomous kill-switch quarantine, blast-radius circuit breakers, and 4-node PQC threshold seals via X25519_MLKEM768 + ML-DSA-87."
+            }
+        ]
+    },
 }
 
 

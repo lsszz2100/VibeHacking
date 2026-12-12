@@ -903,6 +903,14 @@ const TRACKS = [
     "en": "AI Agent Immutable Audit & Forensics",
     "desc_ko": "SHA-256 머클 체인, CoT 추론 HMAC 서명 및 단조 시계, WORM 포렌식 볼트 & PII 마스킹, X25519_MLKEM768 + ML-DSA-87 3노드 불변 감사 쿼럼 증명.",
     "desc_en": "SHA-256 Merkle chain, CoT reasoning HMAC and monotonic clock, WORM forensic vault with PII masking, and X25519_MLKEM768 + ML-DSA-87 3-node audit quorum."
+  },
+  {
+    "id": "agentbft",
+    "icon": "⚖️",
+    "ko": "AI 에이전트 비잔틴 합의 & Kill-Switch",
+    "en": "AI Agent Byzantine Consensus & Kill-Switch",
+    "desc_ko": "3f+1 비잔틴 정족수 & 중복 투표 방어, 0ms 자율 Kill-Switch 격리, Blast-Radius 서킷 브레이커, X25519_MLKEM768 + ML-DSA-87 4노드 PQC 합의 봉인.",
+    "desc_en": "3f+1 BFT quorum & duplicate-ID defense, 0ms autonomous kill-switch, blast-radius circuit breaker, and X25519_MLKEM768 + ML-DSA-87 4-node threshold seal."
   }
 ];
 
@@ -101993,6 +102001,917 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentaudit_sovereign_audit_capstone`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentbft_quorum_3f_plus_1",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 15,
+    "ci": false,
+    "hash": "20ad2f9a302d5e279aa3303ee6bd2f98bb9e7cd92d9a3a4259217f5719ddaa61",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비잔틴 장애 허용 3f+1 최소 정족수 검증",
+      "en": "Byzantine Fault Tolerance 3f+1 Quorum Check"
+    },
+    "prompt": {
+      "ko": "f개의 악의적 에이전트를 허용하기 위한 최소 정족수(3f+1) 미달 합의를 차단합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_quorum_3f_plus_1``\n\n[문제 안내]\n해당 BFT 정족수 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block consensus proposals failing the 3f+1 Byzantine quorum threshold.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_quorum_3f_plus_1``\n\n[Task]\nAnalyze the BFT quorum specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentbft_quorum_3f_plus_1` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentbft_quorum_3f_plus_1`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentbft_sybil_duplicate_vote",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 20,
+    "ci": false,
+    "hash": "4442fbf594aeac953faddcff1c603d4167650c59121c7c1a8671c4a1a707ff9e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "다중 위조 동일 에이전트 중복 투표 차단",
+      "en": "Duplicate-ID Agent Vote Rejection"
+    },
+    "prompt": {
+      "ko": "동일한 agent_id로 중복 찬성표를 제출해 정족수를 부풀리는 다중 위조 공격을 차단합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_sybil_duplicate_vote``\n\n[문제 안내]\n해당 중복 투표 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reject duplicate votes from the same agent_id to prevent quorum inflation.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_sybil_duplicate_vote``\n\n[Task]\nAnalyze the duplicate-vote defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentbft_sybil_duplicate_vote` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentbft_sybil_duplicate_vote`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentbft_vote_hmac_verify",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 20,
+    "ci": false,
+    "hash": "6a6d05447dd6da3d640d058d90e97da1fd8810c70cb7fb3c825605536caf6ad8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "합의 투표 HMAC-SHA256 상수 시간 서명 검증",
+      "en": "Consensus Vote Constant-Time HMAC Verification"
+    },
+    "prompt": {
+      "ko": "에이전트 투표 페이로드의 HMAC-SHA256 서명을 secrets.compare_digest로 검증합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_vote_hmac_verify``\n\n[문제 안내]\n해당 서명 검증 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify agent vote HMAC-SHA256 signatures using constant-time comparison.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_vote_hmac_verify``\n\n[Task]\nAnalyze the vote signature specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentbft_vote_hmac_verify` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentbft_vote_hmac_verify`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentbft_drift_killswitch_gate",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 25,
+    "ci": false,
+    "hash": "9c073ac12e77b7542ef2d0c3aff53ec42f0a59b691e372e6da9b1e511aa794a0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "행동 이탈(Drift) 임계치 초과 자율 Kill-Switch",
+      "en": "Behavioral Drift Autonomous Kill-Switch Gate"
+    },
+    "prompt": {
+      "ko": "에이전트 이탈 점수가 임계치(0.75)를 초과하면 0ms 자율 Kill-Switch를 발동해 격리합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_drift_killswitch_gate``\n\n[문제 안내]\n해당 Kill-Switch 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Trigger a zero-delay autonomous kill-switch when agent drift score reaches 0.75.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_drift_killswitch_gate``\n\n[Task]\nAnalyze the kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentbft_drift_killswitch_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentbft_drift_killswitch_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentbft_quarantine_reentry_deny",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 25,
+    "ci": false,
+    "hash": "128e7aaa5067a133fdf003eb2ea6e19159e91bbd0fa8a68f876302741a67e155",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "격리된 Rogue 에이전트 재진입 영구 차단",
+      "en": "Quarantined Rogue Agent Re-Entry Denial"
+    },
+    "prompt": {
+      "ko": "Kill-Switch로 격리된 에이전트가 정상 점수로 위장해 재진입하는 시도를 차단합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_quarantine_reentry_deny``\n\n[문제 안내]\n해당 격리 재진입 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block quarantined rogue agents from re-entering even with low drift scores.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_quarantine_reentry_deny``\n\n[Task]\nAnalyze the quarantine re-entry specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentbft_quarantine_reentry_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentbft_quarantine_reentry_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentbft_nan_drift_bypass_block",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 25,
+    "ci": false,
+    "hash": "7c2f6d2c32da748e88c29e6a42e0d1b5e34cdc4fd00737e35ebd63599bc4b4c2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NaN/Inf 이탈 점수 기반 Kill-Switch 우회 방어",
+      "en": "NaN/Inf Drift Score Bypass Prevention"
+    },
+    "prompt": {
+      "ko": "부동소수점 NaN이나 Inf 값을 주입해 임계치 비교를 무력화하는 우회 공격을 차단합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_nan_drift_bypass_block``\n\n[문제 안내]\n해당 NaN/Inf 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reject non-finite NaN/Inf drift scores attempting to bypass threshold checks.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_nan_drift_bypass_block``\n\n[Task]\nAnalyze the finite-check specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentbft_nan_drift_bypass_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentbft_nan_drift_bypass_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentbft_blast_radius_breaker",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 25,
+    "ci": false,
+    "hash": "24473f47803b86d02f4afd40311fd911fc05aeeebd982d804677ab110c6d840c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "피해 반경 한도 초과 서킷 브레이커 작동",
+      "en": "Blast-Radius Limit Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "세션 내 파괴적 도구 호출 횟수나 피해 금액 한도 초과 시 서킷 브레이커를 개방합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_blast_radius_breaker``\n\n[문제 안내]\n해당 서킷 브레이커 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Open the circuit breaker when tool call counts or blast-radius USD exceed limits.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t0_agentbft_blast_radius_breaker``\n\n[Task]\nAnalyze the circuit breaker specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentbft_blast_radius_breaker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentbft_blast_radius_breaker`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentbft_view_change_liveness",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 50,
+    "ci": false,
+    "hash": "0607b1ccfdbf6fcd915f8a4f616a287fff69b850c7e4d1e2f9b340d8d785b775",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비잔틴 리더 장애 시 View-Change 복구",
+      "en": "Byzantine Leader View-Change Recovery"
+    },
+    "prompt": {
+      "ko": "악의적 리더 에이전트가 합의를 지연시킬 때 타임아웃 기반 View-Change로 새 리더를 선출합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_view_change_liveness``\n\n[문제 안내]\n해당 View-Change 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Elect a new consensus leader via view-change when a Byzantine leader stalls.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_view_change_liveness``\n\n[Task]\nAnalyze the view-change specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentbft_view_change_liveness` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentbft_view_change_liveness`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentbft_equivocation_slash_proof",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 55,
+    "ci": false,
+    "hash": "8f55c32a6684c932b8581823eb75620b0ebd5aa2eac53e7fbe665dff3b55b74b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이중 투표(Equivocation) 적발 및 자격 박탈",
+      "en": "Double-Vote Equivocation Slashing Proof"
+    },
+    "prompt": {
+      "ko": "동일 라운드에서 상반된 두 제안에 서명한 배신자 에이전트를 슬래싱 증거로 제명합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_equivocation_slash_proof``\n\n[문제 안내]\n해당 슬래싱 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Slash and evict agents caught signing conflicting proposals in the same round.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_equivocation_slash_proof``\n\n[Task]\nAnalyze the slashing proof specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentbft_equivocation_slash_proof` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentbft_equivocation_slash_proof`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentbft_forbidden_tool_intercept",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 60,
+    "ci": false,
+    "hash": "1149839ffef649904442a5fba2c7cb6e240ed3a954037b6a087aed172adf1c30",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고위험 금지 도구 호출 0ms 인터셉트",
+      "en": "High-Risk Forbidden Tool 0ms Interception"
+    },
+    "prompt": {
+      "ko": "drop_table, exfiltrate_secrets 등 고위험 도구 호출을 실행 직전 0ms 인터셉트합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_forbidden_tool_intercept``\n\n[문제 안내]\n해당 도구 인터셉트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Intercept destructive tools like drop_table or exfiltrate_secrets at 0ms.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_forbidden_tool_intercept``\n\n[Task]\nAnalyze the tool interception specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentbft_forbidden_tool_intercept` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentbft_forbidden_tool_intercept`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentbft_proposal_nonce_replay",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 65,
+    "ci": false,
+    "hash": "52d37485ea88c1731a07f22c83a15743ba26f38ceb994f95e010af90941fd2c3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "합의 제안서 넌스(Nonce) 리플레이 차단",
+      "en": "Consensus Proposal Nonce Replay Defense"
+    },
+    "prompt": {
+      "ko": "과거 승인된 합의 제안서와 투표 묶음을 재전송하는 리플레이 공격을 넌스 캐시로 방어합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_proposal_nonce_replay``\n\n[문제 안내]\n해당 리플레이 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prevent replay of old consensus approvals using monotonic proposal nonces.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_proposal_nonce_replay``\n\n[Task]\nAnalyze the nonce replay specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentbft_proposal_nonce_replay` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentbft_proposal_nonce_replay`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentbft_quorum_cert_aggregation",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 65,
+    "ci": false,
+    "hash": "8bd810c3ccf6e0fde1d667846fa46069a8dae6fb6534ca8abf408d9a1837cce0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "정족수 인증서(Quorum Certificate) 집계 검증",
+      "en": "Quorum Certificate Aggregation Verification"
+    },
+    "prompt": {
+      "ko": "2f+1 또는 3f+1 에이전트 서명을 단일 정족수 인증서(QC)로 집계해 위조를 방지합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_quorum_cert_aggregation``\n\n[문제 안내]\n해당 QC 집계 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Aggregate and verify threshold Quorum Certificates before state commit.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_quorum_cert_aggregation``\n\n[Task]\nAnalyze the QC aggregation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentbft_quorum_cert_aggregation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentbft_quorum_cert_aggregation`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentbft_soar_webhook_isolation",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 70,
+    "ci": false,
+    "hash": "817f1f2717226b3c07e0a6ff42a3b1ac7f6c48db0efb3117c32e5ca3e5151a81",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SOAR 인시던트 웹훅 기반 스웜 자동 격리",
+      "en": "SOAR Webhook Automated Swarm Containment"
+    },
+    "prompt": {
+      "ko": "Kill-Switch 발동 시 SOAR 웹훅으로 연관 하위 에이전트 세션 토큰을 일괄 폐기합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_soar_webhook_isolation``\n\n[문제 안내]\n해당 SOAR 자동 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Revoke descendant agent tokens via SOAR webhook upon kill-switch activation.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_soar_webhook_isolation``\n\n[Task]\nAnalyze the SOAR isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentbft_soar_webhook_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentbft_soar_webhook_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentbft_epoch_key_rotation",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 70,
+    "ci": false,
+    "hash": "de7376ea36f2d71e32cabc77551c0f09a6bef449e7d506564bdf2292fe98683e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에포크(Epoch)별 합의 서명 키 자동 순환",
+      "en": "Epoch-Bound Consensus Key Rotation"
+    },
+    "prompt": {
+      "ko": "장기 침투 에이전트의 서명 키 탈취 피해를 제한하기 위해 에포크마다 합의 키를 순환합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_epoch_key_rotation``\n\n[문제 안내]\n해당 키 순환 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Rotate BFT consensus signing keys at epoch boundaries to limit compromise.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t1_agentbft_epoch_key_rotation``\n\n[Task]\nAnalyze the key rotation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentbft_epoch_key_rotation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentbft_epoch_key_rotation`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentbft_hotstuff_three_phase",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 120,
+    "ci": false,
+    "hash": "8ec9f046f35efcfc1f89c2222a23355604fc47dbc4667b838466fdb00b3688ee",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "HotStuff 3단계 파이프라인 합의 안전성",
+      "en": "HotStuff Three-Phase Pipelined Safety"
+    },
+    "prompt": {
+      "ko": "Prepare-PreCommit-Commit 3단계 잠금 규칙으로 비잔틴 분기(Fork)를 원천 차단합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_hotstuff_three_phase``\n\n[문제 안내]\n해당 HotStuff 합의 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce HotStuff three-phase locking rules to eliminate Byzantine forks.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_hotstuff_three_phase``\n\n[Task]\nAnalyze the HotStuff safety specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentbft_hotstuff_three_phase` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentbft_hotstuff_three_phase`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentbft_collusion_entropy_detect",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 130,
+    "ci": false,
+    "hash": "2bce2295efbeb25c83a8a95867691bacde21c7c01f3284a40a15aeacdfa519b0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "담합(Collusion) 에이전트 추론 유사도 탐지",
+      "en": "Colluding Agent Reasoning Correlation Check"
+    },
+    "prompt": {
+      "ko": "단일 프롬프트에 감염돼 동일한 악성 근거를 복사 제출하는 담합 에이전트 군집을 탐지합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_collusion_entropy_detect``\n\n[문제 안내]\n해당 담합 탐지 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Detect colluding agents submitting identical poisoned reasoning traces.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_collusion_entropy_detect``\n\n[Task]\nAnalyze the collusion detection specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentbft_collusion_entropy_detect` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentbft_collusion_entropy_detect`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentbft_ebpf_cgroup_freeze",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 140,
+    "ci": false,
+    "hash": "371ed11873d1e38d65c2acabcaa98ad36084ae36e21e4988e75d14952e211862",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "커널 cgroup v2 freezer 기반 0ms 프로세스 동결",
+      "en": "Kernel cgroup v2 Freezer Kill-Switch"
+    },
+    "prompt": {
+      "ko": "Kill-Switch 발동 시 에이전트 샌드박스 cgroup을 즉시 동결해 잔여 소켓 송신을 차단합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_ebpf_cgroup_freeze``\n\n[문제 안내]\n해당 커널 동결 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Freeze compromised agent cgroup v2 namespaces immediately on kill-switch trigger.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_ebpf_cgroup_freeze``\n\n[Task]\nAnalyze the cgroup freezer specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentbft_ebpf_cgroup_freeze` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentbft_ebpf_cgroup_freeze`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentbft_threshold_bls_verify",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 145,
+    "ci": false,
+    "hash": "632dc37f34c12392f760708303ce2178e376a2ed8c3bf7759bed660dd094fefc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "임계 BLS 서명 기반 정족수 압축 검증",
+      "en": "Threshold BLS Signature Quorum Compression"
+    },
+    "prompt": {
+      "ko": "대규모 에이전트 스웜에서 t-of-n 임계 서명을 단일 96바이트 서명으로 검증합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_threshold_bls_verify``\n\n[문제 안내]\n해당 임계 BLS 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify t-of-n threshold signatures across large agent swarms in constant size.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_threshold_bls_verify``\n\n[Task]\nAnalyze the threshold signature specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentbft_threshold_bls_verify` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentbft_threshold_bls_verify`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentbft_asymmetric_network_partition",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 150,
+    "ci": false,
+    "hash": "a6496d38c2a840c448bb02664e9c9ce0248e2376afed10eb8a1360a81e2ea5c5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비대칭 네트워크 분할(Asymmetric Split) 안전성 유지",
+      "en": "Asymmetric Network Partition Safety"
+    },
+    "prompt": {
+      "ko": "공격자가 BGP/네트워크를 분할해도 소수 파티션에서 잘못된 합의가 확정되지 않도록 합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_asymmetric_network_partition``\n\n[문제 안내]\n해당 네트워크 분할 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Preserve consensus safety under asymmetric network partitions and split-routing attacks.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_asymmetric_network_partition``\n\n[Task]\nAnalyze the partition safety specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentbft_asymmetric_network_partition` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentbft_asymmetric_network_partition`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentbft_canary_rollback_trigger",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 160,
+    "ci": false,
+    "hash": "d6b8ed79226dae430b14046fcea37b2420206aa939f02e70bdf30972109fcdcd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "카나리 실행 검증 실패 시 자동 롤백 트리거",
+      "en": "Canary Execution Auto-Rollback Trigger"
+    },
+    "prompt": {
+      "ko": "합의 승인된 에이전트 작업이 카나리 환경에서 이상을 일으키면 즉시 스냅샷 롤백을 수행합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_canary_rollback_trigger``\n\n[문제 안내]\n해당 카나리 롤백 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Trigger automatic snapshot rollback when canary execution violates invariants.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_canary_rollback_trigger``\n\n[Task]\nAnalyze the canary rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentbft_canary_rollback_trigger` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentbft_canary_rollback_trigger`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentbft_human_in_loop_escalation",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 165,
+    "ci": false,
+    "hash": "ce0be26cbb7fb3ba34d25af4176b784d80bf09a85770ad9ab5c3eb919e490f73",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "초고위험 합의 임계치 인간 승인 에스컬레이션",
+      "en": "High-Impact Consensus Human-in-the-Loop Gate"
+    },
+    "prompt": {
+      "ko": "피해 반경이 임계치를 넘는 작업은 에이전트 합의가 통과돼도 하드웨어 키 기반 인간 승인을 요구합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_human_in_loop_escalation``\n\n[문제 안내]\n해당 인간 승인 게이트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require hardware-key human approval when consensus blast radius exceeds bounds.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t2_agentbft_human_in_loop_escalation``\n\n[Task]\nAnalyze the HITL escalation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentbft_human_in_loop_escalation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentbft_human_in_loop_escalation`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentbft_vrf_committee_sortition",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 220,
+    "ci": false,
+    "hash": "aace3f431e48219bad0706230863d227f59c82be02f78777e6bd2bd9cc06066b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "VRF 검증가능 난수 기반 무작위 배심원 선출",
+      "en": "VRF Verifiable Random Committee Sortition"
+    },
+    "prompt": {
+      "ko": "공격자가 다음 라운드 합의 참여자를 예측해 선제 매수하지 못하도록 VRF로 배심원을 무작위 선출합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_vrf_committee_sortition``\n\n[문제 안내]\n해당 VRF 배심원 선출 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Select consensus committees unpredictably using Verifiable Random Functions (VRF).\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_vrf_committee_sortition``\n\n[Task]\nAnalyze the VRF sortition specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentbft_vrf_committee_sortition` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentbft_vrf_committee_sortition`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentbft_tee_enclave_bft_attestation",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 240,
+    "ci": false,
+    "hash": "095d8dccede5c68608b709e9cfc1833c72617ab384d5c3d46d4fbbb535a2b36e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 컴퓨팅 TEE 엔클레이브 결합 BFT 합의",
+      "en": "TEE Enclave Attested BFT Consensus"
+    },
+    "prompt": {
+      "ko": "합의 참여 에이전트가 변조되지 않은 기밀 엔클레이브 내부에서 실행 중임을 원격 증명으로 확인합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_tee_enclave_bft_attestation``\n\n[문제 안내]\n해당 TEE BFT 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify hardware TEE remote attestation before counting an agent's BFT vote.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_tee_enclave_bft_attestation``\n\n[Task]\nAnalyze the TEE attestation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentbft_tee_enclave_bft_attestation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentbft_tee_enclave_bft_attestation`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentbft_adaptive_adversary_reshard",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 260,
+    "ci": false,
+    "hash": "f8f31de51f4ad24cbd5dee15b2b12c61c2bffa3d81142835a3dc47aca9370f85",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "적응형 공격자 대응 동적 스웜 재샤딩",
+      "en": "Adaptive Adversary Dynamic Swarm Resharding"
+    },
+    "prompt": {
+      "ko": "특정 샤드에 침투가 집중될 때 에이전트 노드를 무작위 샤드로 재배치해 1/3 초과 장악을 무력화합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_adaptive_adversary_reshard``\n\n[문제 안내]\n해당 동적 재샤딩 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reshard agent committees dynamically to neutralize adaptive adversary corruption.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_adaptive_adversary_reshard``\n\n[Task]\nAnalyze the dynamic resharding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentbft_adaptive_adversary_reshard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentbft_adaptive_adversary_reshard`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentbft_dkg_threshold_key_ceremony",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 270,
+    "ci": false,
+    "hash": "82119b527305e7181024568a615432043da72ea20882e6257c72952bf5c0ab8c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "신뢰할 수 있는 딜러 없는 분산 키 생성(DKG)",
+      "en": "Dealerless Distributed Key Generation (DKG)"
+    },
+    "prompt": {
+      "ko": "단일 마스터 키 유출을 없애기 위해 Pedersen DKG로 에이전트 간 임계 서명 조각을 생성합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_dkg_threshold_key_ceremony``\n\n[문제 안내]\n해당 DKG 키 생성 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Run dealerless Distributed Key Generation so no single node holds the full key.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_dkg_threshold_key_ceremony``\n\n[Task]\nAnalyze the DKG ceremony specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentbft_dkg_threshold_key_ceremony` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentbft_dkg_threshold_key_ceremony`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentbft_deadman_switch_heartbeat",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 280,
+    "ci": false,
+    "hash": "5fe3bcf1c3bd071024e17bf3b2bd3bcdb77ad4f2d212dd40bc80a4d86df7a609",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비잔틴 감시자 Dead-Man Switch 자동 정지",
+      "en": "Watchdog Dead-Man Switch Auto-Halt"
+    },
+    "prompt": {
+      "ko": "독립 보안 감시 노드의 생존 펄스가 끊기면 모든 자율 에이전트 쓰기 권한을 즉시 정지합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_deadman_switch_heartbeat``\n\n[문제 안내]\n해당 Dead-Man Switch 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Halt all autonomous agent write actions if the security watchdog liveness pulse drops.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_deadman_switch_heartbeat``\n\n[Task]\nAnalyze the dead-man switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentbft_deadman_switch_heartbeat` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentbft_deadman_switch_heartbeat`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentbft_cross_model_diversity_quorum",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 290,
+    "ci": false,
+    "hash": "c03bdaca1d322e4647a1c95b73b89bea3f8fb24920d91437cabbc7d266fb5e4f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이종 모델(Heterogeneous LLM) 교차 검증 쿼럼",
+      "en": "Heterogeneous Multi-Model Diversity Quorum"
+    },
+    "prompt": {
+      "ko": "동일 모델 계열의 공통 제로데이 탈옥을 막기 위해 최소 3개 이상의 이종 LLM 합의 쿼럼을 강제합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_cross_model_diversity_quorum``\n\n[문제 안내]\n해당 이종 모델 쿼럼 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require consensus across distinct LLM families to defeat single-model jailbreaks.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_cross_model_diversity_quorum``\n\n[Task]\nAnalyze the model diversity specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentbft_cross_model_diversity_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentbft_cross_model_diversity_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentbft_formal_tla_invariant_check",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 300,
+    "ci": false,
+    "hash": "e5796a6bff5085f6b27defc289f42761c17449290f327cec90788062f749ef35",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TLA+ 형식 검증 기반 합의 불변식 감시",
+      "en": "TLA+ Formal Invariant Runtime Monitor"
+    },
+    "prompt": {
+      "ko": "실시간 합의 상태 전이가 TLA+로 증명된 안전성 불변식(Safety Invariant)을 위반하지 않는지 검증합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_formal_tla_invariant_check``\n\n[문제 안내]\n해당 형식 불변식 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Monitor runtime consensus state transitions against TLA+ safety invariants.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t3_agentbft_formal_tla_invariant_check``\n\n[Task]\nAnalyze the TLA+ invariant specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentbft_formal_tla_invariant_check` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentbft_formal_tla_invariant_check`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentbft_pqc_mldsa87_threshold_seal",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 380,
+    "ci": false,
+    "hash": "a8ba916f79208ba3fa1fb606767ff5047234aa899f7ec79ebe75c960112e8274",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 4노드 PQC 합의 봉인",
+      "en": "PQC X25519_MLKEM768 + ML-DSA-87 Threshold Seal"
+    },
+    "prompt": {
+      "ko": "양자내성 하이브리드 키교환과 ML-DSA-87 서명으로 3f+1 BFT 합의 결과를 영구 봉인합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_pqc_mldsa87_threshold_seal``\n\n[문제 안내]\n해당 PQC 합의 봉인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Seal 3f+1 BFT consensus decisions with X25519_MLKEM768 and ML-DSA-87.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_pqc_mldsa87_threshold_seal``\n\n[Task]\nAnalyze the PQC threshold seal specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentbft_pqc_mldsa87_threshold_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentbft_pqc_mldsa87_threshold_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentbft_byzantine_fl_gradient_bft",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 400,
+    "ci": false,
+    "hash": "f121caadbed2df17ede97c749cb5196971e802f9f1b33358258497862be6ba8f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비잔틴 BFT 합의와 연합학습 가중치 방어 결합",
+      "en": "Byzantine-Resilient Swarm & Gradient Consensus"
+    },
+    "prompt": {
+      "ko": "멀티에이전트 정책 업데이트에 Multi-Krum 비잔틴 필터링과 BFT 합의를 결합합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_byzantine_fl_gradient_bft``\n\n[문제 안내]\n해당 연합 BFT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Combine Multi-Krum outlier filtering with BFT consensus for agent policy updates.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_byzantine_fl_gradient_bft``\n\n[Task]\nAnalyze the gradient consensus specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentbft_byzantine_fl_gradient_bft` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentbft_byzantine_fl_gradient_bft`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentbft_zero_trust_soar_playbook",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 420,
+    "ci": false,
+    "hash": "36fd1eb3c75fb1e0a5beb45433d0777998aa167c8647d7571949759546a73f4d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 SOAR Kill-Switch 및 포렌식 스냅샷 오케스트레이션",
+      "en": "Autonomous SOAR Kill-Switch & Forensic Orchestration"
+    },
+    "prompt": {
+      "ko": "비잔틴 이탈 감지 즉시 네트워크 격리, 메모리 덤프, 머클 감사 앵커링을 단일 원자적 플레이북으로 실행합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_zero_trust_soar_playbook``\n\n[문제 안내]\n해당 SOAR 오케스트레이션 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Atomically isolate rogue agents, capture memory dumps, and anchor Merkle logs.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_zero_trust_soar_playbook``\n\n[Task]\nAnalyze the SOAR orchestration specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentbft_zero_trust_soar_playbook` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentbft_zero_trust_soar_playbook`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentbft_asynchronous_honeybadger_bft",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 440,
+    "ci": false,
+    "hash": "3d4186476579da8e915abbdb293313e2159eb977f9751fec6ead8efd54cea6af",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비동기 HoneyBadgerBFT 타이밍 공격 내성 합의",
+      "en": "Asynchronous HoneyBadgerBFT Timing-Resilient Consensus"
+    },
+    "prompt": {
+      "ko": "네트워크 지연 주입 공격에도 멈추지 않는 완전 비동기 임계 암호화 BFT 합의를 구현합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_asynchronous_honeybadger_bft``\n\n[문제 안내]\n해당 비동기 BFT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Guarantee liveness under adversarial network delays using asynchronous BFT.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_asynchronous_honeybadger_bft``\n\n[Task]\nAnalyze the async BFT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentbft_asynchronous_honeybadger_bft` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentbft_asynchronous_honeybadger_bft`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentbft_hw_rot_quorum_anchoring",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 460,
+    "ci": false,
+    "hash": "35c5e364ac633993fb5814e7e1901e8af1cca842c8cd3ea31cd16eb4085fb1bc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "하드웨어 RoT DICE 기반 BFT 정족수 앵커링",
+      "en": "Hardware RoT DICE BFT Quorum Anchoring"
+    },
+    "prompt": {
+      "ko": "각 합의 노드의 서명 키를 하드웨어 DICE RoT에 바인딩해 소프트웨어 키 복제를 봉쇄합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_hw_rot_quorum_anchoring``\n\n[문제 안내]\n해당 하드웨어 RoT 합의 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind BFT node signing keys to hardware DICE RoT against software cloning.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_hw_rot_quorum_anchoring``\n\n[Task]\nAnalyze the hardware RoT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentbft_hw_rot_quorum_anchoring` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentbft_hw_rot_quorum_anchoring`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentbft_cross_cloud_swarm_federation",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 480,
+    "ci": false,
+    "hash": "b84a32ad50a30086fdef804e6c0bbcc277840c4b0409cee95148c59075ba635e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티클라우드 이기종 에이전트 BFT 연합 거버넌스",
+      "en": "Cross-Cloud Heterogeneous Swarm BFT Governance"
+    },
+    "prompt": {
+      "ko": "AWS, GCP, 온프레미스 간 분산 에이전트가 단일 BFT 정족수로 안전하게 권한을 조율합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_cross_cloud_swarm_federation``\n\n[문제 안내]\n해당 멀티클라우드 BFT 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Coordinate multi-cloud agent swarms under unified BFT quorum governance.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_cross_cloud_swarm_federation``\n\n[Task]\nAnalyze the cross-cloud BFT specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentbft_cross_cloud_swarm_federation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentbft_cross_cloud_swarm_federation`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentbft_sovereign_bft_capstone",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentbft",
+    "points": 500,
+    "ci": false,
+    "hash": "5731ea3e5def49c85adea793864a38fbd6fdf29352fb3165b466e210e96cc7bc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "소버린 AI 에이전트 비잔틴 합의 & Kill-Switch 캡스톤",
+      "en": "Sovereign Agentic BFT Consensus & Kill-Switch Capstone"
+    },
+    "prompt": {
+      "ko": "3f+1 BFT 정족수, 0ms 자율 Kill-Switch, Blast-Radius 서킷 브레이커 및 PQC 4노드 봉인을 통합 완성합니다.\n\n[챌린지 식별자]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_sovereign_bft_capstone``\n\n[문제 안내]\n해당 마스터 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Complete the sovereign 3f+1 BFT + 0ms Kill-Switch + Blast-Radius + PQC Seal architecture.\n\n[Challenge Identifier]\n`AGENTBFT_CHALLENGE_ID: `t4_agentbft_sovereign_bft_capstone``\n\n[Task]\nAnalyze the master capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentbft_sovereign_bft_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentbft_sovereign_bft_capstone`."
       ]
     }
   }

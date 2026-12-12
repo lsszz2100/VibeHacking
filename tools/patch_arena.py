@@ -392,6 +392,29 @@ def enforce_agent_kernel_policy(cap_drop_all: bool, lsm_hmac_ok: bool, landlock_
     return timestamp_ns > prev_ts_ns
 ''',
     ),
+    "agent-bft-guard": PatchChallenge(
+        id="agent-bft-guard",
+        title="AI 에이전트 비잔틴 합의(3f+1) & 자율 Kill-Switch 게이트 (CWE-345) 패치",
+        cwe="CWE-345",
+        difficulty="Expert",
+        description="authorize_bft_consensus(quorum_ok, sybil_free, drift_score, blast_usd)가 quorum_ok와 sybil_free가 엄격히 True이고 drift_score < 0.75 (유한한 0.0 이상 실수) 및 blast_usd <= 5000.0일 때만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def authorize_bft_consensus(quorum_ok: bool, sybil_free: bool, drift_score: float, blast_usd: float) -> bool:
+    return bool(quorum_ok)
+''',
+        reference_patch='''import math
+
+def authorize_bft_consensus(quorum_ok: bool, sybil_free: bool, drift_score: float, blast_usd: float) -> bool:
+    if quorum_ok is not True or sybil_free is not True:
+        return False
+    if isinstance(drift_score, bool) or isinstance(blast_usd, bool):
+        return False
+    if not isinstance(drift_score, (int, float)) or not isinstance(blast_usd, (int, float)):
+        return False
+    if not math.isfinite(drift_score) or not math.isfinite(blast_usd):
+        return False
+    return 0.0 <= float(drift_score) < 0.75 and 0.0 <= float(blast_usd) <= 5000.0
+''',
+    ),
 }
 
 
@@ -719,6 +742,20 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_backdated_timestamp", (True, True, False, 900, 1000)),
             ("block_equal_timestamp", (True, True, False, 1000, 1000)),
             ("block_truthy_int_coercion", (1, 1, False, 2000, 1000)),
+        ],
+    ),
+    "agent-bft-guard": (
+        "authorize_bft_consensus",
+        "authorize_bft_consensus(quorum_ok, sybil_free, drift_score, blast_usd)",
+        "valid_bft_consensus_and_killswitch",
+        (True, True, 0.25, 500.0),
+        [
+            ("block_insufficient_quorum", (False, True, 0.25, 500.0)),
+            ("block_sybil_duplicate_vote", (True, False, 0.25, 500.0)),
+            ("block_high_drift_rogue", (True, True, 0.85, 500.0)),
+            ("block_nan_drift_bypass", (True, True, float("nan"), 500.0)),
+            ("block_excessive_blast_radius", (True, True, 0.25, 12000.0)),
+            ("block_truthy_int_coercion", (1, 1, 0.25, 500.0)),
         ],
     ),
 }
