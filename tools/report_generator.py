@@ -2578,6 +2578,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "95": {
+        "title": "95 AgentZkAuditAttestLab AI Agent ZK-Audit & TEE Attestation Lab",
+        "category": "AI & LLM Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-9501",
+                "name": "Plaintext Prompt Exposure in Audits, Debug-Enabled TEE Quotes & Secret Leakage",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                "mitre_id": "T1552",
+                "mitre_technique": "Unsecured Credentials & Confidential Prompt Leakage During Regulatory Audit",
+                "mitre_tactic": "Credential Access / Collection",
+                "impact": "Exposing raw prompts, accepting debug-enabled or unmeasured TEE enclaves, and leaking API keys in audit summaries compromise trade secrets and PII.",
+                "affected_component": "AgentZkAuditAttestLab ZK & TEE Gate (Port 8195)",
+                "remediation": "Enforce prompt-non-exposure ZK commitments, trusted Intel TDX/AMD SEV-SNP mr_enclave attestation with debug_enabled=False, regex secret redaction with SHA-256 prompt binding, and 4-node PQC quorum seals via X25519_MLKEM768 + ML-DSA-87."
+            }
+        ]
+    },
 }
 
 

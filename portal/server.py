@@ -28,7 +28,7 @@ try:
     from vhack import LABS, VERSION as REPO_VERSION
 except ImportError:
     LABS = {}
-    REPO_VERSION = "2.42.0"
+    REPO_VERSION = "2.43.0"
 
 app = FastAPI(title="VibeHacking Unified Portal", version=REPO_VERSION)
 logger = logging.getLogger("vhack.portal")

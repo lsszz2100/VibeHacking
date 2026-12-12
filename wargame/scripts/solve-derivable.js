@@ -4469,6 +4469,59 @@ for (const id of AGENTBFT_IDS) {
   });
 }
 
+
+const AGENTZK_IDS = [
+  "t0_agentzk_prompt_non_exposure",
+  "t0_agentzk_commitment_verify",
+  "t0_agentzk_tee_debug_disable",
+  "t0_agentzk_mrenclave_allowlist",
+  "t0_agentzk_secret_leak_regex_gate",
+  "t0_agentzk_prompt_sha256_binding",
+  "t0_agentzk_quote_nonce_entropy",
+  "t1_agentzk_pedersen_commitment_hide",
+  "t1_agentzk_tdx_rtmr_extension",
+  "t1_agentzk_sev_snp_tcb_version",
+  "t1_agentzk_range_proof_token_budget",
+  "t1_agentzk_nullifier_double_audit",
+  "t1_agentzk_differential_privacy_agg",
+  "t1_agentzk_ephemeral_ra_tls_session",
+  "t2_agentzk_groth16_guardrail_circuit",
+  "t2_agentzk_trusted_setup_ceremony",
+  "t2_agentzk_poseidon_merkle_inclusion",
+  "t2_agentzk_gpu_cc_spdm_binding",
+  "t2_agentzk_selective_disclosure_vc",
+  "t2_agentzk_sidechannel_constant_prover",
+  "t2_agentzk_zkvm_guest_elf_pinning",
+  "t3_agentzk_recursive_snark_rollup",
+  "t3_agentzk_fiat_shamir_soundness",
+  "t3_agentzk_underconstrained_r1cs_lint",
+  "t3_agentzk_verifiable_inference_ivc",
+  "t3_agentzk_tee_rollback_vcek_crl",
+  "t3_agentzk_blind_rag_retrieval_proof",
+  "t3_agentzk_cross_tee_key_sealed_vault",
+  "t4_agentzk_pq_stark_quantum_soundness",
+  "t4_agentzk_pqc_4node_zk_quorum_seal",
+  "t4_agentzk_isms_gdpr_dual_zk_attest",
+  "t4_agentzk_mpc_tee_hybrid_prover",
+  "t4_agentzk_verifiable_unlearning_proof",
+  "t4_agentzk_autonomous_regulator_portal",
+  "t4_agentzk_sovereign_zk_audit_capstone"
+];
+
+for (const id of AGENTZK_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTZK_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentzk_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

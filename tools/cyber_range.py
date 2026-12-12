@@ -271,6 +271,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "BFT-SEAL", "94", "bft-pqc-threshold-seal", "10.106.4.0/24", "10.106.4.40", None, "ML-DSA-87 Threshold Seal", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드(3f+1) 합의 봉인 원격 증명"),
         ],
     ),
+    "agent-zk-audit": RangeScenario(
+        id="agent-zk-audit",
+        title="AI 에이전트 영지식 규제 감사 & 기밀 TEE 원격 증명 킬체인",
+        difficulty="Expert",
+        description="프롬프트 비노출 ZK 커밋먼트 검증에서 시작해 TDX/SNP mr_enclave 원격 증명, 무누출 프라이버시 게이트, ML-DSA-87 4노드 영지식 봉인까지 검증합니다.",
+        jumpbox_port=18018,
+        hops=[
+            RangeHop(1, "ZK-COMMIT", "95", "zk-policy-gateway", "10.107.1.0/24", "10.107.1.10", 18018, "ZK Non-Exposure Gate", "T1005", "raw_prompt 평문 차단 및 영지식 정책 커밋먼트 상수 시간 검증"),
+            RangeHop(2, "TEE-QUOTE", "95", "confidential-tee-verifier", "10.107.2.0/24", "10.107.2.20", None, "TDX/SNP Attestation", "T1542", "debug_enabled=False, 신뢰 mr_enclave 및 16B+ quote_nonce 검증"),
+            RangeHop(3, "PRIV-GATE", "93", "non-leakage-redactor", "10.107.3.0/24", "10.107.3.30", None, "Non-Leakage Privacy Gate", "T1552", "API 키/Bearer/PII 평문 누출 차단 및 64-hex prompt_sha256 바인딩 검증"),
+            RangeHop(4, "ZK-QUORUM", "95", "zk-pqc-quorum-seal", "10.107.4.0/24", "10.107.4.40", None, "ML-DSA-87 ZK Seal", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드 영지식 감사 봉인"),
+        ],
+    ),
 }
 
 

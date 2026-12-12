@@ -6,7 +6,7 @@
 
 ## 1. 프로젝트 개요 및 현재 상태 (Current Status)
 
-- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 506개 챕터)
+- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 507개 챕터)
   - **40대 심층 인제스천 챕터 완비**:
     1. `02_Network_Hacking/07_practical_packet_analysis_deepdive.md` (Wireshark 심층 해부, 패킷 분석, DNS 터널링, TLS 복호화)
     2. `06_Malware_Analysis/08_advanced_pdf_maldoc_structure_analysis_deepdive.md` (PDF 바이너리 객체, OLE/CFBF 매크로, CVE-2017-11882, CVE-2021-40444, 힙 스프레이)
@@ -50,7 +50,8 @@
     50. `69_LLM_Security/09_agentic_commerce_and_delegated_payment_security_deepdive.md` (AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 심층 분석: OAuth 2.0 RAR RFC 9396, DPoP RFC 9449, `NaN`/`Inf` 한도 우회 방어, TOCTOU 가격 변조 차단, 웹훅 멱등성 및 `X25519_MLKEM768` + `ML-DSA-87` 원장 증명)
   - **75개 전 챕터 웹 뷰어 / 온라인 리더 포털 구축**: Docsify 기반 다크 테마 웹 리더(`index.html`, `docs/`, `docs/vendor/` 오프라인 자산화 완비), `vhack docs [--port 3000]` 로컬 포털 CLI 완비
   - **75개 전 섹션 README.md 인덱스 동기화 완비**: [tools/sync_section_readmes.py](tools/sync_section_readmes.py)를 통한 자동 동기화 (26개 섹션 목차 테이블 코드 누출 전면 정제 완료)
-- **인터랙티브 실습 랩 (Docker Labs)**: **총 94개 골든 실전 랩 완비** (`labs/01` ~ `labs/94`)
+- **인터랙티브 실습 랩 (Docker Labs)**: **총 95개 골든 실전 랩 완비** (`labs/01` ~ `labs/95`)
+  - **Lab 95 (AgentZkAuditAttestLab)**: AI 에이전트 영지식 규제 감사 & 기밀 TEE 원격 증명 랩 (포트: `8195`, `127.0.0.1` 루프백 격리)
   - **Lab 94 (AgentByzantineConsensusLab)**: AI 에이전트 비잔틴 합의(3f+1) & 자율 Kill-Switch 방어 랩 (포트: `8194`, `127.0.0.1` 루프백 격리)
   - **Lab 93 (AgentImmutableAuditLab)**: AI 에이전트 불변 감사 원장 & 포렌식 트리아지 랩 (포트: `8193`, `127.0.0.1` 루프백 격리)
   - **Lab 92 (AgentRuntimeSbomLab)**: AI 에이전트 런타임 동적 툴 서명 & SBOM 무결성 검증 랩 (포트: `8192`, `127.0.0.1` 루프백 격리)
@@ -1013,6 +1014,12 @@ node wargame/scripts/solve-derivable.js
   - **Docsify 웹 뷰어 플러그인 고도화**: Mermaid 10 실시간 다이어그램 렌더링, `docsify-pagination` 챕터 이동 네비게이션, `docsify-copy-code` 코드 복사, `zoom-image` 이미지 확대, 상단 고정 네비게이션 바 & 실습 랩/워게임 원클릭 연동 배너 배치
   - **17개 랩 124개 무결성 테스트 통과**: `vhack lab test --all` -> 17개 랩 124개 테스트 100% All Green, 전체 Pytest 127개 테스트 통과
   - **원격 저장소 동기화**: `main` 브랜치 커밋(`64e82c1`, `4f0fdfc`) 원격 저장소(`https://github.com/lsszz2100/VibeHacking.git`) 푸시 완료
+- **2026-12-12 (v2.43.0 — 95번째 골든 랩 · 64대 심층 인제스천 · 영지식 규제 감사 & 기밀 TEE 증명 / 보안점검/회귀테스트 완결 — 507챕터 · 95랩 · 107트랙 / 3,745제 · 61시뮬레이터)**:
+  - **코드리뷰·보안점검·정합성 교정**: 전사 95개 랩 `docker-compose.yml` `127.0.0.1` 루프백 격리 전수 감사 통과; `portal/server.py`·`ctf/server.py` CWE-209 예외 노출 점검 클린; `tools/promo_kit.py`·`vhack.py`·`tools/report_generator.py`·`labs/tests/test_report.py`·`wargame/tests/test_cli.py` `v2.43.0` 동기화
+  - **Lab 95 `AgentZkAuditAttestLab` 신설**: `labs/95_agent_zk_audit_attest_lab/` (프롬프트 비노출 영지식 정책 커밋먼트 검증, Intel TDX/AMD SEV-SNP `mr_enclave` 및 `debug_enabled=False` 원격 증명, 무누출 프라이버시 게이트 & `prompt_sha256` 바인딩, `X25519_MLKEM768` + `ML-DSA-87` 4노드 영지식 감사 쿼럼 봉인, 포트 `8195`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
+  - **교재 507챕터(64대 심층 인제스천) & 워게임 107트랙 / 3,745제 · Simulator #61 완비**: `69_LLM_Security/16_agent_zk_audit_and_confidential_attestation_deepdive.md`, Track 107 `agentzk` (`tools/add_track_107_agentzk.py`), `wargame/simulators/agent_zk_audit_sim.html` 신설 및 4대 사전 감사 게이트(`verify`, `audit --strict`, `leakscan`, `solve-derivable`) 통과
+  - **4대 공방 아레나 & CTF 확장**: `cyber_range.py`(`agent-zk-audit`), `soc_arena.py`(`agent-zk-leak-tamper`), `patch_arena.py`(`agent-zk-guard`), `ai_duel_arena.py` 및 `ctf/server.py`(`LAB95_AGENT_ZK_AUDIT_ATTEST`) 연동 완결
+  - **오프라인 번들 & 리포트**: `build/books/vibe-hacking-curriculum-v2.43.0.{md,html}`, `release/v2.43.0/vibe-hacking-v2.43.0-offline.tar.gz`, `reports/v2.43.0_enterprise_audit.{md,json}`, `reports/team_drill_latest.json`, `reports/agent_eval_latest.json` 갱신 완료
 - **2026-12-12 (v2.42.0 — 94번째 골든 랩 · 63대 심층 인제스천 · 비잔틴 합의 & 자율 Kill-Switch / 코드리뷰/보안점검/리팩터링 완결 — 506챕터 · 94랩 · 106트랙 / 3,710제 · 60시뮬레이터)**:
   - **코드리뷰·보안점검·리팩터링·버그수정**: `portal/server.py` `_run_batch_compose`, `_run_single_compose`, `test_lab` 500 내부 예외 노출(CWE-209) 차단 및 서버 로깅 전환; `tools/promo_kit.py` 구버전(`v2.40.0`/88~92랩/3,640제) 잔존 수치 `v2.42.0`(94랩/106트랙/3,710제/60시뮬레이터/506챕터) 일괄 정합성 교정; `tools/ai_duel_arena.py` `agent-bft-guard` 매핑 및 `labs/tests/test_report.py`·`wargame/tests/test_cli.py` 회귀 단언 최신화
   - **Lab 94 `AgentByzantineConsensusLab` 신설**: `labs/94_agent_byzantine_consensus_lab/` (3f+1 BFT 정족수 & Sybil 중복 투표/HMAC-SHA256 상수 시간 서명 검증, 행동 이탈 `>=0.75` 및 `NaN`/`Inf` 우회 차단 0ms 자율 Kill-Switch 격리, Blast-Radius 서킷 브레이커, `X25519_MLKEM768` + `ML-DSA-87` 4노드 PQC 합의 봉인, 포트 `8194`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)

@@ -1812,6 +1812,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "3f+1 BFT 정족수, 0ms 자율 Kill-Switch, Blast-Radius 서킷 브레이커 후 4노드 PQC 합의를 봉인하세요."}
                 ],
             },
+            "LAB95_AGENT_ZK_AUDIT_ATTEST": {
+                "id": "LAB95_AGENT_ZK_AUDIT_ATTEST",
+                "title": "AgentZkAuditAttestLab: AI Agent ZK-Audit & TEE Attestation",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{v243_s4_zk_tee_pqc_sealed}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "원본 프롬프트 비노출 ZK 커밋먼트, TDX/SNP 원격 증명, 무누출 게이트 후 4노드 PQC 봉인을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

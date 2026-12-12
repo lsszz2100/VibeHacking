@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agent-zk-audit-attest-lab:
+    build: .
+    container_name: vhack-lab95-agent-zk-audit-attest
+    ports:
+      - "127.0.0.1:8195:8195"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

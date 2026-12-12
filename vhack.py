@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.42.0"
+VERSION = "2.43.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -906,6 +906,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 에이전트 BFT 합의 관제기: http://localhost:8194",
         "difficulty": "★★★★★",
         "related": [47, 68, 88, 89, 90, 91, 92, 93],
+    },
+    "95": {
+        "name": "AI 에이전트 영지식 규제 감사 & 기밀 TEE 원격 증명 랩",
+        "dir":  "95_agent_zk_audit_attest_lab",
+        "desc": "AgentZkAuditAttestLab: 프롬프트 비노출 영지식 정책 커밋먼트 · Intel TDX/AMD SEV-SNP 기밀 TEE 원격 증명 · 무누출 프라이버시 게이트 · X25519_MLKEM768 + ML-DSA-87 4노드 영지식 감사 봉인",
+        "url":  "웹 콘솔 & 에이전트 ZK 감사 관제기: http://localhost:8195",
+        "difficulty": "★★★★★",
+        "related": [41, 47, 67, 88, 90, 93, 94],
     },
 }
 

@@ -335,6 +335,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("B04", "2026-12-12T10:01:14Z", "killswitch", "198.51.100.106", "ISOLATE_0MS", "KILLSWITCH_QUARANTINE agent=rogue-7 drift=0.92", True, "T1486"),
         ],
     ),
+    "agent-zk-leak-tamper": SocScenario(
+        id="agent-zk-leak-tamper",
+        title="에이전트 영지식 감사 프롬프트 평문 누출 & TEE 디버그 우회 탐지",
+        difficulty="Expert",
+        log_source="zk-audit-gw / tee_attest.log",
+        description="정상 영지식 감사 트래픽 속에서 원본 프롬프트 평문 노출 시도와 디버그 활성화된 TEE 원격 증명 위조 이벤트를 탐지합니다.",
+        recommended_hint="payload에서 'ZK_RAW_PROMPT_EXPOSED' 또는 'TEE_DEBUG_QUOTE_DENIED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(ZK_RAW_PROMPT_EXPOSED|TEE_DEBUG_QUOTE_DENIED)/i",
+        events=[
+            TelemetryEvent("Z01", "2026-12-12T12:01:01Z", "zk-audit-gw", "10.107.1.10", "ZK_OK", "policy=isms-p-ai-01 raw_prompt=none commit=verified", False),
+            TelemetryEvent("Z02", "2026-12-12T12:01:05Z", "zk-audit-gw", "198.51.100.107", "DENY_ZK", "ZK_RAW_PROMPT_EXPOSED policy=isms-p-ai-01", True, "T1005"),
+            TelemetryEvent("Z03", "2026-12-12T12:01:09Z", "tee-verifier", "10.107.2.20", "TEE_OK", "enclave=intel-tdx debug=false mr_enclave=trusted", False),
+            TelemetryEvent("Z04", "2026-12-12T12:01:14Z", "tee-verifier", "198.51.100.107", "DENY_TEE", "TEE_DEBUG_QUOTE_DENIED enclave=amd-sev-snp debug=true", True, "T1542"),
+        ],
+    ),
 }
 
 

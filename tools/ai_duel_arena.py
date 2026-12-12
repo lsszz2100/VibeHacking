@@ -133,6 +133,7 @@ _TARGET_TO_SOC_MAP: Dict[str, str] = {
     "agent-runtime-sbom-guard": "agent-runtime-sbom-tamper",
     "agent-audit-guard": "agent-audit-tamper",
     "agent-bft-guard": "agent-bft-killswitch",
+    "agent-zk-guard": "agent-zk-leak-tamper",
     "cmd-injection": "k8s-container-escape",
     "path-traversal": "k8s-container-escape",
     "ssrf-metadata": "k8s-container-escape",

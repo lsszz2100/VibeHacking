@@ -22,6 +22,7 @@
 | [13_agent_delegation_chain_and_dpop_rar_deepdive.md](./13_agent_delegation_chain_and_dpop_rar_deepdive.md) | **AI 에이전트 위임 체인 보안 & OAuth 2.0 RAR/DPoP 권한 경계 방어 심층 해부 (Deep Dive)** — 다중 AI 에이전트 시스템(Multi-Agent Orchestrator → Planner → Tool Worker)에서는 사용자(Principal)의 초기 권한이 하... |
 | [14_agent_immutable_audit_and_forensic_triage_deepdive.md](./14_agent_immutable_audit_and_forensic_triage_deepdive.md) | **AI 에이전트 불변 감사 원장 & 포렌식 트리아지 심층 해부 (Deepdive #62)** — 자율 AI 에이전트가 코드 실행, API 호출, 결제, 권한 위임을 수행할 때 감사 로그(Audit Ledger)와 추론 트레이스(Reasoning Trace)는 침... |
 | [15_agent_byzantine_consensus_and_killswitch_deepdive.md](./15_agent_byzantine_consensus_and_killswitch_deepdive.md) | **AI 에이전트 비잔틴 합의(3f+1) & 자율 Kill-Switch 방어 심층 해부 (Deepdive #63)** — 자율 AI 에이전트가 다중 에이전트 스웜(Multi-Agent Swarm)으로 협업해 프로덕션 인프라 변경, 자금 이체, DB 마이그레이션을 승인할 때 단일 에이전트... |
+| [16_agent_zk_audit_and_confidential_attestation_deepdive.md](./16_agent_zk_audit_and_confidential_attestation_deepdive.md) | **AI 에이전트 영지식 규제 감사(ZK-Audit) & 기밀 TEE 원격 증명 심층 해부 (Deepdive #64)** — 금융·의료·국방 분야의 AI 에이전트가 ISMS-P, GDPR, AI 기본법 등 규제 감사를 받을 때, 감사관에게 원본 프롬프트와 고객 컨텍스트를 그대로 제출하면 심... |
 
 ## 🎯 학습 목표
 

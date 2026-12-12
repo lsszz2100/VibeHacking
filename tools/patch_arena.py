@@ -415,6 +415,24 @@ def authorize_bft_consensus(quorum_ok: bool, sybil_free: bool, drift_score: floa
     return 0.0 <= float(drift_score) < 0.75 and 0.0 <= float(blast_usd) <= 5000.0
 ''',
     ),
+    "agent-zk-guard": PatchChallenge(
+        id="agent-zk-guard",
+        title="AI 에이전트 영지식 감사 & 기밀 TEE 원격 증명 게이트 (CWE-200) 패치",
+        cwe="CWE-200",
+        difficulty="Expert",
+        description="authorize_zk_audit(commitment_ok, raw_prompt_exposed, tee_trusted, secret_leaked)가 commitment_ok와 tee_trusted가 엄격히 True이고 raw_prompt_exposed와 secret_leaked가 엄격히 False일 때만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def authorize_zk_audit(commitment_ok: bool, raw_prompt_exposed: bool, tee_trusted: bool, secret_leaked: bool) -> bool:
+    return bool(commitment_ok)
+''',
+        reference_patch='''def authorize_zk_audit(commitment_ok: bool, raw_prompt_exposed: bool, tee_trusted: bool, secret_leaked: bool) -> bool:
+    return (
+        commitment_ok is True
+        and tee_trusted is True
+        and raw_prompt_exposed is False
+        and secret_leaked is False
+    )
+''',
+    ),
 }
 
 
@@ -756,6 +774,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_nan_drift_bypass", (True, True, float("nan"), 500.0)),
             ("block_excessive_blast_radius", (True, True, 0.25, 12000.0)),
             ("block_truthy_int_coercion", (1, 1, 0.25, 500.0)),
+        ],
+    ),
+    "agent-zk-guard": (
+        "authorize_zk_audit",
+        "authorize_zk_audit(commitment_ok, raw_prompt_exposed, tee_trusted, secret_leaked)",
+        "valid_zk_audit_and_tee_attest",
+        (True, False, True, False),
+        [
+            ("block_forged_commitment", (False, False, True, False)),
+            ("block_raw_prompt_exposed", (True, True, True, False)),
+            ("block_untrusted_tee_debug", (True, False, False, False)),
+            ("block_secret_leakage", (True, False, True, True)),
+            ("block_truthy_int_coercion", (1, 0, 1, 0)),
         ],
     ),
 }

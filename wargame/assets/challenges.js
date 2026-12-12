@@ -911,6 +911,14 @@ const TRACKS = [
     "en": "AI Agent Byzantine Consensus & Kill-Switch",
     "desc_ko": "3f+1 비잔틴 정족수 & 중복 투표 방어, 0ms 자율 Kill-Switch 격리, Blast-Radius 서킷 브레이커, X25519_MLKEM768 + ML-DSA-87 4노드 PQC 합의 봉인.",
     "desc_en": "3f+1 BFT quorum & duplicate-ID defense, 0ms autonomous kill-switch, blast-radius circuit breaker, and X25519_MLKEM768 + ML-DSA-87 4-node threshold seal."
+  },
+  {
+    "id": "agentzk",
+    "icon": "🔏",
+    "ko": "AI 에이전트 영지식 감사 & 기밀 증명",
+    "en": "AI Agent ZK-Audit & TEE Attestation",
+    "desc_ko": "프롬프트 비노출 ZK 커밋먼트, Intel TDX/AMD SEV-SNP 엔클레이브 원격 증명, 무누출 프라이버시 게이트, X25519_MLKEM768 + ML-DSA-87 4노드 PQC 봉인.",
+    "desc_en": "Prompt-non-exposure ZK commitments, Intel TDX/AMD SEV-SNP enclave attestation, non-leakage privacy gate, and X25519_MLKEM768 + ML-DSA-87 4-node PQC seal."
   }
 ];
 
@@ -102912,6 +102920,917 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentbft_sovereign_bft_capstone`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentzk_prompt_non_exposure",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 15,
+    "ci": false,
+    "hash": "d066b38e5b168caa68ee34880f6c050500119baf765fe34d572a1fdb5f3853cf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "영지식 감사 시 원본 프롬프트 비노출 검증",
+      "en": "Zero-Knowledge Audit Prompt Non-Exposure"
+    },
+    "prompt": {
+      "ko": "감사 증빙 페이로드에 평문 raw_prompt가 포함되면 즉시 차단해 영업비밀 유출을 막습니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_prompt_non_exposure``\n\n[문제 안내]\n해당 영지식 비노출 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reject audit proofs containing plaintext raw_prompt payloads to protect secrets.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_prompt_non_exposure``\n\n[Task]\nAnalyze the non-exposure specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentzk_prompt_non_exposure` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentzk_prompt_non_exposure`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentzk_commitment_verify",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 20,
+    "ci": false,
+    "hash": "0e9969cbc94ba03c9959c2f0bf505cf6d58c867216ec6eb90a11b5173ba4dd8b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "정책 준수 커밋먼트 상수 시간 검증",
+      "en": "Policy Commitment Constant-Time Check"
+    },
+    "prompt": {
+      "ko": "정책 ID, 솔트, 비밀 해시로 생성된 영지식 커밋먼트를 상수 시간 비교로 검증합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_commitment_verify``\n\n[문제 안내]\n해당 커밋먼트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify zero-knowledge policy commitments using constant-time comparison.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_commitment_verify``\n\n[Task]\nAnalyze the commitment specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentzk_commitment_verify` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentzk_commitment_verify`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentzk_tee_debug_disable",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 20,
+    "ci": false,
+    "hash": "f1e8d487bb38e47dc97de9f2ed624fe70b3379ca8123b4cacd321892caffdfd5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 디버그 모드 차단",
+      "en": "Confidential TEE Debug Mode Rejection"
+    },
+    "prompt": {
+      "ko": "디버그 플래그(debug_enabled=True)가 활성화된 엔클레이브의 원격 증명을 거부합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_tee_debug_disable``\n\n[문제 안내]\n해당 TEE 디버그 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reject remote attestation quotes from debug-enabled TEE enclaves.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_tee_debug_disable``\n\n[Task]\nAnalyze the debug-disable specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentzk_tee_debug_disable` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentzk_tee_debug_disable`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentzk_mrenclave_allowlist",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 25,
+    "ci": false,
+    "hash": "8f209d6ad145583617318912da94b01563118353387f16fdacbe5981f64683df",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "인가된 mr_enclave 측정값 화이트리스트 검증",
+      "en": "Trusted mr_enclave Measurement Allowlist"
+    },
+    "prompt": {
+      "ko": "신뢰할 수 있는 빌드 측정값(mr_enclave)과 불일치하는 에이전트 런타임을 차단합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_mrenclave_allowlist``\n\n[문제 안내]\n해당 측정값 화이트리스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block agent runtimes whose mr_enclave digest deviates from trusted baselines.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_mrenclave_allowlist``\n\n[Task]\nAnalyze the measurement allowlist specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentzk_mrenclave_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentzk_mrenclave_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentzk_secret_leak_regex_gate",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 25,
+    "ci": false,
+    "hash": "f571472b17e89866638484633832be3ff1bba9fd6db16375974bcbb173243d29",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "감사 요약문 내 API키·토큰 평문 누출 차단",
+      "en": "Audit Summary Secret Leakage Gate"
+    },
+    "prompt": {
+      "ko": "감사 요약 문자열에 sk- 키, Bearer 토큰, 이메일이 평문 포함되면 저장을 거부합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_secret_leak_regex_gate``\n\n[문제 안내]\n해당 누출 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block audit summaries containing plaintext API keys, Bearer tokens, or emails.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_secret_leak_regex_gate``\n\n[Task]\nAnalyze the secret-leak gate specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentzk_secret_leak_regex_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentzk_secret_leak_regex_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentzk_prompt_sha256_binding",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 25,
+    "ci": false,
+    "hash": "1b1bcca3b2a0dcdd24e1c08aafad7bfcadddac5f920f0823e18644b7e02ce1ac",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "64자리 SHA-256 프롬프트 해시 바인딩",
+      "en": "64-Hex SHA-256 Prompt Binding Check"
+    },
+    "prompt": {
+      "ko": "원본 프롬프트 대신 64자리 16진수 SHA-256 다이제스트 바인딩만을 허용합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_prompt_sha256_binding``\n\n[문제 안내]\n해당 해시 바인딩 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Require valid 64-hex SHA-256 prompt bindings instead of raw text.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_prompt_sha256_binding``\n\n[Task]\nAnalyze the prompt binding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentzk_prompt_sha256_binding` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentzk_prompt_sha256_binding`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentzk_quote_nonce_entropy",
+    "tier": 0,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 25,
+    "ci": false,
+    "hash": "76fb7b01fd8955761ea88a3a7b45e9b782922869c1db014ae5f8b5a05c07d962",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TEE 원격 증명 넌스 최소 엔트로피 검증",
+      "en": "TEE Attestation Quote Nonce Entropy"
+    },
+    "prompt": {
+      "ko": "짧거나 고정된 넌스로 과거 증명서를 재사용하는 시도를 16바이트 이상 넌스로 차단합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_quote_nonce_entropy``\n\n[문제 안내]\n해당 넌스 엔트로피 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce 16+ byte attestation nonces to prevent stale quote reuse.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t0_agentzk_quote_nonce_entropy``\n\n[Task]\nAnalyze the quote nonce specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentzk_quote_nonce_entropy` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentzk_quote_nonce_entropy`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentzk_pedersen_commitment_hide",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 50,
+    "ci": false,
+    "hash": "82f2a69eb98d7facba02c8ec3b88189bf57bbb6f223a9ff078eaab5795fe19d3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Pedersen 커밋먼트 완벽 은닉(Perfect Hiding)",
+      "en": "Pedersen Commitment Perfect Hiding"
+    },
+    "prompt": {
+      "ko": "블라인딩 팩터를 적용해 동일 정책 결과로부터 원본 입력을 역추적할 수 없도록 은닉합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_pedersen_commitment_hide``\n\n[문제 안내]\n해당 Pedersen 커밋먼트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Use blinding factors in Pedersen commitments to hide underlying inputs.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_pedersen_commitment_hide``\n\n[Task]\nAnalyze the blinding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentzk_pedersen_commitment_hide` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentzk_pedersen_commitment_hide`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentzk_tdx_rtmr_extension",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 55,
+    "ci": false,
+    "hash": "918776a89629672c6c1e4bd18d0e330c684a191e67ebb63d44f75303ca9d55b5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Intel TDX RTMR 런타임 측정 레지스터 검증",
+      "en": "Intel TDX RTMR Runtime Measurement Check"
+    },
+    "prompt": {
+      "ko": "에이전트 모델 가중치와 가드레일 정책 해시가 TDX RTMR 레지스터에 순서대로 확장됐는지 확인합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_tdx_rtmr_extension``\n\n[문제 안내]\n해당 TDX RTMR 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify model weights and guardrail hashes are extended into Intel TDX RTMRs.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_tdx_rtmr_extension``\n\n[Task]\nAnalyze the TDX RTMR specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentzk_tdx_rtmr_extension` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentzk_tdx_rtmr_extension`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentzk_sev_snp_tcb_version",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 60,
+    "ci": false,
+    "hash": "b156d8b4514676ea8bab57b46b5d6f895e148d8b7399bb7bf95746f54bb2319a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "AMD SEV-SNP 최소 TCB 펌웨어 버전 강제",
+      "en": "AMD SEV-SNP Minimum TCB Enforcement"
+    },
+    "prompt": {
+      "ko": "알려진 마이크로코드 취약점이 존재하는 구형 TCB 버전의 SEV-SNP 증명서를 거부합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_sev_snp_tcb_version``\n\n[문제 안내]\n해당 TCB 버전 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reject AMD SEV-SNP quotes running below the minimum patched TCB version.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_sev_snp_tcb_version``\n\n[Task]\nAnalyze the TCB version specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentzk_sev_snp_tcb_version` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentzk_sev_snp_tcb_version`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentzk_range_proof_token_budget",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 65,
+    "ci": false,
+    "hash": "0facd63f895db82b8ec2a55f6e9c585cadc6ec664c6f68cc5db078473fcbd6de",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "영지식 범위 증명(Range Proof) 토큰 예산 준수",
+      "en": "Zero-Knowledge Token Budget Range Proof"
+    },
+    "prompt": {
+      "ko": "실제 프롬프트 길이를 공개하지 않고도 토큰 소비량이 정책 상한선 이하임을 범위 증명으로 입증합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_range_proof_token_budget``\n\n[문제 안내]\n해당 범위 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prove token usage stays within policy bounds via ZK range proofs.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_range_proof_token_budget``\n\n[Task]\nAnalyze the range proof specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentzk_range_proof_token_budget` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentzk_range_proof_token_budget`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentzk_nullifier_double_audit",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 65,
+    "ci": false,
+    "hash": "04225dd88b472fd12b7a9a92d6f5c6d3153ced5b3d2fc0c145d8815468653d12",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Nullifier 기반 감사 증빙 중복 제출 방지",
+      "en": "Nullifier Anti-Double-Submission Guard"
+    },
+    "prompt": {
+      "ko": "동일 감사 증빙을 여러 규제 보고서에 중복 재활용하지 못하도록 고유 Nullifier를 기록합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_nullifier_double_audit``\n\n[문제 안내]\n해당 Nullifier 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Track unique nullifiers to prevent reusing one ZK audit proof across reports.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_nullifier_double_audit``\n\n[Task]\nAnalyze the nullifier specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentzk_nullifier_double_audit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentzk_nullifier_double_audit`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentzk_differential_privacy_agg",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 70,
+    "ci": false,
+    "hash": "875277dacdd617ffcda986f5842bdb61acda6376209ad4546f8d767b660085d6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "차분 프라이버시 결합 영지식 통계 감사",
+      "en": "Differentially Private ZK Aggregate Audit"
+    },
+    "prompt": {
+      "ko": "다수 에이전트 감사 통계를 집계할 때 개별 사용자 프롬프트 추론을 막는 노이즈와 증명을 결합합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_differential_privacy_agg``\n\n[문제 안내]\n해당 통계 감사 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Combine differential privacy bounds with ZK proofs over aggregate audit logs.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_differential_privacy_agg``\n\n[Task]\nAnalyze the DP-ZK aggregate specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentzk_differential_privacy_agg` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentzk_differential_privacy_agg`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentzk_ephemeral_ra_tls_session",
+    "tier": 1,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 70,
+    "ci": false,
+    "hash": "8cd95afa462cda149cea72289179ade590e9147e004a47d1814b76d05ac8e271",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RA-TLS 기반 엔클레이브 종단간 암호화 세션",
+      "en": "RA-TLS Enclave End-to-End Session Binding"
+    },
+    "prompt": {
+      "ko": "TLS 인증서 확장 필드에 TEE 원격 증명 Quote를 직접 바인딩해 중간자 종단을 차단합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_ephemeral_ra_tls_session``\n\n[문제 안내]\n해당 RA-TLS 세션 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind TEE attestation quotes into TLS certificates via RA-TLS.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t1_agentzk_ephemeral_ra_tls_session``\n\n[Task]\nAnalyze the RA-TLS binding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentzk_ephemeral_ra_tls_session` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentzk_ephemeral_ra_tls_session`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentzk_groth16_guardrail_circuit",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 120,
+    "ci": false,
+    "hash": "37c04a7272e1be4b058d81422d02f041eef2b5e094ce3fc6a51f0903ccea2c98",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "가드레일 필터링 실행 영지식 회로(Circuit) 검증",
+      "en": "Guardrail Execution ZK Circuit Verification"
+    },
+    "prompt": {
+      "ko": "모든 출력이 안전성 분류기를 통과했음을 입출력 평문 없이 영지식 산술 회로로 증명합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_groth16_guardrail_circuit``\n\n[문제 안내]\n해당 영지식 회로 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prove classifier execution over outputs using arithmetic ZK circuits.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_groth16_guardrail_circuit``\n\n[Task]\nAnalyze the ZK circuit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentzk_groth16_guardrail_circuit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentzk_groth16_guardrail_circuit`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentzk_trusted_setup_ceremony",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 130,
+    "ci": false,
+    "hash": "bbb08a88435f688e0f672769eff61fd9e5f9128ed447546645437e67c9834db0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "다자간 연산(MPC) Powers-of-Tau 신뢰 설정 검증",
+      "en": "MPC Powers-of-Tau Setup Verification"
+    },
+    "prompt": {
+      "ko": "영지식 증명 시스템의 유해 독성 폐기물(Toxic Waste) 잔존을 막기 위해 MPC 트랜스크립트를 감사합다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_trusted_setup_ceremony``\n\n[문제 안내]\n해당 신뢰 설정 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Audit multi-party Powers-of-Tau transcripts to eliminate toxic waste risk.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_trusted_setup_ceremony``\n\n[Task]\nAnalyze the MPC setup specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentzk_trusted_setup_ceremony` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentzk_trusted_setup_ceremony`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentzk_poseidon_merkle_inclusion",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 140,
+    "ci": false,
+    "hash": "c85035cdb41cfd1f2a04b6c8fb872ecfbd45922fdc2c4b8f30a98b92d646e596",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "ZK 친화적 Poseidon 해시 머클 포함 증명",
+      "en": "ZK-Friendly Poseidon Merkle Inclusion"
+    },
+    "prompt": {
+      "ko": "영지식 회로 내 제약 조건(Constraint)을 최소화하는 Poseidon 해시 기반 감사 포함 증명을 검증합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_poseidon_merkle_inclusion``\n\n[문제 안내]\n해당 Poseidon 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify audit log inclusion inside ZK circuits using Poseidon hashes.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_poseidon_merkle_inclusion``\n\n[Task]\nAnalyze the Poseidon Merkle specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentzk_poseidon_merkle_inclusion` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentzk_poseidon_merkle_inclusion`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentzk_gpu_cc_spdm_binding",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 145,
+    "ci": false,
+    "hash": "94d2cd89bd9e4ec86d6600cb11f857c9d52d9b6bf04269d42c36a67b30206535",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 GPU SPDM 장치 증명과 TEE 결합 검증",
+      "en": "Confidential GPU SPDM + TEE Binding"
+    },
+    "prompt": {
+      "ko": "호스트 CPU TEE와 기밀 GPU 간 PCIe SPDM 세션을 암호학적으로 결합해 DMA 스누핑을 차단합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_gpu_cc_spdm_binding``\n\n[문제 안내]\n해당 SPDM 결합 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind confidential GPU SPDM device quotes with CPU TEE attestation.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_gpu_cc_spdm_binding``\n\n[Task]\nAnalyze the SPDM binding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentzk_gpu_cc_spdm_binding` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentzk_gpu_cc_spdm_binding`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentzk_selective_disclosure_vc",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 150,
+    "ci": false,
+    "hash": "aaf6dd919eb2dcf82357c56bfdda4e12a4f45402ef89a1544808a7e55d8637b0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "규제 감사관 대상 선택적 공개(Selective Disclosure)",
+      "en": "Auditor Selective Disclosure Credentials"
+    },
+    "prompt": {
+      "ko": "ISMS-P 감사에 필요한 필드(시각, 정책 ID, 준수 여부)만 선택 공개하고 나머지 속성은 은닉합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_selective_disclosure_vc``\n\n[문제 안내]\n해당 선택적 공개 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Disclose only timestamp and policy compliance fields to auditors.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_selective_disclosure_vc``\n\n[Task]\nAnalyze the selective disclosure specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentzk_selective_disclosure_vc` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentzk_selective_disclosure_vc`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentzk_sidechannel_constant_prover",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 160,
+    "ci": false,
+    "hash": "450e6ac1791bde45311f0e5acf9a3b63428ff57af15ce6443cfdb84e4838a756",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "영지식 증명 생성기(Prover) 타이밍 부채널 방어",
+      "en": "ZK Prover Timing Side-Channel Defense"
+    },
+    "prompt": {
+      "ko": "증명 생성 시간 편차로 비밀 프롬프트 비트 길이가 유추되지 않도록 상수 시간 연산을 강제합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_sidechannel_constant_prover``\n\n[문제 안내]\n해당 상수 시간 증명기 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce constant-time prover operations to block timing side-channels.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_sidechannel_constant_prover``\n\n[Task]\nAnalyze the constant-time prover specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentzk_sidechannel_constant_prover` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentzk_sidechannel_constant_prover`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentzk_zkvm_guest_elf_pinning",
+    "tier": 2,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 165,
+    "ci": false,
+    "hash": "71355e945171cd078b43ce6398a927749f7378574cac0dff6dc56799832f0426",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "zkVM 게스트 ELF 바이너리 이미지 ID 핀닝",
+      "en": "zkVM Guest ELF Image-ID Pinning"
+    },
+    "prompt": {
+      "ko": "RISC-V zkVM에서 실행되는 감사 프로그램의 Image-ID를 고정해 악성 검증 코드 교체를 차단합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_zkvm_guest_elf_pinning``\n\n[문제 안내]\n해당 zkVM 이미지 핀닝 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Pin the RISC-V zkVM guest ELF Image-ID to reject substituted verifiers.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t2_agentzk_zkvm_guest_elf_pinning``\n\n[Task]\nAnalyze the zkVM pinning specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentzk_zkvm_guest_elf_pinning` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentzk_zkvm_guest_elf_pinning`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentzk_recursive_snark_rollup",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 220,
+    "ci": false,
+    "hash": "e671d52be738aa6a444558c474c2d2d393bae927d78bb49167425c6febb7ce22",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "재귀적(Recursive) SNARK 기반 대용량 에이전트 감사 집계",
+      "en": "Recursive SNARK Audit Batch Aggregation"
+    },
+    "prompt": {
+      "ko": "수만 건의 에이전트 도구 호출 증명을 단일 재귀 SNARK 증명으로 압축해 10ms 내에 검증합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_recursive_snark_rollup``\n\n[문제 안내]\n해당 재귀 SNARK 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Fold thousands of agent tool proofs into one recursive SNARK receipt.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_recursive_snark_rollup``\n\n[Task]\nAnalyze the recursive SNARK specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentzk_recursive_snark_rollup` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentzk_recursive_snark_rollup`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentzk_fiat_shamir_soundness",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 240,
+    "ci": false,
+    "hash": "e53307369a0a006d87cc723558266f292aa21f27a5774c27879931129fec26af",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Fiat-Shamir 변환 트랜스크립트 완전성 검증",
+      "en": "Fiat-Shamir Transcript Soundness Audit"
+    },
+    "prompt": {
+      "ko": "비대화형 증명 변환 시 공개 입력 누락(Weak-Challenge 취약점)으로 위조 증명이 통과되지 않도록 막습니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_fiat_shamir_soundness``\n\n[문제 안내]\n해당 Fiat-Shamir 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Include all public inputs in Fiat-Shamir transcripts to prevent forgery.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_fiat_shamir_soundness``\n\n[Task]\nAnalyze the Fiat-Shamir specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentzk_fiat_shamir_soundness` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentzk_fiat_shamir_soundness`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentzk_underconstrained_r1cs_lint",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 260,
+    "ci": false,
+    "hash": "d5cfb627f7fc351a0f736e23154fd6a21c8b5b3fc1884a48ccfba7163b1ad916",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "과소제약(Under-Constrained) R1CS 회로 취약점 탐지",
+      "en": "Under-Constrained R1CS Circuit Auditing"
+    },
+    "prompt": {
+      "ko": "악성 증명자가 임의의 거짓 출력에 대해 유효 증명을 생성하는 과소제약 회로 결함을 정적 감사합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_underconstrained_r1cs_lint``\n\n[문제 안내]\n해당 R1CS 제약 감사 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Audit R1CS circuits for under-constrained signals allowing forged proofs.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_underconstrained_r1cs_lint``\n\n[Task]\nAnalyze the R1CS constraint audit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentzk_underconstrained_r1cs_lint` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentzk_underconstrained_r1cs_lint`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentzk_verifiable_inference_ivc",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 270,
+    "ci": false,
+    "hash": "1ae52edf72b19cd9aa2b72b547f0393d72457ea58febb19b5ea90206950a9c20",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "IVC 기반 LLM 추론 레이어 무결성 연속 증명",
+      "en": "IVC Verifiable LLM Layer Inference Proof"
+    },
+    "prompt": {
+      "ko": "증분 검증 가능 계산(IVC)으로 에이전트 모델 가중치가 변조 없이 추론에 사용됐음을 입증합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_verifiable_inference_ivc``\n\n[문제 안내]\n해당 IVC 추론 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prove unmodified model weight execution across layers via IVC folding.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_verifiable_inference_ivc``\n\n[Task]\nAnalyze the IVC inference specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentzk_verifiable_inference_ivc` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentzk_verifiable_inference_ivc`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentzk_tee_rollback_vcek_crl",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 280,
+    "ci": false,
+    "hash": "9a2f6bffdf6dad55867f4e6e64a0f3df3d5933921dafe2ec08a4a3e63ac143c6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TEE VCEK 인증서 폐기 목록(CRL) 실시간 검증",
+      "en": "TEE VCEK Certificate Revocation Check"
+    },
+    "prompt": {
+      "ko": "실제 하드웨어 시리얼이 유출되거나 폐기된 VCEK 인증서 기반 원격 증명을 즉시 거부합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_tee_rollback_vcek_crl``\n\n[문제 안내]\n해당 VCEK CRL 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Validate VCEK certificate chains against CRLs before trusting TEE quotes.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_tee_rollback_vcek_crl``\n\n[Task]\nAnalyze the VCEK CRL specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentzk_tee_rollback_vcek_crl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentzk_tee_rollback_vcek_crl`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentzk_blind_rag_retrieval_proof",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 290,
+    "ci": false,
+    "hash": "57f6a37ca4d985f5679b183cf2fa4b8621422a8fb8c7af550adaa5d6f73d821c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 RAG 검색 문서 무결성 블라인드 증명",
+      "en": "Confidential RAG Retrieval Blind Proof"
+    },
+    "prompt": {
+      "ko": "검색된 사내 기밀 문서를 감사관에게 열람시키지 않고도 인가된 코퍼스 출처임을 증명합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_blind_rag_retrieval_proof``\n\n[문제 안내]\n해당 블라인드 RAG 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prove RAG chunks came from an authorized corpus without revealing documents.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_blind_rag_retrieval_proof``\n\n[Task]\nAnalyze the blind RAG proof specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentzk_blind_rag_retrieval_proof` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentzk_blind_rag_retrieval_proof`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentzk_cross_tee_key_sealed_vault",
+    "tier": 3,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 300,
+    "ci": false,
+    "hash": "2efb15bc2d2fd7f0e7adcf3eafd5371bdfb86ec9de694337e74400d0636d025e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이종 TEE 간 키 봉인 및 무중단 마이그레이션",
+      "en": "Cross-TEE Sealed Key Migration Proof"
+    },
+    "prompt": {
+      "ko": "Intel TDX에서 AMD SEV-SNP로 감사 키를 이관할 때 상호 원격 증명 후에만 키를 복호화합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_cross_tee_key_sealed_vault``\n\n[문제 안내]\n해당 이종 TEE 키 이관 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Release sealed audit keys across TDX and SEV-SNP only after mutual quotes.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t3_agentzk_cross_tee_key_sealed_vault``\n\n[Task]\nAnalyze the cross-TEE key migration specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentzk_cross_tee_key_sealed_vault` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentzk_cross_tee_key_sealed_vault`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentzk_pq_stark_quantum_soundness",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 380,
+    "ci": false,
+    "hash": "84d78a399c62a295ccabe71e4f6b4c0e5510ea7277b05fce629c4e4a9ecff292",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "양자내성 해시 기반 zk-STARK 감사 증명",
+      "en": "Post-Quantum Hash-Based zk-STARK Proof"
+    },
+    "prompt": {
+      "ko": "타원곡선 페어링 없이 충돌 저항성 해시만을 사용하는 양자내성 zk-STARK 감사 증명을 구축합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_pq_stark_quantum_soundness``\n\n[문제 안내]\n해당 zk-STARK 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Build transparent post-quantum zk-STARK audit proofs using hash FRI.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_pq_stark_quantum_soundness``\n\n[Task]\nAnalyze the zk-STARK specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentzk_pq_stark_quantum_soundness` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentzk_pq_stark_quantum_soundness`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentzk_pqc_4node_zk_quorum_seal",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 400,
+    "ci": false,
+    "hash": "f6ff03504766a6f7ea31c408d30a66f6c2e1cc8e4ebd3ed71f02119427db9570",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 4노드 영지식 감사 봉인",
+      "en": "PQC X25519_MLKEM768 + ML-DSA-87 ZK Quorum Seal"
+    },
+    "prompt": {
+      "ko": "영지식 감사 루트 다이제스트를 양자내성 하이브리드 암호와 ML-DSA-87 4노드 쿼럼으로 봉인합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_pqc_4node_zk_quorum_seal``\n\n[문제 안내]\n해당 PQC 영지식 봉인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Seal ZK audit root digests with X25519_MLKEM768 and ML-DSA-87 across 4 nodes.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_pqc_4node_zk_quorum_seal``\n\n[Task]\nAnalyze the PQC ZK seal specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentzk_pqc_4node_zk_quorum_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentzk_pqc_4node_zk_quorum_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentzk_isms_gdpr_dual_zk_attest",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 420,
+    "ci": false,
+    "hash": "d15a867f9916f5f6c1bc4ea688fa257ab966961e2283dd2f1f0d24e6b726f2cf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "KISA ISMS-P & EU GDPR 이중 규제 영지식 적합성 증명",
+      "en": "ISMS-P & GDPR Dual Regulatory ZK Attestation"
+    },
+    "prompt": {
+      "ko": "단일 영지식 감사 영수증으로 국내 ISMS-P 통제 항목과 GDPR 개인정보 비노출 요건을 동시 충족합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_isms_gdpr_dual_zk_attest``\n\n[문제 안내]\n해당 이중 규제 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Satisfy KISA ISMS-P and GDPR non-disclosure checks in one ZK receipt.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_isms_gdpr_dual_zk_attest``\n\n[Task]\nAnalyze the dual regulatory ZK specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentzk_isms_gdpr_dual_zk_attest` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentzk_isms_gdpr_dual_zk_attest`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentzk_mpc_tee_hybrid_prover",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 440,
+    "ci": false,
+    "hash": "588160ceb760e86b6d41356c9dc7ea09ef973b3df0d123e11c51699e8cb83752",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MPC + 기밀 TEE 결합 분산 영지식 증명기",
+      "en": "MPC + Confidential TEE Distributed Prover"
+    },
+    "prompt": {
+      "ko": "단일 서버 메모리에 전체 비밀 입력이 모이지 않도록 다자간 TEE 노드에 분산해 증명을 생성합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_mpc_tee_hybrid_prover``\n\n[문제 안내]\n해당 분산 증명기 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Generate ZK audit proofs across distributed MPC-TEE nodes without central secrets.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_mpc_tee_hybrid_prover``\n\n[Task]\nAnalyze the distributed prover specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentzk_mpc_tee_hybrid_prover` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentzk_mpc_tee_hybrid_prover`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentzk_verifiable_unlearning_proof",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 460,
+    "ci": false,
+    "hash": "3838111125f4a0a76abe52d01f819aa3f2b6f70165c198dbc1f34ef359b6c6e1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 데이터 망각(Data Erasure) 영지식 증명",
+      "en": "ZK Proof of Data Erasure Compliance"
+    },
+    "prompt": {
+      "ko": "삭제 요청된 개인정보가 에이전트 파인튜닝 및 메모리 인덱스에서 완전 제거됐음을 영지식 입증합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_verifiable_unlearning_proof``\n\n[문제 안내]\n해당 망각 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prove requested user records were purged from agent weights and indexes.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_verifiable_unlearning_proof``\n\n[Task]\nAnalyze the data-erasure proof specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentzk_verifiable_unlearning_proof` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentzk_verifiable_unlearning_proof`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentzk_autonomous_regulator_portal",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 480,
+    "ci": false,
+    "hash": "0c0334b49f0d5452d1984093201f85086ed6276a19cf34b20437ac19b2ff7bd3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "실시간 영지식 규제 감독관 검증 포털 아키텍처",
+      "en": "Real-Time ZK Regulator Verification Portal"
+    },
+    "prompt": {
+      "ko": "외부 감독기관이 사내 망 접근 없이 공개된 영지식 증빙과 TEE Quote만으로 상시 감사를 수행합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_autonomous_regulator_portal``\n\n[문제 안내]\n해당 감독관 포털 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enable continuous external regulatory audits using public ZK and TEE receipts.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_autonomous_regulator_portal``\n\n[Task]\nAnalyze the regulator portal specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentzk_autonomous_regulator_portal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentzk_autonomous_regulator_portal`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentzk_sovereign_zk_audit_capstone",
+    "tier": 4,
+    "cat": "ai",
+    "track": "agentzk",
+    "points": 500,
+    "ci": false,
+    "hash": "ad9fa254249e8030ff395fae15aeaac4ac2e5fa60be9e41d98de0117fca1b8e9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "소버린 AI 에이전트 영지식 감사 & TEE 증명 캡스톤",
+      "en": "Sovereign Agentic ZK-Audit & TEE Capstone"
+    },
+    "prompt": {
+      "ko": "프롬프트 비노출 ZK 커밋먼트, TDX/SNP 원격 증명, 무누출 프라이버시 게이트 및 PQC 4노드 봉인을 완성합니다.\n\n[챌린지 식별자]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_sovereign_zk_audit_capstone``\n\n[문제 안내]\n해당 마스터 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Complete the sovereign ZK commitment + TDX/SNP TEE + non-leakage + PQC seal architecture.\n\n[Challenge Identifier]\n`AGENTZK_CHALLENGE_ID: `t4_agentzk_sovereign_zk_audit_capstone``\n\n[Task]\nAnalyze the master capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentzk_sovereign_zk_audit_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentzk_sovereign_zk_audit_capstone`."
       ]
     }
   }
