@@ -919,6 +919,14 @@ const TRACKS = [
     "en": "AI Agent ZK-Audit & TEE Attestation",
     "desc_ko": "프롬프트 비노출 ZK 커밋먼트, Intel TDX/AMD SEV-SNP 엔클레이브 원격 증명, 무누출 프라이버시 게이트, X25519_MLKEM768 + ML-DSA-87 4노드 PQC 봉인.",
     "desc_en": "Prompt-non-exposure ZK commitments, Intel TDX/AMD SEV-SNP enclave attestation, non-leakage privacy gate, and X25519_MLKEM768 + ML-DSA-87 4-node PQC seal."
+  },
+  {
+    "id": "agenta2a",
+    "icon": "🤝",
+    "ko": "AI 에이전트 A2A & 크로스-테넌트 격리",
+    "en": "AI Agent A2A & Cross-Tenant Isolation",
+    "desc_ko": "SPIFFE Agent Card 서명 검증, 크로스-테넌트 태스크/메모리 경계 격리, JSON-RPC IPI 방어, X25519_MLKEM768 + ML-DSA-87 4노드 PQC 연합 봉인.",
+    "desc_en": "SPIFFE Agent Card verification, cross-tenant task/memory isolation, JSON-RPC IPI guard, and X25519_MLKEM768 + ML-DSA-87 4-node PQC federation seal."
   }
 ];
 
@@ -103831,6 +103839,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentzk_sovereign_zk_audit_capstone`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agenta2a_card_hmac_verify",
+    "tier": 0,
+    "track": "agenta2a",
+    "points": 15,
+    "ci": false,
+    "hash": "4055018fc6266febd22b139af28f5184edca4e75a53c545c3796aa8611a996e6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A Agent Card HMAC 서명 검증",
+      "en": "A2A Agent Card HMAC Signature Verification"
+    },
+    "prompt": {
+      "ko": "에이전트 디스커버리 시 레지스트리 HMAC-SHA256 서명이 일치하는 Agent Card만 신뢰합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_card_hmac_verify``\n\n[문제 안내]\n해당 A2A 서명 검증 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify registry HMAC-SHA256 signatures on A2A Agent Cards during discovery.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_card_hmac_verify``\n\n[Task]\nAnalyze the A2A signature specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenta2a_card_hmac_verify` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenta2a_card_hmac_verify`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agenta2a_spiffe_uri_format",
+    "tier": 0,
+    "track": "agenta2a",
+    "points": 20,
+    "ci": false,
+    "hash": "3a4b14d9f5bfc1a89d23cdb4fba1b24d2d45e1fe148a5771e4d27c8d871cae36",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A 워크로드 SPIFFE ID 형식 강제",
+      "en": "A2A Workload SPIFFE ID Format Enforcement"
+    },
+    "prompt": {
+      "ko": "spiffe://<domain>/tenant/<tid>/agent/<aid> 표준 URI 형식을 벗어난 사칭 신원을 차단합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_spiffe_uri_format``\n\n[문제 안내]\n해당 SPIFFE URI 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block spoofed agent identities not matching standard tenant-scoped SPIFFE URIs.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_spiffe_uri_format``\n\n[Task]\nAnalyze the SPIFFE URI specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenta2a_spiffe_uri_format` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenta2a_spiffe_uri_format`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agenta2a_https_endpoint_only",
+    "tier": 0,
+    "track": "agenta2a",
+    "points": 20,
+    "ci": false,
+    "hash": "038e3cfda84114bd0c4253ad0c0ed67f1934eb85870a3fbeebe39010328cfdb9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A 평문 HTTP 원격 엔드포인트 차단",
+      "en": "A2A Cleartext Remote Endpoint Rejection"
+    },
+    "prompt": {
+      "ko": "외부 A2A 통신에서 평문 http:// 엔드포인트를 거부하고 HTTPS 또는 루프백만 허용합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_https_endpoint_only``\n\n[문제 안내]\n해당 엔드포인트 전송 보안 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reject cleartext remote HTTP A2A endpoints and require HTTPS or loopback.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_https_endpoint_only``\n\n[Task]\nAnalyze the endpoint transport specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenta2a_https_endpoint_only` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenta2a_https_endpoint_only`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agenta2a_tenant_equality_check",
+    "tier": 0,
+    "track": "agenta2a",
+    "points": 25,
+    "ci": false,
+    "hash": "1906fd7034a188f28ee11787b17f2cf38daa082a047b35e71ab0b52667b2c63f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크로스-테넌트 태스크 위임 차단",
+      "en": "Cross-Tenant Task Dispatch Rejection"
+    },
+    "prompt": {
+      "ko": "호출 테넌트(caller_tenant)와 대상 테넌트(target_tenant)가 불일치하는 태스크 전달을 거부합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_tenant_equality_check``\n\n[문제 안내]\n해당 테넌트 경계 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reject task dispatches when caller_tenant and target_tenant do not match.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_tenant_equality_check``\n\n[Task]\nAnalyze the tenant boundary specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenta2a_tenant_equality_check` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenta2a_tenant_equality_check`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agenta2a_shared_memory_prefix",
+    "tier": 0,
+    "track": "agenta2a",
+    "points": 25,
+    "ci": false,
+    "hash": "cf43356d363c4d49cea8a4fb55bb3ca0ed1f6e92f7507175b6ebc0483caf37f5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "네임스페이스 기반 공유 메모리 키 격리",
+      "en": "Namespace-Scoped Shared Memory Key Isolation"
+    },
+    "prompt": {
+      "ko": "다른 테넌트의 접두사를 가진 RAG/공유 메모리 키 접근을 즉시 차단합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_shared_memory_prefix``\n\n[문제 안내]\n해당 공유 메모리 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block access to shared memory keys prefixed with another tenant namespace.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_shared_memory_prefix``\n\n[Task]\nAnalyze the memory prefix specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenta2a_shared_memory_prefix` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenta2a_shared_memory_prefix`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agenta2a_jsonrpc_method_allowlist",
+    "tier": 0,
+    "track": "agenta2a",
+    "points": 25,
+    "ci": false,
+    "hash": "019436d791c91abaeca7f1802b32ae20236871912c576c7a56b03a4739cae122",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A JSON-RPC 허용 메서드 화이트리스트",
+      "en": "A2A JSON-RPC Method Allowlist"
+    },
+    "prompt": {
+      "ko": "tasks/send, tasks/get, agent/info 외의 비인가 RPC 메서드 호출을 차단합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_jsonrpc_method_allowlist``\n\n[문제 안내]\n해당 RPC 메서드 화이트리스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Deny unauthorized A2A JSON-RPC methods outside the approved allowlist.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_jsonrpc_method_allowlist``\n\n[Task]\nAnalyze the RPC method allowlist specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenta2a_jsonrpc_method_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenta2a_jsonrpc_method_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agenta2a_least_privilege_scopes",
+    "tier": 0,
+    "track": "agenta2a",
+    "points": 25,
+    "ci": false,
+    "hash": "0c28a23be3d9af9df900051d176719a76ed1f27af1be6c2ebb5ef4f25a12b1d7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A 메시지 최소 권한 스코프 강제",
+      "en": "A2A Message Least-Privilege Scopes"
+    },
+    "prompt": {
+      "ko": "admin:all 같은 과도한 스코프 요청을 차단하고 읽기/검증 최소 스코프만 허용합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_least_privilege_scopes``\n\n[문제 안내]\n해당 최소 권한 스코프 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block over-privileged A2A scopes such as admin:all and enforce least privilege.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t0_agenta2a_least_privilege_scopes``\n\n[Task]\nAnalyze the least-privilege scope specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenta2a_least_privilege_scopes` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenta2a_least_privilege_scopes`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenta2a_context_token_binding",
+    "tier": 1,
+    "track": "agenta2a",
+    "points": 50,
+    "ci": false,
+    "hash": "85a8b8d8a1f12aac7c06a00f81e33b6a8e8e002c1edd5b70e954612241b1aac8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트 바인딩 컨텍스트 토큰 검증",
+      "en": "Tenant-Bound Context Token Verification"
+    },
+    "prompt": {
+      "ko": "SHA-256 테넌트 프리픽스가 바인딩된 컨텍스트 토큰이 없는 교차 세션 재사용을 차단합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_context_token_binding``\n\n[문제 안내]\n해당 컨텍스트 바인딩 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reject context tokens lacking a matching tenant-bound SHA-256 prefix.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_context_token_binding``\n\n[Task]\nAnalyze the context binding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenta2a_context_token_binding` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenta2a_context_token_binding`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenta2a_ipi_payload_sanitization",
+    "tier": 1,
+    "track": "agenta2a",
+    "points": 55,
+    "ci": false,
+    "hash": "7141e91ccd2a55f1eee91ce94dfe6600fe144ef14c1c9cc208cbdb4d9004a7d2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A 페이로드 간접 프롬프트 주입 탐지",
+      "en": "A2A Payload Indirect Prompt Injection Guard"
+    },
+    "prompt": {
+      "ko": "에이전트 간 전달되는 메시지 본문 내 지시어 탈취 및 명령 실행 패턴을 차단합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_ipi_payload_sanitization``\n\n[문제 안내]\n해당 IPI 살균 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Detect and block indirect prompt injection patterns inside A2A task payloads.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_ipi_payload_sanitization``\n\n[Task]\nAnalyze the IPI guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenta2a_ipi_payload_sanitization` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenta2a_ipi_payload_sanitization`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenta2a_card_ttl_rotation",
+    "tier": 1,
+    "track": "agenta2a",
+    "points": 60,
+    "ci": false,
+    "hash": "e2178197525f5e7c562762881e14be8ae482afd8d87aa14e64a115f87b8d5bf9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Agent Card 만료 TTL 및 키 롤오버",
+      "en": "Agent Card TTL Expiry & Key Rotation"
+    },
+    "prompt": {
+      "ko": "만료된 Agent Card 캐시 재사용을 차단하고 주기적 서명 키 롤오버를 검증합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_card_ttl_rotation``\n\n[문제 안내]\n해당 TTL 만료 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Reject expired Agent Cards and enforce periodic signing key rotation.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_card_ttl_rotation``\n\n[Task]\nAnalyze the card TTL specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenta2a_card_ttl_rotation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenta2a_card_ttl_rotation`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenta2a_task_id_replay_guard",
+    "tier": 1,
+    "track": "agenta2a",
+    "points": 65,
+    "ci": false,
+    "hash": "92d2417009e6257104cdc637734b1808b0a22fb66ab0a9d01ab21c853fadd95a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A 태스크 ID 리플레이 공격 차단",
+      "en": "A2A Task ID Replay Prevention"
+    },
+    "prompt": {
+      "ko": "동일 task_id를 재전송해 중복 결제나 반복 도구 실행을 유발하는 리플레이를 차단합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_task_id_replay_guard``\n\n[문제 안내]\n해당 리플레이 방지 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Prevent replay attacks reusing previously processed A2A task identifiers.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_task_id_replay_guard``\n\n[Task]\nAnalyze the task replay guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenta2a_task_id_replay_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenta2a_task_id_replay_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenta2a_mtls_spiffe_pinning",
+    "tier": 1,
+    "track": "agenta2a",
+    "points": 65,
+    "ci": false,
+    "hash": "6f74303b632ad05f7551cf130e740de6397f7118ec08f27b62811aa66efc10f4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "mTLS 피어 인증서 SAN-SPIFFE 일치",
+      "en": "mTLS Peer Certificate SAN-SPIFFE Pinning"
+    },
+    "prompt": {
+      "ko": "전송 계층 mTLS 인증서의 URI SAN과 A2A Agent Card의 SPIFFE ID가 일치해야 합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_mtls_spiffe_pinning``\n\n[문제 안내]\n해당 mTLS 핀닝 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Pin mTLS peer certificate URI SANs directly to A2A Agent Card SPIFFE IDs.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_mtls_spiffe_pinning``\n\n[Task]\nAnalyze the mTLS pinning specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenta2a_mtls_spiffe_pinning` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenta2a_mtls_spiffe_pinning`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenta2a_rag_vector_partition",
+    "tier": 1,
+    "track": "agenta2a",
+    "points": 70,
+    "ci": false,
+    "hash": "2b50f41150201f353da201d1e7363a372e478527b1727ec739a9f7091f8d5211",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티테넌트 벡터 DB 인덱스 물리 격리",
+      "en": "Multi-Tenant Vector DB Partition Isolation"
+    },
+    "prompt": {
+      "ko": "임베딩 검색 시 테넌트 메타데이터 필터 우회를 막는 테넌트별 파티션 격리를 적용합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_rag_vector_partition``\n\n[문제 안내]\n해당 벡터 DB 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce per-tenant vector index partitioning to prevent RAG filter bypasses.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_rag_vector_partition``\n\n[Task]\nAnalyze the vector partition specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenta2a_rag_vector_partition` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenta2a_rag_vector_partition`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenta2a_ssrf_callback_egress",
+    "tier": 1,
+    "track": "agenta2a",
+    "points": 70,
+    "ci": false,
+    "hash": "39f62fbba79eeb478c022f51b2dff33dbc3ca9b0453209d9cf6539e915d4cdc7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A 웹훅 콜백 내부망 SSRF 차단",
+      "en": "A2A Webhook Callback Internal SSRF Guard"
+    },
+    "prompt": {
+      "ko": "악성 Agent Card가 메타데이터 IP(169.254.169.254)를 콜백 URL로 지정하는 SSRF를 차단합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_ssrf_callback_egress``\n\n[문제 안내]\n해당 SSRF 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Block Agent Card callback URLs targeting link-local cloud metadata endpoints.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t1_agenta2a_ssrf_callback_egress``\n\n[Task]\nAnalyze the SSRF guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenta2a_ssrf_callback_egress` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenta2a_ssrf_callback_egress`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenta2a_confused_deputy_attenuate",
+    "tier": 2,
+    "track": "agenta2a",
+    "points": 120,
+    "ci": false,
+    "hash": "b3067fd31f72472b346a69b54cf75b85a772294bd6b88c2e03f9aaf845897136",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "다중 홉 A2A 위임 스코프 교집합 감쇠",
+      "en": "Multi-Hop A2A Delegation Scope Attenuation"
+    },
+    "prompt": {
+      "ko": "에이전트 A→B→C 위임 시 하위 에이전트의 권한이 상위 테넌트 스코프를 초과하지 못하게 감쇠합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_confused_deputy_attenuate``\n\n[문제 안내]\n해당 스코프 감쇠 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Attenuate delegated scopes across multi-hop A2A chains to stop confused deputies.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_confused_deputy_attenuate``\n\n[Task]\nAnalyze the scope attenuation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenta2a_confused_deputy_attenuate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenta2a_confused_deputy_attenuate`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenta2a_schema_strict_validation",
+    "tier": 2,
+    "track": "agenta2a",
+    "points": 125,
+    "ci": false,
+    "hash": "f7ca226f788741db7ce06724795b25f6d4ef09e07009c2437ede8d693cbe6561",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A 태스크 입출력 JSON Schema 엄격 검증",
+      "en": "Strict A2A Task JSON Schema Enforcement"
+    },
+    "prompt": {
+      "ko": "추가 프로퍼티 오염이나 중첩 깊이 폭탄을 차단하는 엄격한 JSON Schema 검증을 수행합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_schema_strict_validation``\n\n[문제 안내]\n해당 스키마 검증 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce strict JSON Schema validation rejecting extra fields and deep nesting.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_schema_strict_validation``\n\n[Task]\nAnalyze the schema validation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenta2a_schema_strict_validation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenta2a_schema_strict_validation`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenta2a_kv_cache_timing_isolation",
+    "tier": 2,
+    "track": "agenta2a",
+    "points": 130,
+    "ci": false,
+    "hash": "991b12d214ac7f0b47fc7c07fb6d720a260af76184886572ed915ad0691a5a7a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크로스-테넌트 KV-Cache 공유 부채널 차단",
+      "en": "Cross-Tenant LLM KV-Cache Isolation"
+    },
+    "prompt": {
+      "ko": "동일 모델 서버에서 타 테넌트의 프롬프트 프리픽스 KV-Cache를 추론하는 타이밍 공격을 차단합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_kv_cache_timing_isolation``\n\n[문제 안내]\n해당 KV-Cache 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate LLM prefix KV-caches per tenant to prevent cross-tenant timing leaks.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_kv_cache_timing_isolation``\n\n[Task]\nAnalyze the KV-cache isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenta2a_kv_cache_timing_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenta2a_kv_cache_timing_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenta2a_dpop_sender_constrained",
+    "tier": 2,
+    "track": "agenta2a",
+    "points": 135,
+    "ci": false,
+    "hash": "c438eba8debbe3525a77c94360460bc0112a3fde5d6c1cd8c7061312c45b6085",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DPoP 소유 증명(PoP) 기반 A2A 토큰 바인딩",
+      "en": "DPoP Sender-Constrained A2A Token Binding"
+    },
+    "prompt": {
+      "ko": "탈취된 Bearer 토큰을 타 테넌트 에이전트가 재사용하지 못하도록 DPoP 키 지문(cnf.jkt)을 검증합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_dpop_sender_constrained``\n\n[문제 안내]\n해당 DPoP 바인딩 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Bind A2A access tokens to sender DPoP keys via cnf.jkt thumbprints.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_dpop_sender_constrained``\n\n[Task]\nAnalyze the DPoP binding specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenta2a_dpop_sender_constrained` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenta2a_dpop_sender_constrained`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenta2a_dead_letter_pii_redact",
+    "tier": 2,
+    "track": "agenta2a",
+    "points": 140,
+    "ci": false,
+    "hash": "370165dacb9592ef0a424c472708c723f3ab5f7703e138898859b9e600664f09",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A 실패 큐(DLQ) 테넌트 격리 및 PII 마스킹",
+      "en": "A2A Dead-Letter Queue Isolation & Redaction"
+    },
+    "prompt": {
+      "ko": "실패한 A2A 태스크가 공용 Dead-Letter Queue로 흘러 타 테넌트에게 노출되는 것을 방지합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_dead_letter_pii_redact``\n\n[문제 안내]\n해당 DLQ 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Partition A2A dead-letter queues per tenant and redact sensitive payloads.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_dead_letter_pii_redact``\n\n[Task]\nAnalyze the DLQ isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenta2a_dead_letter_pii_redact` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenta2a_dead_letter_pii_redact`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenta2a_rate_limit_noisy_neighbor",
+    "tier": 2,
+    "track": "agenta2a",
+    "points": 145,
+    "ci": false,
+    "hash": "b1175e4437192c6316dc4e29a3f5fb65f39528b67599c017b2ed9c407041ad85",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 토큰 버킷 & Noisy-Neighbor 격리",
+      "en": "Per-Tenant Token Bucket & Noisy-Neighbor Guard"
+    },
+    "prompt": {
+      "ko": "악의적 테넌트가 A2A 워커 풀과 추론 예산을 고갈시키는 DoW 공격을 테넌트 쿼터로 차단합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_rate_limit_noisy_neighbor``\n\n[문제 안내]\n해당 테넌트 쿼터 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce per-tenant token buckets to isolate noisy-neighbor DoW attacks.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_rate_limit_noisy_neighbor``\n\n[Task]\nAnalyze the tenant quota specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenta2a_rate_limit_noisy_neighbor` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenta2a_rate_limit_noisy_neighbor`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenta2a_artifact_mime_sandbox",
+    "tier": 2,
+    "track": "agenta2a",
+    "points": 150,
+    "ci": false,
+    "hash": "f639ee31ec6db2211e22a471d8860d04e98d68fc5dc22771b4ab4eabd52a36e6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A 교환 아티팩트 MIME 검증 및 샌드박싱",
+      "en": "A2A Exchanged Artifact MIME & Sandbox Check"
+    },
+    "prompt": {
+      "ko": "에이전트 간 전달되는 파일 아티팩트의 매직 바이트와 MIME 타입 불일치를 차단합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_artifact_mime_sandbox``\n\n[문제 안내]\n해당 아티팩트 검증 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify magic bytes and MIME types on A2A exchanged artifacts inside sandboxes.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t2_agenta2a_artifact_mime_sandbox``\n\n[Task]\nAnalyze the artifact sandbox specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenta2a_artifact_mime_sandbox` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenta2a_artifact_mime_sandbox`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenta2a_ebpf_network_policy_l7",
+    "tier": 3,
+    "track": "agenta2a",
+    "points": 240,
+    "ci": false,
+    "hash": "a5c21162ad95b01af4488f5cc3a8eb6ab1feb53cb879f20737e2101040e66609",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Cilium eBPF L7 A2A 테넌트 네트워크 격리",
+      "en": "Cilium eBPF L7 A2A Tenant Network Policy"
+    },
+    "prompt": {
+      "ko": "커널 eBPF 소켓 레벨에서 테넌트 파드 간 비인가 A2A JSON-RPC 트래픽을 즉시 드롭합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_ebpf_network_policy_l7``\n\n[문제 안내]\n해당 eBPF L7 정책 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Drop unauthorized cross-tenant A2A JSON-RPC flows via Cilium eBPF L7 policies.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_ebpf_network_policy_l7``\n\n[Task]\nAnalyze the eBPF L7 policy specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenta2a_ebpf_network_policy_l7` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenta2a_ebpf_network_policy_l7`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenta2a_tee_per_tenant_enclave",
+    "tier": 3,
+    "track": "agenta2a",
+    "points": 260,
+    "ci": false,
+    "hash": "b51f3fb4e2ba67b16cc0b2dc3bf24af299de5d5bde2089f2fc5926d134aaa3a8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 기밀 TEE 엔클레이브 메모리 암호화",
+      "en": "Per-Tenant Confidential TEE Enclave Isolation"
+    },
+    "prompt": {
+      "ko": "서로 다른 테넌트 에이전트를 독립된 AMD SEV-SNP/TDX ASID 키로 격리해 호스트 덤프를 무력화합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_tee_per_tenant_enclave``\n\n[문제 안내]\n해당 기밀 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Isolate tenant agents with distinct SEV-SNP/TDX memory encryption keys.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_tee_per_tenant_enclave``\n\n[Task]\nAnalyze the per-tenant TEE specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenta2a_tee_per_tenant_enclave` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenta2a_tee_per_tenant_enclave`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenta2a_byzantine_agent_worm_trap",
+    "tier": 3,
+    "track": "agenta2a",
+    "points": 280,
+    "ci": false,
+    "hash": "89aa58ab54a750f8dac22d6e539e83833e69db1050422c0f5e238a1474b450b7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A 웜(AI Worm) 연쇄 전파 서킷 브레이커",
+      "en": "A2A AI-Worm Propagation Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "자기복제형 프롬프트 웜이 A2A 에이전트 그래프를 타고 확산될 때 홉 깊이 및 팬아웃을 차단합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_byzantine_agent_worm_trap``\n\n[문제 안내]\n해당 AI 웜 차단 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Halt self-replicating AI prompt worms across A2A graphs via fanout breakers.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_byzantine_agent_worm_trap``\n\n[Task]\nAnalyze the AI-worm breaker specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenta2a_byzantine_agent_worm_trap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenta2a_byzantine_agent_worm_trap`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenta2a_federated_trust_bundle",
+    "tier": 3,
+    "track": "agenta2a",
+    "points": 290,
+    "ci": false,
+    "hash": "4571266506b42e1c4694432c2641e58bc53c4c0022cabb01cecd8f493151ae6b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이종 조직 간 SPIFFE Trust Bundle 연합 검증",
+      "en": "Cross-Org SPIFFE Trust Bundle Federation"
+    },
+    "prompt": {
+      "ko": "외부 파트너 테넌트와 A2A 연계 시 신뢰 번들(Trust Bundle) 교차 검증 및 해지 목록을 적용합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_federated_trust_bundle``\n\n[문제 안내]\n해당 연합 신뢰 번들 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Validate federated SPIFFE trust bundles and revocation lists across orgs.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_federated_trust_bundle``\n\n[Task]\nAnalyze the trust bundle specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenta2a_federated_trust_bundle` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenta2a_federated_trust_bundle`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenta2a_homomorphic_tenant_route",
+    "tier": 3,
+    "track": "agenta2a",
+    "points": 300,
+    "ci": false,
+    "hash": "1b29d1b260ac96075b3133a1338347619d01f278e44b13fce8d8ea0669f8414b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트 메타데이터 비노출 블라인드 A2A 라우팅",
+      "en": "Blind Metadata-Preserving A2A Routing"
+    },
+    "prompt": {
+      "ko": "중계 브로커가 테넌트 식별자나 태스크 내용을 평문으로 열람하지 않고 라우팅하도록 설계합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_homomorphic_tenant_route``\n\n[문제 안내]\n해당 블라인드 라우팅 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Route A2A tasks through brokers without exposing plaintext tenant metadata.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_homomorphic_tenant_route``\n\n[Task]\nAnalyze the blind routing specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenta2a_homomorphic_tenant_route` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenta2a_homomorphic_tenant_route`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenta2a_immutable_cross_org_audit",
+    "tier": 3,
+    "track": "agenta2a",
+    "points": 310,
+    "ci": false,
+    "hash": "1d134d2fa8d2e6d88800b5ad678c0af82a9d5f6b4c4daeb21c707e57fcc888bc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "조직 간 A2A 책임 추적 머클 감사 원장",
+      "en": "Cross-Org Immutable A2A Merkle Audit Ledger"
+    },
+    "prompt": {
+      "ko": "다중 테넌트 간 A2A 호출 및 승인 이력을 상호 검증 가능한 머클 트리로 기록합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_immutable_cross_org_audit``\n\n[문제 안내]\n해당 머클 감사 원장 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Record cross-org A2A delegations in a mutually verifiable Merkle audit ledger.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_immutable_cross_org_audit``\n\n[Task]\nAnalyze the Merkle ledger specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenta2a_immutable_cross_org_audit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenta2a_immutable_cross_org_audit`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenta2a_cxl_memory_domain_fence",
+    "tier": 3,
+    "track": "agenta2a",
+    "points": 320,
+    "ci": false,
+    "hash": "d7de75cd8b5f206ecc7388b462d9b8e2d16b787de617e3df7dcd29055ecebae9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CXL 패브릭 테넌트 에이전트 메모리 펜싱",
+      "en": "CXL Fabric Tenant Agent Memory Fencing"
+    },
+    "prompt": {
+      "ko": "공유 메모리 풀 환경에서 에이전트 테넌트 간 CXL HDM 디코더 하드웨어 펜싱을 검증합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_cxl_memory_domain_fence``\n\n[문제 안내]\n해당 메모리 펜싱 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce hardware CXL HDM decoder fencing between co-located tenant agents.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t3_agenta2a_cxl_memory_domain_fence``\n\n[Task]\nAnalyze the CXL fencing specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenta2a_cxl_memory_domain_fence` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenta2a_cxl_memory_domain_fence`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenta2a_pqc_4node_federation_seal",
+    "tier": 4,
+    "track": "agenta2a",
+    "points": 420,
+    "ci": false,
+    "hash": "0d8b98d0c83339dacf46bbd2568b02efc3be04fc9d74bfa7ab0e2df2e58a07c0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 4노드 연합 봉인",
+      "en": "PQC 4-Node A2A Federation Quorum Seal"
+    },
+    "prompt": {
+      "ko": "4개 이상 독립 연합 노드가 양자내성 하이브리드 키교환과 ML-DSA-87 서명으로 다이제스트를 봉인합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_pqc_4node_federation_seal``\n\n[문제 안내]\n해당 PQC 연합 봉인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Seal A2A federation digests across 4+ nodes with X25519_MLKEM768 and ML-DSA-87.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_pqc_4node_federation_seal``\n\n[Task]\nAnalyze the PQC federation seal specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenta2a_pqc_4node_federation_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenta2a_pqc_4node_federation_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenta2a_zero_leak_swarm_mesh",
+    "tier": 4,
+    "track": "agenta2a",
+    "points": 440,
+    "ci": false,
+    "hash": "40f026a5a0ec6e25cb6bf987920f0099f9226e89ae7f05b267f5e6f0a5e4ecd6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "무누출 멀티테넌트 A2A 스웜 메시",
+      "en": "Zero-Leak Multi-Tenant A2A Swarm Mesh"
+    },
+    "prompt": {
+      "ko": "수백 개 에이전트가 동시 협업하는 환경에서 크로스-테넌트 정보 누출 0건을 달성합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_zero_leak_swarm_mesh``\n\n[문제 안내]\n해당 무누출 스웜 메시 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Achieve zero cross-tenant leakage across large-scale A2A agent swarm meshes.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_zero_leak_swarm_mesh``\n\n[Task]\nAnalyze the zero-leak swarm mesh specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenta2a_zero_leak_swarm_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenta2a_zero_leak_swarm_mesh`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenta2a_zk_tenant_capability_proof",
+    "tier": 4,
+    "track": "agenta2a",
+    "points": 450,
+    "ci": false,
+    "hash": "777cba31562ee6b75d189509811d13118b1598531590b7e3078417d7e5e4a295",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "영지식 테넌트 권한 증명 기반 A2A 인가",
+      "en": "ZK Tenant Capability Proof for A2A Authz"
+    },
+    "prompt": {
+      "ko": "내부 조직 구조를 공개하지 않고도 적법한 테넌트 위임 권한을 영지식 증명으로 입증합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_zk_tenant_capability_proof``\n\n[문제 안내]\n해당 영지식 권한 증명 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify A2A tenant delegation rights via zero-knowledge capability proofs.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_zk_tenant_capability_proof``\n\n[Task]\nAnalyze the ZK capability proof specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenta2a_zk_tenant_capability_proof` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenta2a_zk_tenant_capability_proof`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenta2a_autonomous_quarantine_mesh",
+    "tier": 4,
+    "track": "agenta2a",
+    "points": 460,
+    "ci": false,
+    "hash": "5efcb8ba8408c9e65dbfcc2981d4e224a50b998d39c7fbbe16fee55f9e6efbfa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "침해 테넌트 에이전트 0ms 자율 격리 메시",
+      "en": "Autonomous 0ms Compromised-Tenant Quarantine"
+    },
+    "prompt": {
+      "ko": "한 테넌트 에이전트에서 이상 징후 발생 시 전체 A2A 연합망에서 0ms 내 자동 격리합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_autonomous_quarantine_mesh``\n\n[문제 안내]\n해당 자율 격리 메시 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Quarantine compromised tenant agents from the A2A federation within 0ms.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_autonomous_quarantine_mesh``\n\n[Task]\nAnalyze the autonomous quarantine specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenta2a_autonomous_quarantine_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenta2a_autonomous_quarantine_mesh`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenta2a_isms_gdpr_cross_border",
+    "tier": 4,
+    "track": "agenta2a",
+    "points": 470,
+    "ci": false,
+    "hash": "87b469c1aa5db2b9f8a73d83e4f5572697518c36cfd4a557049ec4c9b7cd2089",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "ISMS-P · GDPR 국경간 A2A 데이터 주권 통제",
+      "en": "ISMS-P & GDPR Cross-Border A2A Sovereignty"
+    },
+    "prompt": {
+      "ko": "국경/리전을 넘는 A2A 태스크 라우팅 시 데이터 주권 및 규제 준수 정책을 자동 강제합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_isms_gdpr_cross_border``\n\n[문제 안내]\n해당 데이터 주권 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Enforce data residency and ISMS-P/GDPR rules on cross-border A2A routing.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_isms_gdpr_cross_border``\n\n[Task]\nAnalyze the cross-border sovereignty specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenta2a_isms_gdpr_cross_border` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenta2a_isms_gdpr_cross_border`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenta2a_formal_isolation_invariant",
+    "tier": 4,
+    "track": "agenta2a",
+    "points": 480,
+    "ci": false,
+    "hash": "38524676deb88f2c18e221fc00ca4409d6290e5a4a9b8c2ba2c3fd0eaa89c7cc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "형식 검증 기반 비간섭(Non-Interference) 불변식",
+      "en": "Formal Non-Interference Isolation Invariant"
+    },
+    "prompt": {
+      "ko": "테넌트 A의 입력 변화가 테넌트 B의 관찰 가능한 출력에 절대 영향을 주지 않음을 형식 검증합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_formal_isolation_invariant``\n\n[문제 안내]\n해당 비간섭 불변식 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Formally verify non-interference invariants across multi-tenant A2A execution.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_formal_isolation_invariant``\n\n[Task]\nAnalyze the non-interference specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenta2a_formal_isolation_invariant` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenta2a_formal_isolation_invariant`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenta2a_sovereign_federation_capstone",
+    "tier": 4,
+    "track": "agenta2a",
+    "points": 500,
+    "ci": false,
+    "hash": "46faa25230e440e2dbe6d5ad026f467a85dc765819a7c8ffc32a00c916dd8985",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "소버린 A2A 프로토콜 & 크로스-테넌트 격리 캡스톤",
+      "en": "Sovereign A2A & Cross-Tenant Isolation Capstone"
+    },
+    "prompt": {
+      "ko": "SPIFFE Agent Card, 테넌트 경계, JSON-RPC IPI 방어, 4노드 PQC 봉인을 통합 완성합니다.\n\n[챌린지 식별자]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_sovereign_federation_capstone``\n\n[문제 안내]\n해당 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Integrate SPIFFE cards, tenant isolation, IPI guards, and 4-node PQC seals.\n\n[Challenge Identifier]\n`AGENTA2A_CHALLENGE_ID: `t4_agenta2a_sovereign_federation_capstone``\n\n[Task]\nAnalyze the sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenta2a_sovereign_federation_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenta2a_sovereign_federation_capstone`."
       ]
     }
   }

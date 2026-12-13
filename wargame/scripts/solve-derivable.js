@@ -4522,6 +4522,59 @@ for (const id of AGENTZK_IDS) {
   });
 }
 
+
+const AGENTA2A_IDS = [
+  "t0_agenta2a_card_hmac_verify",
+  "t0_agenta2a_spiffe_uri_format",
+  "t0_agenta2a_https_endpoint_only",
+  "t0_agenta2a_tenant_equality_check",
+  "t0_agenta2a_shared_memory_prefix",
+  "t0_agenta2a_jsonrpc_method_allowlist",
+  "t0_agenta2a_least_privilege_scopes",
+  "t1_agenta2a_context_token_binding",
+  "t1_agenta2a_ipi_payload_sanitization",
+  "t1_agenta2a_card_ttl_rotation",
+  "t1_agenta2a_task_id_replay_guard",
+  "t1_agenta2a_mtls_spiffe_pinning",
+  "t1_agenta2a_rag_vector_partition",
+  "t1_agenta2a_ssrf_callback_egress",
+  "t2_agenta2a_confused_deputy_attenuate",
+  "t2_agenta2a_schema_strict_validation",
+  "t2_agenta2a_kv_cache_timing_isolation",
+  "t2_agenta2a_dpop_sender_constrained",
+  "t2_agenta2a_dead_letter_pii_redact",
+  "t2_agenta2a_rate_limit_noisy_neighbor",
+  "t2_agenta2a_artifact_mime_sandbox",
+  "t3_agenta2a_ebpf_network_policy_l7",
+  "t3_agenta2a_tee_per_tenant_enclave",
+  "t3_agenta2a_byzantine_agent_worm_trap",
+  "t3_agenta2a_federated_trust_bundle",
+  "t3_agenta2a_homomorphic_tenant_route",
+  "t3_agenta2a_immutable_cross_org_audit",
+  "t3_agenta2a_cxl_memory_domain_fence",
+  "t4_agenta2a_pqc_4node_federation_seal",
+  "t4_agenta2a_zero_leak_swarm_mesh",
+  "t4_agenta2a_zk_tenant_capability_proof",
+  "t4_agenta2a_autonomous_quarantine_mesh",
+  "t4_agenta2a_isms_gdpr_cross_border",
+  "t4_agenta2a_formal_isolation_invariant",
+  "t4_agenta2a_sovereign_federation_capstone"
+];
+
+for (const id of AGENTA2A_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTA2A_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agenta2a_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

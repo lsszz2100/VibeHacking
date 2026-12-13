@@ -6,8 +6,8 @@
 
 ## 1. 프로젝트 개요 및 현재 상태 (Current Status)
 
-- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 507개 챕터)
-  - **64대 심층 인제스천 챕터 완비**:
+- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 508개 챕터)
+  - **65대 심층 인제스천 챕터 완비**:
     1. `02_Network_Hacking/07_practical_packet_analysis_deepdive.md` (Wireshark 심층 해부, 패킷 분석, DNS 터널링, TLS 복호화)
     2. `06_Malware_Analysis/08_advanced_pdf_maldoc_structure_analysis_deepdive.md` (PDF 바이너리 객체, OLE/CFBF 매크로, CVE-2017-11882, CVE-2021-40444, 힙 스프레이)
     3. `06_Malware_Analysis/09_python_malware_analysis_automation_deepdive.md` (파이썬 오픈소스 기반 정적/동적 악성코드 분석 자동화, pefile/peframe, Shannon 엔트로피 패킹 판별, YARA 시그니처 룰셋, Cuckoo 가상 샌드박스 API 후킹 및 안티 분석 회피 무력화)
@@ -50,7 +50,8 @@
     50. `69_LLM_Security/09_agentic_commerce_and_delegated_payment_security_deepdive.md` (AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 심층 분석: OAuth 2.0 RAR RFC 9396, DPoP RFC 9449, `NaN`/`Inf` 한도 우회 방어, TOCTOU 가격 변조 차단, 웹훅 멱등성 및 `X25519_MLKEM768` + `ML-DSA-87` 원장 증명)
   - **75개 전 챕터 웹 뷰어 / 온라인 리더 포털 구축**: Docsify 기반 다크 테마 웹 리더(`index.html`, `docs/`, `docs/vendor/` 오프라인 자산화 완비), `vhack docs [--port 3000]` 로컬 포털 CLI 완비
   - **75개 전 섹션 README.md 인덱스 동기화 완비**: [tools/sync_section_readmes.py](tools/sync_section_readmes.py)를 통한 자동 동기화 (26개 섹션 목차 테이블 코드 누출 전면 정제 완료)
-- **인터랙티브 실습 랩 (Docker Labs)**: **총 95개 골든 실전 랩 완비** (`labs/01` ~ `labs/95`)
+- **인터랙티브 실습 랩 (Docker Labs)**: **총 96개 골든 실전 랩 완비** (`labs/01` ~ `labs/96`)
+  - **Lab 96 (AgentA2aCrossTenantLab)**: AI 에이전트 A2A 프로토콜 & 크로스-테넌트 격리 보안 랩 (포트: `8196`, `127.0.0.1` 루프백 격리)
   - **Lab 95 (AgentZkAuditAttestLab)**: AI 에이전트 영지식 규제 감사 & 기밀 TEE 원격 증명 랩 (포트: `8195`, `127.0.0.1` 루프백 격리)
   - **Lab 94 (AgentByzantineConsensusLab)**: AI 에이전트 비잔틴 합의(3f+1) & 자율 Kill-Switch 방어 랩 (포트: `8194`, `127.0.0.1` 루프백 격리)
   - **Lab 93 (AgentImmutableAuditLab)**: AI 에이전트 불변 감사 원장 & 포렌식 트리아지 랩 (포트: `8193`, `127.0.0.1` 루프백 격리)
@@ -131,12 +132,12 @@
   - **Lab 66 (AiSandboxEscapeSupplyChainLab)**: AI 에이전트 샌드박스 탈출 & 공급망 패키지 격리 방어 실전 랩 (포트: `8066`, `127.0.0.1` 루프백 격리, Stage 1: 악성 PyPI Typosquatting 공급망 패키지 주입 vs SHA-256 해시 락파일 & 무결성 오딧, Stage 2: sys.modules 오염 및 런타임 몽키패치 탈취 vs 런타임 무결성 가드 & 불변 모듈 봉쇄, Stage 3: Python ctype/ptrace 기반 샌드박스 탈출 메모리 오염 vs 엄격 Seccomp-BPF & Landlock LSM 프로세스 격리, Stage 4: 사이드채널 기반 외부 C2 데이터 유출 vs 제로 트러스트 egress 방화벽 & 감사 로깅 4단계 구축)
   - **Lab 67 (ConfidentialAiInferenceLab)**: 기밀 AI 추론 & 하드웨어 TEE 원격 증명/가중치 보호/캐시 부채널 방어 실전 랩 (포트: `8067`, `127.0.0.1` 루프백 격리, Stage 1: 비보호 호스트 메모리 내 평문 신경망 가중치 탈취 vs AES-256-GCM TEE 봉인 및 메모리 암호화, Stage 2: 가짜 원격 증명 보고서 위조 vs 하드웨어 기반 Quote/PCR 서명 및 EPID/ECDSA 암호 검증, Stage 3: Flush+Reload 캐시 타이밍 부채널 추론 토큰 스누핑 vs 불리언 마스킹 활성화 텐서 & 캐시 노이즈 지터링, Stage 4: 악성 가중치 변조 공급망 주입 vs hmac.compare_digest 상수 시간 해시 검증 & 불변 락 4단계 구축)
   - **Lab 68 (AutonomousAgentSwarmLab)**: 자율 멀티에이전트 스웜 침투 협업 & 비잔틴 분산 방어 실전 랩 (포트: `8068`, `127.0.0.1` 루프백 격리, Stage 1: 사칭 워커 에이전트 무단 RPC 등록 시도 vs X.509 mTLS 및 SPIFFE ID 신원 고정 검증, Stage 2: 스웜 비잔틴 고장 가중치 투표 오염 vs PBFT 3단계 합의 쿼럼 및 이상치 격리, Stage 3: 프롬프트 주입을 통한 공유 컨텍스트 윈도우 메모리 탈취 vs Linux Landlock LSM 무특권 네임스페이스 격리 및 불변 읽기전용 락, Stage 4: 워커 간 로컬 IPC 연쇄 횡적 이동 전파 vs Cilium Tetragon eBPF sys_enter_connect 실시간 감지 및 0ms SIGKILL 즉시 사살 4단계 구축)
-- **브라우저 & 터미널 워게임**: **총 107개 트랙 / 3,745문제 돌파** (`wargame/index.html`, HUD `0/3745`, `vhack play`)
-  - **터미널 네이티브 워게임 클라이언트 (`vhack play`)**: 107개 트랙 로드맵, 문제 검색, 지문/힌트 열람, 플래그 제출 및 로컬 진행도(`~/.vhack_wargame_progress.json`, `0o600` 권한 보호) 자동 저장 완비
+- **브라우저 & 터미널 워게임**: **총 108개 트랙 / 3,780문제 돌파** (`wargame/index.html`, HUD `0/3780`, `vhack play`)
+  - **터미널 네이티브 워게임 클라이언트 (`vhack play`)**: 108개 트랙 로드맵, 문제 검색, 지문/힌트 열람, 플래그 제출 및 로컬 진행도(`~/.vhack_wargame_progress.json`, `0o600` 권한 보호) 자동 저장 완비
   - **PWA 및 오프라인 지원 완비**: `manifest.json`, `sw.js` 서비스 워커 적용 및 데스크톱/모바일 앱 설치 지원
   - **워게임 UX 기능 고도화**: 진행도 JSON 파일 백업/복원(`export json`, `import [file]`, 💾/📂 버튼), 10대 요원 업적/뱃지 시스템(`badges` 명령어, 🏆 HUD 버튼 및 모달 팝업, CRT 토스트 알림) 완비
   - **Web Audio API 8-bit 치프튠 사운드 FX 엔진**: 브라우저 사운드 합성 탑재
-  - **워게임 61대 인터랙티브 보안 플레이그라운드**: AI 에이전트 영지식 규제 감사 & 기밀 TEE 증명 시뮬레이터(#61, `agent_zk_audit_sim.html`), AI 에이전트 비잔틴 합의 & 자율 Kill-Switch 시뮬레이터(#60, `agent_byzantine_consensus_sim.html`), AI 에이전트 불변 감사 & 포렌식 트리아지 시뮬레이터(#59, `agent_immutable_audit_sim.html`), AI 에이전트 런타임 툴 서명 & SBOM 시뮬레이터(#58, `agent_runtime_sbom_sim.html`), AI 에이전트 위임 체인 시뮬레이터(#57, `agent_delegation_sim.html`), AI 에이전트 메모리 방화벽 시뮬레이터(#56, `agent_memory_firewall_sim.html`), 에이전틱 OS LSM 시뮬레이터(#55, `agentic_os_lsm_sim.html`), 소버린 제로 트러스트 100트랙 캡스톤 시뮬레이터(#54, `sovereign_100_capstone_sim.html`), AI 공급망 SLSA/Cosign 시뮬레이터(#53, `agent_supply_chain_sim.html`), 기밀 GPU TEE 시뮬레이터(#52, `confidential_gpu_tee_sim.html`), 포스트 양자 펌웨어 RoT 시뮬레이터(Simulator #51, `pqc_firmware_rot_sim.html`), AI 에이전트 eBPF/Wasm 샌드박스 시뮬레이터(Simulator #50, `agent_ebpf_wasm_sim.html`), 멀티클라우드 SPIFFE/SPIRE 메시 시뮬레이터(Simulator #49, `spiffe_mesh_sim.html`), 에이전틱 결제 가드 시뮬레이터(Simulator #48, `agentic_payment_sim.html`), CUA 브라우저 격리 시뮬레이터(#47), CXL 3.1 메모리 패브릭 시뮬레이터(#46), 6G O-RAN 시뮬레이터(#45), 연합 학습 모델 중독 & DP-SGD 시뮬레이터(Simulator #44, `fed_learning_sim.html`), 저궤도 위성 광통신 & 우주 QKD 시뮬레이터(Simulator #43, `satcom_qkd_sim.html`), 뇌 모사 뉴로모픽 SNN/멤리스터 글리치 시뮬레이터(Simulator #42), 광 집적회로 PUF 인스펙터(#41), 양자 신경망 하이브리드 분석기(#40), 실리콘 광자 QKD 인스펙터(#39), AI 에이전트 장기 메모리 오염 탐지기(#38), GPU 부채널 워크로드 분석기(#37), 자율 커널 라이브 패치 시뮬레이터(#36), AI 모델 가중치 검증기 & SafeTensors 하드닝 인스펙터(Simulator #35) 외 50종 단독 실행형 플레이그라운드 완비
+  - **워게임 62대 인터랙티브 보안 플레이그라운드**: AI 에이전트 A2A 프로토콜 & 크로스-테넌트 격리 시뮬레이터(#62, `agent_a2a_cross_tenant_sim.html`), AI 에이전트 영지식 규제 감사 & 기밀 TEE 증명 시뮬레이터(#61, `agent_zk_audit_sim.html`), AI 에이전트 비잔틴 합의 & 자율 Kill-Switch 시뮬레이터(#60, `agent_byzantine_consensus_sim.html`), AI 에이전트 불변 감사 & 포렌식 트리아지 시뮬레이터(#59, `agent_immutable_audit_sim.html`), AI 에이전트 런타임 툴 서명 & SBOM 시뮬레이터(#58, `agent_runtime_sbom_sim.html`), AI 에이전트 위임 체인 시뮬레이터(#57, `agent_delegation_sim.html`), AI 에이전트 메모리 방화벽 시뮬레이터(#56, `agent_memory_firewall_sim.html`), 에이전틱 OS LSM 시뮬레이터(#55, `agentic_os_lsm_sim.html`), 소버린 제로 트러스트 100트랙 캡스톤 시뮬레이터(#54, `sovereign_100_capstone_sim.html`), AI 공급망 SLSA/Cosign 시뮬레이터(#53, `agent_supply_chain_sim.html`), 기밀 GPU TEE 시뮬레이터(#52, `confidential_gpu_tee_sim.html`), 포스트 양자 펌웨어 RoT 시뮬레이터(Simulator #51, `pqc_firmware_rot_sim.html`), AI 에이전트 eBPF/Wasm 샌드박스 시뮬레이터(Simulator #50, `agent_ebpf_wasm_sim.html`), 멀티클라우드 SPIFFE/SPIRE 메시 시뮬레이터(Simulator #49, `spiffe_mesh_sim.html`), 에이전틱 결제 가드 시뮬레이터(Simulator #48, `agentic_payment_sim.html`), CUA 브라우저 격리 시뮬레이터(#47), CXL 3.1 메모리 패브릭 시뮬레이터(#46), 6G O-RAN 시뮬레이터(#45), 연합 학습 모델 중독 & DP-SGD 시뮬레이터(Simulator #44, `fed_learning_sim.html`), 저궤도 위성 광통신 & 우주 QKD 시뮬레이터(Simulator #43, `satcom_qkd_sim.html`), 뇌 모사 뉴로모픽 SNN/멤리스터 글리치 시뮬레이터(Simulator #42), 광 집적회로 PUF 인스펙터(#41), 양자 신경망 하이브리드 분석기(#40), 실리콘 광자 QKD 인스펙터(#39), AI 에이전트 장기 메모리 오염 탐지기(#38), GPU 부채널 워크로드 분석기(#37), 자율 커널 라이브 패치 시뮬레이터(#36), AI 모델 가중치 검증기 & SafeTensors 하드닝 인스펙터(Simulator #35) 외 50종 단독 실행형 플레이그라운드 완비
   - **66~90번째 트랙 완비**:
     - `weightsec` ⚖️ AI 신경망 가중치 스테가노그래피 & SafeTensors 공급망 방어 (35개 문제: Tier 0~4)
     - `adgraph` 🩸 AD BloodHound & 공격 그래프 (35개 문제: Tier 0~4)
@@ -1014,6 +1015,11 @@ node wargame/scripts/solve-derivable.js
   - **Docsify 웹 뷰어 플러그인 고도화**: Mermaid 10 실시간 다이어그램 렌더링, `docsify-pagination` 챕터 이동 네비게이션, `docsify-copy-code` 코드 복사, `zoom-image` 이미지 확대, 상단 고정 네비게이션 바 & 실습 랩/워게임 원클릭 연동 배너 배치
   - **17개 랩 124개 무결성 테스트 통과**: `vhack lab test --all` -> 17개 랩 124개 테스트 100% All Green, 전체 Pytest 127개 테스트 통과
   - **원격 저장소 동기화**: `main` 브랜치 커밋(`64e82c1`, `4f0fdfc`) 원격 저장소(`https://github.com/lsszz2100/VibeHacking.git`) 푸시 완료
+- **2026-12-13 (v2.44.0 — 96번째 골든 랩 · 65대 심층 인제스천 · A2A 프로토콜 & 크로스-테넌트 격리 / 전사 코드리뷰·보안점검·리팩터링 완결 — 508챕터 · 96랩 · 108트랙 / 3,780제 · 62시뮬레이터)**:
+  - **전사 코드리뷰·보안점검·리팩터링·버그수정**: `vhack.py` `cmd_dashboard()` 동적 집계 리팩터링(하드코딩 수치 제거) 및 `cmd_doctor()` 96포트 확장; `tools/book_builder.py` `wargame.cli.load_wargame_db()` 재사용 통합; `portal/server.py` Lab 94~96 카테고리 보강 및 `perl`/`ruby`/`node`/`php`/`find -exec` 위험 명령 차단 강화; `portal/static/index.html` 정적 구버전 수치 제거; `ctf/server.py` 로그 상한(`_append_bounded`) 적용; `labs/solvers.py` & `tools/team_drill_runner.py` Lab 94~96 완비
+  - **Lab 96 `AgentA2aCrossTenantLab` 신설**: `labs/96_agent_a2a_cross_tenant_lab/` (SPIFFE Agent Card HMAC 서명, 크로스-테넌트 태스크/메모리 경계 격리, JSON-RPC IPI 차단 & 최소 스코프, `X25519_MLKEM768` + `ML-DSA-87` 4노드 A2A 연합 봉인, 포트 `8196`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
+  - **교재 508챕터(65대 심층 인제스천) & 워게임 108트랙 / 3,780제 · Simulator #62 완비**: `69_LLM_Security/17_agent_a2a_protocol_and_cross_tenant_isolation_deepdive.md`, Track 108 `agenta2a` (`tools/add_track_108_agenta2a.py`), `wargame/simulators/agent_a2a_cross_tenant_sim.html` 신설 및 4대 사전 감사 게이트(`verify`, `audit --strict`, `leakscan`, `solve-derivable`) 0결함 통과
+  - **4대 공방 아레나 & CTF 확장**: `cyber_range.py`(`agent-a2a-isolation`), `soc_arena.py`(`agent-a2a-cross-tenant`), `patch_arena.py`(`agent-a2a-guard`), `ai_duel_arena.py` 및 `ctf/server.py`(`LAB96_AGENT_A2A_CROSS_TENANT`) 연동 완결
 - **2026-12-12 (v2.43.0 — 95번째 골든 랩 · 64대 심층 인제스천 · 영지식 규제 감사 & 기밀 TEE 증명 / 보안점검/회귀테스트 완결 — 507챕터 · 95랩 · 107트랙 / 3,745제 · 61시뮬레이터)**:
   - **코드리뷰·보안점검·정합성 교정**: 전사 95개 랩 `docker-compose.yml` `127.0.0.1` 루프백 격리 전수 감사 통과; `portal/server.py`·`ctf/server.py` CWE-209 예외 노출 점검 클린; `tools/promo_kit.py`·`vhack.py`·`tools/report_generator.py`·`labs/tests/test_report.py`·`wargame/tests/test_cli.py` `v2.43.0` 동기화
   - **Lab 95 `AgentZkAuditAttestLab` 신설**: `labs/95_agent_zk_audit_attest_lab/` (프롬프트 비노출 영지식 정책 커밋먼트 검증, Intel TDX/AMD SEV-SNP `mr_enclave` 및 `debug_enabled=False` 원격 증명, 무누출 프라이버시 게이트 & `prompt_sha256` 바인딩, `X25519_MLKEM768` + `ML-DSA-87` 4노드 영지식 감사 쿼럼 봉인, 포트 `8195`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)

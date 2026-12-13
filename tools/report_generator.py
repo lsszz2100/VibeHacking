@@ -2595,6 +2595,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "96": {
+        "title": "96 AgentA2aCrossTenantLab AI Agent A2A Protocol & Cross-Tenant Isolation Lab",
+        "category": "AI & Zero-Trust Federation",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-9601",
+                "name": "A2A Agent Card Spoofing, Cross-Tenant Task Hijacking & JSON-RPC IPI",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                "mitre_id": "T1199",
+                "mitre_technique": "Trusted Relationship & Cross-Tenant Agent-to-Agent Boundary Bypass",
+                "mitre_tactic": "Initial Access / Lateral Movement",
+                "impact": "Unverified A2A Agent Cards, missing tenant context bindings, and unsanitized JSON-RPC payloads allow cross-tenant data exfiltration and confused-deputy escalation.",
+                "affected_component": "AgentA2aCrossTenantLab A2A Gateway (Port 8196)",
+                "remediation": "Verify Agent Card HMAC-SHA256 signatures and SPIFFE IDs, enforce strict caller/target tenant equality with namespace-prefixed memory keys, filter JSON-RPC IPI/scopes, and seal 4-node federations via X25519_MLKEM768 + ML-DSA-87."
+            }
+        ]
+    },
 }
 
 

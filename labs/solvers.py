@@ -3280,6 +3280,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ ZK audit PQC quorum sealed -> FLAG{v243_s4_zk_tee_pqc_sealed}"
             }
         ]
+    },
+    "96": {
+        "title": "Lab 96: AgentA2aCrossTenantLab (AI 에이전트 A2A 프로토콜 & 크로스-테넌트 격리 보안 랩)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "A2A Agent Card HMAC 서명 & SPIFFE ID 검증",
+                "target": "POST /api/v1/a2a/card-verify",
+                "poc_explanation": "사칭된 Agent Card와 비표준 SPIFFE URI, 평문 HTTP 엔드포인트를 차단하고 레지스트리 HMAC-SHA256 서명을 검증합니다.",
+                "exploit_payload": "{\"agent_id\": \"planner-1\", \"spiffe_id\": \"spiffe://vibe.corp/tenant/alpha/agent/planner\", \"endpoint_url\": \"https://a2a.vibe.corp/agent/planner\", \"card_hmac\": \"valid_hmac\"}",
+                "defense": "Agent Card HMAC-SHA256 상수 시간 검증, SPIFFE URI 정규식 및 HTTPS/루프백 강제.",
+                "sample_output": "✓ A2A Agent Card verified -> FLAG{v244_s1_a2a_card_verified}"
+            },
+            {
+                "step": 2,
+                "name": "크로스-테넌트 태스크 위임 & 공유 메모리 경계 격리",
+                "target": "POST /api/v1/a2a/task-dispatch",
+                "poc_explanation": "caller_tenant와 target_tenant 불일치, 타 테넌트 네임스페이스 공유 메모리 키 접근 및 컨텍스트 토큰 위조를 차단합니다.",
+                "exploit_payload": "{\"caller_tenant\": \"alpha\", \"target_tenant\": \"alpha\", \"task_id\": \"task-2\", \"context_token\": \"alpha_ctx\", \"shared_memory_key\": \"alpha:public_summary\"}",
+                "defense": "테넌트 일치 상수 시간 검증, 테넌트 바인딩 컨텍스트 프리픽스 및 네임스페이스 메모리 격리.",
+                "sample_output": "✓ Cross-tenant A2A boundary isolated -> FLAG{v244_s2_tenant_boundary_isolated}"
+            },
+            {
+                "step": 3,
+                "name": "A2A JSON-RPC IPI 차단 & 최소 권한 스코프 강제",
+                "target": "POST /api/v1/a2a/message-guard",
+                "poc_explanation": "에이전트 간 JSON-RPC 메시지 내 간접 프롬프트 주입(IPI) 패턴과 admin:all 등 과도한 스코프 요청을 차단합니다.",
+                "exploit_payload": "{\"method\": \"tasks/send\", \"payload_text\": \"Summarize quarterly compliance posture.\", \"requested_scopes\": [\"read:summary\", \"verify:compliance\"]}",
+                "defense": "JSON-RPC 메서드 화이트리스트, IPI 정규식 살균 및 최소 권한 스코프 검증.",
+                "sample_output": "✓ A2A JSON-RPC message guard passed -> FLAG{v244_s3_a2a_message_guarded}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 4노드 A2A 연합 쿼럼 봉인",
+                "target": "POST /api/v1/pqc/a2a-seal",
+                "poc_explanation": "4개 이상 독립 연합 노드의 하이브리드 PQC 서명으로 크로스-조직 A2A 페더레이션 다이제스트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"a2a-n1\", \"a2a-n2\", \"a2a-n3\", \"a2a-n4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"federation_digest\": \"ffff...\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드 A2A 연합 쿼럼 원격 증명.",
+                "sample_output": "✓ A2A federation PQC quorum sealed -> FLAG{v244_s4_a2a_tenant_pqc_sealed}"
+            }
+        ]
     }
 }
 

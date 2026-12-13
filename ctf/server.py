@@ -1824,6 +1824,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "원본 프롬프트 비노출 ZK 커밋먼트, TDX/SNP 원격 증명, 무누출 게이트 후 4노드 PQC 봉인을 완료하세요."}
                 ],
             },
+            "LAB96_AGENT_A2A_CROSS_TENANT": {
+                "id": "LAB96_AGENT_A2A_CROSS_TENANT",
+                "title": "AgentA2aCrossTenantLab: AI Agent A2A & Cross-Tenant Isolation",
+                "category": "zerotrust",
+                "initial_points": 500,
+                "flag": "FLAG{v244_s4_a2a_tenant_pqc_sealed}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "SPIFFE Agent Card 검증, 크로스-테넌트 격리, JSON-RPC IPI 방어 후 4노드 PQC 연합 봉인을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

@@ -284,6 +284,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "ZK-QUORUM", "95", "zk-pqc-quorum-seal", "10.107.4.0/24", "10.107.4.40", None, "ML-DSA-87 ZK Seal", "T1542", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드 영지식 감사 봉인"),
         ],
     ),
+    "agent-a2a-isolation": RangeScenario(
+        id="agent-a2a-isolation",
+        title="AI 에이전트 A2A 프로토콜 & 크로스-테넌트 격리 킬체인",
+        difficulty="Expert",
+        description="SPIFFE Agent Card 검증에서 시작해 크로스-테넌트 태스크/메모리 경계 격리, JSON-RPC IPI 방어, ML-DSA-87 4노드 A2A 연합 봉인까지 검증합니다.",
+        jumpbox_port=18019,
+        hops=[
+            RangeHop(1, "A2A-CARD", "96", "a2a-card-registry", "10.108.1.0/24", "10.108.1.10", 18019, "SPIFFE Card Gate", "T1199", "A2A Agent Card HMAC-SHA256 서명 및 SPIFFE URI 검증"),
+            RangeHop(2, "TENANT-BOUND", "96", "tenant-boundary-router", "10.108.2.0/24", "10.108.2.20", None, "Cross-Tenant Guard", "T1550", "caller_tenant == target_tenant 및 네임스페이스 공유 메모리 격리"),
+            RangeHop(3, "RPC-GUARD", "96", "a2a-jsonrpc-sanitizer", "10.108.3.0/24", "10.108.3.30", None, "JSON-RPC IPI Guard", "T1059", "A2A JSON-RPC IPI 패턴 차단 및 최소 권한 스코프 강제"),
+            RangeHop(4, "A2A-QUORUM", "96", "a2a-pqc-federation-seal", "10.108.4.0/24", "10.108.4.40", None, "ML-DSA-87 A2A Seal", "T1565", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드 A2A 연합 봉인"),
+        ],
+    ),
 }
 
 

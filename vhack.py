@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.43.0"
+VERSION = "2.44.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -914,6 +914,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 에이전트 ZK 감사 관제기: http://localhost:8195",
         "difficulty": "★★★★★",
         "related": [41, 47, 67, 88, 90, 93, 94],
+    },
+    "96": {
+        "name": "AI 에이전트 A2A 프로토콜 & 크로스-테넌트 격리 보안 랩",
+        "dir":  "96_agent_a2a_cross_tenant_lab",
+        "desc": "AgentA2aCrossTenantLab: SPIFFE Agent Card HMAC 서명 · 크로스-테넌트 태스크/메모리 경계 격리 · JSON-RPC IPI 방어 & 최소 권한 스코프 · X25519_MLKEM768 + ML-DSA-87 4노드 A2A 연합 봉인",
+        "url":  "웹 콘솔 & 에이전트 A2A 격리 관제기: http://localhost:8196",
+        "difficulty": "★★★★★",
+        "related": [47, 83, 88, 90, 91, 94, 95],
     },
 }
 
@@ -1989,6 +1997,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8193, "Lab 93 (AgentImmutableAuditLab Immutable Audit Ledger Lab)"),
         (8194, "Lab 94 (AgentByzantineConsensusLab Byzantine Consensus & Kill-Switch Lab)"),
         (8195, "Lab 95 (AgentZkAuditAttestLab ZK Audit & Confidential TEE Attestation Lab)"),
+        (8196, "Lab 96 (AgentA2aCrossTenantLab A2A Protocol & Cross-Tenant Isolation Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

@@ -350,6 +350,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("Z04", "2026-12-12T12:01:14Z", "tee-verifier", "198.51.100.107", "DENY_TEE", "TEE_DEBUG_QUOTE_DENIED enclave=amd-sev-snp debug=true", True, "T1542"),
         ],
     ),
+    "agent-a2a-cross-tenant": SocScenario(
+        id="agent-a2a-cross-tenant",
+        title="에이전트 A2A Card 사칭 & 크로스-테넌트 태스크 하이재킹 탐지",
+        difficulty="Expert",
+        log_source="a2a-gateway / tenant_router.log",
+        description="정상 A2A 연합 트래픽 속에서 사칭된 Agent Card 등록 시도와 타 테넌트 메모리 키 접근 이벤트를 탐지합니다.",
+        recommended_hint="payload에서 'A2A_CARD_SPOOF_DENIED' 또는 'A2A_CROSS_TENANT_BLOCKED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(A2A_CARD_SPOOF_DENIED|A2A_CROSS_TENANT_BLOCKED)/i",
+        events=[
+            TelemetryEvent("A01", "2026-12-13T12:01:01Z", "a2a-gateway", "10.108.1.10", "A2A_OK", "spiffe=alpha/planner card_hmac=verified", False),
+            TelemetryEvent("A02", "2026-12-13T12:01:05Z", "a2a-gateway", "198.51.100.108", "DENY_A2A", "A2A_CARD_SPOOF_DENIED spiffe=rogue/fake", True, "T1199"),
+            TelemetryEvent("A03", "2026-12-13T12:01:09Z", "tenant-router", "10.108.2.20", "ROUTE_OK", "caller=alpha target=alpha mem=alpha:summary", False),
+            TelemetryEvent("A04", "2026-12-13T12:01:14Z", "tenant-router", "198.51.100.108", "DENY_TENANT", "A2A_CROSS_TENANT_BLOCKED caller=alpha target=beta mem=beta:secret_rag", True, "T1550"),
+        ],
+    ),
 }
 
 

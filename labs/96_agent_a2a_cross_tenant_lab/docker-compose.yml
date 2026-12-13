@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agent-a2a-cross-tenant-lab:
+    build: .
+    container_name: vhack-lab96-agent-a2a-cross-tenant
+    ports:
+      - "127.0.0.1:8196:8196"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

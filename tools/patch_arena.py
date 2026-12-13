@@ -433,6 +433,24 @@ def authorize_bft_consensus(quorum_ok: bool, sybil_free: bool, drift_score: floa
     )
 ''',
     ),
+    "agent-a2a-guard": PatchChallenge(
+        id="agent-a2a-guard",
+        title="AI 에이전트 A2A 프로토콜 & 크로스-테넌트 격리 게이트 (CWE-284) 패치",
+        cwe="CWE-284",
+        difficulty="Expert",
+        description="authorize_a2a_dispatch(card_sig_ok, same_tenant, ipi_detected, pqc_sealed)가 card_sig_ok, same_tenant, pqc_sealed가 엄격히 True이고 ipi_detected가 엄격히 False일 때만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def authorize_a2a_dispatch(card_sig_ok: bool, same_tenant: bool, ipi_detected: bool, pqc_sealed: bool) -> bool:
+    return bool(card_sig_ok)
+''',
+        reference_patch='''def authorize_a2a_dispatch(card_sig_ok: bool, same_tenant: bool, ipi_detected: bool, pqc_sealed: bool) -> bool:
+    return (
+        card_sig_ok is True
+        and same_tenant is True
+        and pqc_sealed is True
+        and ipi_detected is False
+    )
+''',
+    ),
 }
 
 
@@ -787,6 +805,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_untrusted_tee_debug", (True, False, False, False)),
             ("block_secret_leakage", (True, False, True, True)),
             ("block_truthy_int_coercion", (1, 0, 1, 0)),
+        ],
+    ),
+    "agent-a2a-guard": (
+        "authorize_a2a_dispatch",
+        "authorize_a2a_dispatch(card_sig_ok, same_tenant, ipi_detected, pqc_sealed)",
+        "valid_a2a_cross_tenant_and_pqc",
+        (True, True, False, True),
+        [
+            ("block_spoofed_agent_card", (False, True, False, True)),
+            ("block_cross_tenant_dispatch", (True, False, False, True)),
+            ("block_jsonrpc_ipi_injection", (True, True, True, True)),
+            ("block_unsealed_pqc_federation", (True, True, False, False)),
+            ("block_truthy_int_coercion", (1, 1, 0, 1)),
         ],
     ),
 }
