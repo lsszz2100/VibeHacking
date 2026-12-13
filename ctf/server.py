@@ -1836,6 +1836,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "SPIFFE Agent Card 검증, 크로스-테넌트 격리, JSON-RPC IPI 방어 후 4노드 PQC 연합 봉인을 완료하세요."}
                 ],
             },
+            "LAB97_AGENT_SELF_HEALING": {
+                "id": "LAB97_AGENT_SELF_HEALING",
+                "title": "AgentSelfHealingRollbackLab: Self-Healing & Canary Rollback",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{v245_s4_self_heal_pqc_sealed}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "카나리 드리프트 게이트, Anti-Rollback 스냅샷, 서킷 브레이커 후 4노드 PQC 복구 봉인을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

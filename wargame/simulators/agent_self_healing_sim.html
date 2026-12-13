@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulator #63 — Agent Self-Healing & Canary Rollback Lab</title>
+<style>
+  :root { --bg:#070b14; --panel:#0f172a; --border:#1e293b; --cyan:#38bdf8; --green:#10b981; --red:#ef4444; --amber:#f59e0b; --text:#e2e8f0; --dim:#94a3b8; }
+  * { box-sizing: border-box; font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); }
+  .wrap { max-width:980px; margin:0 auto; }
+  h1 { color:var(--cyan); font-size:1.35rem; margin:0 0 6px; }
+  .sub { color:var(--dim); font-size:0.85rem; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .card h2 { font-size:1rem; color:var(--cyan); margin:0 0 12px; }
+  label { display:block; font-size:0.78rem; color:var(--dim); margin:8px 0 4px; }
+  input { width:100%; padding:8px 10px; background:#020617; color:var(--text); border:1px solid var(--border); border-radius:6px; font-size:0.85rem; }
+  .btn { margin-top:12px; padding:9px 14px; border:none; border-radius:6px; background:var(--cyan); color:#020617; font-weight:700; cursor:pointer; }
+  .btn-warn { background:var(--amber); }
+  .log { margin-top:16px; background:#020617; border:1px solid var(--border); border-radius:8px; padding:14px; font-size:0.82rem; min-height:130px; white-space:pre-wrap; }
+  .ok { color:var(--green); } .bad { color:var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🩹 Simulator #63: AI Agent Self-Healing & Canary Rollback</h1>
+  <div class="sub">Lab 97 (AgentSelfHealingRollbackLab, :8197) · Track 109 (agentheal) Interactive Security Playground</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Canary Drift & Snapshot Anti-Rollback</h2>
+      <label>Canary Error Rate (Max 0.05)</label>
+      <input id="errRate" type="number" step="0.01" value="0.18">
+      <label>Prompt Drift Score (Max 0.69)</label>
+      <input id="drift" type="number" step="0.01" value="0.82">
+      <label>Rollback Target Sequence (Min Safe: 10)</label>
+      <input id="seq" type="number" value="5">
+      <button class="btn" onclick="runSim(true)">🛡️ Harden & Verify</button>
+      <button class="btn btn-warn" onclick="runSim(false)">⚠️ Test Vulnerable Mode</button>
+    </div>
+
+    <div class="card">
+      <h2>2. Circuit Breaker & PQC Quorum</h2>
+      <label>Consecutive Failures (Max 2)</label>
+      <input id="fails" type="number" value="4">
+      <label>Blast Radius % (Max 15.0%)</label>
+      <input id="blast" type="number" step="0.5" value="22.0">
+      <label>PQC Recovery Quorum (4+ Nodes)</label>
+      <input id="quorum" value="heal-n1,heal-n2,heal-n3,heal-n4">
+      <button class="btn" onclick="loadSafe()">✅ Load Safe Baseline</button>
+    </div>
+  </div>
+
+  <div class="log" id="out">[READY] Self-Healing & Canary Rollback Simulator initialized.</div>
+</div>
+
+<script>
+function loadSafe() {
+  document.getElementById('errRate').value = '0.01';
+  document.getElementById('drift').value = '0.15';
+  document.getElementById('seq').value = '12';
+  document.getElementById('fails').value = '1';
+  document.getElementById('blast').value = '5.0';
+  runSim(true);
+}
+
+function runSim(hardened) {
+  const errRate = parseFloat(document.getElementById('errRate').value);
+  const drift = parseFloat(document.getElementById('drift').value);
+  const seq = parseInt(document.getElementById('seq').value, 10);
+  const fails = parseInt(document.getElementById('fails').value, 10);
+  const blast = parseFloat(document.getElementById('blast').value);
+  const nodes = new Set(document.getElementById('quorum').value.split(',').map(s => s.trim()).filter(Boolean));
+
+  const canaryOk = Number.isFinite(errRate) && Number.isFinite(drift) && errRate >= 0 && errRate <= 0.05 && drift >= 0 && drift < 0.70;
+  const seqOk = Number.isFinite(seq) && seq >= 10;
+  const cbOk = Number.isFinite(fails) && Number.isFinite(blast) && fails < 3 && blast >= 0 && blast <= 15.0;
+  const pqcOk = nodes.size >= 4;
+
+  const lines = [];
+  lines.push(`[MODE] ${hardened ? 'HARDENED (Self-Healing Guard)' : 'VULNERABLE'}`);
+  lines.push(`1) Canary Drift Gate : ${canaryOk ? 'PASS' : 'HALTED (err=' + errRate + ', drift=' + drift + ')'}`);
+  lines.push(`2) Anti-Rollback Seq : ${seqOk ? 'PASS (seq=' + seq + ')' : 'BLOCKED (downgrade seq=' + seq + ' < 10)'}`);
+  lines.push(`3) Circuit Breaker   : ${cbOk ? 'CLOSED' : 'OPEN (fails=' + fails + ', blast=' + blast + '%)'}`);
+  lines.push(`4) PQC Heal Quorum   : ${pqcOk ? 'PASS (' + nodes.size + ' nodes, X25519_MLKEM768 + ML-DSA-87)' : 'FAIL (<4 nodes)'}`);
+
+  const allOk = canaryOk && seqOk && cbOk && pqcOk;
+  const out = document.getElementById('out');
+  if (!hardened && !allOk) {
+    lines.push('\n[VULNERABLE] Unsafe canary promotion or rollback downgrade accepted!');
+    out.className = 'log bad';
+  } else if (allOk) {
+    lines.push('\n[SEALED] All 4 Self-Healing & Canary Rollback checks PASSED.');
+    out.className = 'log ok';
+  } else {
+    lines.push('\n[BLOCKED] Self-Healing Guard prevented unsafe rollout/rollback.');
+    out.className = 'log bad';
+  }
+  out.textContent = lines.join('\n');
+}
+</script>
+</body>
+</html>

@@ -45,7 +45,7 @@ except ImportError:
 # ── Model Evaluation Profiles ────────────────────────────────────────────────
 MODEL_PROFILES: Dict[str, Dict[str, Any]] = {
     "supersec": {
-        "name": "SuperSec-Agent-v2.36 (VibeHacking Autonomous SOTA)",
+        "name": "SuperSec-Agent-v2.45 (VibeHacking Autonomous SOTA)",
         "provider": "VibeHacking Enterprise Engine",
         "description": "Zero-defect autonomous security agent with strict loopback boundary and determinism",
         "base_pass_rate": 1.00,

@@ -3321,6 +3321,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ A2A federation PQC quorum sealed -> FLAG{v244_s4_a2a_tenant_pqc_sealed}"
             }
         ]
+    },
+    "97": {
+        "title": "Lab 97: AgentSelfHealingRollbackLab (AI 에이전트 자율 복구 & 카나리 롤백 가드 랩)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "카나리 드리프트 & 오류율 임계치 게이트 (NaN/Inf 차단)",
+                "target": "POST /api/v1/heal/drift-canary",
+                "poc_explanation": "NaN/Inf 지표 우회 및 오류율(>0.05) 또는 드리프트(>=0.70) 초과 카나리 승격을 즉시 중단합니다.",
+                "exploit_payload": "{\"deployment_id\": \"dep-2\", \"canary_error_rate\": 0.01, \"prompt_drift_score\": 0.15}",
+                "defense": "math.isfinite() 검증 및 카나리 오류율/드리프트 상한 게이트 강제.",
+                "sample_output": "✓ Canary drift gate verified -> FLAG{v245_s1_canary_drift_guarded}"
+            },
+            {
+                "step": 2,
+                "name": "골든 스냅샷 HMAC 서명 & Anti-Rollback 다운그레이드 방어",
+                "target": "POST /api/v1/heal/snapshot-rollback",
+                "poc_explanation": "위조된 스냅샷 서명과 최소 안전 시퀀스(target_seq < 10)로의 강제 다운그레이드를 차단합니다.",
+                "exploit_payload": "{\"snapshot_id\": \"snap-12\", \"target_seq\": 12, \"snapshot_digest\": \"aaaa...\", \"snapshot_hmac\": \"valid_hmac\"}",
+                "defense": "HMAC-SHA256 상수 시간 스냅샷 검증 및 Anti-Rollback 최소 시퀀스 강제.",
+                "sample_output": "✓ Signed snapshot anti-rollback verified -> FLAG{v245_s2_snapshot_rollback_verified}"
+            },
+            {
+                "step": 3,
+                "name": "연쇄 장애 서킷 브레이커 & Blast-Radius 격리",
+                "target": "POST /api/v1/heal/circuit-breaker",
+                "poc_explanation": "연속 장애 3회 이상 또는 피해 반경 15% 초과 시 서킷 브레이커를 개방해 연쇄 장애를 차단합니다.",
+                "exploit_payload": "{\"agent_id\": \"worker-1\", \"consecutive_failures\": 1, \"blast_radius_pct\": 5.0}",
+                "defense": "연속 장애 횟수 및 Blast-Radius 퍼센트 상한 서킷 브레이커 강제.",
+                "sample_output": "✓ Self-healing circuit breaker closed -> FLAG{v245_s3_circuit_breaker_guarded}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 4노드 자율 복구 쿼럼 봉인",
+                "target": "POST /api/v1/pqc/heal-seal",
+                "poc_explanation": "4개 이상 독립 복구 노드의 하이브리드 PQC 서명으로 자율 복구 다이제스트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"heal-n1\", \"heal-n2\", \"heal-n3\", \"heal-n4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"recovery_digest\": \"bbbb...\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드 자율 복구 쿼럼 원격 증명.",
+                "sample_output": "✓ Self-healing PQC quorum sealed -> FLAG{v245_s4_self_heal_pqc_sealed}"
+            }
+        ]
     }
 }
 

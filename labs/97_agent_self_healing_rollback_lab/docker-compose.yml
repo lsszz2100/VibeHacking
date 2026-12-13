@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agent-self-healing-rollback-lab:
+    build: .
+    container_name: vhack-lab97-agent-self-healing-rollback
+    ports:
+      - "127.0.0.1:8197:8197"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

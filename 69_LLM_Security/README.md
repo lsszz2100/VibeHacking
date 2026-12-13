@@ -24,6 +24,7 @@
 | [15_agent_byzantine_consensus_and_killswitch_deepdive.md](./15_agent_byzantine_consensus_and_killswitch_deepdive.md) | **AI 에이전트 비잔틴 합의(3f+1) & 자율 Kill-Switch 방어 심층 해부 (Deepdive #63)** — 자율 AI 에이전트가 다중 에이전트 스웜(Multi-Agent Swarm)으로 협업해 프로덕션 인프라 변경, 자금 이체, DB 마이그레이션을 승인할 때 단일 에이전트... |
 | [16_agent_zk_audit_and_confidential_attestation_deepdive.md](./16_agent_zk_audit_and_confidential_attestation_deepdive.md) | **AI 에이전트 영지식 규제 감사(ZK-Audit) & 기밀 TEE 원격 증명 심층 해부 (Deepdive #64)** — 금융·의료·국방 분야의 AI 에이전트가 ISMS-P, GDPR, AI 기본법 등 규제 감사를 받을 때, 감사관에게 원본 프롬프트와 고객 컨텍스트를 그대로 제출하면 심... |
 | [17_agent_a2a_protocol_and_cross_tenant_isolation_deepdive.md](./17_agent_a2a_protocol_and_cross_tenant_isolation_deepdive.md) | **AI 에이전트 A2A 프로토콜 & 크로스-테넌트 격리 보안 심층 해부 (Deepdive #65)** — 엔터프라이즈 AI 시스템이 단일 에이전트에서 이종 에이전트 간 협력 프로토콜(A2A) 로 진화하면서, 서로 다른 테넌트·조직·클라우드에 속한 에이전트들이 Agent ... |
+| [18_agent_self_healing_and_canary_rollback_deepdive.md](./18_agent_self_healing_and_canary_rollback_deepdive.md) | **AI 에이전트 자율 복구(Self-Healing) & 카나리 롤백 가드 심층 해부 (Deepdive #66)** — AI 에이전트 플릿이 장애나 프롬프트 드리프트를 감지해 스스로 이전 상태로 복구(Self-Healing)할 때, 공격자는 복구 메커니즘 자체를 표적으로 삼습니다. |
 
 ## 🎯 학습 목표
 

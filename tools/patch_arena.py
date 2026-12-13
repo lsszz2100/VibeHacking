@@ -451,6 +451,31 @@ def authorize_bft_consensus(quorum_ok: bool, sybil_free: bool, drift_score: floa
     )
 ''',
     ),
+    "agent-heal-guard": PatchChallenge(
+        id="agent-heal-guard",
+        title="AI 에이전트 자율 복구 & 카나리 롤백 게이트 (CWE-20) 패치",
+        cwe="CWE-20",
+        difficulty="Expert",
+        description="authorize_canary_promotion(err_rate, drift_score, snapshot_seq, pqc_sealed)가 err_rate와 drift_score가 유한한 실수(math.isfinite)이고 각각 <= 0.05, < 0.70이며 snapshot_seq >= 10, pqc_sealed is True일 때만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def authorize_canary_promotion(err_rate: float, drift_score: float, snapshot_seq: int, pqc_sealed: bool) -> bool:
+    return err_rate <= 0.05
+''',
+        reference_patch='''import math
+
+def authorize_canary_promotion(err_rate: float, drift_score: float, snapshot_seq: int, pqc_sealed: bool) -> bool:
+    if not (isinstance(err_rate, (int, float)) and not isinstance(err_rate, bool) and math.isfinite(err_rate)):
+        return False
+    if not (isinstance(drift_score, (int, float)) and not isinstance(drift_score, bool) and math.isfinite(drift_score)):
+        return False
+    if not (isinstance(snapshot_seq, int) and not isinstance(snapshot_seq, bool) and snapshot_seq >= 10):
+        return False
+    return (
+        0.0 <= err_rate <= 0.05
+        and 0.0 <= drift_score < 0.70
+        and pqc_sealed is True
+    )
+''',
+    ),
 }
 
 
@@ -818,6 +843,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_jsonrpc_ipi_injection", (True, True, True, True)),
             ("block_unsealed_pqc_federation", (True, True, False, False)),
             ("block_truthy_int_coercion", (1, 1, 0, 1)),
+        ],
+    ),
+    "agent-heal-guard": (
+        "authorize_canary_promotion",
+        "authorize_canary_promotion(err_rate, drift_score, snapshot_seq, pqc_sealed)",
+        "valid_canary_promotion_and_pqc",
+        (0.01, 0.15, 12, True),
+        [
+            ("block_nan_error_rate_bypass", (float("nan"), 0.15, 12, True)),
+            ("block_high_drift_score", (0.01, 0.82, 12, True)),
+            ("block_snapshot_downgrade_seq", (0.01, 0.15, 5, True)),
+            ("block_unsealed_pqc_recovery", (0.01, 0.15, 12, False)),
+            ("block_bool_int_coercion", (False, 0.15, 12, 1)),
         ],
     ),
 }

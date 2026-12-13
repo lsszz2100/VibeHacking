@@ -365,6 +365,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("A04", "2026-12-13T12:01:14Z", "tenant-router", "198.51.100.108", "DENY_TENANT", "A2A_CROSS_TENANT_BLOCKED caller=alpha target=beta mem=beta:secret_rag", True, "T1550"),
         ],
     ),
+    "agent-heal-rollback-tamper": SocScenario(
+        id="agent-heal-rollback-tamper",
+        title="에이전트 카나리 NaN 우회 & 스냅샷 다운그레이드 탐지",
+        difficulty="Expert",
+        log_source="canary-ctrl / snapshot_guard.log",
+        description="정상 카나리 배포 및 복구 트래픽 속에서 NaN 드리프트 지표 우회와 구버전 스냅샷 강제 다운그레이드 시도를 탐지합니다.",
+        recommended_hint="payload에서 'CANARY_NAN_DRIFT_DENIED' 또는 'SNAPSHOT_DOWNGRADE_BLOCKED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(CANARY_NAN_DRIFT_DENIED|SNAPSHOT_DOWNGRADE_BLOCKED)/i",
+        events=[
+            TelemetryEvent("H01", "2026-12-13T13:01:01Z", "canary-ctrl", "10.109.1.10", "CANARY_OK", "dep=dep-2 err=0.01 drift=0.15", False),
+            TelemetryEvent("H02", "2026-12-13T13:01:05Z", "canary-ctrl", "198.51.100.109", "DENY_CANARY", "CANARY_NAN_DRIFT_DENIED dep=dep-1 err=nan", True, "T1499"),
+            TelemetryEvent("H03", "2026-12-13T13:01:09Z", "snapshot-guard", "10.109.2.20", "ROLLBACK_OK", "snap=snap-12 seq=12 hmac=verified", False),
+            TelemetryEvent("H04", "2026-12-13T13:01:14Z", "snapshot-guard", "198.51.100.109", "DENY_ROLLBACK", "SNAPSHOT_DOWNGRADE_BLOCKED target_seq=5 min_seq=10", True, "T1565"),
+        ],
+    ),
 }
 
 

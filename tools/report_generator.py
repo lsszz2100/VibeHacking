@@ -2404,7 +2404,7 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "mitre_tactic": "Privilege Escalation / Execution",
                 "impact": "Permissive WASI capabilities, missing Landlock/Seccomp-BPF filters (allowing ptrace/bpf), or unbounded Wasm execution without fuel metering allow malicious AI-generated payloads to escape the sandbox or exhaust host resources.",
                 "affected_component": "AgentEbpfWasmSandboxLab Wasmtime WASI & eBPF LSM Policy Engine (Port 8184)",
-                "remediation": "Minimize WASI preopens and enforce Landlock LSM with <=512MB memory cap; enforce strict Seccomp-BPF blocking ptrace/bpf with HMAC-signed eBPF policies; enable Wasm fuel metering, bounds checks, and stack canaries; and attest sandbox state with X25519_MLKEM768 + FIPS 204 ML-DSA-87."
+                "remediation": "Minimize WASI preopens and enforce Landlock LSM with <=512MB memory cap; enforce strict Seccomp-BPF blocking ptrace/bpf with HMAC-signed eBPF policies; enable Wasm fuel metering, bounds check, and stack canaries; and attest sandbox state with X25519_MLKEM768 + FIPS 204 ML-DSA-87."
             }
         ]
     },
@@ -2609,6 +2609,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "impact": "Unverified A2A Agent Cards, missing tenant context bindings, and unsanitized JSON-RPC payloads allow cross-tenant data exfiltration and confused-deputy escalation.",
                 "affected_component": "AgentA2aCrossTenantLab A2A Gateway (Port 8196)",
                 "remediation": "Verify Agent Card HMAC-SHA256 signatures and SPIFFE IDs, enforce strict caller/target tenant equality with namespace-prefixed memory keys, filter JSON-RPC IPI/scopes, and seal 4-node federations via X25519_MLKEM768 + ML-DSA-87."
+            }
+        ]
+    },
+    "97": {
+        "title": "97 AgentSelfHealingRollbackLab AI Agent Self-Healing & Canary Rollback Guard Lab",
+        "category": "AI & Autonomous Resilience",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-9701",
+                "name": "Canary NaN Drift Bypass, Snapshot Rollback Downgrade & Cascading Failure",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+                "mitre_id": "T1499",
+                "mitre_technique": "Endpoint Denial of Service & Self-Healing Rollback Downgrade",
+                "mitre_tactic": "Impact / Defense Evasion",
+                "impact": "NaN canary metrics bypass promotion gates, forged or downgraded snapshots reintroduce patched vulnerabilities, and missing circuit breakers cause fleet-wide cascading outages.",
+                "affected_component": "AgentSelfHealingRollbackLab Recovery Controller (Port 8197)",
+                "remediation": "Enforce math.isfinite() canary error/drift caps, verify HMAC-SHA256 snapshot signatures with anti-rollback sequence floors, trip circuit breakers on consecutive failures or blast-radius limits, and seal recovery quorums via X25519_MLKEM768 + ML-DSA-87."
             }
         ]
     },

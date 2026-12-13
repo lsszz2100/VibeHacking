@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.44.0"
+VERSION = "2.45.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -922,6 +922,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 에이전트 A2A 격리 관제기: http://localhost:8196",
         "difficulty": "★★★★★",
         "related": [47, 83, 88, 90, 91, 94, 95],
+    },
+    "97": {
+        "name": "AI 에이전트 자율 복구 & 카나리 롤백 가드 랩",
+        "dir":  "97_agent_self_healing_rollback_lab",
+        "desc": "AgentSelfHealingRollbackLab: 카나리 드리프트/NaN 게이트 · 서명 골든 스냅샷 Anti-Rollback · 연쇄 장애 서킷 브레이커 · X25519_MLKEM768 + ML-DSA-87 4노드 자율 복구 봉인",
+        "url":  "웹 콘솔 & 에이전트 자율 복구 관제기: http://localhost:8197",
+        "difficulty": "★★★★★",
+        "related": [47, 70, 88, 93, 94, 95, 96],
     },
 }
 
@@ -1998,6 +2006,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8194, "Lab 94 (AgentByzantineConsensusLab Byzantine Consensus & Kill-Switch Lab)"),
         (8195, "Lab 95 (AgentZkAuditAttestLab ZK Audit & Confidential TEE Attestation Lab)"),
         (8196, "Lab 96 (AgentA2aCrossTenantLab A2A Protocol & Cross-Tenant Isolation Lab)"),
+        (8197, "Lab 97 (AgentSelfHealingRollbackLab Self-Healing & Canary Rollback Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

@@ -297,6 +297,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "A2A-QUORUM", "96", "a2a-pqc-federation-seal", "10.108.4.0/24", "10.108.4.40", None, "ML-DSA-87 A2A Seal", "T1565", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드 A2A 연합 봉인"),
         ],
     ),
+    "agent-self-healing": RangeScenario(
+        id="agent-self-healing",
+        title="AI 에이전트 자율 복구 & 카나리 롤백 가드 킬체인",
+        difficulty="Expert",
+        description="카나리 드리프트/NaN 게이트 검증에서 시작해 서명 스냅샷 Anti-Rollback, 연쇄 장애 서킷 브레이커, ML-DSA-87 4노드 자율 복구 봉인까지 검증합니다.",
+        jumpbox_port=18020,
+        hops=[
+            RangeHop(1, "CANARY-DRIFT", "97", "canary-drift-gate", "10.109.1.0/24", "10.109.1.10", 18020, "Canary Drift Gate", "T1499", "math.isfinite() 및 카나리 오류율/드리프트 상한 검증"),
+            RangeHop(2, "SNAP-ROLLBACK", "97", "snapshot-anti-rollback", "10.109.2.0/24", "10.109.2.20", None, "Anti-Rollback Guard", "T1565", "HMAC-SHA256 스냅샷 서명 및 최소 안전 시퀀스 강제"),
+            RangeHop(3, "CIRCUIT-BREAK", "97", "healing-circuit-breaker", "10.109.3.0/24", "10.109.3.30", None, "Circuit Breaker", "T1499", "연속 장애(<3) 및 Blast-Radius(<=15%) 초과 시 자동 격리"),
+            RangeHop(4, "HEAL-QUORUM", "97", "heal-pqc-quorum-seal", "10.109.4.0/24", "10.109.4.40", None, "ML-DSA-87 Heal Seal", "T1565", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드 자율 복구 봉인"),
+        ],
+    ),
 }
 
 
