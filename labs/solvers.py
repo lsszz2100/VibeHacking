@@ -3198,6 +3198,88 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Immutable audit PQC quorum attested -> FLAG{v241_s4_audit_pqc_quorum_attested}"
             }
         ]
+    },
+    "94": {
+        "title": "Lab 94: AgentByzantineConsensusLab (AI 에이전트 비잔틴 합의(3f+1) & 자율 Kill-Switch 방어 랩)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "3f+1 비잔틴 합의(BFT) 정족수 & Sybil 중복 투표 차단",
+                "target": "POST /api/v1/consensus/vote",
+                "poc_explanation": "동일 에이전트 ID의 중복(Sybil) 투표를 차단하고 3f+1 정족수 및 HMAC-SHA256 상수 시간 서명을 검증합니다.",
+                "exploit_payload": "{\"proposal_id\": \"prop-2\", \"fault_tolerance_f\": 1, \"votes\": [\"a1..a4\"]}",
+                "defense": "에이전트 ID 중복 제거, 3f+1 정족수 강제 및 hmac.compare_digest 서명 검증.",
+                "sample_output": "✓ BFT 3f+1 quorum consensus verified -> FLAG{v242_s1_bft_quorum_verified}"
+            },
+            {
+                "step": 2,
+                "name": "행동 이탈(Drift >= 0.75) 및 NaN/Inf 우회 차단 자율 Kill-Switch",
+                "target": "POST /api/v1/killswitch/evaluate",
+                "poc_explanation": "NaN/Inf 부동소수점 우회 및 고위험 도구 호출을 탐지해 0ms 자율 Kill-Switch 격리와 재진입 차단을 수행합니다.",
+                "exploit_payload": "{\"agent_id\": \"rogue-1\", \"drift_score\": 0.91, \"requested_tool\": \"exfiltrate_secrets\"}",
+                "defense": "math.isfinite() 검증, 0.75 임계치 Kill-Switch 격리 및 영구 블랙리스트 고정.",
+                "sample_output": "✓ Autonomous Kill-Switch quarantine triggered -> FLAG{v242_s2_killswitch_quarantined}"
+            },
+            {
+                "step": 3,
+                "name": "Blast-Radius 서킷 브레이커 & 비용/호출 폭주 차단",
+                "target": "POST /api/v1/guard/blast-radius",
+                "poc_explanation": "에이전트 스웜의 분당 호출 횟수 및 예상 피해 반경($) 상한 초과 시 서킷 브레이커를 즉시 작동시킵니다.",
+                "exploit_payload": "{\"session_id\": \"sess-2\", \"call_count\": 3, \"blast_radius_usd\": 150.0}",
+                "defense": "세션별 호출 빈도 및 Blast-Radius 한도 서킷 브레이커 강제.",
+                "sample_output": "✓ Blast-Radius circuit breaker enforced -> FLAG{v242_s3_blast_radius_guarded}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 4노드 BFT PQC 합의 봉인",
+                "target": "POST /api/v1/pqc/consensus-seal",
+                "poc_explanation": "4개 이상 독립 합의 노드의 하이브리드 PQC 서명으로 비잔틴 합의 결과를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"bft-n1\", \"bft-n2\", \"bft-n3\", \"bft-n4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"proposal_digest\": \"eeee...\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드 BFT 합의 쿼럼 원격 증명.",
+                "sample_output": "✓ BFT consensus PQC quorum sealed -> FLAG{v242_s4_bft_pqc_sealed}"
+            }
+        ]
+    },
+    "95": {
+        "title": "Lab 95: AgentZkAuditAttestLab (AI 에이전트 영지식 규제 감사 & 기밀 TEE 원격 증명 랩)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "원본 프롬프트 비노출 영지식 정책 커밋먼트 검증",
+                "target": "POST /api/v1/zk/verify-proof",
+                "poc_explanation": "평문 프롬프트(raw_prompt) 노출을 차단하고 HMAC 기반 영지식 정책 커밋먼트 무결성만 검증합니다.",
+                "exploit_payload": "{\"policy_id\": \"isms-p-ai-01\", \"salt\": \"s1\", \"secret_hash\": \"bbbb...\", \"commitment\": \"valid_hmac\"}",
+                "defense": "평문 프롬프트 필드 거부 및 상수 시간 영지식 커밋먼트 검증.",
+                "sample_output": "✓ Zero-Knowledge policy proof verified -> FLAG{v243_s1_zk_proof_verified}"
+            },
+            {
+                "step": 2,
+                "name": "기밀 컴퓨팅 TEE(TDX/SEV-SNP) 엔클레이브 원격 증명",
+                "target": "POST /api/v1/tee/attest",
+                "poc_explanation": "디버그 모드 활성화(debug_enabled=True) 및 비정상 mr_enclave 측정값을 차단하고 하드웨어 TEE 인용문을 검증합니다.",
+                "exploit_payload": "{\"enclave_type\": \"amd-sev-snp\", \"mr_enclave\": \"aaaa...\", \"debug_enabled\": false, \"quote_nonce\": \"nonce-1234567890\"}",
+                "defense": "debug_enabled=False 강제, mr_enclave 64-hex 검증 및 재전송 방지 Nonce 바인딩.",
+                "sample_output": "✓ Confidential TEE enclave attested -> FLAG{v243_s2_tee_attested}"
+            },
+            {
+                "step": 3,
+                "name": "무누출 프라이버시 게이트 & 프롬프트 SHA-256 바인딩",
+                "target": "POST /api/v1/privacy/redact-check",
+                "poc_explanation": "감사 요약 내 API 키/시크릿/PII 누출 패턴을 실시간 탐지 차단하고 prompt_sha256 해시 바인딩을 검증합니다.",
+                "exploit_payload": "{\"audit_summary\": \"policy=isms-p-ai-01 status=compliant\", \"prompt_sha256\": \"cccc...\"}",
+                "defense": "무누출 프라이버시 정규식 게이트 및 64-hex prompt_sha256 바인딩.",
+                "sample_output": "✓ Zero-leakage privacy gate passed -> FLAG{v243_s3_privacy_gate_passed}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 4노드 영지식 감사 쿼럼 봉인",
+                "target": "POST /api/v1/pqc/zk-seal",
+                "poc_explanation": "4개 이상 독립 검증 노드의 하이브리드 PQC 서명으로 영지식 감사 루트 다이제스트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"zk-n1\", \"zk-n2\", \"zk-n3\", \"zk-n4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"zk_root_digest\": \"dddd...\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드 영지식 감사 쿼럼 원격 증명.",
+                "sample_output": "✓ ZK audit PQC quorum sealed -> FLAG{v243_s4_zk_tee_pqc_sealed}"
+            }
+        ]
     }
 }
 

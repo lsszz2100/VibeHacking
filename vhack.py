@@ -1982,6 +1982,13 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8186, "Lab 86 (ConfidentialGpuTeeLab Confidential GPU TEE & HBM3 Lab)"),
         (8187, "Lab 87 (AgenticSupplyChainSbomLab AI Supply Chain & Cosign Lab)"),
         (8188, "Lab 88 (SovereignZeroTrustMeshCapstoneLab 100-Track Capstone Lab)"),
+        (8189, "Lab 89 (AgenticOsKernelPolicyLab eBPF LSM Policy Lab)"),
+        (8190, "Lab 90 (AgentMemoryFirewallLab AI Agent Memory Firewall Lab)"),
+        (8191, "Lab 91 (AgentDelegationChainLab OAuth RAR & DPoP Delegation Lab)"),
+        (8192, "Lab 92 (AgentRuntimeSbomLab Runtime Tool Signing & SBOM Lab)"),
+        (8193, "Lab 93 (AgentImmutableAuditLab Immutable Audit Ledger Lab)"),
+        (8194, "Lab 94 (AgentByzantineConsensusLab Byzantine Consensus & Kill-Switch Lab)"),
+        (8195, "Lab 95 (AgentZkAuditAttestLab ZK Audit & Confidential TEE Attestation Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]
@@ -2837,7 +2844,7 @@ def cmd_report(args: argparse.Namespace) -> None:
 
 
 def cmd_dashboard(args: argparse.Namespace) -> None:
-    """통합 관제 대시보드 (시스템 리소스, 90개 랩 상태, 102개 트랙 워게임 진행도, 보안 지표)"""
+    """통합 관제 대시보드 (시스템 리소스, 실시간 랩 상태, 워게임 진행도, 보안 지표)"""
     import platform
     import shutil
     import json
@@ -2931,10 +2938,20 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
                 "url": meta["url"].split("|")[0].strip()
             })
 
-    # 3. Wargame Telemetry
+    # 3. Wargame Telemetry (동적 집계)
+    total_tracks = 107
+    total_challenges = 3745
+    try:
+        from wargame.cli import load_wargame_db
+        _, _tracks, _challs = load_wargame_db()
+        total_tracks = len(_tracks)
+        total_challenges = len(_challs)
+    except Exception:
+        pass
+
     wargame_stats = {
-        "total_tracks": 78,
-        "total_challenges": 3010,
+        "total_tracks": total_tracks,
+        "total_challenges": total_challenges,
         "solved_count": 0,
         "score": 0,
         "progress_percent": 0.0,
@@ -2946,13 +2963,20 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
             solved = prog_data.get("solved", [])
             wargame_stats["solved_count"] = len(solved)
             wargame_stats["score"] = prog_data.get("total_score", 0)
-            wargame_stats["progress_percent"] = round((len(solved) / 3010) * 100, 2)
+            wargame_stats["progress_percent"] = round((len(solved) / total_challenges) * 100, 2) if total_challenges > 0 else 0.0
         except Exception:
             pass
 
-    # 4. Knowledge Base & Metrics
+    # 4. Knowledge Base & Metrics (동적 집계)
     total_sections = len(SECTIONS)
     total_labs = len(LABS)
+    total_chapters = sum(
+        sum(1 for f in sec_dir.iterdir() if f.is_file() and f.suffix == ".md" and f.name.lower() != "readme.md")
+        for sec_dir in REPO_ROOT.iterdir()
+        if sec_dir.is_dir() and re.match(r"^\d{2}_.+$", sec_dir.name)
+    )
+    standalone_sims = len(list((REPO_ROOT / "wargame" / "simulators").glob("*.html")))
+    total_simulators = 31 + standalone_sims
 
     data = {
         "timestamp": datetime.now().isoformat(),
@@ -2976,8 +3000,8 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
         "wargame": wargame_stats,
         "knowledge_base": {
             "sections": total_sections,
-            "chapters": 492,
-            "simulators": len(list((REPO_ROOT / "wargame" / "simulators").glob("*.html"))),
+            "chapters": total_chapters,
+            "simulators": total_simulators,
         }
     }
 
@@ -3036,14 +3060,14 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
     wg_pct = wargame_stats["progress_percent"]
     wg_filled = int((wg_pct / 100) * mem_bar_len)
     wg_bar = "█" * wg_filled + "░" * (mem_bar_len - wg_filled)
-    print(f"  • 전체 풀:     {bold('85')}개 트랙 / {bold('2,975')}개 문제 (Tier 0~4 전 계층)")
-    print(f"  • 요원 진행률: [{cyan(wg_bar)}] {bold(str(wg_pct))}% ({wargame_stats['solved_count']} / 2,975 완료)")
+    print(f"  • 전체 풀:     {bold(str(total_tracks))}개 트랙 / {bold(f'{total_challenges:,}')}개 문제 (Tier 0~4 전 계층)")
+    print(f"  • 요원 진행률: [{cyan(wg_bar)}] {bold(str(wg_pct))}% ({wargame_stats['solved_count']} / {total_challenges:,} 완료)")
     print(f"  • 획득 점수:   {bold(yellow(str(wargame_stats['score'])))} pts")
 
     # Knowledge Base
     print(bold("\n📚 지식 저장소 및 보안 지표 (Knowledge Base & Compliance)"))
-    print(f"  • 교재 섹션/챕터: {bold(str(total_sections))}개 섹션 / {bold('492')}개 심층 챕터 완비")
-    print(f"  • 인터랙티브 시뮬레이터: {bold('39')}대 웹 콘솔 시뮬레이터 탑재")
+    print(f"  • 교재 섹션/챕터: {bold(str(total_sections))}개 섹션 / {bold(str(total_chapters))}개 심층 챕터 완비")
+    print(f"  • 인터랙티브 시뮬레이터: {bold(str(total_simulators))}대 웹 콘솔 시뮬레이터 탑재")
     print(f"  • 컴플라이언스 매핑: {green('KISA ISMS-P')} · {cyan('NIST CSF 2.0')} · {yellow('OWASP Top 10')} 100% 매핑")
     print()
 

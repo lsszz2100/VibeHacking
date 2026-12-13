@@ -112,6 +112,7 @@ LAB_CATEGORIES: Dict[str, str] = {
     "70": "endpoint", "71": "confidential", "72": "ai", "73": "crypto", "74": "crypto", "75": "iot", "76": "iot", "77": "crypto", "78": "ai", "79": "network",
     "80": "confidential", "81": "ai", "82": "ai", "83": "zerotrust", "84": "ai", "85": "crypto",
     "86": "confidential", "87": "supplychain", "88": "zerotrust", "89": "endpoint", "90": "ai", "91": "ai", "92": "supplychain", "93": "dfir",
+    "94": "ai", "95": "confidential",
 }
 
 
@@ -325,6 +326,9 @@ DANGEROUS_REGEXES = [
     re.compile(r"\beval\s+", re.IGNORECASE),
     re.compile(r"\bbase64\s+(-d|--decode)\b.*\|\s*(ba)?sh\b", re.IGNORECASE),
     re.compile(r"\bpython3?\s+-c\s+.*(shutil\.rmtree|os\.system|os\.popen|os\.exec|pty\.spawn|__import__|subprocess\.)", re.IGNORECASE),
+    re.compile(r"\b(perl|ruby|node)\s+-e\s+.*(system|exec|spawn|child_process|unlink|rmdir)", re.IGNORECASE),
+    re.compile(r"\bphp\s+-r\s+.*(system|exec|shell_exec|passthru|proc_open)", re.IGNORECASE),
+    re.compile(r"\bfind\s+/\s+.*-exec\s+(rm|sh|bash|chmod|chown)\b", re.IGNORECASE),
 ]
 
 
@@ -447,7 +451,7 @@ def get_team_labs_status(team_id: str):
                 "title": meta.get("name", meta.get("title", f"Lab {lid}")),
                 "port": port,
                 "running": is_running,
-                "category": LAB_CATEGORIES.get(lid, "general"),
+                "category": get_lab_category(lid),
                 "url": meta.get("url", f"http://127.0.0.1:{port}" if port else None),
             })
         

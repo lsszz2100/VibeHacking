@@ -24,8 +24,8 @@ PROMO_TEMPLATES = {
         "url": SITE_URL,
         "body": """안녕하세요, 사이버보안 완전 정복 오픈소스 프로젝트 VibeHacking v2.43.0을 공유합니다.
 
-- 📖 75개 섹션 종합 바이블 (507개 챕터: 리버싱, 시스템해킹, EDR 우회, 제로 트러스트 API, AI 에이전트 BFT 합의/불변 감사, 기밀 컴퓨팅, eBPF LSM, PQC 하이브리드 TLS 1.3)
-- 🔬 95개 도커 핸즈온 실습 랩 (Lab 94 AI 에이전트 비잔틴 합의 & 자율 Kill-Switch 랩 포함, 127.0.0.1 격리 루프백, 원클릭 환경 구성 및 자동 채점 지원)
+- 📖 75개 섹션 종합 바이블 (507개 챕터: 리버싱, 시스템해킹, EDR 우회, 제로 트러스트 API, AI 에이전트 BFT 합의/영지식 TEE 감사, 기밀 컴퓨팅, eBPF LSM, PQC 하이브리드 TLS 1.3)
+- 🔬 95개 도커 핸즈온 실습 랩 (Lab 95 AI 에이전트 영지식 규제 감사 & 기밀 TEE 원격 증명 랩 포함, 127.0.0.1 격리 루프백, 원클릭 환경 구성 및 자동 채점 지원)
 - 🎮 브라우저 터미널 워게임 (107개 트랙, 3,745개 단계별 침투 챌린지, 61대 인터랙티브 취약점 시뮬레이터 탑재)
 - 🤖 AI 보안 에이전트 벤치마크 엔진 & 리더보드 (Pass@1 정확도, 레드/블루팀 공방전 및 KISA/NIST 컴플라이언스 다각도 평가)
 - 🌐 GitHub Pages 포털: https://lsszz2100.github.io/VibeHacking/
@@ -42,8 +42,8 @@ PROMO_TEMPLATES = {
 
 Features:
 • 75 In-Depth Sections: Binary exploitation, reverse engineering, kernel internals, EDR telemetry evasion, cloud/Kubernetes security, AI red teaming, and Zero Trust API architectures.
-• 95 Reproducible Docker Labs: Ready-to-deploy hands-on testing environments with automated validation and red/blue solvers (including Lab 94 Agentic Byzantine Consensus & Kill-Switch Lab).
-• In-Browser Terminal Wargame: 107 tracks with 3,745 progressive challenges and 61 interactive security architecture simulators (Track 106 agentbft, Track 105 agentaudit, AI Agent MCP Security, ZTNA API, BGP, OAuth2, DBShield, TLS, Cache, K8s, CAN Bus, EDRShield, PQCMigrate, eBPFShield, AntiReversingShield, HypervisorEscapeLab, TEEConfidentialLab).
+• 95 Reproducible Docker Labs: Ready-to-deploy hands-on testing environments with automated validation and red/blue solvers (including Lab 95 Agentic ZK Audit & Confidential TEE Attestation Lab).
+• In-Browser Terminal Wargame: 107 tracks with 3,745 progressive challenges and 61 interactive security architecture simulators (Track 107 agentzk, Track 106 agentbft, Track 105 agentaudit, AI Agent MCP Security, ZTNA API, BGP, OAuth2, DBShield, TLS, Cache, K8s, CAN Bus, EDRShield, PQCMigrate, eBPFShield, AntiReversingShield, HypervisorEscapeLab, TEEConfidentialLab).
 • AI Security Agent Benchmark: Interactive web leaderboard evaluating LLM security models on Pass@1 accuracy, exploit synthesis, and zero-defect remediation.
 • 100% Free & Open Source under MIT License. No installation required to play.""",
         "maker_comment": """Hey Product Hunt community! 👋
@@ -61,8 +61,8 @@ We'd love to hear your feedback, bug reports, and challenge suggestions! Let us 
 
 Key Highlights:
 * 75 Comprehensive Sections: Binary reversing, exploit development, kernel exploitation, EDR telemetry bypass, cloud/k8s security, AI security, and zero-trust API security.
-* 95 Docker Hands-on Labs: Self-contained reproducible vulnerable lab environments with automated regression tests and solvers (including Lab 94 Agentic Byzantine Consensus & Kill-Switch Lab).
-* In-Browser Infiltration Wargame: A full terminal simulation covering 107 tracks with 3,745 progressive challenges and 61 interactive simulators (PQC TLS 1.3, eBPF LSM, AI MCP Sandbox, ZTNA API, BGP, OAuth2, DBShield, TLS, Cache, K8s, CanBus, EDRShield, PQCMigrate, eBPFShield, AntiReversingShield, HypervisorEscapeLab, TEEConfidentialLab, FedLearningSim, AgentBFT).
+* 95 Docker Hands-on Labs: Self-contained reproducible vulnerable lab environments with automated regression tests and solvers (including Lab 95 Agentic ZK Audit & Confidential TEE Attestation Lab).
+* In-Browser Infiltration Wargame: A full terminal simulation covering 107 tracks with 3,745 progressive challenges and 61 interactive simulators (PQC TLS 1.3, eBPF LSM, AI MCP Sandbox, ZTNA API, BGP, OAuth2, DBShield, TLS, Cache, K8s, CanBus, EDRShield, PQCMigrate, eBPFShield, AntiReversingShield, HypervisorEscapeLab, TEEConfidentialLab, FedLearningSim, AgentBFT, AgentZK).
 * AI Agent Evaluation Engine & Portal Leaderboard: Built-in benchmark evaluating autonomous security agents on Pass@1 and zero-defect remediation.
 * Live Portal: https://lsszz2100.github.io/VibeHacking/
 * Interactive Wargame: https://lsszz2100.github.io/VibeHacking/wargame/
@@ -79,7 +79,7 @@ Everything is completely free and browser-accessible without needing to spin up 
 1. Complete Curriculum (75 Sections): Covers foundations, network protocols, system internals, binary analysis, web vulnerabilities, Active Directory, cloud security, and modern AI red teaming.
 2. 95 Reproducible Docker Labs: Practical vulnerable targets with automated testing scripts and defense patches.
 3. Interactive Browser Terminal Wargame: 107 tracks and 3,745 progressive challenges simulating real shell environments (`connect`, `cat`, `submit`, privilege escalation).
-4. Interactive Architecture Simulators: 61 real-time visualizers for Agentic BFT Consensus, Immutable Audit, PQC TLS 1.3, eBPF LSM, AI MCP Agent Sandbox, Zero Trust API, OAuth2 flows, TLS handshakes, BGP hijacking, PQC lattice KEM, EDR detection bypass, AntiReversingShield, HypervisorEscapeLab, and TEE Confidential Computing.
+4. Interactive Architecture Simulators: 61 real-time visualizers for Agentic ZK Audit & TEE Attestation, Agentic BFT Consensus, Immutable Audit, PQC TLS 1.3, eBPF LSM, AI MCP Agent Sandbox, Zero Trust API, OAuth2 flows, TLS handshakes, BGP hijacking, PQC lattice KEM, EDR detection bypass, AntiReversingShield, HypervisorEscapeLab, and TEE Confidential Computing.
 5. AI Security Agent Benchmark: Benchmark LLM cybersecurity agents on Pass@1 and compliance alignment with an interactive web leaderboard.
 
 * Website & Wargame: https://lsszz2100.github.io/VibeHacking/
@@ -97,7 +97,7 @@ I spent months building VibeHacking, an open-source cybersecurity learning porta
 What you can do:
 - Solve 3,745 progressive hacking & security challenges directly in an interactive browser terminal (no local software setup needed).
 - Study 75 full chapters ranging from reverse engineering to AI security.
-- Explore 61 interactive security architecture simulators (Agentic BFT Consensus, Immutable Audit, PQC TLS 1.3, eBPF LSM, AI MCP Agent Sandbox, Zero Trust API Gateway, OAuth 2.0, TLS, K8s, EDR, PQC, eBPF, AntiReversingShield, HypervisorEscapeLab, TEE).
+- Explore 61 interactive security architecture simulators (Agentic ZK Audit, Agentic BFT Consensus, Immutable Audit, PQC TLS 1.3, eBPF LSM, AI MCP Agent Sandbox, Zero Trust API Gateway, OAuth 2.0, TLS, K8s, EDR, PQC, eBPF, AntiReversingShield, HypervisorEscapeLab, TEE).
 - Run 95 Docker hands-on labs locally.
 - Benchmark AI security models using the built-in evaluation harness and portal leaderboard.
 

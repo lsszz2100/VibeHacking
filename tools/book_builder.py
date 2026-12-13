@@ -28,7 +28,7 @@ def _load_version() -> str:
         from vhack import VERSION as _v
         return f"v{_v}"
     except ImportError:
-        return "v2.40.0"
+        return "v2.43.0"
 
 
 def _collect_repo_stats() -> dict[str, int]:
@@ -45,25 +45,16 @@ def _collect_repo_stats() -> dict[str, int]:
             if d.is_dir() and re.match(r"^\d{2}_", d.name)
         )
 
-    track_count, chall_count = 104, 3640
-    ch_js = REPO_ROOT / "wargame" / "assets" / "challenges.js"
-    if ch_js.is_file():
-        try:
-            text = ch_js.read_text(encoding="utf-8", errors="ignore")
-            t_start = text.find("const TRACKS = ")
-            t_end = text.find("\n];\n", t_start) if t_start != -1 else -1
-            if t_start != -1 and t_end != -1:
-                import json
-                raw_t = re.sub(r"^\s*//.*$", "", text[t_start + len("const TRACKS = "):t_end + 2], flags=re.MULTILINE)
-                track_count = len(json.loads(raw_t, strict=False))
-            c_start = text.find("const CHALLENGES = ")
-            c_end = text.find("\n];\n", c_start) if c_start != -1 else -1
-            if c_start != -1 and c_end != -1:
-                import json
-                raw_c = re.sub(r"^\s*//.*$", "", text[c_start + len("const CHALLENGES = "):c_end + 2], flags=re.MULTILINE)
-                chall_count = len(json.loads(raw_c, strict=False))
-        except Exception:
-            pass
+    track_count, chall_count = 107, 3745
+    try:
+        if str(REPO_ROOT) not in sys.path:
+            sys.path.insert(0, str(REPO_ROOT))
+        from wargame.cli import load_wargame_db
+        _, _tracks, _challs = load_wargame_db()
+        track_count = len(_tracks)
+        chall_count = len(_challs)
+    except Exception:
+        pass
 
     sim_dir = REPO_ROOT / "wargame" / "simulators"
     standalone_sims = len(list(sim_dir.glob("*.html"))) if sim_dir.is_dir() else 27

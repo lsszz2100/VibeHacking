@@ -1837,6 +1837,13 @@ class CTFState:
         self.score_timeline.append({"time": t0, "team": "Admin_RedTeam", "score": 0, "chal_id": "INIT"})
         self.score_timeline.append({"time": t0, "team": "BlueGuardians", "score": 0, "chal_id": "INIT"})
 
+    @staticmethod
+    def _append_bounded(log_list: List[dict], entry: dict, maxlen: int = 5000) -> None:
+        """Append an entry while keeping bounded memory usage during long-running CTFs."""
+        log_list.append(entry)
+        if len(log_list) > maxlen:
+            del log_list[: len(log_list) - maxlen]
+
     def _init_prerequisites(self):
         """카테고리/단계별 선행 문제(prerequisites) 자동 구성"""
         chains = [
@@ -2099,7 +2106,7 @@ def register_team(req: TeamRegisterRequest):
         return {"status": "exists", "message": "Team already registered", "team": name}
     now = int(time.time())
     state.teams[name] = {"name": name, "score": 0, "solves": [], "first_bloods": [], "last_solve": 0, "unlocked_hints": {}}
-    state.score_timeline.append({"time": now, "team": name, "score": 0, "chal_id": "REGISTER"})
+    state._append_bounded(state.score_timeline, {"time": now, "team": name, "score": 0, "chal_id": "REGISTER"})
     state.broadcast_event({"type": "team_registered", "team": name, "time": now})
     return {"status": "registered", "team": name}
 
@@ -2129,7 +2136,7 @@ def submit_flag(req: FlagSubmitRequest):
     is_correct = secrets.compare_digest(submitted_flag, chal["flag"])
 
     now = int(time.time())
-    state.submissions_log.append({
+    state._append_bounded(state.submissions_log, {
         "time": now,
         "team": tname,
         "chal_id": req.chal_id,
@@ -2164,7 +2171,7 @@ def submit_flag(req: FlagSubmitRequest):
     team["last_solve"] = now
 
     # Record score timeline progression
-    state.score_timeline.append({
+    state._append_bounded(state.score_timeline, {
         "time": now,
         "team": tname,
         "score": team["score"],
@@ -2236,7 +2243,7 @@ def unlock_hint(req: HintUnlockRequest):
     now = int(time.time())
     
     # Record penalty in timeline
-    state.score_timeline.append({
+    state._append_bounded(state.score_timeline, {
         "time": now,
         "team": tname,
         "score": team["score"],

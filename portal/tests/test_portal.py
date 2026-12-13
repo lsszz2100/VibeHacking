@@ -440,11 +440,19 @@ def test_portal_security_hardening_and_dynamic_metadata(client):
         "sudo cat /etc/shadow",
         "eval id",
         "echo aWQ= | base64 -d | sh",
+        "perl -e 'system(\"id\")'",
+        "node -e 'require(\"child_process\").exec(\"id\")'",
+        "php -r 'shell_exec(\"id\");'",
         "echo " + ("A" * 600),
     ]:
         res = client.post("/api/labs/01/exec", json={"command": bad_cmd})
         assert res.status_code == 200
         assert res.json()["status"] == "blocked"
+
+    labs_res = client.get("/api/labs").json()["labs"]
+    cats_by_id = {item["id"]: item["category"] for item in labs_res}
+    assert cats_by_id.get("94") == "ai"
+    assert cats_by_id.get("95") == "confidential"
 
     missing_solve = client.get("/api/labs/999/solve?step=1")
     assert missing_solve.status_code == 404
