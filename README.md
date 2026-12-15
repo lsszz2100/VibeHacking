@@ -29,7 +29,7 @@
 <br/>
 
 커뮤니티 · 문의 &nbsp;→&nbsp; [![Discussions](https://img.shields.io/badge/Discussions-커뮤니티_Q%26A-00FF41?style=flat-square&logo=github&labelColor=111111)](https://github.com/lsszz2100/VibeHacking/discussions) &nbsp; [![Security Advisories](https://img.shields.io/badge/보안_권고문-Security_Advisories-EA4335?style=flat-square&logo=github&labelColor=111111)](https://github.com/lsszz2100/VibeHacking/security/advisories)
-&nbsp;│&nbsp; 소셜 공유 &nbsp;→&nbsp; [![Share on X](https://img.shields.io/badge/Share_on_X-000000?style=flat-square&logo=x&logoColor=white)](https://twitter.com/intent/tweet?text=%F0%9F%94%A5%20VibeHacking%20v2.45.0%20%EC%8B%A4%EC%A0%84%20%EC%82%AC%EC%9D%B4%EB%B2%84%EB%B3%B4%EC%95%88%20%EB%B0%94%EC%9D%B4%EB%B8%94%20%26%203%2C920%EC%A0%9C%20%EC%9B%8C%EA%B2%8C%EC%9E%84%20%F0%9F%91%89%20https%3A%2F%2Flsszz2100.github.io%2FVibeHacking%2F) &nbsp; [![Share on Reddit](https://img.shields.io/badge/Share_on_Reddit-FF4500?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Flsszz2100%2FVibeHacking&title=VibeHacking:+Open-source+cybersecurity+bible+(75+sections,+97+labs)+and+terminal+wargame+with+3920+challenges) &nbsp; [![Share on LinkedIn](https://img.shields.io/badge/Share_on_LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flsszz2100.github.io%2FVibeHacking%2F)
+&nbsp;│&nbsp; 소셜 공유 &nbsp;→&nbsp; [![Share on X](https://img.shields.io/badge/Share_on_X-000000?style=flat-square&logo=x&logoColor=white)](https://twitter.com/intent/tweet?text=%F0%9F%94%A5%20VibeHacking%20v2.48.0%20%EC%8B%A4%EC%A0%84%20%EC%82%AC%EC%9D%B4%EB%B2%84%EB%B3%B4%EC%95%88%20%EB%B0%94%EC%9D%B4%EB%B8%94%20%26%203%2C920%EC%A0%9C%20%EC%9B%8C%EA%B2%8C%EC%9E%84%20%F0%9F%91%89%20https%3A%2F%2Flsszz2100.github.io%2FVibeHacking%2F) &nbsp; [![Share on Reddit](https://img.shields.io/badge/Share_on_Reddit-FF4500?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Flsszz2100%2FVibeHacking&title=VibeHacking:+Open-source+cybersecurity+bible+(75+sections,+100+labs)+and+terminal+wargame+with+3920+challenges) &nbsp; [![Share on LinkedIn](https://img.shields.io/badge/Share_on_LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flsszz2100.github.io%2FVibeHacking%2F)
 
 </div>
 
@@ -42,7 +42,7 @@
   &nbsp;
   <img src="https://img.shields.io/badge/ARCH-Linux_x86__64_/_Kernel_eBPF-blue?style=flat-square&labelColor=161b22" />
   &nbsp;
-  <img src="https://img.shields.io/badge/CORE-v2.45.0_RELEASE-blueviolet?style=flat-square&labelColor=161b22" />
+  <img src="https://img.shields.io/badge/CORE-v2.48.0_RELEASE-blueviolet?style=flat-square&labelColor=161b22" />
   &nbsp;
   <img src="https://img.shields.io/badge/AUDIT-100%25_ALL_GREEN-brightgreen?style=flat-square&labelColor=161b22" />
 </div>
@@ -58,7 +58,7 @@ root@vibehacking:~# cat mission.txt
   • 지식 베이스    : 75개 전 섹션 · 512개 챕터 · 100개 도커 실습 랩 체계적 집대성
   • 2026 프론티어  : Claude Opus 5.5 · GPT-6.1/5.6 · Gemini 4 Pro 시대 취약점 연구
   • 전문 도메인    : 광학 PUF · 양자 신경망 · 커널 eBPF · 6G O-RAN · CXL 3.1 패브릭
-  • 인터랙티브     : 109개 전문 트랙 · 3,920개 챌린지 · 66대 아키텍처 시뮬레이터
+  • 인터랙티브     : 112개 전문 트랙 · 3,920개 챌린지 · 66대 아키텍처 시뮬레이터
 ──────────────────────────────────────────────────────────────────────────────
 root@vibehacking:~# █
 ```
@@ -72,19 +72,19 @@ root@vibehacking:~# █
 <td width="55%">
 
 ```python
-# VibeHacking Feature Matrix (v2.45.0)
+# VibeHacking Feature Matrix (v2.48.0)
 features = {
     "실전 코드 우선"  : "모든 섹션 복붙 가능한 완성형 CLI (vhack.py)",
     "AI 통합 체계"    : "Claude Opus 5.5 + GPT-6.1 / 5.6 보안 워크플로",
     "최신 첨단 동향"  : "2026년 프론티어 AI · 양자 PQC · 6G O-RAN · CXL 3.1",
     "한국어 완성도"  : "처음부터 한국어로 기획·작성된 보안 지식 SSOT",
     "글로벌 다국어"  : "한국어 / English / 日本語 / 中文 4개 국어 지원",
-    "완전한 커버리지": "75개 섹션 · 509개 실전 챕터 전 보안 도메인",
+    "완전한 커버리지": "75개 섹션 · 512개 실전 챕터 전 보안 도메인",
     "골든 실습 환경"  : "도커 기반 100개 랩 완비 (127.0.0.1 루프백 격리)",
-    "브라우저 워게임": "109개 전문 트랙 · 3,920개 챌린지 · 63개 시뮬레이터",
+    "브라우저 워게임": "112개 전문 트랙 · 3,920개 챌린지 · 66개 시뮬레이터",
     "실전 공방 아레나": "vhack range · soc · patch · arena 4대 공방 엔진",
 }
-assert all(features.values()), "All checks passed ✓ (939+ Tests 100% Green)"
+assert all(features.values()), "All checks passed ✓ (964+ Tests 100% Green)"
 ```
 
 </td>

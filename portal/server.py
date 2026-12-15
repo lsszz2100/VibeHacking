@@ -28,7 +28,7 @@ try:
     from vhack import LABS, VERSION as REPO_VERSION
 except ImportError:
     LABS = {}
-    REPO_VERSION = "2.43.0"
+    REPO_VERSION = "2.48.0"
 
 app = FastAPI(title="VibeHacking Unified Portal", version=REPO_VERSION)
 logger = logging.getLogger("vhack.portal")
@@ -756,6 +756,9 @@ def get_arena_range_topology(range_id: str):
         }
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+    except Exception:
+        logger.exception("Failed to get arena range topology for range_id=%s", range_id)
+        raise HTTPException(status_code=500, detail="Failed to retrieve arena range topology")
 
 
 @app.post("/api/arena/range/submit")
@@ -767,6 +770,9 @@ def submit_arena_range_flag(req: RangeSubmitRequest):
         return {"status": "success", "result": result}
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+    except Exception:
+        logger.exception("Failed to submit arena range flag for range_id=%s", req.range_id)
+        raise HTTPException(status_code=500, detail="Failed to submit arena range flag")
 
 
 @app.get("/api/simulators")

@@ -28,7 +28,7 @@ def _load_version() -> str:
         from vhack import VERSION as _v
         return f"v{_v}"
     except ImportError:
-        return "v2.43.0"
+        return "v2.48.0"
 
 
 def _collect_repo_stats() -> dict[str, int]:

@@ -2271,6 +2271,62 @@ def cmd_setup_docker(args: argparse.Namespace) -> None:
 
 
 # ── 명령어: wargame ───────────────────────────────────────────────────────────
+def _prepare_server_url(host: str, port: int) -> str:
+    """Warn on 0.0.0.0 binding and return the user-facing local URL."""
+    if host == "0.0.0.0":
+        print(bold(yellow("\n  ⚠️  [보안 주의] 0.0.0.0 바인딩은 모든 로컬/외부 네트워크 인터페이스에 개방됩니다.")))
+        print(yellow("      신뢰할 수 없는 공용 네트워크(공공 Wi-Fi 등)에서는 127.0.0.1(기본값) 사용을 권장합니다.\n"))
+    display_host = "localhost" if host in ("127.0.0.1", "0.0.0.0") else host
+    return f"http://{display_host}:{port}"
+
+
+def _open_browser_quietly(url: str, no_browser: bool) -> None:
+    if no_browser:
+        return
+    try:
+        import webbrowser
+        webbrowser.open(url)
+    except Exception:
+        pass
+
+
+def _serve_static_dir(
+    directory: Path,
+    host: str,
+    port: int,
+    no_browser: bool,
+    header: str,
+    dir_label: str,
+    server_name: str,
+) -> None:
+    """Serve a static directory over HTTP with uniform security warning and lifecycle handling."""
+    url = _prepare_server_url(host, port)
+    print(bold(cyan(f"\n{header}")))
+    print(dim(f"  {dir_label}: {directory}"))
+    print(f"  접속 주소: {bold(green(url))}")
+    print(dim("  종료하려면 Ctrl+C를 누르세요.\n"))
+    _open_browser_quietly(url, no_browser)
+
+    import http.server
+    import socketserver
+
+    class _QuietHTTPHandler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *a, **kw):
+            super().__init__(*a, directory=str(directory), **kw)
+        def log_message(self, format, *a):
+            pass
+
+    socketserver.TCPServer.allow_reuse_address = True
+    try:
+        with socketserver.TCPServer((host, port), _QuietHTTPHandler) as httpd:
+            print(green(f"✓ {server_name} 실행 중 ({host}:{port})"))
+            httpd.serve_forever()
+    except KeyboardInterrupt:
+        print(yellow(f"\n[-] {server_name}를 정상적으로 종료했습니다.\n"))
+    except OSError as e:
+        print(red(f"\n✗ 서버 실행 실패 (포트 {port}가 이미 사용 중인지 확인하세요): {e}\n"))
+
+
 def cmd_wargame(args: argparse.Namespace) -> None:
     """브라우저 워게임 로컬 서버 실행 또는 CLI 모드 실행"""
     if getattr(args, "cli", False):
@@ -2283,42 +2339,15 @@ def cmd_wargame(args: argparse.Namespace) -> None:
         print(red("✗ wargame 디렉토리를 찾을 수 없습니다."))
         return
 
-    port = args.port
-    host = getattr(args, "host", "127.0.0.1")
-    if host == "0.0.0.0":
-        print(bold(yellow("\n  ⚠️  [보안 주의] 0.0.0.0 바인딩은 모든 로컬/외부 네트워크 인터페이스에 개방됩니다.")))
-        print(yellow("      신뢰할 수 없는 공용 네트워크(공공 Wi-Fi 등)에서는 127.0.0.1(기본값) 사용을 권장합니다.\n"))
-    display_host = "localhost" if host in ("127.0.0.1", "0.0.0.0") else host
-    url = f"http://{display_host}:{port}"
-    print(bold(cyan("\n🎮 VibeHacking 워게임 로컬 침투 콘솔")))
-    print(dim(f"  디렉토리: {wargame_dir}"))
-    print(f"  접속 주소: {bold(green(url))}")
-    print(dim("  종료하려면 Ctrl+C를 누르세요.\n"))
-
-    if not args.no_browser:
-        try:
-            import webbrowser
-            webbrowser.open(url)
-        except Exception:
-            pass
-
-    import http.server
-    import socketserver
-    class WargameHTTPHandler(http.server.SimpleHTTPRequestHandler):
-        def __init__(self, *a, **kw):
-            super().__init__(*a, directory=str(wargame_dir), **kw)
-        def log_message(self, format, *a):
-            pass
-
-    socketserver.TCPServer.allow_reuse_address = True
-    try:
-        with socketserver.TCPServer((host, port), WargameHTTPHandler) as httpd:
-            print(green(f"✓ 워게임 로컬 웹 서버 실행 중 ({host}:{port})"))
-            httpd.serve_forever()
-    except KeyboardInterrupt:
-        print(yellow("\n[-] 워게임 서버를 정상적으로 종료했습니다.\n"))
-    except OSError as e:
-        print(red(f"\n✗ 서버 실행 실패 (포트 {port}가 이미 사용 중인지 확인하세요): {e}\n"))
+    _serve_static_dir(
+        directory=wargame_dir,
+        host=getattr(args, "host", "127.0.0.1"),
+        port=args.port,
+        no_browser=args.no_browser,
+        header="🎮 VibeHacking 워게임 로컬 침투 콘솔",
+        dir_label="디렉토리",
+        server_name="워게임 로컬 웹 서버",
+    )
 
 
 def cmd_play(args: argparse.Namespace) -> None:
@@ -2360,63 +2389,29 @@ def cmd_play(args: argparse.Namespace) -> None:
 # ── 명령어: docs ─────────────────────────────────────────────────────────────
 def cmd_docs(args: argparse.Namespace) -> None:
     """75개 챕터 종합 사이버보안 웹 리더 포털 로컬 서버 실행"""
-    port = args.port
-    host = getattr(args, "host", "127.0.0.1")
-    if host == "0.0.0.0":
-        print(bold(yellow("\n  ⚠️  [보안 주의] 0.0.0.0 바인딩은 모든 로컬/외부 네트워크 인터페이스에 개방됩니다.")))
-        print(yellow("      신뢰할 수 없는 공용 네트워크(공공 Wi-Fi 등)에서는 127.0.0.1(기본값) 사용을 권장합니다.\n"))
-    display_host = "localhost" if host in ("127.0.0.1", "0.0.0.0") else host
-    url = f"http://{display_host}:{port}"
-    print(bold(cyan("\n📖 VibeHacking 75개 챕터 웹 리더 & 통합 포털")))
-    print(dim(f"  루트 디렉토리: {REPO_ROOT}"))
-    print(f"  접속 주소: {bold(green(url))}")
-    print(dim("  종료하려면 Ctrl+C를 누르세요.\n"))
-
-    if not args.no_browser:
-        try:
-            import webbrowser
-            webbrowser.open(url)
-        except Exception:
-            pass
-
-    import http.server
-    import socketserver
-    class DocsHTTPHandler(http.server.SimpleHTTPRequestHandler):
-        def __init__(self, *a, **kw):
-            super().__init__(*a, directory=str(REPO_ROOT), **kw)
-        def log_message(self, format, *a):
-            pass
-
-    socketserver.TCPServer.allow_reuse_address = True
-    try:
-        with socketserver.TCPServer((host, port), DocsHTTPHandler) as httpd:
-            print(green(f"✓ 웹 리더 포털 서버 실행 중 ({host}:{port})"))
-            httpd.serve_forever()
-    except KeyboardInterrupt:
-        print(yellow("\n[-] 웹 리더 포털 서버를 정상적으로 종료했습니다.\n"))
-    except OSError as e:
-        print(red(f"\n✗ 서버 실행 실패 (포트 {port}가 이미 사용 중인지 확인하세요): {e}\n"))
+    _serve_static_dir(
+        directory=REPO_ROOT,
+        host=getattr(args, "host", "127.0.0.1"),
+        port=args.port,
+        no_browser=args.no_browser,
+        header="📖 VibeHacking 75개 챕터 웹 리더 & 통합 포털",
+        dir_label="루트 디렉토리",
+        server_name="웹 리더 포털 서버",
+    )
 
 
 # ── 명령어: portal ──────────────────────────────────────────────────────────
 def cmd_portal(args: argparse.Namespace) -> None:
-    """통합 웹 관제 대시보드 로컬 서버 실행 (23개 랩 On/Off 제어, 진단, 웹 리더/워게임 연계)"""
+    """통합 웹 관제 대시보드 로컬 서버 실행 (전체 실습 랩 On/Off 제어, 진단, 웹 리더/워게임 연계)"""
     import uvicorn
     host = getattr(args, "host", "127.0.0.1")
     port = args.port
-    display_host = "localhost" if host in ("127.0.0.1", "0.0.0.0") else host
-    url = f"http://{display_host}:{port}"
+    url = _prepare_server_url(host, port)
     print(bold(cyan("\n🌐 VibeHacking 통합 웹 관제 대시보드 (Portal)")))
-    print(dim(f"  23개 실습 랩 상태 확인, 원클릭 시작/중지 및 통합 관제 포털"))
+    print(dim(f"  {len(LABS)}개 실습 랩 상태 확인, 원클릭 시작/중지 및 통합 관제 포털"))
     print(f"  접속 주소: {bold(green(url))} (바인딩: {host})")
     print(dim("  종료하려면 Ctrl+C를 누르세요.\n"))
-
-    if not args.no_browser:
-        try:
-            import webbrowser
-            webbrowser.open(url)
-        except Exception:
-            pass
+    _open_browser_quietly(url, args.no_browser)
 
     from portal.server import app as portal_app
     uvicorn.run(portal_app, host=host, port=port, log_level="warning")
@@ -2428,19 +2423,12 @@ def cmd_ctf(args: argparse.Namespace) -> None:
     import uvicorn
     host = getattr(args, "host", "127.0.0.1")
     port = args.port
-    display_host = "localhost" if host in ("127.0.0.1", "0.0.0.0") else host
-    url = f"http://{display_host}:{port}"
+    url = _prepare_server_url(host, port)
     print(bold(cyan("\n🏆 VibeHacking CTF Arena & Scoreboard Engine")))
     print(dim(f"  실전 랩 기반 플래그 채점, Dynamic Scoring, First Blood 및 실시간 순위표"))
     print(f"  접속 주소: {bold(green(url))} (바인딩: {host})")
     print(dim("  종료하려면 Ctrl+C를 누르세요.\n"))
-
-    if not args.no_browser:
-        try:
-            import webbrowser
-            webbrowser.open(url)
-        except Exception:
-            pass
+    _open_browser_quietly(url, args.no_browser)
 
     from ctf.server import app as ctf_app
     uvicorn.run(ctf_app, host=host, port=port, log_level="warning")

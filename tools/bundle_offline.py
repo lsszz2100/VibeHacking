@@ -138,7 +138,7 @@ def main():
         sys.path.insert(0, str(ROOT_DIR))
         from vhack import VERSION as VHACK_VERSION
     except ImportError:
-        VHACK_VERSION = "2.36.0"
+        VHACK_VERSION = "2.48.0"
 
     print("==================================================")
     print(f" VibeHacking v{VHACK_VERSION} Offline Release & Audit Pipeline")
