@@ -12,6 +12,7 @@ try:
     import psutil
 except ImportError:
     psutil = None
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Optional, List, Dict
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Request
@@ -51,6 +52,20 @@ def check_port_open(port: int) -> bool:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.settimeout(0.15)
         return s.connect_ex(("127.0.0.1", port)) == 0
+
+
+def _scan_ports_parallel(ports: List[Optional[int]]) -> Dict[int, bool]:
+    """Check unique TCP ports concurrently to avoid sequential socket-timeout stalls."""
+    unique_ports = sorted({p for p in ports if p is not None})
+    if not unique_ports:
+        return {}
+    if len(unique_ports) == 1:
+        p = unique_ports[0]
+        return {p: check_port_open(p)}
+    workers = min(16, len(unique_ports))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = pool.map(check_port_open, unique_ports)
+        return dict(zip(unique_ports, results))
 
 
 def get_lab_port(lab_id: str) -> Optional[int]:
@@ -129,13 +144,15 @@ class BatchLabRequest(BaseModel):
 @app.get("/api/labs/categories")
 def get_lab_categories():
     """전체 등록된 실습 랩의 카테고리별 통계 및 분포 반환"""
+    ports_by_lab = {lid: get_lab_port(lid) for lid in LABS}
+    port_status = _scan_ports_parallel(list(ports_by_lab.values()))
     stats: Dict[str, dict] = {}
     for lid, meta in LABS.items():
         cat = get_lab_category(lid)
         if cat not in stats:
             stats[cat] = {"count": 0, "running": 0, "labs": []}
-        port = get_lab_port(lid)
-        is_port_active = check_port_open(port) if port else False
+        port = ports_by_lab[lid]
+        is_port_active = port_status.get(port, False) if port else False
         stats[cat]["count"] += 1
         if is_port_active:
             stats[cat]["running"] += 1
@@ -152,12 +169,16 @@ def list_labs(category: Optional[str] = None):
     """전체 등록된 실습 랩의 최신 상태 및 카테고리 필터링 지원 메타데이터 반환"""
     result = []
     target_cat = category.strip().lower() if category else None
-    for lid, meta in sorted(LABS.items()):
-        cat = get_lab_category(lid)
-        if target_cat and cat != target_cat:
-            continue
-        port = get_lab_port(lid)
-        is_port_active = check_port_open(port) if port else False
+    filtered = [
+        (lid, meta, get_lab_category(lid))
+        for lid, meta in sorted(LABS.items())
+        if not target_cat or get_lab_category(lid) == target_cat
+    ]
+    ports_by_lab = {lid: get_lab_port(lid) for lid, _, _ in filtered}
+    port_status = _scan_ports_parallel(list(ports_by_lab.values()))
+    for lid, meta, cat in filtered:
+        port = ports_by_lab[lid]
+        is_port_active = port_status.get(port, False) if port else False
         result.append({
             "id": lid,
             "name": meta["name"],
@@ -441,12 +462,14 @@ def get_team_labs_status(team_id: str):
         
         team_info = TEAMS[tid]
         assigned_labs = team_info["labs"]
-        
+        ports_by_lab = {lid: get_lab_port(lid) for lid in assigned_labs}
+        port_status = _scan_ports_parallel(list(ports_by_lab.values()))
+
         lab_items = []
         for lid in assigned_labs:
             meta = LABS.get(lid, {})
-            port = get_lab_port(lid)
-            is_running = check_port_open(port) if port else False
+            port = ports_by_lab[lid]
+            is_running = port_status.get(port, False) if port else False
             lab_items.append({
                 "id": lid,
                 "title": meta.get("name", meta.get("title", f"Lab {lid}")),

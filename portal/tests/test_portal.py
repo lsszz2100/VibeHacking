@@ -476,5 +476,33 @@ def test_portal_security_hardening_and_dynamic_metadata(client):
     assert "v2.18.0" not in rep.headers.get("content-disposition", "")
 
 
+def test_parallel_port_scan_and_cli_version(monkeypatch):
+    import portal.server as srv
+    import subprocess
+    import sys
+
+    called_ports = []
+
+    def fake_check(port: int) -> bool:
+        called_ports.append(port)
+        return port == 8080
+
+    monkeypatch.setattr(srv, "check_port_open", fake_check)
+    res = srv._scan_ports_parallel([None, 8080, 8081, 8080, None])
+    assert res == {8080: True, 8081: False}
+    assert sorted(called_ports) == [8080, 8081]
+
+    proc = subprocess.run(
+        [sys.executable, "vhack.py", "--version"],
+        cwd=str(srv.REPO_ROOT),
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    assert proc.returncode == 0
+    assert f"vhack {srv.REPO_VERSION}" in proc.stdout
+
+
+
 
 

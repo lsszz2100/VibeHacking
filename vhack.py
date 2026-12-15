@@ -2448,7 +2448,7 @@ def build_parser() -> argparse.ArgumentParser:
           python3 vhack.py list               섹션 목록
           python3 vhack.py list --search web  "web" 포함 섹션 검색
           python3 vhack.py dashboard          시스템/랩/워게임 통합 관제 대시보드
-          python3 vhack.py benchmark --all    전체 90개 랩 성능 및 지연시간 벤치마크
+          python3 vhack.py benchmark --all    전체 100개 랩 성능 및 지연시간 벤치마크
           python3 vhack.py study 5            웹 해킹 섹션 파일 목록
           python3 vhack.py study 5 1          첫 번째 파일 읽기
           python3 vhack.py lab ls             실습 환경 목록
@@ -2457,7 +2457,7 @@ def build_parser() -> argparse.ArgumentParser:
           python3 vhack.py lab stop --all     모든 랩 종료
           python3 vhack.py lab status         실행 중인 컨테이너 및 대시보드
           python3 vhack.py lab test 16        Lab 16 무결성 테스트
-          python3 vhack.py lab test --all     전체 90개 랩 테스트 일괄 실행
+          python3 vhack.py lab test --all     전체 100개 랩 테스트 일괄 실행
           python3 vhack.py lab logs 01        랩 로그 보기
           python3 vhack.py search "Kerberos"  전체 문서 검색
           python3 vhack.py info 54            섹션 상세 정보
@@ -2474,7 +2474,9 @@ def build_parser() -> argparse.ArgumentParser:
 
         """),
     )
+    p.add_argument("-V", "--version", action="version", version=f"%(prog)s {VERSION}")
     sub = p.add_subparsers(dest="command", metavar="<명령어>")
+    lab_range_help = f"01~{len(LABS):02d}"
 
     # list
     p_list = sub.add_parser("list", help="전체 섹션 목록 표시")
@@ -2491,31 +2493,31 @@ def build_parser() -> argparse.ArgumentParser:
     lab_sub = p_lab.add_subparsers(dest="lab_cmd", metavar="<서브명령>")
     lab_sub.add_parser("ls", help="실습 환경 목록")
     p_start = lab_sub.add_parser("start", help="실습 환경 시작")
-    p_start.add_argument("lab_id", metavar="랩번호", help="01~65")
+    p_start.add_argument("lab_id", metavar="랩번호", help=lab_range_help)
     p_stop = lab_sub.add_parser("stop", help="실습 환경 종료")
-    p_stop.add_argument("lab_id", nargs="?", metavar="랩번호", help="01~65")
+    p_stop.add_argument("lab_id", nargs="?", metavar="랩번호", help=lab_range_help)
     p_stop.add_argument("--all", action="store_true", help="모든 랩 종료")
     lab_sub.add_parser("status", help="실행 중인 컨테이너 및 랩 대시보드 확인")
     p_test = lab_sub.add_parser("test", help="실습 환경 자동 검증/테스트 실행")
-    p_test.add_argument("lab_id", nargs="?", metavar="랩번호", help="01~65 (생략 시 안내)")
-    p_test.add_argument("--all", action="store_true", help="전체 90개 랩 테스트 일괄 실행")
+    p_test.add_argument("lab_id", nargs="?", metavar="랩번호", help=f"{lab_range_help} (생략 시 안내)")
+    p_test.add_argument("--all", action="store_true", help=f"전체 {len(LABS)}개 랩 테스트 일괄 실행")
     p_logs = lab_sub.add_parser("logs", help="랩 실시간 로그 보기")
-    p_logs.add_argument("lab_id", metavar="랩번호", help="01~65")
+    p_logs.add_argument("lab_id", metavar="랩번호", help=lab_range_help)
     p_logs.add_argument("-f", "--follow", action="store_true", help="실시간 로그 계속 출력")
     p_logs.add_argument("-n", "--tail", type=int, default=50, help="출력할 마지막 줄 수 (기본값: 50)")
     p_solve = lab_sub.add_parser("solve", help="실습 랩 단계별 PoC 공격 및 패치 솔루션 확인")
-    p_solve.add_argument("lab_id", metavar="랩번호", help="01~65")
+    p_solve.add_argument("lab_id", metavar="랩번호", help=lab_range_help)
     p_solve.add_argument("--step", type=int, default=1, help="단계 번호 (기본값: 1)")
 
     # logs (top-level shortcut)
     p_top_logs = sub.add_parser("logs", help="실습 랩 컨테이너 실시간 로그 확인")
-    p_top_logs.add_argument("lab_id", metavar="랩번호", help="01~65")
+    p_top_logs.add_argument("lab_id", metavar="랩번호", help=lab_range_help)
     p_top_logs.add_argument("-f", "--follow", action="store_true", help="실시간 로그 계속 출력")
     p_top_logs.add_argument("-n", "--tail", type=int, default=50, help="출력할 마지막 줄 수 (기본값: 50)")
 
     # solve (top-level shortcut)
     p_top_solve = sub.add_parser("solve", help="실습 랩 단계별 PoC 공격 및 패치 솔루션 확인")
-    p_top_solve.add_argument("lab_id", metavar="랩번호", help="01~65")
+    p_top_solve.add_argument("lab_id", metavar="랩번호", help=lab_range_help)
     p_top_solve.add_argument("--step", type=int, default=1, help="단계 번호 (기본값: 1)")
 
     # search
