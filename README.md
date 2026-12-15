@@ -11,6 +11,7 @@
 [![Lines](https://img.shields.io/badge/💻_LINES-560K%2B-FF8C00?style=for-the-badge&labelColor=0d0d0d)](#목차)
 [![AI](https://img.shields.io/badge/🤖_AI--POWERED-Claude+GPT-9933FF?style=for-the-badge&labelColor=0d0d0d)](#11-ai-기반-사이버보안)
 [![License](https://img.shields.io/badge/🔓_LICENSE-MIT-0078D7?style=for-the-badge&labelColor=0d0d0d)](LICENSE)
+[![Mentioned in Awesome AI Security](https://awesome.re/mentioned-badge.svg)](https://github.com/ottosulin/awesome-ai-security)
 
 <br/>
 
