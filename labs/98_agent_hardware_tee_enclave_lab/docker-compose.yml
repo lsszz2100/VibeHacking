@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agent-hardware-tee-enclave-lab:
+    build: .
+    container_name: vhack-lab98-agent-hardware-tee-enclave
+    ports:
+      - "127.0.0.1:8198:8198"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

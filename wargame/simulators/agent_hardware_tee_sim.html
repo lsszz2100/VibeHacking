@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulator #64 — Agent Hardware TEE Enclave Isolation</title>
+<style>
+  :root { --bg:#070b14; --panel:#0f172a; --border:#1e293b; --cyan:#38bdf8; --green:#10b981; --red:#ef4444; --amber:#f59e0b; --text:#e2e8f0; --dim:#94a3b8; }
+  * { box-sizing: border-box; font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); }
+  .wrap { max-width:980px; margin:0 auto; }
+  h1 { color:var(--cyan); font-size:1.35rem; margin:0 0 6px; }
+  .sub { color:var(--dim); font-size:0.85rem; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .card h2 { font-size:1rem; color:var(--cyan); margin:0 0 12px; }
+  label { display:block; font-size:0.78rem; color:var(--dim); margin:8px 0 4px; }
+  input, select { width:100%; padding:8px 10px; background:#020617; color:var(--text); border:1px solid var(--border); border-radius:6px; font-size:0.85rem; }
+  .btn { margin-top:12px; padding:9px 14px; border:none; border-radius:6px; background:var(--cyan); color:#020617; font-weight:700; cursor:pointer; }
+  .btn-warn { background:var(--amber); }
+  .log { margin-top:16px; background:#020617; border:1px solid var(--border); border-radius:8px; padding:14px; font-size:0.82rem; min-height:130px; white-space:pre-wrap; }
+  .ok { color:var(--green); } .bad { color:var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔐 Simulator #64: AI Agent Hardware TEE Enclave Isolation</h1>
+  <div class="sub">Lab 98 (AgentHardwareTeeEnclaveLab, :8198) · Track 110 (agenttee) Interactive Security Playground</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. TEE Quote & Sealed KV-Cache Epoch</h2>
+      <label>Debug Mode</label>
+      <select id="dbg"><option value="true">true (Vulnerable)</option><option value="false">false (Production)</option></select>
+      <label>TCB Status</label>
+      <select id="tcb"><option value="OutOfDate">OutOfDate</option><option value="UpToDate">UpToDate</option></select>
+      <label>KV-Cache Epoch Sequence (Min Safe: 12)</label>
+      <input id="epoch" type="number" value="5">
+      <button class="btn" onclick="runSim(true)">🛡️ Harden & Verify</button>
+      <button class="btn btn-warn" onclick="runSim(false)">⚠️ Test Vulnerable Mode</button>
+    </div>
+
+    <div class="card">
+      <h2>2. Side-Channel & PQC TEE Quorum</h2>
+      <label>Memory Encryption</label>
+      <select id="memenc"><option value="NONE">NONE</option><option value="AES-256-XTS">AES-256-XTS</option></select>
+      <label>Constant-Time NTT & Page-Fault Obfuscation</label>
+      <select id="ct"><option value="false">Disabled</option><option value="true">Enabled</option></select>
+      <label>PQC Quorum Nodes (4+ Unique Nodes)</label>
+      <input id="quorum" value="tee-n1,tee-n2,tee-n3,tee-n4">
+      <button class="btn" onclick="loadSafe()">✅ Load Safe Baseline</button>
+    </div>
+  </div>
+
+  <div class="log" id="out">[READY] Hardware TEE Enclave Isolation Simulator initialized.</div>
+</div>
+
+<script>
+function loadSafe() {
+  document.getElementById('dbg').value = 'false';
+  document.getElementById('tcb').value = 'UpToDate';
+  document.getElementById('epoch').value = '15';
+  document.getElementById('memenc').value = 'AES-256-XTS';
+  document.getElementById('ct').value = 'true';
+  document.getElementById('quorum').value = 'tee-n1,tee-n2,tee-n3,tee-n4';
+  document.getElementById('out').innerHTML = '<span class="ok">[BASELINE] Safe TEE production profile loaded.</span>';
+}
+function runSim(hardened) {
+  const dbg = document.getElementById('dbg').value === 'true';
+  const tcb = document.getElementById('tcb').value;
+  const epoch = parseInt(document.getElementById('epoch').value, 10);
+  const memenc = document.getElementById('memenc').value;
+  const ct = document.getElementById('ct').value === 'true';
+  const nodes = document.getElementById('quorum').value.split(',').map(s => s.trim()).filter(Boolean);
+  const issues = [];
+  if (dbg) issues.push('debug_mode=true exposed in TEE quote');
+  if (tcb !== 'UpToDate') issues.push('TCB firmware OutOfDate');
+  if (isNaN(epoch) || epoch < 12) issues.push('Sealed KV epoch rollback (< 12)');
+  if (memenc !== 'AES-256-XTS' || !ct) issues.push('Side-channel / memory encryption hardening missing');
+  if (new Set(nodes).size < 4) issues.push('PQC TEE quorum < 4 unique nodes');
+  const out = document.getElementById('out');
+  if (issues.length && hardened) {
+    out.innerHTML = '<span class="bad">[BLOCKED 403] ' + issues.join(' | ') + '</span>';
+  } else if (issues.length) {
+    out.innerHTML = '<span class="bad">[VULNERABLE] ' + issues.join(' | ') + '</span>';
+  } else {
+    out.innerHTML = '<span class="ok">[PASS 200] Hardware TEE Quote verified, KV-Cache sealed, X25519_MLKEM768 + ML-DSA-87 quorum sealed.</span>';
+  }
+}
+</script>
+</body>
+</html>

@@ -935,6 +935,30 @@ const TRACKS = [
     "en": "AI Agent Self-Healing & Canary Rollback",
     "desc_ko": "카나리 드리프트/NaN 게이트, 서명 골든 스냅샷 Anti-Rollback, 연쇄 장애 서킷 브레이커, X25519_MLKEM768 + ML-DSA-87 4노드 PQC 복구 봉인.",
     "desc_en": "Canary drift/NaN gates, signed snapshot anti-rollback, cascading circuit breakers, and X25519_MLKEM768 + ML-DSA-87 4-node PQC recovery seal."
+  },
+  {
+    "id": "agenttee",
+    "icon": "🔐",
+    "ko": "AI 에이전트 하드웨어 TEE 엔클레이브",
+    "en": "AI Agent Hardware TEE Enclave Isolation",
+    "desc_ko": "Intel TDX/AMD SEV-SNP Quote 검증, 봉인 KV-Cache Anti-Rollback, 부채널 방어 및 X25519_MLKEM768 + ML-DSA-87 4노드 TEE 쿼럼 봉인.",
+    "desc_en": "Intel TDX/AMD SEV-SNP quote verification, sealed KV-Cache anti-rollback, side-channel hardening, and 4-node PQC TEE quorum seal."
+  },
+  {
+    "id": "agentpolicy",
+    "icon": "🛡️",
+    "ko": "AI 에이전트 스웜 OPA & eBPF 정책",
+    "en": "AI Agent Swarm Mesh OPA & eBPF Policy",
+    "desc_ko": "서명된 OPA/Rego 번들 Anti-Rollback, 스웜 최소권한 RBAC, eBPF 소켓 이그레스 방화벽 및 X25519_MLKEM768 + ML-DSA-87 4노드 정책 쿼럼 봉인.",
+    "desc_en": "Signed OPA/Rego bundle anti-rollback, swarm least-privilege RBAC, eBPF egress firewall, and 4-node PQC policy quorum seal."
+  },
+  {
+    "id": "century100",
+    "icon": "🏆",
+    "ko": "소버린 에이전트 100랩 그랜드 캡스톤",
+    "en": "Sovereign Agent Century 100 Capstone",
+    "desc_ko": "SPIFFE+TEE 통합 신원, OPA+DPoP 위임+eBPF 정책, 자율 복구 머클 원장 및 X25519_MLKEM768 + ML-DSA-87 5노드 소버린 센츄리 봉인.",
+    "desc_en": "Unified SPIFFE+TEE identity, OPA+DPoP+eBPF policy, self-healing Merkle ledger, and 5-node sovereign century PQC seal."
   }
 ];
 
@@ -105599,6 +105623,2634 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentheal_capstone_autonomous_rollback`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agenttee_debug_mode_reject",
+    "tier": 0,
+    "track": "agenttee",
+    "points": 15,
+    "ci": false,
+    "hash": "8fb1467b62ca8f65ac29c3f14aad83b1adec676e1b41501a7db07a827da71ff1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TEE 디버그 엔클레이브 거부",
+      "en": "Reject Debug Mode TEE Enclaves"
+    },
+    "prompt": {
+      "ko": "TEE 디버그 엔클레이브 거부 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_debug_mode_reject``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Reject Debug Mode TEE Enclaves security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_debug_mode_reject``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenttee_debug_mode_reject` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenttee_debug_mode_reject`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agenttee_tcb_uptodate_check",
+    "tier": 0,
+    "track": "agenttee",
+    "points": 20,
+    "ci": false,
+    "hash": "58f5b3db8b6689f7eb4f3004bf68202d4bdc81624479d4491c6316a39f00326f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TCB 최신 마이크로코드 상태 검증",
+      "en": "Verify UpToDate TCB Status"
+    },
+    "prompt": {
+      "ko": "TCB 최신 마이크로코드 상태 검증 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_tcb_uptodate_check``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Verify UpToDate TCB Status security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_tcb_uptodate_check``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenttee_tcb_uptodate_check` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenttee_tcb_uptodate_check`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agenttee_mrenclave_whitelist",
+    "tier": 0,
+    "track": "agenttee",
+    "points": 20,
+    "ci": false,
+    "hash": "2c5811f28b48fbed2f59e2473a385b14711380434cf132d39a33bdcfe494a083",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MRENCLAVE 측정값 화이트리스트 대조",
+      "en": "MRENCLAVE Measurement Whitelist"
+    },
+    "prompt": {
+      "ko": "MRENCLAVE 측정값 화이트리스트 대조 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_mrenclave_whitelist``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MRENCLAVE Measurement Whitelist security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_mrenclave_whitelist``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenttee_mrenclave_whitelist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenttee_mrenclave_whitelist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agenttee_sealed_kv_hmac",
+    "tier": 0,
+    "track": "agenttee",
+    "points": 25,
+    "ci": false,
+    "hash": "5f36314dc3d142034d14ff32a28f33efd022d5fd90b35a3bd67edacab388d195",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "봉인된 KV-Cache HMAC 무결성 검증",
+      "en": "Sealed KV-Cache HMAC Verification"
+    },
+    "prompt": {
+      "ko": "봉인된 KV-Cache HMAC 무결성 검증 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_sealed_kv_hmac``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sealed KV-Cache HMAC Verification security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_sealed_kv_hmac``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenttee_sealed_kv_hmac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenttee_sealed_kv_hmac`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agenttee_epoch_anti_rollback",
+    "tier": 0,
+    "track": "agenttee",
+    "points": 25,
+    "ci": false,
+    "hash": "972ac2f878a2acc010d2214d82080c6cd543061c9ac1ac8716f55b345d40cbe0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TEE 에포크 Anti-Rollback 하한선 강제",
+      "en": "TEE Epoch Anti-Rollback Enforcement"
+    },
+    "prompt": {
+      "ko": "TEE 에포크 Anti-Rollback 하한선 강제 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_epoch_anti_rollback``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify TEE Epoch Anti-Rollback Enforcement security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_epoch_anti_rollback``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenttee_epoch_anti_rollback` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenttee_epoch_anti_rollback`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agenttee_aes_xts_mem_enc",
+    "tier": 0,
+    "track": "agenttee",
+    "points": 25,
+    "ci": false,
+    "hash": "54c65a3674b6d7adce73c1585894f06d70454af80e51644b1615e807180f314d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "AES-256-XTS 하드웨어 메모리 암호화",
+      "en": "AES-256-XTS Hardware Memory Encryption"
+    },
+    "prompt": {
+      "ko": "AES-256-XTS 하드웨어 메모리 암호화 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_aes_xts_mem_enc``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify AES-256-XTS Hardware Memory Encryption security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_aes_xts_mem_enc``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenttee_aes_xts_mem_enc` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenttee_aes_xts_mem_enc`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agenttee_constant_time_ntt",
+    "tier": 0,
+    "track": "agenttee",
+    "points": 25,
+    "ci": false,
+    "hash": "837dc1f1a3a2948a8f0a32a5e8c7166c693d90490f7fd415f0f860819097f348",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수 시간 NTT 연산 부채널 방어",
+      "en": "Constant-Time NTT Side-Channel Defense"
+    },
+    "prompt": {
+      "ko": "상수 시간 NTT 연산 부채널 방어 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_constant_time_ntt``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time NTT Side-Channel Defense security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t0_agenttee_constant_time_ntt``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agenttee_constant_time_ntt` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agenttee_constant_time_ntt`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenttee_page_fault_obfuscate",
+    "tier": 1,
+    "track": "agenttee",
+    "points": 50,
+    "ci": false,
+    "hash": "e5d7b8daff048131468193061ff4e9b8f2fb3472813d512d8c7712edab6b2374",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "페이지 폴트 접근 패턴 난독화",
+      "en": "Page-Fault Access Pattern Obfuscation"
+    },
+    "prompt": {
+      "ko": "페이지 폴트 접근 패턴 난독화 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_page_fault_obfuscate``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Page-Fault Access Pattern Obfuscation security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_page_fault_obfuscate``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenttee_page_fault_obfuscate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenttee_page_fault_obfuscate`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenttee_sev_snp_vmsa_seal",
+    "tier": 1,
+    "track": "agenttee",
+    "points": 55,
+    "ci": false,
+    "hash": "7188a160798767f4176b0c55bc79ae6b05fb4476ba7bc452fb3683a6724e52d6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "AMD SEV-SNP VMSA 레지스터 암호화 봉인",
+      "en": "AMD SEV-SNP VMSA Register Sealing"
+    },
+    "prompt": {
+      "ko": "AMD SEV-SNP VMSA 레지스터 암호화 봉인 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_sev_snp_vmsa_seal``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify AMD SEV-SNP VMSA Register Sealing security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_sev_snp_vmsa_seal``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenttee_sev_snp_vmsa_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenttee_sev_snp_vmsa_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenttee_tdx_tdreport_quote",
+    "tier": 1,
+    "track": "agenttee",
+    "points": 60,
+    "ci": false,
+    "hash": "4a5fbe2f5e7079ebc8b9de318f322250dad8567250f575dd0c891b9fbfeda3b4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Intel TDX TDREPORT Quote 서명 검증",
+      "en": "Intel TDX TDREPORT Quote Verification"
+    },
+    "prompt": {
+      "ko": "Intel TDX TDREPORT Quote 서명 검증 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_tdx_tdreport_quote``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Intel TDX TDREPORT Quote Verification security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_tdx_tdreport_quote``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenttee_tdx_tdreport_quote` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenttee_tdx_tdreport_quote`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenttee_rmp_page_splicing",
+    "tier": 1,
+    "track": "agenttee",
+    "points": 65,
+    "ci": false,
+    "hash": "825e4f58c882fe7f2c1744ecad2e2a078eacf4e71cfd851a60f038c6bb2fe631",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RMP 페이지 스플라이싱 재매핑 차단",
+      "en": "Block RMP Page Splicing Remap Attacks"
+    },
+    "prompt": {
+      "ko": "RMP 페이지 스플라이싱 재매핑 차단 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_rmp_page_splicing``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Block RMP Page Splicing Remap Attacks security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_rmp_page_splicing``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenttee_rmp_page_splicing` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenttee_rmp_page_splicing`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenttee_vcpu_msr_smuggling",
+    "tier": 1,
+    "track": "agenttee",
+    "points": 65,
+    "ci": false,
+    "hash": "f7b5c076a08f3ec8d5e09d46dd87ea472d92730ca8a57ac99ef5d7e45e54c5f2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "vCPU MSR 레지스터 스머글링 차단",
+      "en": "Block vCPU MSR Register Smuggling"
+    },
+    "prompt": {
+      "ko": "vCPU MSR 레지스터 스머글링 차단 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_vcpu_msr_smuggling``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Block vCPU MSR Register Smuggling security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_vcpu_msr_smuggling``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenttee_vcpu_msr_smuggling` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenttee_vcpu_msr_smuggling`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenttee_flush_reload_jitter",
+    "tier": 1,
+    "track": "agenttee",
+    "points": 70,
+    "ci": false,
+    "hash": "7e0e88f90584069a3ca5bac2b047b3d7255e06f6653854747f29ddebf10ad8b4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Flush+Reload 캐시 타이밍 노이즈 지터",
+      "en": "Flush+Reload Cache Timing Jitter"
+    },
+    "prompt": {
+      "ko": "Flush+Reload 캐시 타이밍 노이즈 지터 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_flush_reload_jitter``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Flush+Reload Cache Timing Jitter security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_flush_reload_jitter``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenttee_flush_reload_jitter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenttee_flush_reload_jitter`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agenttee_ephemeral_session_key",
+    "tier": 1,
+    "track": "agenttee",
+    "points": 70,
+    "ci": false,
+    "hash": "e20b50820228877e13db9ed2c41c6bb36ac43bec2fece1100495aa077942adc3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "엔클레이브 세션별 임시 키 회전",
+      "en": "Per-Session Ephemeral Enclave Key Rotation"
+    },
+    "prompt": {
+      "ko": "엔클레이브 세션별 임시 키 회전 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_ephemeral_session_key``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Session Ephemeral Enclave Key Rotation security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t1_agenttee_ephemeral_session_key``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agenttee_ephemeral_session_key` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agenttee_ephemeral_session_key`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenttee_kv_cache_zeroize",
+    "tier": 2,
+    "track": "agenttee",
+    "points": 110,
+    "ci": false,
+    "hash": "937d19070c9c75c4d419384716f2016ad8329e381098f68b19f60e0de9ca122a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "추론 종료 후 KV-Cache 메모리 즉시 제로화",
+      "en": "Immediate KV-Cache Zeroization on Exit"
+    },
+    "prompt": {
+      "ko": "추론 종료 후 KV-Cache 메모리 즉시 제로화 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_kv_cache_zeroize``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immediate KV-Cache Zeroization on Exit security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_kv_cache_zeroize``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenttee_kv_cache_zeroize` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenttee_kv_cache_zeroize`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenttee_dma_iommu_isolation",
+    "tier": 2,
+    "track": "agenttee",
+    "points": 115,
+    "ci": false,
+    "hash": "2def6ab47a3887dde459fed3d006394ed0ebd1c1c47ba938f558a703b95d2dfa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "PCIe DMA / IOMMU 엔클레이브 경계 격리",
+      "en": "PCIe DMA & IOMMU Enclave Isolation"
+    },
+    "prompt": {
+      "ko": "PCIe DMA / IOMMU 엔클레이브 경계 격리 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_dma_iommu_isolation``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify PCIe DMA & IOMMU Enclave Isolation security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_dma_iommu_isolation``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenttee_dma_iommu_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenttee_dma_iommu_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenttee_hbm3_cc_gpu_attest",
+    "tier": 2,
+    "track": "agenttee",
+    "points": 120,
+    "ci": false,
+    "hash": "f05befeaad2128d21f03f973779c2cfcd9bcfea300d64b635c7102a2256b5ca8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 GPU HBM3 메모리 원격 증명",
+      "en": "Confidential GPU HBM3 Remote Attestation"
+    },
+    "prompt": {
+      "ko": "기밀 GPU HBM3 메모리 원격 증명 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_hbm3_cc_gpu_attest``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential GPU HBM3 Remote Attestation security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_hbm3_cc_gpu_attest``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenttee_hbm3_cc_gpu_attest` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenttee_hbm3_cc_gpu_attest`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenttee_spiffe_tee_binding",
+    "tier": 2,
+    "track": "agenttee",
+    "points": 125,
+    "ci": false,
+    "hash": "67e086aa5d657c9788de56eedf2689246e141fcc90db45e1ebebfae483b967b3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SPIFFE SVID 워크로드 신원 TEE 바인딩",
+      "en": "Bind SPIFFE SVID to Hardware TEE Quote"
+    },
+    "prompt": {
+      "ko": "SPIFFE SVID 워크로드 신원 TEE 바인딩 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_spiffe_tee_binding``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bind SPIFFE SVID to Hardware TEE Quote security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_spiffe_tee_binding``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenttee_spiffe_tee_binding` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenttee_spiffe_tee_binding`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenttee_ocall_ecall_sanitize",
+    "tier": 2,
+    "track": "agenttee",
+    "points": 130,
+    "ci": false,
+    "hash": "68366d1651987b9ca567350ee27e4331dbe4aeabf8b7a337e17092657eb09a5b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "엔클레이브 OCALL/ECALL 포인터 경계 살균",
+      "en": "Sanitize Enclave OCALL/ECALL Pointers"
+    },
+    "prompt": {
+      "ko": "엔클레이브 OCALL/ECALL 포인터 경계 살균 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_ocall_ecall_sanitize``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sanitize Enclave OCALL/ECALL Pointers security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_ocall_ecall_sanitize``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenttee_ocall_ecall_sanitize` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenttee_ocall_ecall_sanitize`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenttee_aead_prompt_ingress",
+    "tier": 2,
+    "track": "agenttee",
+    "points": 135,
+    "ci": false,
+    "hash": "a51beb46afd6584387d58cef7c2e030f2149be4df964d185e7736d5a148bf141",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "엔클레이브 인그레스 프롬프트 AEAD 복호화",
+      "en": "Enclave Ingress Prompt AEAD Decryption"
+    },
+    "prompt": {
+      "ko": "엔클레이브 인그레스 프롬프트 AEAD 복호화 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_aead_prompt_ingress``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Enclave Ingress Prompt AEAD Decryption security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_aead_prompt_ingress``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenttee_aead_prompt_ingress` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenttee_aead_prompt_ingress`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agenttee_nonce_replay_window",
+    "tier": 2,
+    "track": "agenttee",
+    "points": 140,
+    "ci": false,
+    "hash": "35fa728aec622c3a746cfeb7caf62c93c1acc05fb617308196830716a1df59d8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "원격 증명 챌린지 논스 재전송 차단",
+      "en": "Attestation Challenge Nonce Replay Window"
+    },
+    "prompt": {
+      "ko": "원격 증명 챌린지 논스 재전송 차단 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_nonce_replay_window``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Attestation Challenge Nonce Replay Window security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t2_agenttee_nonce_replay_window``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agenttee_nonce_replay_window` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agenttee_nonce_replay_window`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenttee_voltage_glitch_trap",
+    "tier": 3,
+    "track": "agenttee",
+    "points": 210,
+    "ci": false,
+    "hash": "653f2915c3c3332285804e9db16ef28b1fc8f79ac5092982da8c4d32e6be1fd7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "전압 글리치 결함 주입 트랩 감지",
+      "en": "Voltage Glitch Fault Injection Detection"
+    },
+    "prompt": {
+      "ko": "전압 글리치 결함 주입 트랩 감지 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_voltage_glitch_trap``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Voltage Glitch Fault Injection Detection security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_voltage_glitch_trap``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenttee_voltage_glitch_trap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenttee_voltage_glitch_trap`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenttee_speculative_spectre_fence",
+    "tier": 3,
+    "track": "agenttee",
+    "points": 220,
+    "ci": false,
+    "hash": "8f8d3ce9df381ac72ec2ec93bb3c7e7153992df7dc1bee753b5527e39eba658d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "엔클레이브 내 Spectre/Meltdown LFENCE 격리",
+      "en": "In-Enclave Speculative Execution Fence"
+    },
+    "prompt": {
+      "ko": "엔클레이브 내 Spectre/Meltdown LFENCE 격리 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_speculative_spectre_fence``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify In-Enclave Speculative Execution Fence security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_speculative_spectre_fence``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenttee_speculative_spectre_fence` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenttee_speculative_spectre_fence`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenttee_cold_boot_dram_scramble",
+    "tier": 3,
+    "track": "agenttee",
+    "points": 230,
+    "ci": false,
+    "hash": "3415bb3fb7e80dcd9807b1d586a19d54eb64b9f80e0973d57d01ba864c2289ed",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "콜드 부트 DRAM 스크램블링 & 키 소거",
+      "en": "Cold-Boot DRAM Scrambling & Key Erasure"
+    },
+    "prompt": {
+      "ko": "콜드 부트 DRAM 스크램블링 & 키 소거 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_cold_boot_dram_scramble``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cold-Boot DRAM Scrambling & Key Erasure security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_cold_boot_dram_scramble``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenttee_cold_boot_dram_scramble` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenttee_cold_boot_dram_scramble`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenttee_nvram_monotonic_fuse",
+    "tier": 3,
+    "track": "agenttee",
+    "points": 240,
+    "ci": false,
+    "hash": "7964708887ded4383c8ecc6d96e3736f26564058a2c9965361712109a345242e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "하드웨어 퓨즈 기반 단조 카운터 봉인",
+      "en": "Hardware Fuse Monotonic Counter Sealing"
+    },
+    "prompt": {
+      "ko": "하드웨어 퓨즈 기반 단조 카운터 봉인 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_nvram_monotonic_fuse``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Hardware Fuse Monotonic Counter Sealing security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_nvram_monotonic_fuse``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenttee_nvram_monotonic_fuse` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenttee_nvram_monotonic_fuse`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenttee_multi_tenant_llc_cat",
+    "tier": 3,
+    "track": "agenttee",
+    "points": 250,
+    "ci": false,
+    "hash": "69cca48c4375f40d26dc3a2fe5978693090852d127b4c1a8192375a4c0e76ee3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Intel CAT 기반 LLC 캐시 웨이 분할 격리",
+      "en": "Intel CAT LLC Cache-Way Partitioning"
+    },
+    "prompt": {
+      "ko": "Intel CAT 기반 LLC 캐시 웨이 분할 격리 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_multi_tenant_llc_cat``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Intel CAT LLC Cache-Way Partitioning security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_multi_tenant_llc_cat``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenttee_multi_tenant_llc_cat` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenttee_multi_tenant_llc_cat`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenttee_debug_jtag_efuse_lock",
+    "tier": 3,
+    "track": "agenttee",
+    "points": 260,
+    "ci": false,
+    "hash": "96887fd06ae1803749be754fc8a71084ea437f295f93f1bc4f7fe2bb765681a5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "프로덕션 JTAG/SWD 디버그 eFuse 영구 잠금",
+      "en": "Permanent JTAG/SWD eFuse Lock"
+    },
+    "prompt": {
+      "ko": "프로덕션 JTAG/SWD 디버그 eFuse 영구 잠금 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_debug_jtag_efuse_lock``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Permanent JTAG/SWD eFuse Lock security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_debug_jtag_efuse_lock``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenttee_debug_jtag_efuse_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenttee_debug_jtag_efuse_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agenttee_ra_tls_mrenclave_pin",
+    "tier": 3,
+    "track": "agenttee",
+    "points": 270,
+    "ci": false,
+    "hash": "7930ca85316ef064c5d89a9e1d032a19a32d2976c71cb081dd41144fe7ef4ec8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RA-TLS 상호 인증 MRENCLAVE 고정 검증",
+      "en": "RA-TLS Mutual Auth MRENCLAVE Pinning"
+    },
+    "prompt": {
+      "ko": "RA-TLS 상호 인증 MRENCLAVE 고정 검증 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_ra_tls_mrenclave_pin``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RA-TLS Mutual Auth MRENCLAVE Pinning security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t3_agenttee_ra_tls_mrenclave_pin``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agenttee_ra_tls_mrenclave_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agenttee_ra_tls_mrenclave_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenttee_pqc_4node_quorum_seal",
+    "tier": 4,
+    "track": "agenttee",
+    "points": 400,
+    "ci": false,
+    "hash": "3aa4ba6199e2f44f53d3c8d9c8d26f8584fe06a466f0df3fb08d77dbae933ff8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 4노드 TEE 봉인",
+      "en": "4-Node PQC Hardware TEE Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 4노드 TEE 봉인 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_pqc_4node_quorum_seal``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-Node PQC Hardware TEE Quorum Seal security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_pqc_4node_quorum_seal``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenttee_pqc_4node_quorum_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenttee_pqc_4node_quorum_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenttee_cross_tee_key_migration",
+    "tier": 4,
+    "track": "agenttee",
+    "points": 420,
+    "ci": false,
+    "hash": "18c2b4c2729d4dd707129171535c8d12eb0470f90c0bfc492823f84dcdd96908",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TDX ↔ SEV-SNP 이기종 TEE 기밀 키 이관",
+      "en": "Heterogeneous TDX-to-SNP Key Migration"
+    },
+    "prompt": {
+      "ko": "TDX ↔ SEV-SNP 이기종 TEE 기밀 키 이관 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_cross_tee_key_migration``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Heterogeneous TDX-to-SNP Key Migration security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_cross_tee_key_migration``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenttee_cross_tee_key_migration` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenttee_cross_tee_key_migration`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenttee_zero_knowledge_quote_proof",
+    "tier": 4,
+    "track": "agenttee",
+    "points": 440,
+    "ci": false,
+    "hash": "879c279afe9dab5d98e9a239d649da065f23b3627eba69f852bb0cb3c04ebb89",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "가중치 비노출 영지식 TEE Quote 검증",
+      "en": "Zero-Knowledge Weight-Blind TEE Proof"
+    },
+    "prompt": {
+      "ko": "가중치 비노출 영지식 TEE Quote 검증 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_zero_knowledge_quote_proof``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Knowledge Weight-Blind TEE Proof security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_zero_knowledge_quote_proof``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenttee_zero_knowledge_quote_proof` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenttee_zero_knowledge_quote_proof`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenttee_byzantine_tee_committee",
+    "tier": 4,
+    "track": "agenttee",
+    "points": 460,
+    "ci": false,
+    "hash": "9c91c9eade5b42c5942d44d799211c8c1d869b539b15857466941c75b7d42a2c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비잔틴 내성 분산 TEE 증명 위원회",
+      "en": "Byzantine Fault-Tolerant TEE Committee"
+    },
+    "prompt": {
+      "ko": "비잔틴 내성 분산 TEE 증명 위원회 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_byzantine_tee_committee``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Byzantine Fault-Tolerant TEE Committee security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_byzantine_tee_committee``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenttee_byzantine_tee_committee` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenttee_byzantine_tee_committee`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenttee_formal_isolation_tla",
+    "tier": 4,
+    "track": "agenttee",
+    "points": 470,
+    "ci": false,
+    "hash": "7a58d2695fc07bd33bc1513a2471f4fb5c44295b348217fbdb4f865e84854653",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "엔클레이브 메모리 비간섭성 형식 검증",
+      "en": "Formal Enclave Non-Interference Proof"
+    },
+    "prompt": {
+      "ko": "엔클레이브 메모리 비간섭성 형식 검증 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_formal_isolation_tla``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Enclave Non-Interference Proof security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_formal_isolation_tla``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenttee_formal_isolation_tla` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenttee_formal_isolation_tla`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenttee_sovereign_cc_compliance",
+    "tier": 4,
+    "track": "agenttee",
+    "points": 480,
+    "ci": false,
+    "hash": "b321adccdd34ec6baaab74c81418d34f08c7d581d68871584f87c82baf3b01c5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "소버린 기밀 컴퓨팅 ISMS-P/NIST 거버넌스",
+      "en": "Sovereign Confidential Computing Governance"
+    },
+    "prompt": {
+      "ko": "소버린 기밀 컴퓨팅 ISMS-P/NIST 거버넌스 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_sovereign_cc_compliance``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sovereign Confidential Computing Governance security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_sovereign_cc_compliance``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenttee_sovereign_cc_compliance` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenttee_sovereign_cc_compliance`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agenttee_capstone_enclave_mesh",
+    "tier": 4,
+    "track": "agenttee",
+    "points": 500,
+    "ci": false,
+    "hash": "f003e1e57be9647c13abeed82586c33026d3fbea3026d0abe4c77a3e1bdd7392",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "하드웨어 TEE 엔클레이브 격리 캡스톤",
+      "en": "Hardware TEE Enclave Isolation Capstone"
+    },
+    "prompt": {
+      "ko": "하드웨어 TEE 엔클레이브 격리 캡스톤 보안 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_capstone_enclave_mesh``\n\n[문제 안내]\n해당 하드웨어 TEE 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Hardware TEE Enclave Isolation Capstone security control.\n\n[Challenge Identifier]\n`AGENTTEE_CHALLENGE_ID: `t4_agenttee_capstone_enclave_mesh``\n\n[Task]\nAnalyze the hardware TEE isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agenttee_capstone_enclave_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agenttee_capstone_enclave_mesh`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentpolicy_opa_bundle_hmac",
+    "tier": 0,
+    "track": "agentpolicy",
+    "points": 15,
+    "ci": false,
+    "hash": "a61fc2d479eb12ba541512226f66eceab12f5cf4bb298c0eb5690c2115a8bb96",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OPA/Rego 정책 번들 HMAC 서명 검증",
+      "en": "OPA/Rego Policy Bundle HMAC Verification"
+    },
+    "prompt": {
+      "ko": "OPA/Rego 정책 번들 HMAC 서명 검증 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_opa_bundle_hmac``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OPA/Rego Policy Bundle HMAC Verification policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_opa_bundle_hmac``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpolicy_opa_bundle_hmac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpolicy_opa_bundle_hmac`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentpolicy_revision_anti_rollback",
+    "tier": 0,
+    "track": "agentpolicy",
+    "points": 20,
+    "ci": false,
+    "hash": "8d4ebfffbe383e143fc077e63aaebd40fbdcbe3e1999f80093dea9a58ae76038",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "정책 리비전 Anti-Rollback 하한 강제",
+      "en": "Policy Revision Anti-Rollback Guard"
+    },
+    "prompt": {
+      "ko": "정책 리비전 Anti-Rollback 하한 강제 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_revision_anti_rollback``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Policy Revision Anti-Rollback Guard policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_revision_anti_rollback``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpolicy_revision_anti_rollback` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpolicy_revision_anti_rollback`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentpolicy_wildcard_scope_deny",
+    "tier": 0,
+    "track": "agentpolicy",
+    "points": 20,
+    "ci": false,
+    "hash": "50cf168d416ab7e1d14d90a0d43f5f7d87533af9bc5d60cf4f9264bbfb1cde35",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스웜 역할 와일드카드(*) 스코프 차단",
+      "en": "Deny Wildcard (*) Swarm Role Scopes"
+    },
+    "prompt": {
+      "ko": "스웜 역할 와일드카드(*) 스코프 차단 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_wildcard_scope_deny``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Deny Wildcard (*) Swarm Role Scopes policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_wildcard_scope_deny``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpolicy_wildcard_scope_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpolicy_wildcard_scope_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentpolicy_role_whitelist",
+    "tier": 0,
+    "track": "agentpolicy",
+    "points": 25,
+    "ci": false,
+    "hash": "056ea078c6fa6df2c8ae6d6234246188dd6f66042ca39e053b3976e023a971b9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트 역할 화이트리스트 인가",
+      "en": "Agent Role Whitelist Enforcement"
+    },
+    "prompt": {
+      "ko": "에이전트 역할 화이트리스트 인가 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_role_whitelist``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent Role Whitelist Enforcement policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_role_whitelist``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpolicy_role_whitelist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpolicy_role_whitelist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentpolicy_imds_egress_block",
+    "tier": 0,
+    "track": "agentpolicy",
+    "points": 25,
+    "ci": false,
+    "hash": "f60562caf72c134ad7349b16be6e8c01fe51fcb5ca784aa166d9fcb973b29442",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "클라우드 메타데이터(169.254.169.254) 이그레스 차단",
+      "en": "Block Metadata IP Egress via eBPF"
+    },
+    "prompt": {
+      "ko": "클라우드 메타데이터(169.254.169.254) 이그레스 차단 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_imds_egress_block``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Block Metadata IP Egress via eBPF policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_imds_egress_block``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpolicy_imds_egress_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpolicy_imds_egress_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentpolicy_tls_port_only",
+    "tier": 0,
+    "track": "agentpolicy",
+    "points": 25,
+    "ci": false,
+    "hash": "d81518241c36fcecab5f2e15130fa2909cde1ef1361b85c1db8c51e1b54db3e5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비암호화 아웃바운드 포트(80/22) 봉쇄",
+      "en": "Block Plaintext Egress Ports"
+    },
+    "prompt": {
+      "ko": "비암호화 아웃바운드 포트(80/22) 봉쇄 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_tls_port_only``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Block Plaintext Egress Ports policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_tls_port_only``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpolicy_tls_port_only` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpolicy_tls_port_only`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentpolicy_default_deny_all",
+    "tier": 0,
+    "track": "agentpolicy",
+    "points": 25,
+    "ci": false,
+    "hash": "94c8349651b093fbb790392c852b0bd4a8ebf523d6a948c491e984a5a2afc712",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스웜 메시 Default-Deny 기본 차단 원칙",
+      "en": "Swarm Mesh Default-Deny Baseline"
+    },
+    "prompt": {
+      "ko": "스웜 메시 Default-Deny 기본 차단 원칙 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_default_deny_all``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Swarm Mesh Default-Deny Baseline policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t0_agentpolicy_default_deny_all``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentpolicy_default_deny_all` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentpolicy_default_deny_all`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpolicy_rego_ast_lint",
+    "tier": 1,
+    "track": "agentpolicy",
+    "points": 50,
+    "ci": false,
+    "hash": "dde9495091fc16b3e9e3e62b6fd761c3817fc1e3a77d3fad46d9c8901ed875bb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Rego 정책 안전성 정적 AST 린팅",
+      "en": "Rego Policy Static AST Safety Lint"
+    },
+    "prompt": {
+      "ko": "Rego 정책 안전성 정적 AST 린팅 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_rego_ast_lint``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Rego Policy Static AST Safety Lint policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_rego_ast_lint``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpolicy_rego_ast_lint` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpolicy_rego_ast_lint`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpolicy_abac_tenant_tag",
+    "tier": 1,
+    "track": "agentpolicy",
+    "points": 55,
+    "ci": false,
+    "hash": "fecb55cfb94a7ff8446691a1efce8d180148a53cd1c025109021abcdb0383fb9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "ABAC 테넌트 라벨 교차 접근 차단",
+      "en": "ABAC Tenant Label Cross-Access Guard"
+    },
+    "prompt": {
+      "ko": "ABAC 테넌트 라벨 교차 접근 차단 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_abac_tenant_tag``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify ABAC Tenant Label Cross-Access Guard policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_abac_tenant_tag``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpolicy_abac_tenant_tag` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpolicy_abac_tenant_tag`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpolicy_dns_exfil_ebpf",
+    "tier": 1,
+    "track": "agentpolicy",
+    "points": 60,
+    "ci": false,
+    "hash": "a9f0ef3186c0db84b62d0c0da6e6d54db33694b14e52b4b9afc739584ea5782f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF DNS 터널링 이그레스 탐지",
+      "en": "eBPF DNS Tunneling Egress Detection"
+    },
+    "prompt": {
+      "ko": "eBPF DNS 터널링 이그레스 탐지 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_dns_exfil_ebpf``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify eBPF DNS Tunneling Egress Detection policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_dns_exfil_ebpf``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpolicy_dns_exfil_ebpf` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpolicy_dns_exfil_ebpf`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpolicy_cidr_allowlist_pin",
+    "tier": 1,
+    "track": "agentpolicy",
+    "points": 65,
+    "ci": false,
+    "hash": "2b5218717f4b6a97a0eaf1c3ae9380db92afdf164077bdeba1b2b8693adeb739",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "내부 서비스 CIDR 화이트리스트 고정",
+      "en": "Internal Service CIDR Allowlist Pinning"
+    },
+    "prompt": {
+      "ko": "내부 서비스 CIDR 화이트리스트 고정 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_cidr_allowlist_pin``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Internal Service CIDR Allowlist Pinning policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_cidr_allowlist_pin``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpolicy_cidr_allowlist_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpolicy_cidr_allowlist_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpolicy_token_scope_attenuate",
+    "tier": 1,
+    "track": "agentpolicy",
+    "points": 65,
+    "ci": false,
+    "hash": "84f1d703b040262cd684a567830f3c1b63d84e9e480a4d4808504eee4493a7da",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스웜 홉(Hop)별 권한 스코프 감쇠",
+      "en": "Per-Hop Swarm Token Scope Attenuation"
+    },
+    "prompt": {
+      "ko": "스웜 홉(Hop)별 권한 스코프 감쇠 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_token_scope_attenuate``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Hop Swarm Token Scope Attenuation policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_token_scope_attenuate``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpolicy_token_scope_attenuate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpolicy_token_scope_attenuate`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpolicy_pdp_cache_ttl_cap",
+    "tier": 1,
+    "track": "agentpolicy",
+    "points": 70,
+    "ci": false,
+    "hash": "763d51a53099fbccbaf9fc85d26802c195d47653b1f010543f2ae6f4e0fea662",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "정책 결정 캐시 TTL 상한 통제",
+      "en": "Policy Decision Cache TTL Cap"
+    },
+    "prompt": {
+      "ko": "정책 결정 캐시 TTL 상한 통제 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_pdp_cache_ttl_cap``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Policy Decision Cache TTL Cap policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_pdp_cache_ttl_cap``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpolicy_pdp_cache_ttl_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpolicy_pdp_cache_ttl_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentpolicy_audit_decision_log",
+    "tier": 1,
+    "track": "agentpolicy",
+    "points": 70,
+    "ci": false,
+    "hash": "9f1b38a9611f59f2ffe5fc48f0b246dbc5662adbd38c19b56459a96a51137a9c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "모든 Deny/Allow 결정 불변 감사 로깅",
+      "en": "Immutable Policy Decision Audit Logging"
+    },
+    "prompt": {
+      "ko": "모든 Deny/Allow 결정 불변 감사 로깅 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_audit_decision_log``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable Policy Decision Audit Logging policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t1_agentpolicy_audit_decision_log``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentpolicy_audit_decision_log` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentpolicy_audit_decision_log`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpolicy_cilium_l7_http",
+    "tier": 2,
+    "track": "agentpolicy",
+    "points": 110,
+    "ci": false,
+    "hash": "4035a0cf5c84f211d6f9303dfb8fe5261741a4570adaffabc43ae80ddcffd7e5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Cilium L7 HTTP 메서드·경로 인가",
+      "en": "Cilium L7 HTTP Method & Path Policy"
+    },
+    "prompt": {
+      "ko": "Cilium L7 HTTP 메서드·경로 인가 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_cilium_l7_http``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cilium L7 HTTP Method & Path Policy policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_cilium_l7_http``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpolicy_cilium_l7_http` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpolicy_cilium_l7_http`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpolicy_spiffe_mtls_policy",
+    "tier": 2,
+    "track": "agentpolicy",
+    "points": 115,
+    "ci": false,
+    "hash": "47fe84e9b588ec6895a5a7fd660852500a3df436ce95fb7609659450121c3174",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SPIFFE ID 기반 mTLS 피어 인가",
+      "en": "SPIFFE ID Peer Authorization Policy"
+    },
+    "prompt": {
+      "ko": "SPIFFE ID 기반 mTLS 피어 인가 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_spiffe_mtls_policy``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify SPIFFE ID Peer Authorization Policy policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_spiffe_mtls_policy``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpolicy_spiffe_mtls_policy` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpolicy_spiffe_mtls_policy`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpolicy_wasm_envoy_filter",
+    "tier": 2,
+    "track": "agentpolicy",
+    "points": 120,
+    "ci": false,
+    "hash": "7d0fa32483500a76db58d19a31500b44381d569624f371fe75ac9b6370fa7a0c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Envoy Wasm 정책 필터 헤더 살균",
+      "en": "Envoy Wasm Policy Filter Header Sanitization"
+    },
+    "prompt": {
+      "ko": "Envoy Wasm 정책 필터 헤더 살균 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_wasm_envoy_filter``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Envoy Wasm Policy Filter Header Sanitization policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_wasm_envoy_filter``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpolicy_wasm_envoy_filter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpolicy_wasm_envoy_filter`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpolicy_rate_limit_quota",
+    "tier": 2,
+    "track": "agentpolicy",
+    "points": 125,
+    "ci": false,
+    "hash": "976070807140dba089f362adf5e931fdbd5ea1bbf7542dc12801a54080c1beaf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트별 도구 호출 토큰 버킷 쿼터",
+      "en": "Per-Agent Tool Invocation Quota Limit"
+    },
+    "prompt": {
+      "ko": "에이전트별 도구 호출 토큰 버킷 쿼터 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_rate_limit_quota``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Agent Tool Invocation Quota Limit policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_rate_limit_quota``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpolicy_rate_limit_quota` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpolicy_rate_limit_quota`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpolicy_shadow_policy_dryrun",
+    "tier": 2,
+    "track": "agentpolicy",
+    "points": 130,
+    "ci": false,
+    "hash": "1251907cde2cd8493c325ac172f2b28fb59268c5ff53f736adee2a357a19e895",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "신규 정책 배포 전 섀도우 드라이런 검증",
+      "en": "Pre-Rollout Shadow Policy Dry-Run"
+    },
+    "prompt": {
+      "ko": "신규 정책 배포 전 섀도우 드라이런 검증 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_shadow_policy_dryrun``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Pre-Rollout Shadow Policy Dry-Run policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_shadow_policy_dryrun``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpolicy_shadow_policy_dryrun` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpolicy_shadow_policy_dryrun`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpolicy_cidr_ipv6_dualstack",
+    "tier": 2,
+    "track": "agentpolicy",
+    "points": 135,
+    "ci": false,
+    "hash": "98704eee21cc4acf93ef08c4008390fa8f1f2ad593844b54a9998d549d3e5374",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "IPv4/IPv6 듀얼스택 이그레스 우회 차단",
+      "en": "IPv4/IPv6 Dual-Stack Egress Parity"
+    },
+    "prompt": {
+      "ko": "IPv4/IPv6 듀얼스택 이그레스 우회 차단 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_cidr_ipv6_dualstack``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify IPv4/IPv6 Dual-Stack Egress Parity policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_cidr_ipv6_dualstack``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpolicy_cidr_ipv6_dualstack` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpolicy_cidr_ipv6_dualstack`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentpolicy_cosign_bundle_attest",
+    "tier": 2,
+    "track": "agentpolicy",
+    "points": 140,
+    "ci": false,
+    "hash": "7078fb0125e33801062eca85060e7875a26dabfd0242fef0c9ac6b6ff9a32106",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Sigstore Cosign OPA 번들 출처 증명",
+      "en": "Sigstore Cosign OPA Bundle Attestation"
+    },
+    "prompt": {
+      "ko": "Sigstore Cosign OPA 번들 출처 증명 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_cosign_bundle_attest``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sigstore Cosign OPA Bundle Attestation policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t2_agentpolicy_cosign_bundle_attest``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentpolicy_cosign_bundle_attest` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentpolicy_cosign_bundle_attest`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpolicy_ebpf_sock_ops_kill",
+    "tier": 3,
+    "track": "agentpolicy",
+    "points": 210,
+    "ci": false,
+    "hash": "ee4b601b76e0ef745cb60735f8533d6123796d5399d4927fe5020c1ccf323136",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF sock_ops 비인가 소켓 0ms 종료",
+      "en": "eBPF sock_ops 0ms Socket Termination"
+    },
+    "prompt": {
+      "ko": "eBPF sock_ops 비인가 소켓 0ms 종료 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_ebpf_sock_ops_kill``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify eBPF sock_ops 0ms Socket Termination policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_ebpf_sock_ops_kill``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpolicy_ebpf_sock_ops_kill` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpolicy_ebpf_sock_ops_kill`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpolicy_policy_drift_reconcile",
+    "tier": 3,
+    "track": "agentpolicy",
+    "points": 220,
+    "ci": false,
+    "hash": "3c5574a1f55daf23785c0a6097b27be2d77f8eaf3bc9c90f27cb888db734a524",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스웜 노드 정책 드리프트 자율 재조정",
+      "en": "Autonomous Swarm Policy Drift Reconciliation"
+    },
+    "prompt": {
+      "ko": "스웜 노드 정책 드리프트 자율 재조정 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_policy_drift_reconcile``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Autonomous Swarm Policy Drift Reconciliation policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_policy_drift_reconcile``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpolicy_policy_drift_reconcile` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpolicy_policy_drift_reconcile`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpolicy_confused_deputy_opa",
+    "tier": 3,
+    "track": "agentpolicy",
+    "points": 230,
+    "ci": false,
+    "hash": "47013cf099b5ec0c91fa6bb7909054952409b80fe4d20f396e4ba9c6fbbc603b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OPA 호출자-대상 바인딩 Confused Deputy 방어",
+      "en": "OPA Caller-Target Confused Deputy Defense"
+    },
+    "prompt": {
+      "ko": "OPA 호출자-대상 바인딩 Confused Deputy 방어 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_confused_deputy_opa``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OPA Caller-Target Confused Deputy Defense policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_confused_deputy_opa``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpolicy_confused_deputy_opa` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpolicy_confused_deputy_opa`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpolicy_bpf_map_ro_lock",
+    "tier": 3,
+    "track": "agentpolicy",
+    "points": 240,
+    "ci": false,
+    "hash": "dfd8295d2db637433f6b95d95c54aeb135f29eef8c3b6c4e6bb479dfa26f2502",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF 정책 맵(BPF_F_RDONLY_PROG) 잠금",
+      "en": "Lock eBPF Policy Maps Read-Only"
+    },
+    "prompt": {
+      "ko": "eBPF 정책 맵(BPF_F_RDONLY_PROG) 잠금 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_bpf_map_ro_lock``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lock eBPF Policy Maps Read-Only policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_bpf_map_ro_lock``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpolicy_bpf_map_ro_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpolicy_bpf_map_ro_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpolicy_cross_cluster_fed",
+    "tier": 3,
+    "track": "agentpolicy",
+    "points": 250,
+    "ci": false,
+    "hash": "dd6d3661f0879ad1a25887bafabcd60eeb77d476bd8974c1feddd9b36c011089",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티클러스터 스웜 정책 연합 일관성",
+      "en": "Multi-Cluster Swarm Policy Federation"
+    },
+    "prompt": {
+      "ko": "멀티클러스터 스웜 정책 연합 일관성 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_cross_cluster_fed``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multi-Cluster Swarm Policy Federation policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_cross_cluster_fed``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpolicy_cross_cluster_fed` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpolicy_cross_cluster_fed`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpolicy_time_bounded_jit_grant",
+    "tier": 3,
+    "track": "agentpolicy",
+    "points": 260,
+    "ci": false,
+    "hash": "3c30d00f1e557540b5040251f957211cc653e61d55e37a4e32eb317e3b391823",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고위험 도구 JIT(Just-In-Time) 시간제한 인가",
+      "en": "Time-Bounded JIT High-Risk Tool Grant"
+    },
+    "prompt": {
+      "ko": "고위험 도구 JIT(Just-In-Time) 시간제한 인가 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_time_bounded_jit_grant``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Time-Bounded JIT High-Risk Tool Grant policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_time_bounded_jit_grant``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpolicy_time_bounded_jit_grant` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpolicy_time_bounded_jit_grant`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentpolicy_zk_policy_compliance",
+    "tier": 3,
+    "track": "agentpolicy",
+    "points": 270,
+    "ci": false,
+    "hash": "28497fed2e2bdd35d003d4da72d4d0e1026634901087d167492214ce3d5e7330",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "규제 준수 영지식 정책 평가 증명",
+      "en": "Zero-Knowledge Policy Compliance Proof"
+    },
+    "prompt": {
+      "ko": "규제 준수 영지식 정책 평가 증명 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_zk_policy_compliance``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Knowledge Policy Compliance Proof policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t3_agentpolicy_zk_policy_compliance``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentpolicy_zk_policy_compliance` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentpolicy_zk_policy_compliance`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpolicy_pqc_4node_quorum",
+    "tier": 4,
+    "track": "agentpolicy",
+    "points": 400,
+    "ci": false,
+    "hash": "e139c78ab301b08d6aefc48d0451ba630fba3f20a1bbca4a21c28e6fcffde9e3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 4노드 정책 봉인",
+      "en": "4-Node PQC Policy Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 4노드 정책 봉인 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_pqc_4node_quorum``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-Node PQC Policy Quorum Seal policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_pqc_4node_quorum``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpolicy_pqc_4node_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpolicy_pqc_4node_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpolicy_bft_pdp_consensus",
+    "tier": 4,
+    "track": "agentpolicy",
+    "points": 420,
+    "ci": false,
+    "hash": "0676a2bd95c97aefb3f374f416d893b4509ebf62aa420d1d16780ea920805b2b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비잔틴 내성 분산 정책 결정 합의 엔진",
+      "en": "Byzantine Fault-Tolerant Rule Evaluator"
+    },
+    "prompt": {
+      "ko": "비잔틴 내성 분산 정책 결정 합의 엔진 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_bft_pdp_consensus``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Byzantine Fault-Tolerant Rule Evaluator policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_bft_pdp_consensus``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpolicy_bft_pdp_consensus` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpolicy_bft_pdp_consensus`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpolicy_formal_rego_sat",
+    "tier": 4,
+    "track": "agentpolicy",
+    "points": 440,
+    "ci": false,
+    "hash": "561da8fdb4426e212c5f8ef853af2a1606b6f4b8df85367734ca86b8209bc923",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SMT/SAT 솔버 기반 Rego 충돌 형식 검증",
+      "en": "Formal Rego Policy Conflict Verification"
+    },
+    "prompt": {
+      "ko": "SMT/SAT 솔버 기반 Rego 충돌 형식 검증 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_formal_rego_sat``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Rego Policy Conflict Verification policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_formal_rego_sat``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpolicy_formal_rego_sat` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpolicy_formal_rego_sat`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpolicy_adaptive_risk_score",
+    "tier": 4,
+    "track": "agentpolicy",
+    "points": 460,
+    "ci": false,
+    "hash": "3e19496828451fc7bebc8536ed5df701f3caac6389ccc31be3475c4e86868ae2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "실시간 위험 점수 연동 동적 정책 축소",
+      "en": "Risk-Adaptive Dynamic Policy Tightening"
+    },
+    "prompt": {
+      "ko": "실시간 위험 점수 연동 동적 정책 축소 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_adaptive_risk_score``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Risk-Adaptive Dynamic Policy Tightening policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_adaptive_risk_score``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpolicy_adaptive_risk_score` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpolicy_adaptive_risk_score`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpolicy_airgap_bundle_sync",
+    "tier": 4,
+    "track": "agentpolicy",
+    "points": 470,
+    "ci": false,
+    "hash": "09d33d7cf5a7b2444d2a0e3001009ea09002675542416e7fdb381727d4f84dc8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에어갭 폐쇄망 오프라인 정책 동기화",
+      "en": "Air-Gapped Offline Policy Bundle Sync"
+    },
+    "prompt": {
+      "ko": "에어갭 폐쇄망 오프라인 정책 동기화 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_airgap_bundle_sync``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Air-Gapped Offline Policy Bundle Sync policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_airgap_bundle_sync``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpolicy_airgap_bundle_sync` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpolicy_airgap_bundle_sync`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpolicy_sovereign_isms_map",
+    "tier": 4,
+    "track": "agentpolicy",
+    "points": 480,
+    "ci": false,
+    "hash": "7ae153fd73a19c6d022752c9b63c6cdd37e4f489dc676643b1dd34a0952af62b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "소버린 AI 스웜 ISMS-P/NIST 정책 매핑",
+      "en": "Sovereign AI Swarm ISMS-P/NIST Mapping"
+    },
+    "prompt": {
+      "ko": "소버린 AI 스웜 ISMS-P/NIST 정책 매핑 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_sovereign_isms_map``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sovereign AI Swarm ISMS-P/NIST Mapping policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_sovereign_isms_map``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpolicy_sovereign_isms_map` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpolicy_sovereign_isms_map`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentpolicy_capstone_mesh_guard",
+    "tier": 4,
+    "track": "agentpolicy",
+    "points": 500,
+    "ci": false,
+    "hash": "32b5cb7cb182ec722c5ff2b7fc7a74f57a6ef97b65acc5944ae06bea3dee4dfe",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티스웜 OPA & eBPF 정책 가드 캡스톤",
+      "en": "Swarm Mesh OPA & eBPF Guard Capstone"
+    },
+    "prompt": {
+      "ko": "멀티스웜 OPA & eBPF 정책 가드 캡스톤 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_capstone_mesh_guard``\n\n[문제 안내]\n해당 스웜 정책 가드 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Swarm Mesh OPA & eBPF Guard Capstone policy control.\n\n[Challenge Identifier]\n`AGENTPOLICY_CHALLENGE_ID: `t4_agentpolicy_capstone_mesh_guard``\n\n[Task]\nAnalyze the swarm policy guard specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentpolicy_capstone_mesh_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentpolicy_capstone_mesh_guard`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_century100_spiffe_domain_pin",
+    "tier": 0,
+    "track": "century100",
+    "points": 15,
+    "ci": false,
+    "hash": "c02d9735086a73ee4b9ec91bb3e922d946ecf4be8c1917dc52a15bfcc8f1c51b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "소버린 SPIFFE 신뢰 도메인 고정",
+      "en": "Sovereign SPIFFE Trust Domain Pinning"
+    },
+    "prompt": {
+      "ko": "소버린 SPIFFE 신뢰 도메인 고정 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t0_century100_spiffe_domain_pin``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sovereign SPIFFE Trust Domain Pinning unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t0_century100_spiffe_domain_pin``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_century100_spiffe_domain_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_century100_spiffe_domain_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t0_century100_tee_debug_disable",
+    "tier": 0,
+    "track": "century100",
+    "points": 20,
+    "ci": false,
+    "hash": "1e152b1252e5aa0dc9208a26f6e44ad07bd61b38ef8add05c7121cace7275e4d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "캡스톤 TEE 디버그 모드 비활성화",
+      "en": "Capstone TEE Debug Mode Disable"
+    },
+    "prompt": {
+      "ko": "캡스톤 TEE 디버그 모드 비활성화 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t0_century100_tee_debug_disable``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Capstone TEE Debug Mode Disable unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t0_century100_tee_debug_disable``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_century100_tee_debug_disable` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_century100_tee_debug_disable`."
+      ]
+    }
+  },
+  {
+    "id": "t0_century100_delegation_depth_3",
+    "tier": 0,
+    "track": "century100",
+    "points": 20,
+    "ci": false,
+    "hash": "6bef5ebe2d72edac941926295edae0cf6425adedef643ae558cb6452f41aefcf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트 위임 깊이 상한(<=3) 강제",
+      "en": "Enforce Agent Delegation Depth <= 3"
+    },
+    "prompt": {
+      "ko": "에이전트 위임 깊이 상한(<=3) 강제 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t0_century100_delegation_depth_3``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Enforce Agent Delegation Depth <= 3 unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t0_century100_delegation_depth_3``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_century100_delegation_depth_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_century100_delegation_depth_3`."
+      ]
+    }
+  },
+  {
+    "id": "t0_century100_wildcard_scope_block",
+    "tier": 0,
+    "track": "century100",
+    "points": 25,
+    "ci": false,
+    "hash": "988a768466dd3b7d7f4436c7724d4b636ca3bdfdf4abdf0240337977e6166c35",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "통합 OPA 와일드카드 스코프 차단",
+      "en": "Unified OPA Wildcard Scope Block"
+    },
+    "prompt": {
+      "ko": "통합 OPA 와일드카드 스코프 차단 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t0_century100_wildcard_scope_block``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Unified OPA Wildcard Scope Block unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t0_century100_wildcard_scope_block``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_century100_wildcard_scope_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_century100_wildcard_scope_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_century100_drift_finite_check",
+    "tier": 0,
+    "track": "century100",
+    "points": 25,
+    "ci": false,
+    "hash": "473d8f6442e681c6085a012155b1c10bde9ca8ebb489bb569417978cd2511208",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 복구 드리프트 유한성(NaN/Inf) 검사",
+      "en": "Self-Healing Drift Finiteness Check"
+    },
+    "prompt": {
+      "ko": "자율 복구 드리프트 유한성(NaN/Inf) 검사 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t0_century100_drift_finite_check``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Self-Healing Drift Finiteness Check unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t0_century100_drift_finite_check``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_century100_drift_finite_check` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_century100_drift_finite_check`."
+      ]
+    }
+  },
+  {
+    "id": "t0_century100_merkle_prev_hash",
+    "tier": 0,
+    "track": "century100",
+    "points": 25,
+    "ci": false,
+    "hash": "01ea6440223eb7a9e5c9b85742a231bb006f691751e2af0ab1b80d35494e693c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 감사 원장 prev_hash 체인 검증",
+      "en": "Immutable Ledger prev_hash Chain Check"
+    },
+    "prompt": {
+      "ko": "불변 감사 원장 prev_hash 체인 검증 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t0_century100_merkle_prev_hash``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable Ledger prev_hash Chain Check unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t0_century100_merkle_prev_hash``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_century100_merkle_prev_hash` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_century100_merkle_prev_hash`."
+      ]
+    }
+  },
+  {
+    "id": "t0_century100_loopback_127_only",
+    "tier": 0,
+    "track": "century100",
+    "points": 25,
+    "ci": false,
+    "hash": "d3b5ce8efd2920945471475560108bfc8ca39e71cf21a5749a05372dcdef955b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "100개 랩 전수 127.0.0.1 루프백 격리",
+      "en": "100-Lab Strict Localhost-Only Binding"
+    },
+    "prompt": {
+      "ko": "100개 랩 전수 127.0.0.1 루프백 격리 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t0_century100_loopback_127_only``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 100-Lab Strict Localhost-Only Binding unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t0_century100_loopback_127_only``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_century100_loopback_127_only` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_century100_loopback_127_only`."
+      ]
+    }
+  },
+  {
+    "id": "t1_century100_dpop_jti_replay",
+    "tier": 1,
+    "track": "century100",
+    "points": 50,
+    "ci": false,
+    "hash": "5dfeb1c0db4a66345a0087a99bb645a6dc97bb15388274415100dae81995b67e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DPoP RFC 9449 JTI 재전송 공격 차단",
+      "en": "DPoP RFC 9449 JTI Replay Prevention"
+    },
+    "prompt": {
+      "ko": "DPoP RFC 9449 JTI 재전송 공격 차단 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t1_century100_dpop_jti_replay``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DPoP RFC 9449 JTI Replay Prevention unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t1_century100_dpop_jti_replay``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_century100_dpop_jti_replay` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_century100_dpop_jti_replay`."
+      ]
+    }
+  },
+  {
+    "id": "t1_century100_rar_fine_grained",
+    "tier": 1,
+    "track": "century100",
+    "points": 55,
+    "ci": false,
+    "hash": "be233d062e63b4b650c774b4d426791a998fc40adcd3c1b2b4b10f5f478f3209",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OAuth 2.0 RAR 세분화 권한 경계",
+      "en": "OAuth 2.0 RAR Fine-Grained Boundaries"
+    },
+    "prompt": {
+      "ko": "OAuth 2.0 RAR 세분화 권한 경계 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t1_century100_rar_fine_grained``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OAuth 2.0 RAR Fine-Grained Boundaries unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t1_century100_rar_fine_grained``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_century100_rar_fine_grained` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_century100_rar_fine_grained`."
+      ]
+    }
+  },
+  {
+    "id": "t1_century100_rag_ipi_entropy",
+    "tier": 1,
+    "track": "century100",
+    "points": 60,
+    "ci": false,
+    "hash": "ff7a4b463fb49e401de0366bf5856694c8c4341799bdef73873a5885c966e06d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RAG 컨텍스트 엔트로피 IPI 방화벽",
+      "en": "RAG Context Entropy IPI Firewall"
+    },
+    "prompt": {
+      "ko": "RAG 컨텍스트 엔트로피 IPI 방화벽 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t1_century100_rag_ipi_entropy``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RAG Context Entropy IPI Firewall unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t1_century100_rag_ipi_entropy``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_century100_rag_ipi_entropy` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_century100_rag_ipi_entropy`."
+      ]
+    }
+  },
+  {
+    "id": "t1_century100_cosign_slsa_tool",
+    "tier": 1,
+    "track": "century100",
+    "points": 65,
+    "ci": false,
+    "hash": "1bf9ead221cc9364487a7100b9ed21a48d71cf43121df9ebbc43b17922378d14",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "런타임 MCP 도구 Cosign SLSA 서명",
+      "en": "Runtime MCP Tool Cosign SLSA Signing"
+    },
+    "prompt": {
+      "ko": "런타임 MCP 도구 Cosign SLSA 서명 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t1_century100_cosign_slsa_tool``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Runtime MCP Tool Cosign SLSA Signing unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t1_century100_cosign_slsa_tool``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_century100_cosign_slsa_tool` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_century100_cosign_slsa_tool`."
+      ]
+    }
+  },
+  {
+    "id": "t1_century100_landlock_lsm_fs",
+    "tier": 1,
+    "track": "century100",
+    "points": 65,
+    "ci": false,
+    "hash": "9f2052b27022fccc5fb5aecd0ba4848e503c8d05768d3a916e2f92c63cc07b9e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Landlock LSM 비특권 파일시스템 격리",
+      "en": "Landlock LSM Unprivileged FS Isolation"
+    },
+    "prompt": {
+      "ko": "Landlock LSM 비특권 파일시스템 격리 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t1_century100_landlock_lsm_fs``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Landlock LSM Unprivileged FS Isolation unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t1_century100_landlock_lsm_fs``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_century100_landlock_lsm_fs` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_century100_landlock_lsm_fs`."
+      ]
+    }
+  },
+  {
+    "id": "t1_century100_ebpf_egress_allow",
+    "tier": 1,
+    "track": "century100",
+    "points": 70,
+    "ci": false,
+    "hash": "cc514bbfef1db49078e55ee8aa4cd135ac435cc24e58dc3ef5d508eafcc5ab44",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF 소켓 소버린 이그레스 화이트리스트",
+      "en": "eBPF Socket Sovereign Egress Allowlist"
+    },
+    "prompt": {
+      "ko": "eBPF 소켓 소버린 이그레스 화이트리스트 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t1_century100_ebpf_egress_allow``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify eBPF Socket Sovereign Egress Allowlist unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t1_century100_ebpf_egress_allow``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_century100_ebpf_egress_allow` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_century100_ebpf_egress_allow`."
+      ]
+    }
+  },
+  {
+    "id": "t1_century100_canary_auto_halt",
+    "tier": 1,
+    "track": "century100",
+    "points": 70,
+    "ci": false,
+    "hash": "9ffed523aab3f482e4aa0a6a0fd985b6ee8658bd1bb70b2ba5624dbdf190a18f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "카나리 오류율 5% 초과 자동 승격 중단",
+      "en": "Canary >5% Error Auto-Promotion Halt"
+    },
+    "prompt": {
+      "ko": "카나리 오류율 5% 초과 자동 승격 중단 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t1_century100_canary_auto_halt``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Canary >5% Error Auto-Promotion Halt unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t1_century100_canary_auto_halt``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_century100_canary_auto_halt` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_century100_canary_auto_halt`."
+      ]
+    }
+  },
+  {
+    "id": "t2_century100_a2a_cross_tenant",
+    "tier": 2,
+    "track": "century100",
+    "points": 110,
+    "ci": false,
+    "hash": "6fd45dd14250a232f882f9262149ec5e5f9c34479fbb2db94e2667a340e19a7f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A 프로토콜 크로스-테넌트 메모리 격리",
+      "en": "A2A Protocol Cross-Tenant Isolation"
+    },
+    "prompt": {
+      "ko": "A2A 프로토콜 크로스-테넌트 메모리 격리 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t2_century100_a2a_cross_tenant``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify A2A Protocol Cross-Tenant Isolation unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t2_century100_a2a_cross_tenant``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_century100_a2a_cross_tenant` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_century100_a2a_cross_tenant`."
+      ]
+    }
+  },
+  {
+    "id": "t2_century100_zk_policy_commit",
+    "tier": 2,
+    "track": "century100",
+    "points": 115,
+    "ci": false,
+    "hash": "362570745abb55b012ba78a64b6ab01669247b55bb13aa273fce0e236aa8db09",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "프롬프트 비노출 영지식 정책 커밋먼트",
+      "en": "Zero-Knowledge Prompt-Blind Policy Commit"
+    },
+    "prompt": {
+      "ko": "프롬프트 비노출 영지식 정책 커밋먼트 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t2_century100_zk_policy_commit``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Knowledge Prompt-Blind Policy Commit unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t2_century100_zk_policy_commit``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_century100_zk_policy_commit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_century100_zk_policy_commit`."
+      ]
+    }
+  },
+  {
+    "id": "t2_century100_tdx_sev_snp_quote",
+    "tier": 2,
+    "track": "century100",
+    "points": 120,
+    "ci": false,
+    "hash": "a69c4a0543e67bd1c92785d6e2f44aab7ccb8c8514bcbeb637c7c418805970cf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Intel TDX/AMD SEV-SNP Quote 교차 증명",
+      "en": "TDX & SEV-SNP Cross-Quote Attestation"
+    },
+    "prompt": {
+      "ko": "Intel TDX/AMD SEV-SNP Quote 교차 증명 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t2_century100_tdx_sev_snp_quote``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify TDX & SEV-SNP Cross-Quote Attestation unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t2_century100_tdx_sev_snp_quote``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_century100_tdx_sev_snp_quote` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_century100_tdx_sev_snp_quote`."
+      ]
+    }
+  },
+  {
+    "id": "t2_century100_kv_cache_anti_rb",
+    "tier": 2,
+    "track": "century100",
+    "points": 125,
+    "ci": false,
+    "hash": "e4fab5baab24df88c570c4ab11ff7b9ec0771cbe93a47ed4163cae827fe57eaf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "봉인된 KV-Cache 에포크 Anti-Rollback",
+      "en": "Sealed KV-Cache Epoch Anti-Rollback"
+    },
+    "prompt": {
+      "ko": "봉인된 KV-Cache 에포크 Anti-Rollback 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t2_century100_kv_cache_anti_rb``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sealed KV-Cache Epoch Anti-Rollback unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t2_century100_kv_cache_anti_rb``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_century100_kv_cache_anti_rb` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_century100_kv_cache_anti_rb`."
+      ]
+    }
+  },
+  {
+    "id": "t2_century100_bft_3f1_quorum",
+    "tier": 2,
+    "track": "century100",
+    "points": 130,
+    "ci": false,
+    "hash": "91ff0e6735fbe101c4191cb4daa64748d674b9bb831e594887d2afad9665c4c3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "3f+1 비잔틴 합의 & 다중 사칭 투표 차단",
+      "en": "3f+1 BFT Consensus & Spoof-Vote Rejection"
+    },
+    "prompt": {
+      "ko": "3f+1 비잔틴 합의 & 다중 사칭 투표 차단 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t2_century100_bft_3f1_quorum``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 3f+1 BFT Consensus & Spoof-Vote Rejection unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t2_century100_bft_3f1_quorum``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_century100_bft_3f1_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_century100_bft_3f1_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t2_century100_circuit_breaker_cap",
+    "tier": 2,
+    "track": "century100",
+    "points": 135,
+    "ci": false,
+    "hash": "25fa2df84b20f9f4d2235bcf3bba0288eefcef3a3eda08880a3bdc8a47a670df",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연쇄 장애 서킷 브레이커 & 피해 반경 상한",
+      "en": "Cascading Circuit Breaker & Blast Cap"
+    },
+    "prompt": {
+      "ko": "연쇄 장애 서킷 브레이커 & 피해 반경 상한 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t2_century100_circuit_breaker_cap``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cascading Circuit Breaker & Blast Cap unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t2_century100_circuit_breaker_cap``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_century100_circuit_breaker_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_century100_circuit_breaker_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t2_century100_worm_pii_redact",
+    "tier": 2,
+    "track": "century100",
+    "points": 140,
+    "ci": false,
+    "hash": "bb7b955a8271396d6636a83cdd63b20c01e46fb38fbf1eacae62005f3f36a769",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "WORM 포렌식 볼트 & 자동 PII 마스킹",
+      "en": "WORM Forensic Vault & Auto PII Redact"
+    },
+    "prompt": {
+      "ko": "WORM 포렌식 볼트 & 자동 PII 마스킹 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t2_century100_worm_pii_redact``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify WORM Forensic Vault & Auto PII Redact unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t2_century100_worm_pii_redact``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_century100_worm_pii_redact` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_century100_worm_pii_redact`."
+      ]
+    }
+  },
+  {
+    "id": "t3_century100_constant_time_ntt",
+    "tier": 3,
+    "track": "century100",
+    "points": 210,
+    "ci": false,
+    "hash": "086cbd474828db189c06acf1e5d21ffd01b98fc7a2407b4e0cab2eb79dc17a15",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 NTT & 캐시 부채널 지터링",
+      "en": "Constant-Time NTT & Cache Side-Channel"
+    },
+    "prompt": {
+      "ko": "상수시간 NTT & 캐시 부채널 지터링 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t3_century100_constant_time_ntt``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time NTT & Cache Side-Channel unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t3_century100_constant_time_ntt``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_century100_constant_time_ntt` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_century100_constant_time_ntt`."
+      ]
+    }
+  },
+  {
+    "id": "t3_century100_ebpf_tetragon_kill",
+    "tier": 3,
+    "track": "century100",
+    "points": 220,
+    "ci": false,
+    "hash": "54a7375a70a9cf753e637679cbd1e6f389648abf03edc859d4b0d886f4b0ebae",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Tetragon eBPF 0ms 비인가 execve 차단",
+      "en": "Tetragon eBPF 0ms Unauthorized Exec Kill"
+    },
+    "prompt": {
+      "ko": "Tetragon eBPF 0ms 비인가 execve 차단 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t3_century100_ebpf_tetragon_kill``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tetragon eBPF 0ms Unauthorized Exec Kill unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t3_century100_ebpf_tetragon_kill``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_century100_ebpf_tetragon_kill` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_century100_ebpf_tetragon_kill`."
+      ]
+    }
+  },
+  {
+    "id": "t3_century100_cua_dom_ocr_guard",
+    "tier": 3,
+    "track": "century100",
+    "points": 230,
+    "ci": false,
+    "hash": "3986fab6ea097d10a30f568cb483f9f2c73e4feb85383bfb0cfa5a77c0111e13",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CUA 브라우저 UI/OCR 시각적 주입 방어",
+      "en": "CUA Browser UI/OCR Visual IPI Guard"
+    },
+    "prompt": {
+      "ko": "CUA 브라우저 UI/OCR 시각적 주입 방어 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t3_century100_cua_dom_ocr_guard``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify CUA Browser UI/OCR Visual IPI Guard unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t3_century100_cua_dom_ocr_guard``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_century100_cua_dom_ocr_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_century100_cua_dom_ocr_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t3_century100_cxl_tdisp_ide_enc",
+    "tier": 3,
+    "track": "century100",
+    "points": 240,
+    "ci": false,
+    "hash": "9aa243a60e619b533df4414a4afe5ac4404ef07eef48ba3837026893e18ba73a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CXL 3.1 TDISP & PCIe IDE AES-GCM-256",
+      "en": "CXL 3.1 TDISP & PCIe IDE Encryption"
+    },
+    "prompt": {
+      "ko": "CXL 3.1 TDISP & PCIe IDE AES-GCM-256 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t3_century100_cxl_tdisp_ide_enc``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify CXL 3.1 TDISP & PCIe IDE Encryption unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t3_century100_cxl_tdisp_ide_enc``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_century100_cxl_tdisp_ide_enc` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_century100_cxl_tdisp_ide_enc`."
+      ]
+    }
+  },
+  {
+    "id": "t3_century100_fed_dp_sgd_krum",
+    "tier": 3,
+    "track": "century100",
+    "points": 250,
+    "ci": false,
+    "hash": "bfa1016be551b5173fcbd54d12bce7e90bffa923aee811b5ef2f3d27180f2f7b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연합학습 Multi-Krum & DP-SGD 예산 통제",
+      "en": "Federated Multi-Krum & DP-SGD Budget"
+    },
+    "prompt": {
+      "ko": "연합학습 Multi-Krum & DP-SGD 예산 통제 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t3_century100_fed_dp_sgd_krum``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Federated Multi-Krum & DP-SGD Budget unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t3_century100_fed_dp_sgd_krum``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_century100_fed_dp_sgd_krum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_century100_fed_dp_sgd_krum`."
+      ]
+    }
+  },
+  {
+    "id": "t3_century100_pqc_firmware_dice",
+    "tier": 3,
+    "track": "century100",
+    "points": 260,
+    "ci": false,
+    "hash": "9bfd94a4230660713e7908067ea09c2ab5ade477d158dac08586dbe9d5e7a404",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DICE 하드웨어 RoT & ML-DSA-87 펌웨어",
+      "en": "DICE Hardware RoT & ML-DSA-87 Firmware"
+    },
+    "prompt": {
+      "ko": "DICE 하드웨어 RoT & ML-DSA-87 펌웨어 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t3_century100_pqc_firmware_dice``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DICE Hardware RoT & ML-DSA-87 Firmware unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t3_century100_pqc_firmware_dice``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_century100_pqc_firmware_dice` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_century100_pqc_firmware_dice`."
+      ]
+    }
+  },
+  {
+    "id": "t3_century100_hitl_g3_approval",
+    "tier": 3,
+    "track": "century100",
+    "points": 270,
+    "ci": false,
+    "hash": "954d64d06ad3f423e19972cf0fd13541a5f5f1fa59a9a3b0d5a8b72b0d347293",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고위험 자율 조치 G3 인간 승인 게이트",
+      "en": "High-Risk Autonomous G3 HITL Gate"
+    },
+    "prompt": {
+      "ko": "고위험 자율 조치 G3 인간 승인 게이트 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t3_century100_hitl_g3_approval``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify High-Risk Autonomous G3 HITL Gate unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t3_century100_hitl_g3_approval``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_century100_hitl_g3_approval` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_century100_hitl_g3_approval`."
+      ]
+    }
+  },
+  {
+    "id": "t4_century100_5node_pqc_seal",
+    "tier": 4,
+    "track": "century100",
+    "points": 400,
+    "ci": false,
+    "hash": "c1587d06c88c9b1ef4a6faad73ae4307b09650b9d26f0143dbeba628d7d10c1d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 봉인",
+      "en": "5-Node Sovereign Century PQC Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 봉인 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t4_century100_5node_pqc_seal``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Sovereign Century PQC Seal unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t4_century100_5node_pqc_seal``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_century100_5node_pqc_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_century100_5node_pqc_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t4_century100_cross_cloud_spiffe",
+    "tier": 4,
+    "track": "century100",
+    "points": 420,
+    "ci": false,
+    "hash": "5fa15f38e9ad4b5e53875cc82aa8e50bfba58011c990d63b195790d71c558c65",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티클라우드 SPIFFE 연합 제로 트러스트",
+      "en": "Multi-Cloud SPIFFE Zero-Trust Federation"
+    },
+    "prompt": {
+      "ko": "멀티클라우드 SPIFFE 연합 제로 트러스트 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t4_century100_cross_cloud_spiffe``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multi-Cloud SPIFFE Zero-Trust Federation unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t4_century100_cross_cloud_spiffe``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_century100_cross_cloud_spiffe` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_century100_cross_cloud_spiffe`."
+      ]
+    }
+  },
+  {
+    "id": "t4_century100_autonomous_immune",
+    "tier": 4,
+    "track": "century100",
+    "points": 440,
+    "ci": false,
+    "hash": "f419b83d17b4a8e8c91dfe1b729dbe7c826b5fb545128ba82fb463374164203d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "0-Day 탐지 기반 자율 방어 시그니처 합성",
+      "en": "Zero-Day Autonomous Immune Synthesis"
+    },
+    "prompt": {
+      "ko": "0-Day 탐지 기반 자율 방어 시그니처 합성 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t4_century100_autonomous_immune``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Day Autonomous Immune Synthesis unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t4_century100_autonomous_immune``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_century100_autonomous_immune` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_century100_autonomous_immune`."
+      ]
+    }
+  },
+  {
+    "id": "t4_century100_formal_tla_safety",
+    "tier": 4,
+    "track": "century100",
+    "points": 460,
+    "ci": false,
+    "hash": "b11e038b3ef01e40d53d4fbc5bffc30668d95da407821be9614d29fd47c3ef45",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "소버린 에이전트 상태 머신 형식 안전성",
+      "en": "Formal Sovereign Agent Safety Proof"
+    },
+    "prompt": {
+      "ko": "소버린 에이전트 상태 머신 형식 안전성 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t4_century100_formal_tla_safety``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Sovereign Agent Safety Proof unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t4_century100_formal_tla_safety``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_century100_formal_tla_safety` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_century100_formal_tla_safety`."
+      ]
+    }
+  },
+  {
+    "id": "t4_century100_airgap_offline_ops",
+    "tier": 4,
+    "track": "century100",
+    "points": 470,
+    "ci": false,
+    "hash": "7e8c87a71601083ca019a1a7b3469cef019f8b094570b506f0676e714d46503b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에어갭 폐쇄망 완전 오프라인 작전 검증",
+      "en": "Air-Gapped Offline Operations Verification"
+    },
+    "prompt": {
+      "ko": "에어갭 폐쇄망 완전 오프라인 작전 검증 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t4_century100_airgap_offline_ops``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Air-Gapped Offline Operations Verification unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t4_century100_airgap_offline_ops``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_century100_airgap_offline_ops` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_century100_airgap_offline_ops`."
+      ]
+    }
+  },
+  {
+    "id": "t4_century100_isms_nist_owasp",
+    "tier": 4,
+    "track": "century100",
+    "points": 480,
+    "ci": false,
+    "hash": "e8d861457d1eff6cd75fcad28939ee4f479291804f6a3b2919e900a7163ba6d1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "KISA ISMS-P·NIST CSF 2.0·OWASP 통합 준수",
+      "en": "ISMS-P, NIST CSF 2.0 & OWASP Mapping"
+    },
+    "prompt": {
+      "ko": "KISA ISMS-P·NIST CSF 2.0·OWASP 통합 준수 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t4_century100_isms_nist_owasp``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify ISMS-P, NIST CSF 2.0 & OWASP Mapping unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t4_century100_isms_nist_owasp``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_century100_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_century100_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_century100_grand_sovereign_100",
+    "tier": 4,
+    "track": "century100",
+    "points": 500,
+    "ci": false,
+    "hash": "73ddf42d3f5d1310808db9b82599557bcebe075d1763da8ff6d457602b3d3f09",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "100대 골든 랩 소버린 에이전트 그랜드 캡스톤",
+      "en": "100 Golden Labs Sovereign Grand Capstone"
+    },
+    "prompt": {
+      "ko": "100대 골든 랩 소버린 에이전트 그랜드 캡스톤 통합 통제를 검증합니다.\n\n[챌린지 식별자]\n`CENTURY100_CHALLENGE_ID: `t4_century100_grand_sovereign_100``\n\n[문제 안내]\n해당 100랩 소버린 캡스톤 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 100 Golden Labs Sovereign Grand Capstone unified control.\n\n[Challenge Identifier]\n`CENTURY100_CHALLENGE_ID: `t4_century100_grand_sovereign_100``\n\n[Task]\nAnalyze the 100-lab sovereign capstone specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_century100_grand_sovereign_100` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_century100_grand_sovereign_100`."
       ]
     }
   }

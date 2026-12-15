@@ -4628,6 +4628,165 @@ for (const id of AGENTHEAL_IDS) {
   });
 }
 
+
+const AGENTTEE_IDS = [
+  "t0_agenttee_debug_mode_reject",
+  "t0_agenttee_tcb_uptodate_check",
+  "t0_agenttee_mrenclave_whitelist",
+  "t0_agenttee_sealed_kv_hmac",
+  "t0_agenttee_epoch_anti_rollback",
+  "t0_agenttee_aes_xts_mem_enc",
+  "t0_agenttee_constant_time_ntt",
+  "t1_agenttee_page_fault_obfuscate",
+  "t1_agenttee_sev_snp_vmsa_seal",
+  "t1_agenttee_tdx_tdreport_quote",
+  "t1_agenttee_rmp_page_splicing",
+  "t1_agenttee_vcpu_msr_smuggling",
+  "t1_agenttee_flush_reload_jitter",
+  "t1_agenttee_ephemeral_session_key",
+  "t2_agenttee_kv_cache_zeroize",
+  "t2_agenttee_dma_iommu_isolation",
+  "t2_agenttee_hbm3_cc_gpu_attest",
+  "t2_agenttee_spiffe_tee_binding",
+  "t2_agenttee_ocall_ecall_sanitize",
+  "t2_agenttee_aead_prompt_ingress",
+  "t2_agenttee_nonce_replay_window",
+  "t3_agenttee_voltage_glitch_trap",
+  "t3_agenttee_speculative_spectre_fence",
+  "t3_agenttee_cold_boot_dram_scramble",
+  "t3_agenttee_nvram_monotonic_fuse",
+  "t3_agenttee_multi_tenant_llc_cat",
+  "t3_agenttee_debug_jtag_efuse_lock",
+  "t3_agenttee_ra_tls_mrenclave_pin",
+  "t4_agenttee_pqc_4node_quorum_seal",
+  "t4_agenttee_cross_tee_key_migration",
+  "t4_agenttee_zero_knowledge_quote_proof",
+  "t4_agenttee_byzantine_tee_committee",
+  "t4_agenttee_formal_isolation_tla",
+  "t4_agenttee_sovereign_cc_compliance",
+  "t4_agenttee_capstone_enclave_mesh"
+];
+
+for (const id of AGENTTEE_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTTEE_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agenttee_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
+
+const AGENTPOLICY_IDS = [
+  "t0_agentpolicy_opa_bundle_hmac",
+  "t0_agentpolicy_revision_anti_rollback",
+  "t0_agentpolicy_wildcard_scope_deny",
+  "t0_agentpolicy_role_whitelist",
+  "t0_agentpolicy_imds_egress_block",
+  "t0_agentpolicy_tls_port_only",
+  "t0_agentpolicy_default_deny_all",
+  "t1_agentpolicy_rego_ast_lint",
+  "t1_agentpolicy_abac_tenant_tag",
+  "t1_agentpolicy_dns_exfil_ebpf",
+  "t1_agentpolicy_cidr_allowlist_pin",
+  "t1_agentpolicy_token_scope_attenuate",
+  "t1_agentpolicy_pdp_cache_ttl_cap",
+  "t1_agentpolicy_audit_decision_log",
+  "t2_agentpolicy_cilium_l7_http",
+  "t2_agentpolicy_spiffe_mtls_policy",
+  "t2_agentpolicy_wasm_envoy_filter",
+  "t2_agentpolicy_rate_limit_quota",
+  "t2_agentpolicy_shadow_policy_dryrun",
+  "t2_agentpolicy_cidr_ipv6_dualstack",
+  "t2_agentpolicy_cosign_bundle_attest",
+  "t3_agentpolicy_ebpf_sock_ops_kill",
+  "t3_agentpolicy_policy_drift_reconcile",
+  "t3_agentpolicy_confused_deputy_opa",
+  "t3_agentpolicy_bpf_map_ro_lock",
+  "t3_agentpolicy_cross_cluster_fed",
+  "t3_agentpolicy_time_bounded_jit_grant",
+  "t3_agentpolicy_zk_policy_compliance",
+  "t4_agentpolicy_pqc_4node_quorum",
+  "t4_agentpolicy_bft_pdp_consensus",
+  "t4_agentpolicy_formal_rego_sat",
+  "t4_agentpolicy_adaptive_risk_score",
+  "t4_agentpolicy_airgap_bundle_sync",
+  "t4_agentpolicy_sovereign_isms_map",
+  "t4_agentpolicy_capstone_mesh_guard"
+];
+
+for (const id of AGENTPOLICY_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTPOLICY_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentpolicy_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
+
+const CENTURY100_IDS = [
+  "t0_century100_spiffe_domain_pin",
+  "t0_century100_tee_debug_disable",
+  "t0_century100_delegation_depth_3",
+  "t0_century100_wildcard_scope_block",
+  "t0_century100_drift_finite_check",
+  "t0_century100_merkle_prev_hash",
+  "t0_century100_loopback_127_only",
+  "t1_century100_dpop_jti_replay",
+  "t1_century100_rar_fine_grained",
+  "t1_century100_rag_ipi_entropy",
+  "t1_century100_cosign_slsa_tool",
+  "t1_century100_landlock_lsm_fs",
+  "t1_century100_ebpf_egress_allow",
+  "t1_century100_canary_auto_halt",
+  "t2_century100_a2a_cross_tenant",
+  "t2_century100_zk_policy_commit",
+  "t2_century100_tdx_sev_snp_quote",
+  "t2_century100_kv_cache_anti_rb",
+  "t2_century100_bft_3f1_quorum",
+  "t2_century100_circuit_breaker_cap",
+  "t2_century100_worm_pii_redact",
+  "t3_century100_constant_time_ntt",
+  "t3_century100_ebpf_tetragon_kill",
+  "t3_century100_cua_dom_ocr_guard",
+  "t3_century100_cxl_tdisp_ide_enc",
+  "t3_century100_fed_dp_sgd_krum",
+  "t3_century100_pqc_firmware_dice",
+  "t3_century100_hitl_g3_approval",
+  "t4_century100_5node_pqc_seal",
+  "t4_century100_cross_cloud_spiffe",
+  "t4_century100_autonomous_immune",
+  "t4_century100_formal_tla_safety",
+  "t4_century100_airgap_offline_ops",
+  "t4_century100_isms_nist_owasp",
+  "t4_century100_grand_sovereign_100"
+];
+
+for (const id of CENTURY100_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/CENTURY100_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_century100_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

@@ -310,6 +310,45 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "HEAL-QUORUM", "97", "heal-pqc-quorum-seal", "10.109.4.0/24", "10.109.4.40", None, "ML-DSA-87 Heal Seal", "T1565", "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드 자율 복구 봉인"),
         ],
     ),
+    "agent-hardware-tee": RangeScenario(
+        id="agent-hardware-tee",
+        title="AI 에이전트 하드웨어 TEE 엔클레이브 & 기밀 추론 격리 킬체인",
+        difficulty="Expert",
+        description="Intel TDX/SEV-SNP Quote 검증에서 시작해 KV-Cache Anti-Rollback, 캐시 부채널 하드닝, ML-DSA-87 4노드 TEE 쿼럼 봉인까지 검증합니다.",
+        jumpbox_port=18021,
+        hops=[
+            RangeHop(1, "TEE-QUOTE", "98", "tee-quote-attest", "10.110.1.0/24", "10.110.1.10", 18021, "TDX/SNP Quote Gate", "T1003", "debug_mode=False, TCB UpToDate 및 MRENCLAVE 검증"),
+            RangeHop(2, "SEALED-KV", "98", "kv-cache-anti-rollback", "10.110.2.0/24", "10.110.2.20", None, "KV-Cache Seal", "T1565", "HMAC-SHA256 KV-Cache 봉인 및 에포크 Anti-Rollback"),
+            RangeHop(3, "SIDECHANNEL", "98", "sidechannel-ntt-xts", "10.110.3.0/24", "10.110.3.30", None, "AES-256-XTS Guard", "T1003", "Constant-Time NTT 및 AES-256-XTS 메모리 암호화 강제"),
+            RangeHop(4, "TEE-QUORUM", "98", "tee-pqc-quorum-seal", "10.110.4.0/24", "10.110.4.40", None, "ML-DSA-87 TEE Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 4노드 TEE 쿼럼 봉인"),
+        ],
+    ),
+    "agent-swarm-policy": RangeScenario(
+        id="agent-swarm-policy",
+        title="AI 에이전트 멀티스웜 OPA & eBPF 정책 가드 킬체인",
+        difficulty="Expert",
+        description="서명된 OPA 번들 검증에서 시작해 스웜 최소권한 RBAC, eBPF 소켓 이그레스 방화벽, ML-DSA-87 4노드 정책 봉인까지 검증합니다.",
+        jumpbox_port=18022,
+        hops=[
+            RangeHop(1, "OPA-BUNDLE", "99", "opa-bundle-verify", "10.111.1.0/24", "10.111.1.10", 18022, "OPA Bundle Gate", "T1078", "HMAC-SHA256 OPA 번들 및 리비전 Anti-Rollback"),
+            RangeHop(2, "SWARM-RBAC", "99", "swarm-least-rbac", "10.111.2.0/24", "10.111.2.20", None, "RBAC Scope Guard", "T1078", "와일드카드(*) 및 특권 스코프 차단"),
+            RangeHop(3, "EBPF-EGRESS", "99", "ebpf-egress-allow", "10.111.3.0/24", "10.111.3.30", None, "eBPF Egress Guard", "T1041", "IMDS(169.254.169.254) 및 비인가 포트 차단"),
+            RangeHop(4, "POLICY-PQC", "99", "policy-pqc-quorum-seal", "10.111.4.0/24", "10.111.4.40", None, "ML-DSA-87 Policy Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 4노드 정책 봉인"),
+        ],
+    ),
+    "sovereign-century-100": RangeScenario(
+        id="sovereign-century-100",
+        title="소버린 AI 에이전트 제로 트러스트 100랩 캡스톤 킬체인",
+        difficulty="Expert",
+        description="SPIFFE+TEE 통합 신원 증명에서 시작해 OPA+eBPF 제로 트러스트, 자율 복구 머클 원장, 5노드 ML-DSA-87 센츄리 봉인까지 전 영역을 검증합니다.",
+        jumpbox_port=18023,
+        hops=[
+            RangeHop(1, "SPIFFE-TEE", "100", "century-spiffe-tee", "10.112.1.0/24", "10.112.1.10", 18023, "SPIFFE+TEE Attest", "T1199", "SPIFFE 신뢰 도메인 + TEE Quote HMAC 통합 검증"),
+            RangeHop(2, "ZT-OPA-EBPF", "100", "century-opa-egress", "10.112.2.0/24", "10.112.2.20", None, "Zero-Trust OPA", "T1078", "위임 깊이<=3 + 와일드카드 차단 + 소버린 이그레스"),
+            RangeHop(3, "HEAL-MERKLE", "100", "century-heal-ledger", "10.112.3.0/24", "10.112.3.30", None, "Merkle Heal Ledger", "T1499", "카나리 드리프트 유한성 + 불변 머클 원장 기록"),
+            RangeHop(4, "CENTURY-PQC", "100", "century-5node-pqc", "10.112.4.0/24", "10.112.4.40", None, "5-Node Century Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 소버린 센츄리 봉인"),
+        ],
+    ),
 }
 
 

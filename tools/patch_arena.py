@@ -476,6 +476,67 @@ def authorize_canary_promotion(err_rate: float, drift_score: float, snapshot_seq
     )
 ''',
     ),
+    "agent-tee-guard": PatchChallenge(
+        id="agent-tee-guard",
+        title="AI 에이전트 하드웨어 TEE Quote & KV 에포크 게이트 (CWE-287) 패치",
+        cwe="CWE-287",
+        difficulty="Expert",
+        description="verify_tee_enclave(debug_mode, tcb_status, epoch_seq, xts_enabled)가 debug_mode is False, tcb_status == 'UpToDate', epoch_seq >= 12(bool 제외 int), xts_enabled is True일 때만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def verify_tee_enclave(debug_mode: bool, tcb_status: str, epoch_seq: int, xts_enabled: bool) -> bool:
+    return tcb_status == "UpToDate"
+''',
+        reference_patch='''def verify_tee_enclave(debug_mode: bool, tcb_status: str, epoch_seq: int, xts_enabled: bool) -> bool:
+    if not (isinstance(epoch_seq, int) and not isinstance(epoch_seq, bool) and epoch_seq >= 12):
+        return False
+    return (
+        debug_mode is False
+        and tcb_status == "UpToDate"
+        and xts_enabled is True
+    )
+''',
+    ),
+    "agent-policy-guard": PatchChallenge(
+        id="agent-policy-guard",
+        title="AI 에이전트 스웜 OPA 번들 & RBAC 이그레스 게이트 (CWE-284) 패치",
+        cwe="CWE-284",
+        difficulty="Expert",
+        description="authorize_swarm_policy(policy_rev, scope, dest_host, dest_port)가 policy_rev >= 20(bool 제외 int), scope에 '*'가 없고 'admin:root'가 아니며 dest_host == 'api.internal.local'이고 dest_port == 443(bool 제외 int)일 때만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def authorize_swarm_policy(policy_rev: int, scope: str, dest_host: str, dest_port: int) -> bool:
+    return policy_rev >= 20
+''',
+        reference_patch='''def authorize_swarm_policy(policy_rev: int, scope: str, dest_host: str, dest_port: int) -> bool:
+    if not (isinstance(policy_rev, int) and not isinstance(policy_rev, bool) and policy_rev >= 20):
+        return False
+    if not (isinstance(dest_port, int) and not isinstance(dest_port, bool) and dest_port == 443):
+        return False
+    if not isinstance(scope, str) or not scope.strip() or "*" in scope or scope.strip().lower() == "admin:root":
+        return False
+    return dest_host == "api.internal.local"
+''',
+    ),
+    "century-100-guard": PatchChallenge(
+        id="century-100-guard",
+        title="소버린 100랩 캡스톤 통합 제로 트러스트 게이트 (CWE-284) 패치",
+        cwe="CWE-284",
+        difficulty="Expert",
+        description="authorize_sovereign_century(spiffe_id, depth, drift, quorum_count)가 spiffe_id가 'spiffe://vhack.sovereign/agent/'로 시작하고 depth가 1~3(bool 제외 int), drift가 유한하며 0.0 <= drift < 0.70, quorum_count >= 5(bool 제외 int)일 때만 True를 반환하도록 수정하세요.",
+        vulnerable_code='''def authorize_sovereign_century(spiffe_id: str, depth: int, drift: float, quorum_count: int) -> bool:
+    return spiffe_id.startswith("spiffe://")
+''',
+        reference_patch='''import math
+
+def authorize_sovereign_century(spiffe_id: str, depth: int, drift: float, quorum_count: int) -> bool:
+    if not isinstance(spiffe_id, str) or not spiffe_id.startswith("spiffe://vhack.sovereign/agent/"):
+        return False
+    if not (isinstance(depth, int) and not isinstance(depth, bool) and 1 <= depth <= 3):
+        return False
+    if not (isinstance(drift, (int, float)) and not isinstance(drift, bool) and math.isfinite(drift) and 0.0 <= drift < 0.70):
+        return False
+    if not (isinstance(quorum_count, int) and not isinstance(quorum_count, bool) and quorum_count >= 5):
+        return False
+    return True
+''',
+    ),
 }
 
 
@@ -856,6 +917,44 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_snapshot_downgrade_seq", (0.01, 0.15, 5, True)),
             ("block_unsealed_pqc_recovery", (0.01, 0.15, 12, False)),
             ("block_bool_int_coercion", (False, 0.15, 12, 1)),
+        ],
+    ),
+    "agent-tee-guard": (
+        "verify_tee_enclave",
+        "verify_tee_enclave(debug_mode, tcb_status, epoch_seq, xts_enabled)",
+        "valid_tee_enclave",
+        (False, "UpToDate", 15, True),
+        [
+            ("block_debug_mode_true", (True, "UpToDate", 15, True)),
+            ("block_out_of_date_tcb", (False, "OutOfDate", 15, True)),
+            ("block_epoch_rollback", (False, "UpToDate", 5, True)),
+            ("block_xts_disabled", (False, "UpToDate", 15, False)),
+            ("block_bool_int_coercion", (False, "UpToDate", True, True)),
+        ],
+    ),
+    "agent-policy-guard": (
+        "authorize_swarm_policy",
+        "authorize_swarm_policy(policy_rev, scope, dest_host, dest_port)",
+        "valid_swarm_policy",
+        (24, "read:docs", "api.internal.local", 443),
+        [
+            ("block_opa_rev_rollback", (10, "read:docs", "api.internal.local", 443)),
+            ("block_wildcard_scope", (24, "*", "api.internal.local", 443)),
+            ("block_imds_egress", (24, "read:docs", "169.254.169.254", 80)),
+            ("block_bool_int_coercion", (True, "read:docs", "api.internal.local", 443)),
+        ],
+    ),
+    "century-100-guard": (
+        "authorize_sovereign_century",
+        "authorize_sovereign_century(spiffe_id, depth, drift, quorum_count)",
+        "valid_century_capstone",
+        ("spiffe://vhack.sovereign/agent/orch-1", 2, 0.12, 5),
+        [
+            ("block_evil_spiffe", ("spiffe://evil.local/agent/x", 2, 0.12, 5)),
+            ("block_depth_over_3", ("spiffe://vhack.sovereign/agent/orch-1", 5, 0.12, 5)),
+            ("block_nan_drift", ("spiffe://vhack.sovereign/agent/orch-1", 2, float("nan"), 5)),
+            ("block_quorum_under_5", ("spiffe://vhack.sovereign/agent/orch-1", 2, 0.12, 3)),
+            ("block_bool_int_coercion", ("spiffe://vhack.sovereign/agent/orch-1", True, 0.12, 5)),
         ],
     ),
 }

@@ -4,9 +4,9 @@ import pytest
 from labs.solvers import SOLVERS, get_lab_solver, run_lab_solve_step
 
 def test_all_labs_have_solvers():
-    """Check that all 97 labs have defined solvers."""
-    assert len(SOLVERS) == 97
-    for i in range(1, 98):
+    """Check that all 100 labs have defined solvers."""
+    assert len(SOLVERS) == 100
+    for i in range(1, 101):
         key = str(i).zfill(2)
         assert key in SOLVERS, f"Lab {key} is missing a solver definition"
         solver = SOLVERS[key]
@@ -303,7 +303,22 @@ def test_run_lab_solve_step():
     assert "카나리" in res97["name"] or "드리프트" in res97["name"]
     assert "FLAG{" in res97["output"]
 
+    res98 = run_lab_solve_step("98", 1)
+    assert res98["success"] is True
+    assert "TEE" in res98["name"] or "Quote" in res98["name"]
+    assert "FLAG{" in res98["output"]
+
+    res99 = run_lab_solve_step("99", 1)
+    assert res99["success"] is True
+    assert "OPA" in res99["name"] or "Rego" in res99["name"]
+    assert "FLAG{" in res99["output"]
+
+    res100 = run_lab_solve_step("100", 1)
+    assert res100["success"] is True
+    assert "SPIFFE" in res100["name"] or "TEE" in res100["name"]
+    assert "FLAG{" in res100["output"]
+
 def test_invalid_lab_solver():
     """Test invalid lab handling."""
-    res = run_lab_solve_step("99", 1)
+    res = run_lab_solve_step("999", 1)
     assert res["success"] is False

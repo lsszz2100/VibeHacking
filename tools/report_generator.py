@@ -2629,6 +2629,57 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "98": {
+        "title": "98 AgentHardwareTeeEnclaveLab AI Agent Hardware TEE Enclave Isolation Lab",
+        "category": "Confidential Computing & TEE",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-9801",
+                "name": "Debug TEE Quote Spoof, Sealed KV-Cache Rollback & Side-Channel Leak",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+                "mitre_id": "T1003",
+                "mitre_technique": "OS Credential Dumping & Confidential Enclave Extraction",
+                "mitre_tactic": "Credential Access / Defense Evasion",
+                "impact": "Debug-enabled TEE quotes or rolled-back KV-Cache epochs expose confidential agent weights and prompts, while non-constant-time NTT leaks keys via cache side-channels.",
+                "affected_component": "AgentHardwareTeeEnclaveLab Enclave Attestor (Port 8198)",
+                "remediation": "Reject debug_mode=True and OutOfDate TCB quotes, enforce constant-time MRENCLAVE comparison, verify HMAC-SHA256 sealed KV-Cache with epoch anti-rollback, enforce AES-256-XTS + constant-time NTT, and seal 4-node TEE quorums via X25519_MLKEM768 + ML-DSA-87."
+            }
+        ]
+    },
+    "99": {
+        "title": "99 AgentSwarmMeshPolicyLab AI Agent Swarm Mesh OPA & eBPF Policy Lab",
+        "category": "Zero-Trust & Swarm Policy",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-9901",
+                "name": "OPA Policy Bundle Rollback, Wildcard RBAC Escalation & SSRF Egress Bypass",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:L",
+                "mitre_id": "T1078",
+                "mitre_technique": "Valid Accounts & Swarm Policy Bypass",
+                "mitre_tactic": "Privilege Escalation / Exfiltration",
+                "impact": "Rolled-back OPA bundles, wildcard (*) RBAC scopes, and unguarded egress allow compromised swarm agents to pivot to cloud metadata services (169.254.169.254).",
+                "affected_component": "AgentSwarmMeshPolicyLab Policy Engine (Port 8199)",
+                "remediation": "Verify OPA bundle HMAC-SHA256 signatures with revision anti-rollback, deny wildcard/privileged RBAC scopes, enforce eBPF socket egress allowlists, and seal 4-node policy quorums via X25519_MLKEM768 + ML-DSA-87."
+            }
+        ]
+    },
+    "100": {
+        "title": "100 SovereignAgentCenturyCapstoneLab Sovereign AI Agent Century 100 Capstone Lab",
+        "category": "Zero-Trust & Sovereign Capstone",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-10001",
+                "name": "Multi-Layer Sovereign Agent Identity, Policy & Recovery Chain Breach",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1199",
+                "mitre_technique": "Trusted Relationship & Multi-Layer Agent Compromise",
+                "mitre_tactic": "Initial Access / Privilege Escalation / Impact",
+                "impact": "Failure across SPIFFE+TEE identity, OPA delegation depth/egress, or self-healing Merkle ledgers compromises the entire sovereign multi-agent fleet.",
+                "affected_component": "SovereignAgentCenturyCapstoneLab Orchestrator (Port 8200)",
+                "remediation": "Enforce SPIFFE+TEE quote attestation, bounded delegation depth (<=3) with OPA+eBPF egress allowlists, finite drift + Merkle ledger integrity, and 5-node X25519_MLKEM768 + ML-DSA-87 sovereign century sealing."
+            }
+        ]
+    },
 }
 
 

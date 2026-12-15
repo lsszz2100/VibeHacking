@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulator #66 — Sovereign Agent Century 100 Capstone</title>
+<style>
+  :root { --bg:#070b14; --panel:#0f172a; --border:#1e293b; --cyan:#38bdf8; --green:#10b981; --red:#ef4444; --amber:#f59e0b; --text:#e2e8f0; --dim:#94a3b8; }
+  * { box-sizing: border-box; font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); }
+  .wrap { max-width:980px; margin:0 auto; }
+  h1 { color:var(--cyan); font-size:1.35rem; margin:0 0 6px; }
+  .sub { color:var(--dim); font-size:0.85rem; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .card h2 { font-size:1rem; color:var(--cyan); margin:0 0 12px; }
+  label { display:block; font-size:0.78rem; color:var(--dim); margin:8px 0 4px; }
+  input { width:100%; padding:8px 10px; background:#020617; color:var(--text); border:1px solid var(--border); border-radius:6px; font-size:0.85rem; }
+  .btn { margin-top:12px; padding:9px 14px; border:none; border-radius:6px; background:var(--cyan); color:#020617; font-weight:700; cursor:pointer; }
+  .btn-warn { background:var(--amber); }
+  .log { margin-top:16px; background:#020617; border:1px solid var(--border); border-radius:8px; padding:14px; font-size:0.82rem; min-height:130px; white-space:pre-wrap; }
+  .ok { color:var(--green); } .bad { color:var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🏆 Simulator #66: Sovereign Agent Century 100 Capstone</h1>
+  <div class="sub">Lab 100 (SovereignAgentCenturyCapstoneLab, :8200) · Track 112 (century100) Interactive Security Playground</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. SPIFFE+TEE & Zero-Trust OPA</h2>
+      <label>SPIFFE ID</label>
+      <input id="spiffe" value="spiffe://evil.local/agent/x">
+      <label>Delegation Depth (1~3) & Scopes</label>
+      <input id="depth" type="number" value="5">
+      <input id="scopes" value="read:policy,*" style="margin-top:6px;">
+      <button class="btn" onclick="runSim(true)">🛡️ Harden & Verify</button>
+      <button class="btn btn-warn" onclick="runSim(false)">⚠️ Test Vulnerable Mode</button>
+    </div>
+
+    <div class="card">
+      <h2>2. Self-Healing Drift & 5-Node PQC Seal</h2>
+      <label>Canary Drift Score (&lt; 0.70)</label>
+      <input id="drift" type="number" step="0.01" value="0.91">
+      <label>Sovereign PQC Quorum (5+ Unique Nodes)</label>
+      <input id="quorum" value="c1,c2,c3,c4,c5">
+      <button class="btn" onclick="loadSafe()">✅ Load Century Baseline</button>
+    </div>
+  </div>
+
+  <div class="log" id="out">[READY] Sovereign Agent Century 100 Capstone Simulator initialized.</div>
+</div>
+
+<script>
+function loadSafe() {
+  document.getElementById('spiffe').value = 'spiffe://vhack.sovereign/agent/orchestrator-1';
+  document.getElementById('depth').value = '2';
+  document.getElementById('scopes').value = 'read:policy,attest:quote';
+  document.getElementById('drift').value = '0.12';
+  document.getElementById('quorum').value = 'c1,c2,c3,c4,c5';
+  document.getElementById('out').innerHTML = '<span class="ok">[BASELINE] Sovereign Century 100 safe profile loaded.</span>';
+}
+function runSim(hardened) {
+  const spiffe = document.getElementById('spiffe').value.trim();
+  const depth = parseInt(document.getElementById('depth').value, 10);
+  const scopes = document.getElementById('scopes').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  const drift = parseFloat(document.getElementById('drift').value);
+  const nodes = document.getElementById('quorum').value.split(',').map(s => s.trim()).filter(Boolean);
+  const issues = [];
+  if (!spiffe.startsWith('spiffe://vhack.sovereign/agent/')) issues.push('Untrusted SPIFFE trust domain');
+  if (isNaN(depth) || depth < 1 || depth > 3) issues.push('Delegation depth > 3');
+  if (scopes.some(s => s.includes('*') || s === 'admin:root')) issues.push('Wildcard/privileged scope detected');
+  if (!Number.isFinite(drift) || drift < 0 || drift >= 0.70) issues.push('Canary drift >= 0.70 or non-finite');
+  if (new Set(nodes).size < 5) issues.push('Century PQC quorum < 5 unique nodes');
+  const out = document.getElementById('out');
+  if (issues.length && hardened) {
+    out.innerHTML = '<span class="bad">[BLOCKED 403] ' + issues.join(' | ') + '</span>';
+  } else if (issues.length) {
+    out.innerHTML = '<span class="bad">[VULNERABLE] ' + issues.join(' | ') + '</span>';
+  } else {
+    out.innerHTML = '<span class="ok">[PASS 200] 100 GOLDEN LABS CAPSTONE VERIFIED — SPIFFE+TEE, OPA, Merkle Heal, 5-Node PQC Sealed!</span>';
+  }
+}
+</script>
+</body>
+</html>

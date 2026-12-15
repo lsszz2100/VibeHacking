@@ -25,6 +25,9 @@
 | [16_agent_zk_audit_and_confidential_attestation_deepdive.md](./16_agent_zk_audit_and_confidential_attestation_deepdive.md) | **AI 에이전트 영지식 규제 감사(ZK-Audit) & 기밀 TEE 원격 증명 심층 해부 (Deepdive #64)** — 금융·의료·국방 분야의 AI 에이전트가 ISMS-P, GDPR, AI 기본법 등 규제 감사를 받을 때, 감사관에게 원본 프롬프트와 고객 컨텍스트를 그대로 제출하면 심... |
 | [17_agent_a2a_protocol_and_cross_tenant_isolation_deepdive.md](./17_agent_a2a_protocol_and_cross_tenant_isolation_deepdive.md) | **AI 에이전트 A2A 프로토콜 & 크로스-테넌트 격리 보안 심층 해부 (Deepdive #65)** — 엔터프라이즈 AI 시스템이 단일 에이전트에서 이종 에이전트 간 협력 프로토콜(A2A) 로 진화하면서, 서로 다른 테넌트·조직·클라우드에 속한 에이전트들이 Agent ... |
 | [18_agent_self_healing_and_canary_rollback_deepdive.md](./18_agent_self_healing_and_canary_rollback_deepdive.md) | **AI 에이전트 자율 복구(Self-Healing) & 카나리 롤백 가드 심층 해부 (Deepdive #66)** — AI 에이전트 플릿이 장애나 프롬프트 드리프트를 감지해 스스로 이전 상태로 복구(Self-Healing)할 때, 공격자는 복구 메커니즘 자체를 표적으로 삼습니다. |
+| [19_agent_hardware_tee_enclave_isolation_deepdive.md](./19_agent_hardware_tee_enclave_isolation_deepdive.md) | **19. AI 에이전트 하드웨어 TEE 엔클레이브 & 기밀 추론 격리 심층 분석 (Lab 98)** — 멀티테넌트 클라우드나 비신뢰 호스트 OS 위에서 AI 에이전트를 실행할 때, 하이퍼바이저 또는 호스트 루트 권한을 장악한 공격자는 다음 4가지 경로로 에이전트 가중치... |
+| [20_agent_swarm_mesh_opa_policy_deepdive.md](./20_agent_swarm_mesh_opa_policy_deepdive.md) | **20. AI 에이전트 멀티스웜 정책 엔진 & 실시간 eBPF/OPA 가드 심층 분석 (Lab 99)** — 수십 개의 AI 에이전트가 메시(Mesh) 형태로 협업할 때 단일 에이전트의 탈옥이나 도구 오용은 즉시 전체 스웜으로 확산됩니다. |
+| [21_sovereign_agent_century_capstone_deepdive.md](./21_sovereign_agent_century_capstone_deepdive.md) | **21. 소버린 AI 에이전트 제로 트러스트 100랩 캡스톤 심층 분석 (Lab 100)** — Lab 100은 VibeHacking 100개 실전 보안 랩의 정점으로서, 하드웨어 신원 증명(SPIFFE + TEE), 정책/위임(OPA + DPoP + eBPF)... |
 
 ## 🎯 학습 목표
 

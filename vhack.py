@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.45.0"
+VERSION = "2.48.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -930,6 +930,30 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 에이전트 자율 복구 관제기: http://localhost:8197",
         "difficulty": "★★★★★",
         "related": [47, 70, 88, 93, 94, 95, 96],
+    },
+    "98": {
+        "name": "AI 에이전트 하드웨어 TEE 엔클레이브 & 기밀 추론 격리 랩",
+        "dir":  "98_agent_hardware_tee_enclave_lab",
+        "desc": "AgentHardwareTeeEnclaveLab: Intel TDX/AMD SEV-SNP Quote 검증 · 기밀 KV-Cache Anti-Rollback · 부채널 하드닝 · X25519_MLKEM768 + ML-DSA-87 4노드 TEE 쿼럼 봉인",
+        "url":  "웹 콘솔 & 하드웨어 TEE 엔클레이브 관제기: http://localhost:8198",
+        "difficulty": "★★★★★",
+        "related": [47, 59, 67, 86, 95, 97],
+    },
+    "99": {
+        "name": "AI 에이전트 멀티스웜 정책 엔진 & eBPF/OPA 가드 랩",
+        "dir":  "99_agent_swarm_mesh_policy_lab",
+        "desc": "AgentSwarmMeshPolicyLab: 서명 OPA/Rego 번들 Anti-Rollback · 스웜 최소권한 RBAC · eBPF 소켓 이그레스 방화벽 · X25519_MLKEM768 + ML-DSA-87 4노드 정책 쿼럼 봉인",
+        "url":  "웹 콘솔 & 스웜 OPA/eBPF 정책 관제기: http://localhost:8199",
+        "difficulty": "★★★★★",
+        "related": [47, 51, 68, 84, 89, 96],
+    },
+    "100": {
+        "name": "소버린 AI 에이전트 제로 트러스트 100랩 캡스톤 랩",
+        "dir":  "100_sovereign_agent_century_capstone_lab",
+        "desc": "SovereignAgentCenturyCapstoneLab: SPIFFE+TEE 통합 신원 · OPA+eBPF 정책 · 카나리 머클 자율 복구 · X25519_MLKEM768 + ML-DSA-87 5노드 소버린 센츄리 봉인",
+        "url":  "웹 콘솔 & 100랩 소버린 센츄리 캡스톤 관제기: http://localhost:8200",
+        "difficulty": "★★★★★",
+        "related": [88, 95, 96, 97, 98, 99],
     },
 }
 
@@ -2007,6 +2031,9 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8195, "Lab 95 (AgentZkAuditAttestLab ZK Audit & Confidential TEE Attestation Lab)"),
         (8196, "Lab 96 (AgentA2aCrossTenantLab A2A Protocol & Cross-Tenant Isolation Lab)"),
         (8197, "Lab 97 (AgentSelfHealingRollbackLab Self-Healing & Canary Rollback Lab)"),
+        (8198, "Lab 98 (AgentHardwareTeeEnclaveLab Hardware TEE Enclave Isolation Lab)"),
+        (8199, "Lab 99 (AgentSwarmMeshPolicyLab Swarm Mesh OPA & eBPF Policy Lab)"),
+        (8200, "Lab 100 (SovereignAgentCenturyCapstoneLab 100 Golden Labs Capstone)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

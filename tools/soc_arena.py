@@ -380,6 +380,51 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("H04", "2026-12-13T13:01:14Z", "snapshot-guard", "198.51.100.109", "DENY_ROLLBACK", "SNAPSHOT_DOWNGRADE_BLOCKED target_seq=5 min_seq=10", True, "T1565"),
         ],
     ),
+    "agent-tee-enclave-tamper": SocScenario(
+        id="agent-tee-enclave-tamper",
+        title="디버그 TEE Quote 스푸핑 & KV-Cache 롤백 탐지",
+        difficulty="Expert",
+        log_source="tee-attestor / kv_seal.log",
+        description="정상 TEE 추론 트래픽 속에서 debug_mode=True Quote 위조 및 구버전 KV-Cache 에포크 롤백 시도를 탐지합니다.",
+        recommended_hint="payload에서 'TEE_DEBUG_QUOTE_DENIED' 또는 'KV_EPOCH_ROLLBACK_BLOCKED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(TEE_DEBUG_QUOTE_DENIED|KV_EPOCH_ROLLBACK_BLOCKED)/i",
+        events=[
+            TelemetryEvent("T01", "2026-12-15T09:01:01Z", "tee-attestor", "10.110.1.10", "ATTEST_OK", "enclave=tdx-1 tcb=UpToDate debug=false", False),
+            TelemetryEvent("T02", "2026-12-15T09:01:05Z", "tee-attestor", "198.51.100.110", "DENY_QUOTE", "TEE_DEBUG_QUOTE_DENIED enclave=tdx-evil debug=true", True, "T1003"),
+            TelemetryEvent("T03", "2026-12-15T09:01:09Z", "kv-seal", "10.110.2.20", "KV_OK", "sess=sess-1 epoch=15 hmac=verified", False),
+            TelemetryEvent("T04", "2026-12-15T09:01:14Z", "kv-seal", "198.51.100.110", "DENY_KV", "KV_EPOCH_ROLLBACK_BLOCKED epoch=5 min_epoch=12", True, "T1565"),
+        ],
+    ),
+    "agent-swarm-policy-bypass": SocScenario(
+        id="agent-swarm-policy-bypass",
+        title="스웜 OPA 와일드카드 권한 상승 & IMDS 이그레스 탐지",
+        difficulty="Expert",
+        log_source="opa-pdp / ebpf_egress.log",
+        description="정상 스웜 정책 평가 속에서 와일드카드(*) RBAC 권한 상승과 클라우드 메타데이터(169.254.169.254) 이그레스 시도를 탐지합니다.",
+        recommended_hint="payload에서 'SWARM_WILDCARD_DENIED' 또는 'EBPF_IMDS_EGRESS_BLOCKED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(SWARM_WILDCARD_DENIED|EBPF_IMDS_EGRESS_BLOCKED)/i",
+        events=[
+            TelemetryEvent("P01", "2026-12-15T09:02:01Z", "opa-pdp", "10.111.1.10", "RBAC_OK", "agent=swarm-w1 scopes=read:docs", False),
+            TelemetryEvent("P02", "2026-12-15T09:02:05Z", "opa-pdp", "198.51.100.111", "DENY_RBAC", "SWARM_WILDCARD_DENIED agent=swarm-w1 scopes=*", True, "T1078"),
+            TelemetryEvent("P03", "2026-12-15T09:02:09Z", "ebpf-egress", "10.111.3.30", "EGRESS_OK", "dest=api.internal.local:443", False),
+            TelemetryEvent("P04", "2026-12-15T09:02:14Z", "ebpf-egress", "198.51.100.111", "DENY_EGRESS", "EBPF_IMDS_EGRESS_BLOCKED dest=169.254.169.254:80", True, "T1041"),
+        ],
+    ),
+    "century-100-sovereign-breach": SocScenario(
+        id="century-100-sovereign-breach",
+        title="소버린 100랩 캡스톤 다계층 침투 시도 탐지",
+        difficulty="Expert",
+        log_source="century-orch / sovereign_audit.log",
+        description="정상 소버린 에이전트 운영 속에서 비인가 SPIFFE 도메인 스푸핑 및 NaN 드리프트 원장 오염 시도를 탐지합니다.",
+        recommended_hint="payload에서 'CENTURY_SPIFFE_DENIED' 또는 'CENTURY_MERKLE_TAMPER_BLOCKED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(CENTURY_SPIFFE_DENIED|CENTURY_MERKLE_TAMPER_BLOCKED)/i",
+        events=[
+            TelemetryEvent("C01", "2026-12-15T09:03:01Z", "century-orch", "10.112.1.10", "ATTEST_OK", "spiffe=spiffe://vhack.sovereign/agent/orch-1", False),
+            TelemetryEvent("C02", "2026-12-15T09:03:05Z", "century-orch", "198.51.100.112", "DENY_SPIFFE", "CENTURY_SPIFFE_DENIED spiffe=spiffe://evil.local/agent/x", True, "T1199"),
+            TelemetryEvent("C03", "2026-12-15T09:03:09Z", "sovereign-ledger", "10.112.3.30", "LEDGER_OK", "dep=dep-100 drift=0.12 merkle=valid", False),
+            TelemetryEvent("C04", "2026-12-15T09:03:14Z", "sovereign-ledger", "198.51.100.112", "DENY_LEDGER", "CENTURY_MERKLE_TAMPER_BLOCKED drift=nan", True, "T1499"),
+        ],
+    ),
 }
 
 

@@ -1848,6 +1848,42 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "카나리 드리프트 게이트, Anti-Rollback 스냅샷, 서킷 브레이커 후 4노드 PQC 복구 봉인을 완료하세요."}
                 ],
             },
+            "LAB98_AGENT_HARDWARE_TEE": {
+                "id": "LAB98_AGENT_HARDWARE_TEE",
+                "title": "AgentHardwareTeeEnclaveLab: Hardware TEE Enclave Isolation",
+                "category": "confidential",
+                "initial_points": 500,
+                "flag": "FLAG{v246_s4_tee_pqc_sealed}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "TDX/SEV-SNP Quote 검증, KV-Cache Anti-Rollback, 부채널 방어 후 4노드 PQC TEE 봉인을 완료하세요."}
+                ],
+            },
+            "LAB99_AGENT_SWARM_POLICY": {
+                "id": "LAB99_AGENT_SWARM_POLICY",
+                "title": "AgentSwarmMeshPolicyLab: Swarm OPA & eBPF Policy Guard",
+                "category": "zerotrust",
+                "initial_points": 500,
+                "flag": "FLAG{v247_s4_policy_pqc_sealed}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "OPA 번들 Anti-Rollback, 최소권한 RBAC, eBPF 이그레스 방화벽 후 4노드 PQC 정책 봉인을 완료하세요."}
+                ],
+            },
+            "LAB100_SOVEREIGN_CENTURY": {
+                "id": "LAB100_SOVEREIGN_CENTURY",
+                "title": "SovereignAgentCenturyCapstoneLab: 100 Golden Labs Capstone",
+                "category": "zerotrust",
+                "initial_points": 500,
+                "flag": "FLAG{v248_s4_century_pqc_sealed}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "SPIFFE+TEE 신원, OPA+eBPF 정책, 머클 자율 복구 후 5노드 소버린 센츄리 PQC 봉인을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

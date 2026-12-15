@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agent-swarm-mesh-policy-lab:
+    build: .
+    container_name: vhack-lab99-agent-swarm-mesh-policy
+    ports:
+      - "127.0.0.1:8199:8199"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

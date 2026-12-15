@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  sovereign-agent-century-capstone-lab:
+    build: .
+    container_name: vhack-lab100-sovereign-agent-century
+    ports:
+      - "127.0.0.1:8200:8200"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

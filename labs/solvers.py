@@ -3362,6 +3362,129 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Self-healing PQC quorum sealed -> FLAG{v245_s4_self_heal_pqc_sealed}"
             }
         ]
+    },
+    "98": {
+        "title": "Lab 98: AgentHardwareTeeEnclaveLab (AI 에이전트 하드웨어 TEE 엔클레이브 & 기밀 추론 격리 랩)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "Intel TDX / AMD SEV-SNP 하드웨어 Quote 검증 (디버그 차단)",
+                "target": "POST /api/v1/tee/enclave-attest",
+                "poc_explanation": "debug_mode=True 또는 OutOfDate TCB, 비인가 MRENCLAVE를 거부하고 정상 Quote만 승인합니다.",
+                "exploit_payload": "{\"enclave_id\": \"tdx-1\", \"mr_enclave\": \"aaaa...\", \"debug_mode\": false, \"tcb_status\": \"UpToDate\"}",
+                "defense": "debug_mode=False, TCB UpToDate 및 MRENCLAVE 상수 시간 화이트리스트 검증.",
+                "sample_output": "✓ Hardware TEE quote attested -> FLAG{v246_s1_tee_quote_attested}"
+            },
+            {
+                "step": 2,
+                "name": "기밀 추론 KV-Cache HMAC 봉인 & 에포크 Anti-Rollback",
+                "target": "POST /api/v1/tee/sealed-kv-load",
+                "poc_explanation": "위조된 sealed_hmac 및 구버전 에포크(epoch_seq < 12)로의 롤백을 차단합니다.",
+                "exploit_payload": "{\"session_id\": \"sess-1\", \"epoch_seq\": 15, \"kv_digest\": \"bbbb...\", \"sealed_hmac\": \"valid_hmac\"}",
+                "defense": "HMAC-SHA256 상수 시간 KV-Cache 봉인 검증 및 단조 에포크 Anti-Rollback.",
+                "sample_output": "✓ Sealed KV-Cache anti-rollback verified -> FLAG{v246_s2_sealed_kv_verified}"
+            },
+            {
+                "step": 3,
+                "name": "캐시 타이밍 & 페이지 폴트 부채널 하드닝",
+                "target": "POST /api/v1/tee/sidechannel-guard",
+                "poc_explanation": "상수 시간 NTT, 페이지 폴트 난독화 및 AES-256-XTS 메모리 암호화를 강제합니다.",
+                "exploit_payload": "{\"worker_id\": \"gpu-tee-1\", \"constant_time_ntt\": true, \"page_fault_obfuscation\": true, \"memory_encryption\": \"AES-256-XTS\"}",
+                "defense": "Constant-Time NTT, Page-Fault Obfuscation 및 AES-256-XTS 메모리 암호화 강제.",
+                "sample_output": "✓ Side-channel guard enforced -> FLAG{v246_s3_sidechannel_hardened}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 4노드 TEE 쿼럼 봉인",
+                "target": "POST /api/v1/pqc/tee-quorum-seal",
+                "poc_explanation": "4개 이상 독립 TEE 검증 노드의 하이브리드 PQC 서명으로 Quote를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"tee-n1\", \"tee-n2\", \"tee-n3\", \"tee-n4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"quote_digest\": \"cccc...\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드 TEE 쿼럼 원격 증명.",
+                "sample_output": "✓ Hardware TEE PQC quorum sealed -> FLAG{v246_s4_tee_pqc_sealed}"
+            }
+        ]
+    },
+    "99": {
+        "title": "Lab 99: AgentSwarmMeshPolicyLab (AI 에이전트 멀티스웜 정책 엔진 & eBPF/OPA 가드 랩)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "서명된 OPA/Rego 정책 번들 무결성 & Anti-Rollback",
+                "target": "POST /api/v1/policy/opa-bundle-verify",
+                "poc_explanation": "위조된 번들 HMAC과 구버전 리비전(policy_revision < 20) 롤백을 차단합니다.",
+                "exploit_payload": "{\"bundle_id\": \"opa-24\", \"policy_revision\": 24, \"rego_digest\": \"dddd...\", \"bundle_hmac\": \"valid_hmac\"}",
+                "defense": "HMAC-SHA256 상수 시간 OPA 번들 서명 검증 및 리비전 Anti-Rollback.",
+                "sample_output": "✓ OPA policy bundle verified -> FLAG{v247_s1_opa_bundle_verified}"
+            },
+            {
+                "step": 2,
+                "name": "멀티스웜 최소 권한 RBAC & 와일드카드 스코프 차단",
+                "target": "POST /api/v1/policy/swarm-rbac-eval",
+                "poc_explanation": "와일드카드(*) 및 특권 스코프(admin:root, system:exec) 권한 상승을 차단합니다.",
+                "exploit_payload": "{\"agent_id\": \"swarm-w1\", \"role\": \"worker\", \"requested_scopes\": [\"read:docs\", \"tool:search\"]}",
+                "defense": "역할 화이트리스트 및 와일드카드/특권 스코프 전면 차단.",
+                "sample_output": "✓ Swarm RBAC least-privilege enforced -> FLAG{v247_s2_swarm_rbac_enforced}"
+            },
+            {
+                "step": 3,
+                "name": "eBPF 소켓 레벨 이그레스 방화벽 (IMDS/SSRF 차단)",
+                "target": "POST /api/v1/policy/ebpf-egress-guard",
+                "poc_explanation": "메타데이터 IP(169.254.169.254) 및 비인가 포트 아웃바운드 연결을 봉쇄합니다.",
+                "exploit_payload": "{\"agent_id\": \"swarm-w1\", \"dest_host\": \"api.internal.local\", \"dest_port\": 443}",
+                "defense": "허용 호스트 및 TLS 포트(443/8443) 화이트리스트 기반 eBPF 이그레스 방화벽.",
+                "sample_output": "✓ eBPF egress firewall verified -> FLAG{v247_s3_ebpf_egress_guarded}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 4노드 스웜 정책 쿼럼 봉인",
+                "target": "POST /api/v1/pqc/policy-quorum-seal",
+                "poc_explanation": "4개 이상 독립 정책 노드의 하이브리드 PQC 서명으로 정책 다이제스트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"pol-n1\", \"pol-n2\", \"pol-n3\", \"pol-n4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"policy_digest\": \"eeee...\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 4노드 정책 쿼럼 봉인.",
+                "sample_output": "✓ Swarm policy PQC quorum sealed -> FLAG{v247_s4_policy_pqc_sealed}"
+            }
+        ]
+    },
+    "100": {
+        "title": "Lab 100: SovereignAgentCenturyCapstoneLab (소버린 AI 에이전트 제로 트러스트 100랩 캡스톤 랩)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "SPIFFE SVID + 하드웨어 TEE 통합 신원 증명",
+                "target": "POST /api/v1/century/spiffe-tee-attest",
+                "poc_explanation": "신뢰 도메인(spiffe://vhack.sovereign/agent/), debug_mode=False, Quote HMAC을 통합 검증합니다.",
+                "exploit_payload": "{\"spiffe_id\": \"spiffe://vhack.sovereign/agent/orchestrator-1\", \"debug_mode\": false, \"tcb_status\": \"UpToDate\", \"quote_hmac\": \"valid_hmac\"}",
+                "defense": "SPIFFE 신뢰 도메인 고정 및 하드웨어 TEE Quote 상수 시간 HMAC 검증.",
+                "sample_output": "✓ SPIFFE+TEE identity attested -> FLAG{v248_s1_spiffe_tee_attested}"
+            },
+            {
+                "step": 2,
+                "name": "위임 깊이 + OPA + eBPF 이그레스 통합 제로 트러스트 평가",
+                "target": "POST /api/v1/century/zero-trust-opa-eval",
+                "poc_explanation": "위임 깊이(<=3), 와일드카드 스코프 차단, 허용 소버린 이그레스만 승인합니다.",
+                "exploit_payload": "{\"agent_id\": \"orch-1\", \"delegation_depth\": 2, \"scopes\": [\"read:policy\", \"attest:quote\"], \"egress_target\": \"vault.sovereign.local:443\"}",
+                "defense": "위임 깊이 상한, 최소 권한 스코프 및 소버린 이그레스 화이트리스트 통합 적용.",
+                "sample_output": "✓ Zero-Trust OPA+eBPF policy verified -> FLAG{v248_s2_zero_trust_opa_verified}"
+            },
+            {
+                "step": 3,
+                "name": "카나리 드리프트 유한성 + 불변 머클 원장 검증",
+                "target": "POST /api/v1/century/self-healing-ledger",
+                "poc_explanation": "NaN/Inf 드리프트 우회 및 깨진 머클 해시 체인을 차단합니다.",
+                "exploit_payload": "{\"deployment_id\": \"dep-100\", \"drift_score\": 0.12, \"prev_hash\": \"aaaa...\", \"entry_digest\": \"bbbb...\"}",
+                "defense": "math.isfinite() 드리프트 게이트 및 64자 SHA-256 머클 체인 무결성 강제.",
+                "sample_output": "✓ Self-healing Merkle ledger committed -> FLAG{v248_s3_healing_ledger_verified}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 소버린 센츄리 쿼럼 봉인",
+                "target": "POST /api/v1/pqc/century-sovereign-seal",
+                "poc_explanation": "5개 이상 독립 소버린 노드의 하이브리드 PQC 서명으로 100랩 캡스톤을 최종 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"c1\", \"c2\", \"c3\", \"c4\", \"c5\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"capstone_digest\": \"ffff...\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 5노드 소버린 센츄리 쿼럼 봉인.",
+                "sample_output": "✓ 100 Golden Labs Century PQC quorum sealed -> FLAG{v248_s4_century_pqc_sealed}"
+            }
+        ]
     }
 }
 
