@@ -4787,6 +4787,59 @@ for (const id of CENTURY100_IDS) {
   });
 }
 
+
+const AGENTRASP_IDS = [
+  "t0_agentrasp_mime_whitelist",
+  "t0_agentrasp_svg_script_block",
+  "t0_agentrasp_exif_metadata_strip",
+  "t0_agentrasp_null_byte_reject",
+  "t0_agentrasp_sink_eval_deny",
+  "t0_agentrasp_extra_key_block",
+  "t0_agentrasp_loopback_8201_lock",
+  "t1_agentrasp_lsb_entropy_gate",
+  "t1_agentrasp_ocr_hidden_ipi",
+  "t1_agentrasp_taint_source_tag",
+  "t1_agentrasp_sanitizer_verify",
+  "t1_agentrasp_template_ssti_block",
+  "t1_agentrasp_pdf_js_action_strip",
+  "t1_agentrasp_payload_len_bound",
+  "t2_agentrasp_ast_subprocess_hook",
+  "t2_agentrasp_cross_modal_audio_ipi",
+  "t2_agentrasp_cfg_grammar_decode",
+  "t2_agentrasp_ssrf_taint_sink",
+  "t2_agentrasp_sql_param_bind",
+  "t2_agentrasp_polyglot_magic_check",
+  "t2_agentrasp_finite_entropy_nan",
+  "t3_agentrasp_dynamic_import_trap",
+  "t3_agentrasp_ebpf_uprobe_python",
+  "t3_agentrasp_vlm_patch_adversarial",
+  "t3_agentrasp_deser_pickle_block",
+  "t3_agentrasp_wasm_media_transcode",
+  "t3_agentrasp_dual_llm_ocr_audit",
+  "t3_agentrasp_telemetry_worm_lock",
+  "t4_agentrasp_5node_pqc_seal",
+  "t4_agentrasp_zero_overhead_jit",
+  "t4_agentrasp_cross_agent_taint",
+  "t4_agentrasp_hardware_cet_pac",
+  "t4_agentrasp_formal_taint_policy",
+  "t4_agentrasp_isms_nist_owasp",
+  "t4_agentrasp_sovereign_capstone"
+];
+
+for (const id of AGENTRASP_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTRASP_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentrasp_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

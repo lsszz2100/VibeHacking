@@ -425,6 +425,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("C04", "2026-12-15T09:03:14Z", "sovereign-ledger", "198.51.100.112", "DENY_LEDGER", "CENTURY_MERKLE_TAMPER_BLOCKED drift=nan", True, "T1499"),
         ],
     ),
+    "agent-rasp-multimodal-breach": SocScenario(
+        id="agent-rasp-multimodal-breach",
+        title="멀티모달 RASP 스테가노그래피 IPI & 오염 싱크 침투 탐지",
+        difficulty="Expert",
+        log_source="rasp-guard / multimodal_rasp.log",
+        description="정상 멀티모달 에이전트 파이프라인 속에서 SVG/LSB 스테가노그래피 IPI 및 오염된 subprocess 싱크 호출 시도를 탐지합니다.",
+        recommended_hint="payload에서 'RASP_STEGO_IPI_BLOCKED' 또는 'RASP_TAINT_SINK_BLOCKED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(RASP_STEGO_IPI_BLOCKED|RASP_TAINT_SINK_BLOCKED)/i",
+        events=[
+            TelemetryEvent("R01", "2026-12-16T10:01:01Z", "rasp-guard", "10.113.1.10", "MEDIA_OK", "mime=image/png lsb_entropy=2.4 exif=stripped", False),
+            TelemetryEvent("R02", "2026-12-16T10:01:05Z", "rasp-guard", "198.51.100.113", "DENY_MEDIA", "RASP_STEGO_IPI_BLOCKED mime=image/svg+xml lsb=7.9", True, "T1027"),
+            TelemetryEvent("R03", "2026-12-16T10:01:09Z", "rasp-exec", "10.113.2.20", "EXEC_OK", "sink=safe_json_store sanitized=true", False),
+            TelemetryEvent("R04", "2026-12-16T10:01:14Z", "rasp-exec", "198.51.100.113", "DENY_SINK", "RASP_TAINT_SINK_BLOCKED sink=subprocess tainted=true", True, "T1059"),
+        ],
+    ),
 }
 
 

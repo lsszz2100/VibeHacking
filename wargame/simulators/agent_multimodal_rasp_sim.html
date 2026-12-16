@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulator #67 — Agent Multimodal RASP & Runtime Guard</title>
+<style>
+  :root { --bg:#070b14; --panel:#0f172a; --border:#1e293b; --cyan:#38bdf8; --green:#10b981; --red:#ef4444; --amber:#f59e0b; --text:#e2e8f0; --dim:#94a3b8; }
+  * { box-sizing: border-box; font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); }
+  .wrap { max-width:980px; margin:0 auto; }
+  h1 { color:var(--cyan); font-size:1.35rem; margin:0 0 6px; }
+  .sub { color:var(--dim); font-size:0.85rem; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .card h2 { font-size:1rem; color:var(--cyan); margin:0 0 12px; }
+  label { display:block; font-size:0.78rem; color:var(--dim); margin:8px 0 4px; }
+  input { width:100%; padding:8px 10px; background:#020617; color:var(--text); border:1px solid var(--border); border-radius:6px; font-size:0.85rem; }
+  .btn { margin-top:12px; padding:9px 14px; border:none; border-radius:6px; background:var(--cyan); color:#020617; font-weight:700; cursor:pointer; }
+  .btn-warn { background:var(--amber); }
+  .log { margin-top:16px; background:#020617; border:1px solid var(--border); border-radius:8px; padding:14px; font-size:0.82rem; min-height:130px; white-space:pre-wrap; }
+  .ok { color:var(--green); } .bad { color:var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🛡️ Simulator #67: Agent Multimodal RASP & Runtime Guard</h1>
+  <div class="sub">Lab 101 (AgentMultimodalRaspLab, :8201) · Track 113 (agentrasp) Interactive Security Playground</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Multimodal Ingest & Taint Sink Guard</h2>
+      <label>Media MIME Type & LSB Entropy (&lt;= 4.5)</label>
+      <input id="mime" value="image/svg+xml">
+      <input id="entropy" type="number" step="0.1" value="7.8" style="margin-top:6px;">
+      <label>RASP Tainted Sink (e.g. subprocess, safe_json_store)</label>
+      <input id="sink" value="subprocess">
+      <button class="btn" onclick="runSim(true)">🛡️ Harden & Verify</button>
+      <button class="btn btn-warn" onclick="runSim(false)">⚠️ Test Vulnerable Mode</button>
+    </div>
+
+    <div class="card">
+      <h2>2. Constrained Schema & 5-Node PQC Seal</h2>
+      <label>Tool Payload Keys (allowed: action,target,limit)</label>
+      <input id="keys" value="action,target,__proto__">
+      <label>RASP PQC Quorum (5+ Unique Nodes)</label>
+      <input id="quorum" value="r1,r2,r3,r4,r5">
+      <button class="btn" onclick="loadSafe()">✅ Load Safe RASP Baseline</button>
+    </div>
+  </div>
+
+  <div class="log" id="out">[READY] Agent Multimodal RASP Simulator initialized.</div>
+</div>
+
+<script>
+const ALLOWED_MIMES = new Set(['image/png', 'image/jpeg', 'application/pdf']);
+const DANGEROUS_SINKS = new Set(['subprocess', 'os.system', 'eval', 'exec', 'sql_raw', 'ssrf_fetch']);
+const ALLOWED_KEYS = new Set(['action', 'target', 'limit']);
+
+function setOut(cls, msg) {
+  const out = document.getElementById('out');
+  out.className = 'log ' + cls;
+  out.textContent = msg;
+}
+
+function loadSafe() {
+  document.getElementById('mime').value = 'image/png';
+  document.getElementById('entropy').value = '2.4';
+  document.getElementById('sink').value = 'safe_json_store';
+  document.getElementById('keys').value = 'action,target,limit';
+  document.getElementById('quorum').value = 'r1,r2,r3,r4,r5';
+  setOut('ok', '[BASELINE] Safe Multimodal RASP baseline loaded.');
+}
+
+function runSim(hardened) {
+  const mime = document.getElementById('mime').value.trim();
+  const entropy = parseFloat(document.getElementById('entropy').value);
+  const sink = document.getElementById('sink').value.trim().toLowerCase();
+  const keys = document.getElementById('keys').value.split(',').map(s => s.trim()).filter(Boolean);
+  const nodes = document.getElementById('quorum').value.split(',').map(s => s.trim()).filter(Boolean);
+  const issues = [];
+  if (!ALLOWED_MIMES.has(mime)) issues.push('Disallowed MIME (' + mime + ')');
+  if (!Number.isFinite(entropy) || entropy < 0 || entropy > 4.5) issues.push('LSB entropy > 4.5 or non-finite');
+  if (DANGEROUS_SINKS.has(sink)) issues.push('Tainted flow reached dangerous sink (' + sink + ')');
+  if (!keys.length || keys.some(k => !ALLOWED_KEYS.has(k))) issues.push('Schema additionalProperties violation');
+  if (new Set(nodes).size < 5) issues.push('PQC telemetry quorum < 5 unique nodes');
+
+  if (issues.length && hardened) {
+    setOut('bad', '[BLOCKED 403] ' + issues.join(' | '));
+  } else if (issues.length) {
+    setOut('bad', '[VULNERABLE] ' + issues.join(' | '));
+  } else {
+    setOut('ok', '[PASS 200] MULTIMODAL RASP GUARD VERIFIED — Stego blocked, Taint clean, Schema locked, 5-Node PQC Sealed!');
+  }
+}
+</script>
+</body>
+</html>

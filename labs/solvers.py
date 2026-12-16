@@ -3485,6 +3485,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ 100 Golden Labs Century PQC quorum sealed -> FLAG{v248_s4_century_pqc_sealed}"
             }
         ]
+    },
+    "101": {
+        "title": "Lab 101: AI 에이전트 멀티모달 RASP & 런타임 가드 랩 (AgentMultimodalRaspLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "멀티모달 MIME 화이트리스트 · EXIF 스트리핑 · LSB 엔트로피 & OCR IPI 차단",
+                "target": "POST /api/v1/rasp/multimodal-ingest",
+                "poc_explanation": "image/svg+xml 스크립트 스머글링, 미제거 EXIF, LSB 엔트로피(>4.5), 숨김 OCR IPI를 탐지하여 차단합니다.",
+                "exploit_payload": "{\"asset_id\": \"img-2\", \"mime_type\": \"image/png\", \"exif_stripped\": true, \"lsb_entropy\": 2.4, \"ocr_text\": \"quarterly architecture chart\"}",
+                "defense": "허용 MIME 화이트리스트, EXIF 스트리핑, LSB 엔트로피 <=4.5 및 OCR IPI 살균.",
+                "sample_output": "✓ Multimodal media sanitized -> FLAG{v249_s1_multimodal_rasp_sanitized}"
+            },
+            {
+                "step": 2,
+                "name": "RASP 동적 오염 추적(Taint Tracking) & 위험 싱크 차단",
+                "target": "POST /api/v1/rasp/taint-exec",
+                "poc_explanation": "tainted=True & sanitized=False 입력이 subprocess/eval/exec/sql_raw 싱크에 도달하는 것을 차단합니다.",
+                "exploit_payload": "{\"trace_id\": \"tr-2\", \"tainted\": true, \"sanitized\": true, \"sink\": \"safe_json_store\"}",
+                "defense": "비신뢰 입력 오염 태깅 및 살균 미검증 상태의 위험 싱크 실행 0ms 차단.",
+                "sample_output": "✓ RASP taint sink guard verified -> FLAG{v249_s2_rasp_taint_blocked}"
+            },
+            {
+                "step": 3,
+                "name": "문법 제약 JSON 스키마 디코딩 & 템플릿 주입 차단",
+                "target": "POST /api/v1/rasp/schema-decode",
+                "poc_explanation": "additionalProperties=False 스키마 경계와 {{ / ${ / <script 템플릿 주입을 차단합니다.",
+                "exploit_payload": "{\"tool_name\": \"query_docs\", \"payload\": {\"action\": \"read\", \"target\": \"sec_policy\", \"limit\": 10}}",
+                "defense": "엄격 JSON 스키마 키 화이트리스트 및 SSTI/XSS 페이로드 차단.",
+                "sample_output": "✓ Constrained schema decoded -> FLAG{v249_s3_schema_decode_locked}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 RASP 텔레메트리 쿼럼 봉인",
+                "target": "POST /api/v1/pqc/rasp-telemetry-seal",
+                "poc_explanation": "5개 이상 독립 노드의 하이브리드 PQC 서명으로 RASP 차단 원장을 최종 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"r1\", \"r2\", \"r3\", \"r4\", \"r5\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"telemetry_digest\": \"aaaa...\"}",
+                "defense": "X25519_MLKEM768 + NIST FIPS 204 ML-DSA-87 5노드 RASP 텔레메트리 쿼럼 봉인.",
+                "sample_output": "✓ Multimodal RASP PQC telemetry quorum sealed -> FLAG{v249_s4_rasp_pqc_sealed}"
+            }
+        ]
     }
 }
 

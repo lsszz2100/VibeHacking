@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.48.0"
+VERSION = "2.49.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -954,6 +954,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 100랩 소버린 센츄리 캡스톤 관제기: http://localhost:8200",
         "difficulty": "★★★★★",
         "related": [88, 95, 96, 97, 98, 99],
+    },
+    "101": {
+        "name": "AI 에이전트 멀티모달 RASP & 런타임 가드 랩",
+        "dir":  "101_agent_multimodal_rasp_lab",
+        "desc": "AgentMultimodalRaspLab: 멀티모달 스테가노그래피/IPI 살균 · RASP 동적 오염 추적 싱크 가드 · 제약 스키마 디코딩 · X25519_MLKEM768 + ML-DSA-87 5노드 RASP 텔레메트리 봉인",
+        "url":  "웹 콘솔 & 멀티모달 RASP 관제기: http://localhost:8201",
+        "difficulty": "★★★★★",
+        "related": [47, 62, 66, 81, 89, 100],
     },
 }
 
@@ -2034,6 +2042,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8198, "Lab 98 (AgentHardwareTeeEnclaveLab Hardware TEE Enclave Isolation Lab)"),
         (8199, "Lab 99 (AgentSwarmMeshPolicyLab Swarm Mesh OPA & eBPF Policy Lab)"),
         (8200, "Lab 100 (SovereignAgentCenturyCapstoneLab 100 Golden Labs Capstone)"),
+        (8201, "Lab 101 (AgentMultimodalRaspLab Multimodal RASP & Runtime Guard Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

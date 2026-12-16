@@ -139,6 +139,7 @@ _TARGET_TO_SOC_MAP: Dict[str, str] = {
     "agent-tee-guard": "agent-tee-enclave-tamper",
     "agent-policy-guard": "agent-swarm-policy-bypass",
     "century-100-guard": "century-100-sovereign-breach",
+    "agent-rasp-guard": "agent-rasp-multimodal-breach",
     "cmd-injection": "k8s-container-escape",
     "path-traversal": "k8s-container-escape",
     "ssrf-metadata": "k8s-container-escape",

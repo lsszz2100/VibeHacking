@@ -2680,6 +2680,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "101": {
+        "title": "101 AgentMultimodalRaspLab AI Agent Multimodal RASP & Runtime Guard Lab",
+        "category": "AI Agent Runtime Security (RASP)",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-10101",
+                "name": "Multimodal Steganography IPI, Taint Sink Execution & Unconstrained Schema Bypass",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1027",
+                "mitre_technique": "Obfuscated Files or Information & Command Interpreter Execution",
+                "mitre_tactic": "Defense Evasion / Execution",
+                "impact": "Malicious SVG/LSB steganography or unsanitized tainted flows reach subprocess/eval sinks and bypass tool JSON schemas.",
+                "affected_component": "AgentMultimodalRaspLab Runtime Guard (Port 8201)",
+                "remediation": "Enforce media MIME allowlists with EXIF stripping and LSB entropy <=4.5, dynamic taint tracking blocking dangerous sinks, constrained JSON schemas, and 5-node X25519_MLKEM768 + ML-DSA-87 RASP telemetry sealing."
+            }
+        ]
+    },
 }
 
 

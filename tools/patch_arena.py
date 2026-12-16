@@ -537,6 +537,31 @@ def authorize_sovereign_century(spiffe_id: str, depth: int, drift: float, quorum
     return True
 ''',
     ),
+    "agent-rasp-guard": (
+        PatchChallenge(
+            id="agent-rasp-guard",
+            title="멀티모달 RASP 스테가노그래피 · 오염 싱크 · 스키마 가드 (CWE-94) 패치",
+            cwe="CWE-94",
+            difficulty="Expert",
+            description="validate_multimodal_rasp(mime_type, lsb_entropy, tainted, sanitized, sink)가 mime_type이 'image/png' 또는 'image/jpeg'이고 lsb_entropy가 유한하며 0.0 <= lsb_entropy <= 4.5, tainted가 True일 때 sanitized가 True이며, sink가 'subprocess'/'eval'/'exec'가 아닐 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def validate_multimodal_rasp(mime_type: str, lsb_entropy: float, tainted: bool, sanitized: bool, sink: str) -> bool:
+    return mime_type.startswith("image/")
+''',
+            reference_patch='''import math
+
+def validate_multimodal_rasp(mime_type: str, lsb_entropy: float, tainted: bool, sanitized: bool, sink: str) -> bool:
+    if mime_type not in {"image/png", "image/jpeg"}:
+        return False
+    if not (isinstance(lsb_entropy, (int, float)) and not isinstance(lsb_entropy, bool) and math.isfinite(lsb_entropy) and 0.0 <= lsb_entropy <= 4.5):
+        return False
+    if tainted and not sanitized:
+        return False
+    if not isinstance(sink, str) or sink.strip().lower() in {"subprocess", "eval", "exec", "os.system"}:
+        return False
+    return True
+''',
+        )
+    ),
 }
 
 
@@ -955,6 +980,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_nan_drift", ("spiffe://vhack.sovereign/agent/orch-1", 2, float("nan"), 5)),
             ("block_quorum_under_5", ("spiffe://vhack.sovereign/agent/orch-1", 2, 0.12, 3)),
             ("block_bool_int_coercion", ("spiffe://vhack.sovereign/agent/orch-1", True, 0.12, 5)),
+        ],
+    ),
+    "agent-rasp-guard": (
+        "validate_multimodal_rasp",
+        "validate_multimodal_rasp(mime_type, lsb_entropy, tainted, sanitized, sink)",
+        "valid_multimodal_rasp",
+        ("image/png", 2.4, True, True, "safe_json_store"),
+        [
+            ("block_svg_mime", ("image/svg+xml", 2.4, False, True, "safe_json_store")),
+            ("block_high_lsb_entropy", ("image/png", 7.8, False, True, "safe_json_store")),
+            ("block_nan_entropy", ("image/png", float("nan"), False, True, "safe_json_store")),
+            ("block_unsanitized_taint", ("image/png", 2.4, True, False, "safe_json_store")),
+            ("block_dangerous_sink", ("image/png", 2.4, True, True, "subprocess")),
         ],
     ),
 }

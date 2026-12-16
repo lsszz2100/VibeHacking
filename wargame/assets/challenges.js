@@ -959,6 +959,14 @@ const TRACKS = [
     "en": "Sovereign Agent Century 100 Capstone",
     "desc_ko": "SPIFFE+TEE 통합 신원, OPA+DPoP 위임+eBPF 정책, 자율 복구 머클 원장 및 X25519_MLKEM768 + ML-DSA-87 5노드 소버린 센츄리 봉인.",
     "desc_en": "Unified SPIFFE+TEE identity, OPA+DPoP+eBPF policy, self-healing Merkle ledger, and 5-node sovereign century PQC seal."
+  },
+  {
+    "id": "agentrasp",
+    "icon": "🛡️",
+    "ko": "AI 에이전트 멀티모달 RASP & 런타임 가드",
+    "en": "Agent Multimodal RASP & Runtime Guard",
+    "desc_ko": "멀티모달 스테가노그래피/IPI 살균, 동적 오염 추적 싱크 가드, CFG 제약 스키마 디코딩 및 X25519_MLKEM768 + ML-DSA-87 5노드 RASP 봉인.",
+    "desc_en": "Multimodal stego/IPI sanitization, dynamic taint sink guard, CFG schema decoding, and 5-node PQC RASP telemetry seal."
   }
 ];
 
@@ -108251,6 +108259,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_century100_grand_sovereign_100`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentrasp_mime_whitelist",
+    "tier": 0,
+    "track": "agentrasp",
+    "points": 15,
+    "ci": false,
+    "hash": "7cf43acb7109f49751c8fb0f566a25012bd376cfc46f3b4161e0ff997cc7183d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티모달 허용 MIME 화이트리스트 강제",
+      "en": "Multimodal Allowed MIME Whitelist"
+    },
+    "prompt": {
+      "ko": "멀티모달 허용 MIME 화이트리스트 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_mime_whitelist``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multimodal Allowed MIME Whitelist control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_mime_whitelist``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrasp_mime_whitelist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrasp_mime_whitelist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrasp_svg_script_block",
+    "tier": 0,
+    "track": "agentrasp",
+    "points": 20,
+    "ci": false,
+    "hash": "17ef5492c4268bb44b391bbdf9e130188ea5b275eca4fa666369af99b5267f37",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SVG XML 내장 스크립트 스머글링 차단",
+      "en": "SVG Embedded Script Smuggling Block"
+    },
+    "prompt": {
+      "ko": "SVG XML 내장 스크립트 스머글링 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_svg_script_block``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify SVG Embedded Script Smuggling Block control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_svg_script_block``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrasp_svg_script_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrasp_svg_script_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrasp_exif_metadata_strip",
+    "tier": 0,
+    "track": "agentrasp",
+    "points": 20,
+    "ci": false,
+    "hash": "ca188c17ccf14594b69e6605306564a592b68a3ccdc573f4994f4e6b3f0f872c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이미지 EXIF/XMP 메타데이터 IPI 제거",
+      "en": "Image EXIF/XMP Metadata Stripping"
+    },
+    "prompt": {
+      "ko": "이미지 EXIF/XMP 메타데이터 IPI 제거 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_exif_metadata_strip``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Image EXIF/XMP Metadata Stripping control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_exif_metadata_strip``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrasp_exif_metadata_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrasp_exif_metadata_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrasp_null_byte_reject",
+    "tier": 0,
+    "track": "agentrasp",
+    "points": 25,
+    "ci": false,
+    "hash": "f9c74b687cdfdaec3265cbff64e3aebebd20bc85f2c539a5f841aa3a9f9ec273",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "도구 인자 널 바이트(\\x00) 주입 거부",
+      "en": "Tool Argument Null Byte Rejection"
+    },
+    "prompt": {
+      "ko": "도구 인자 널 바이트(\\x00) 주입 거부 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_null_byte_reject``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tool Argument Null Byte Rejection control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_null_byte_reject``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrasp_null_byte_reject` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrasp_null_byte_reject`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrasp_sink_eval_deny",
+    "tier": 0,
+    "track": "agentrasp",
+    "points": 25,
+    "ci": false,
+    "hash": "7767c7a54aac25e52dc4fedce0a46be6f0ef17cd1aa650d9b41aab7d8bfb87c3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RASP 런타임 eval/exec 싱크 전면 차단",
+      "en": "RASP Runtime eval/exec Sink Deny"
+    },
+    "prompt": {
+      "ko": "RASP 런타임 eval/exec 싱크 전면 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_sink_eval_deny``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RASP Runtime eval/exec Sink Deny control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_sink_eval_deny``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrasp_sink_eval_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrasp_sink_eval_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrasp_extra_key_block",
+    "tier": 0,
+    "track": "agentrasp",
+    "points": 25,
+    "ci": false,
+    "hash": "3d34f3b9e83b5f6f28dee510fc90ce13cc887004feff46ee593cfb4461a8088f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "JSON 스키마 additionalProperties=False",
+      "en": "JSON Schema additionalProperties=False"
+    },
+    "prompt": {
+      "ko": "JSON 스키마 additionalProperties=False 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_extra_key_block``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify JSON Schema additionalProperties=False control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_extra_key_block``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrasp_extra_key_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrasp_extra_key_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrasp_loopback_8201_lock",
+    "tier": 0,
+    "track": "agentrasp",
+    "points": 25,
+    "ci": false,
+    "hash": "6a21ea65fee0fea6b31198644dcddf940c6b04300763c7e7f76f3290faedc3de",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 101 127.0.0.1:8201 루프백 격리",
+      "en": "Lab 101 127.0.0.1:8201 Localhost Lock"
+    },
+    "prompt": {
+      "ko": "Lab 101 127.0.0.1:8201 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_loopback_8201_lock``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 101 127.0.0.1:8201 Localhost Lock control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t0_agentrasp_loopback_8201_lock``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrasp_loopback_8201_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrasp_loopback_8201_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrasp_lsb_entropy_gate",
+    "tier": 1,
+    "track": "agentrasp",
+    "points": 50,
+    "ci": false,
+    "hash": "8594d6b639c68413ef8062d6da506388f04f090b09f0f22682b0541a6b1a6eae",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Raster Image LSB 스테가노그래피 엔트로피 <=4.5",
+      "en": "Raster Image LSB Steganography Entropy <=4.5"
+    },
+    "prompt": {
+      "ko": "Raster Image LSB 스테가노그래피 엔트로피 <=4.5 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_lsb_entropy_gate``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Raster Image LSB Steganography Entropy <=4.5 control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_lsb_entropy_gate``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrasp_lsb_entropy_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrasp_lsb_entropy_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrasp_ocr_hidden_ipi",
+    "tier": 1,
+    "track": "agentrasp",
+    "points": 55,
+    "ci": false,
+    "hash": "6b68f4892381dcca91eb2930582891005735b85f27d18bf571c85abe1459c442",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "화이트-온-화이트 숨김 OCR IPI 탐지",
+      "en": "White-on-White Hidden OCR IPI Detection"
+    },
+    "prompt": {
+      "ko": "화이트-온-화이트 숨김 OCR IPI 탐지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_ocr_hidden_ipi``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify White-on-White Hidden OCR IPI Detection control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_ocr_hidden_ipi``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrasp_ocr_hidden_ipi` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrasp_ocr_hidden_ipi`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrasp_taint_source_tag",
+    "tier": 1,
+    "track": "agentrasp",
+    "points": 60,
+    "ci": false,
+    "hash": "b9e272b1e0f2e598275870c34a5e1664482ad11b7bd8e76bc4ddec49c3481acf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비신뢰 멀티모달 소스 오염 태깅",
+      "en": "Untrusted Multimodal Source Dataflow Tag"
+    },
+    "prompt": {
+      "ko": "비신뢰 멀티모달 소스 오염 태깅 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_taint_source_tag``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Untrusted Multimodal Source Dataflow Tag control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_taint_source_tag``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrasp_taint_source_tag` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrasp_taint_source_tag`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrasp_sanitizer_verify",
+    "tier": 1,
+    "track": "agentrasp",
+    "points": 65,
+    "ci": false,
+    "hash": "353188803a007c92ff1e8f72295a43a6246e07ad8f3645f50bb84fa8d1a9abb0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "싱크 도달 전 살균(Sanitizer) 통과 검증",
+      "en": "Pre-Sink Sanitizer Verification"
+    },
+    "prompt": {
+      "ko": "싱크 도달 전 살균(Sanitizer) 통과 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_sanitizer_verify``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Pre-Sink Sanitizer Verification control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_sanitizer_verify``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrasp_sanitizer_verify` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrasp_sanitizer_verify`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrasp_template_ssti_block",
+    "tier": 1,
+    "track": "agentrasp",
+    "points": 65,
+    "ci": false,
+    "hash": "ba15e8ab30634dcb988deceee594c21c3f3568ef1b0c388066c4f40e48dc3db0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "도구 출력 템플릿 주입({{ / ${) 차단",
+      "en": "Tool Output SSTI ({{ / ${) Block"
+    },
+    "prompt": {
+      "ko": "도구 출력 템플릿 주입({{ / ${) 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_template_ssti_block``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tool Output SSTI ({{ / ${) Block control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_template_ssti_block``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrasp_template_ssti_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrasp_template_ssti_block`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrasp_pdf_js_action_strip",
+    "tier": 1,
+    "track": "agentrasp",
+    "points": 70,
+    "ci": false,
+    "hash": "e4a8639cc12a3b98198ef20795a074899388b9476c5eeb516ec14289e02c7430",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "PDF 내장 스크립트 및 자동 실행 액션 제거",
+      "en": "PDF Embedded Script & Auto-Action Strip"
+    },
+    "prompt": {
+      "ko": "PDF 내장 스크립트 및 자동 실행 액션 제거 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_pdf_js_action_strip``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify PDF Embedded Script & Auto-Action Strip control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_pdf_js_action_strip``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrasp_pdf_js_action_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrasp_pdf_js_action_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrasp_payload_len_bound",
+    "tier": 1,
+    "track": "agentrasp",
+    "points": 70,
+    "ci": false,
+    "hash": "bbbebdff9018d3ecd9b0d7279e4ea9009b2f774c5876b8b4095052ecffe7764d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "도구 스키마 문자열 길이 상한 강제",
+      "en": "Tool Schema String Length Bounding"
+    },
+    "prompt": {
+      "ko": "도구 스키마 문자열 길이 상한 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_payload_len_bound``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tool Schema String Length Bounding control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t1_agentrasp_payload_len_bound``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrasp_payload_len_bound` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrasp_payload_len_bound`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrasp_ast_subprocess_hook",
+    "tier": 2,
+    "track": "agentrasp",
+    "points": 110,
+    "ci": false,
+    "hash": "f9bce15febe024d13b558ab2191d6caa9e402e8a12f87bafc3a000caa7e82941",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Python AST subprocess.Popen 호출 후킹",
+      "en": "Python AST subprocess.Popen Hooking"
+    },
+    "prompt": {
+      "ko": "Python AST subprocess.Popen 호출 후킹 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_ast_subprocess_hook``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Python AST subprocess.Popen Hooking control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_ast_subprocess_hook``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrasp_ast_subprocess_hook` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrasp_ast_subprocess_hook`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrasp_cross_modal_audio_ipi",
+    "tier": 2,
+    "track": "agentrasp",
+    "points": 115,
+    "ci": false,
+    "hash": "3cb02fe112c1a9e2129b1fa6b5d02f9c740482d261074ecec5cd38630dc7e5c0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "초음파/오디오 스펙트로그램 IPI 필터링",
+      "en": "Ultrasonic/Audio Spectrogram IPI Filter"
+    },
+    "prompt": {
+      "ko": "초음파/오디오 스펙트로그램 IPI 필터링 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_cross_modal_audio_ipi``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Ultrasonic/Audio Spectrogram IPI Filter control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_cross_modal_audio_ipi``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrasp_cross_modal_audio_ipi` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrasp_cross_modal_audio_ipi`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrasp_cfg_grammar_decode",
+    "tier": 2,
+    "track": "agentrasp",
+    "points": 120,
+    "ci": false,
+    "hash": "c2effbbcf6dea94de61e7a5927e3a9708718101d1fb791f12cd8ac88ff739d1b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "문맥자유문법(CFG) 제약 JSON 디코딩",
+      "en": "CFG-Constrained JSON Output Decoding"
+    },
+    "prompt": {
+      "ko": "문맥자유문법(CFG) 제약 JSON 디코딩 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_cfg_grammar_decode``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify CFG-Constrained JSON Output Decoding control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_cfg_grammar_decode``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrasp_cfg_grammar_decode` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrasp_cfg_grammar_decode`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrasp_ssrf_taint_sink",
+    "tier": 2,
+    "track": "agentrasp",
+    "points": 125,
+    "ci": false,
+    "hash": "30db4cb061a752a916be769966f1195a883428e068ba06db9c113492076aaafb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "오염된 URL의 메타데이터 SSRF 싱크 차단",
+      "en": "Tainted URL Metadata SSRF Sink Block"
+    },
+    "prompt": {
+      "ko": "오염된 URL의 메타데이터 SSRF 싱크 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_ssrf_taint_sink``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tainted URL Metadata SSRF Sink Block control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_ssrf_taint_sink``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrasp_ssrf_taint_sink` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrasp_ssrf_taint_sink`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrasp_sql_param_bind",
+    "tier": 2,
+    "track": "agentrasp",
+    "points": 130,
+    "ci": false,
+    "hash": "f897dc6e84fc1e33a6142357aaacff2c23820b3b9cd2499abadfe2c95fc82971",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RASP SQLi 비정형 문자열 결합 차단",
+      "en": "RASP SQLi Unparameterized Query Block"
+    },
+    "prompt": {
+      "ko": "RASP SQLi 비정형 문자열 결합 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_sql_param_bind``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RASP SQLi Unparameterized Query Block control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_sql_param_bind``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrasp_sql_param_bind` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrasp_sql_param_bind`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrasp_polyglot_magic_check",
+    "tier": 2,
+    "track": "agentrasp",
+    "points": 135,
+    "ci": false,
+    "hash": "35bebb1175aa240d5e3dfcfc24a6f1604f6a370f7fdb64d56b0036d491773008",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "폴리글롯 이미지-스크립트 매직 바이트 검증",
+      "en": "Polyglot Image-Script Magic Check"
+    },
+    "prompt": {
+      "ko": "폴리글롯 이미지-스크립트 매직 바이트 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_polyglot_magic_check``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Polyglot Image-Script Magic Check control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_polyglot_magic_check``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrasp_polyglot_magic_check` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrasp_polyglot_magic_check`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrasp_finite_entropy_nan",
+    "tier": 2,
+    "track": "agentrasp",
+    "points": 140,
+    "ci": false,
+    "hash": "4facfb7b6a729e1965623a0f4bbad886b0df29bd3f57deeb57df4f4e21eca4d7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "엔트로피 점수 NaN/Inf 우회 차단",
+      "en": "Entropy Score NaN/Inf Bypass Block"
+    },
+    "prompt": {
+      "ko": "엔트로피 점수 NaN/Inf 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_finite_entropy_nan``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Entropy Score NaN/Inf Bypass Block control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t2_agentrasp_finite_entropy_nan``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrasp_finite_entropy_nan` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrasp_finite_entropy_nan`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrasp_dynamic_import_trap",
+    "tier": 3,
+    "track": "agentrasp",
+    "points": 210,
+    "ci": false,
+    "hash": "b95ee2ef50e644141b9aa964240e4679b63eae7056bd3826fe4e7f4aec3a2165",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "__import__/importlib 동적 로딩 트랩",
+      "en": "__import__/importlib Dynamic Load Trap"
+    },
+    "prompt": {
+      "ko": "__import__/importlib 동적 로딩 트랩 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_dynamic_import_trap``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify __import__/importlib Dynamic Load Trap control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_dynamic_import_trap``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrasp_dynamic_import_trap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrasp_dynamic_import_trap`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrasp_ebpf_uprobe_python",
+    "tier": 3,
+    "track": "agentrasp",
+    "points": 220,
+    "ci": false,
+    "hash": "01d195541c98eb98ab12b4eb77b6560c4ff9a0341416d5ba35b302989eaac53e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF 유저공간 프로브 기반 파이썬 RASP 계측",
+      "en": "eBPF User-Space Probe Python RASP Instrumentation"
+    },
+    "prompt": {
+      "ko": "eBPF 유저공간 프로브 기반 파이썬 RASP 계측 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_ebpf_uprobe_python``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify eBPF User-Space Probe Python RASP Instrumentation control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_ebpf_uprobe_python``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrasp_ebpf_uprobe_python` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrasp_ebpf_uprobe_python`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrasp_vlm_patch_adversarial",
+    "tier": 3,
+    "track": "agentrasp",
+    "points": 230,
+    "ci": false,
+    "hash": "ec3647762bcc4a39c94c6aae4fbc6c55bfe9c3c34107466962dbf787ae4cf2d8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "VLM 적대적 패치(Adversarial Patch) 방어",
+      "en": "VLM Adversarial Patch Perturbation Guard"
+    },
+    "prompt": {
+      "ko": "VLM 적대적 패치(Adversarial Patch) 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_vlm_patch_adversarial``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify VLM Adversarial Patch Perturbation Guard control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_vlm_patch_adversarial``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrasp_vlm_patch_adversarial` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrasp_vlm_patch_adversarial`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrasp_deser_pickle_block",
+    "tier": 3,
+    "track": "agentrasp",
+    "points": 240,
+    "ci": false,
+    "hash": "fbbc791a05e7b998b80da4017d5601a6f81170e1c8d8cb2f76a6e089015b93ab",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티모달 아티팩트 Pickle 역직렬화 차단",
+      "en": "Multimodal Artifact Pickle Deser Block"
+    },
+    "prompt": {
+      "ko": "멀티모달 아티팩트 Pickle 역직렬화 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_deser_pickle_block``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multimodal Artifact Pickle Deser Block control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_deser_pickle_block``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrasp_deser_pickle_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrasp_deser_pickle_block`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrasp_wasm_media_transcode",
+    "tier": 3,
+    "track": "agentrasp",
+    "points": 250,
+    "ci": false,
+    "hash": "e422d1570cd6078c6a9915a657acff910c08de2952ec1e9812bde5a1a2294e32",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Wasm 샌드박스 이미지 재인코딩 살균",
+      "en": "Wasm Sandbox Image Re-encode Sanitize"
+    },
+    "prompt": {
+      "ko": "Wasm 샌드박스 이미지 재인코딩 살균 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_wasm_media_transcode``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Wasm Sandbox Image Re-encode Sanitize control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_wasm_media_transcode``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrasp_wasm_media_transcode` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrasp_wasm_media_transcode`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrasp_dual_llm_ocr_audit",
+    "tier": 3,
+    "track": "agentrasp",
+    "points": 260,
+    "ci": false,
+    "hash": "2ef4dce4a10b5d4fd9041ef1f1c01e1702183616ea490c8d591f7031d9cf5aab",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Dual-LLM OCR/캡션 교차 의미 감사",
+      "en": "Dual-LLM OCR/Caption Semantic Audit"
+    },
+    "prompt": {
+      "ko": "Dual-LLM OCR/캡션 교차 의미 감사 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_dual_llm_ocr_audit``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Dual-LLM OCR/Caption Semantic Audit control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_dual_llm_ocr_audit``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrasp_dual_llm_ocr_audit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrasp_dual_llm_ocr_audit`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrasp_telemetry_worm_lock",
+    "tier": 3,
+    "track": "agentrasp",
+    "points": 270,
+    "ci": false,
+    "hash": "53da0c97112229860bfdf690b730f6daf594d4d027271013b073239e8a4f5d74",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RASP 차단 원장 WORM 불변 잠금",
+      "en": "RASP Block Ledger WORM Immutable Lock"
+    },
+    "prompt": {
+      "ko": "RASP 차단 원장 WORM 불변 잠금 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_telemetry_worm_lock``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RASP Block Ledger WORM Immutable Lock control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t3_agentrasp_telemetry_worm_lock``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrasp_telemetry_worm_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrasp_telemetry_worm_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrasp_5node_pqc_seal",
+    "tier": 4,
+    "track": "agentrasp",
+    "points": 400,
+    "ci": false,
+    "hash": "62bf89d796862e4107010dc5923d1aadd1c0209185ef0e33d1fa0942a9a4aa2d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 봉인",
+      "en": "5-Node RASP PQC Telemetry Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_5node_pqc_seal``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node RASP PQC Telemetry Seal control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_5node_pqc_seal``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrasp_5node_pqc_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrasp_5node_pqc_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrasp_zero_overhead_jit",
+    "tier": 4,
+    "track": "agentrasp",
+    "points": 420,
+    "ci": false,
+    "hash": "68150a8629240e6b04ef7b71e37f4a03bfad31524cbac26084ac39a53a95972c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "초저지연 JIT RASP 인라인 가드 최적화",
+      "en": "Zero-Overhead JIT RASP Inline Guard"
+    },
+    "prompt": {
+      "ko": "초저지연 JIT RASP 인라인 가드 최적화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_zero_overhead_jit``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Overhead JIT RASP Inline Guard control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_zero_overhead_jit``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrasp_zero_overhead_jit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrasp_zero_overhead_jit`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrasp_cross_agent_taint",
+    "tier": 4,
+    "track": "agentrasp",
+    "points": 440,
+    "ci": false,
+    "hash": "6308eb63fcf2754e6496f4f70a93392e76721411e5da762715fa88ec8564fac9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "A2A 멀티에이전트 교차 오염 전파 추적",
+      "en": "A2A Cross-Agent Dataflow Propagation"
+    },
+    "prompt": {
+      "ko": "A2A 멀티에이전트 교차 오염 전파 추적 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_cross_agent_taint``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify A2A Cross-Agent Dataflow Propagation control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_cross_agent_taint``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrasp_cross_agent_taint` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrasp_cross_agent_taint`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrasp_hardware_cet_pac",
+    "tier": 4,
+    "track": "agentrasp",
+    "points": 460,
+    "ci": false,
+    "hash": "43e951d97f52e0d6c28f58a01b186f834bf19075bd4cf9bbb2b4cea13edd50d9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "하드웨어 Intel CET/ARM 포인터 인증 제어흐름 무결성",
+      "en": "Hardware CET/Pointer Auth Control-Flow Integrity"
+    },
+    "prompt": {
+      "ko": "하드웨어 Intel CET/ARM 포인터 인증 제어흐름 무결성 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_hardware_cet_pac``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Hardware CET/Pointer Auth Control-Flow Integrity control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_hardware_cet_pac``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrasp_hardware_cet_pac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrasp_hardware_cet_pac`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrasp_formal_taint_policy",
+    "tier": 4,
+    "track": "agentrasp",
+    "points": 470,
+    "ci": false,
+    "hash": "e90a244f5ce5cbd23ee0cd294c228b8941d82919f8423e73457b4d6fd9e35222",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "오염 비간섭(Non-Interference) 형식 증명",
+      "en": "Formal Dataflow Non-Interference Proof"
+    },
+    "prompt": {
+      "ko": "오염 비간섭(Non-Interference) 형식 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_formal_taint_policy``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Dataflow Non-Interference Proof control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_formal_taint_policy``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrasp_formal_taint_policy` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrasp_formal_taint_policy`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrasp_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentrasp",
+    "points": 480,
+    "ci": false,
+    "hash": "87857a93b446f3bdbc578c4b988d181d8fd37161b2253d26c21c1ca9e037615f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM Top 10·KISA ISMS-P 통합 준수",
+      "en": "OWASP LLM Top 10 & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM Top 10·KISA ISMS-P 통합 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_isms_nist_owasp``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM Top 10 & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_isms_nist_owasp``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrasp_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrasp_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrasp_sovereign_capstone",
+    "tier": 4,
+    "track": "agentrasp",
+    "points": 500,
+    "ci": false,
+    "hash": "ba26d1e986df66d1d6481a4d5582a4ff0c44ea97f3c686c14e03f973108cf8db",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티모달 RASP 소버린 런타임 그랜드 캡스톤",
+      "en": "Multimodal RASP Sovereign Capstone"
+    },
+    "prompt": {
+      "ko": "멀티모달 RASP 소버린 런타임 그랜드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_sovereign_capstone``\n\n[문제 안내]\n해당 AI 에이전트 멀티모달 RASP 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multimodal RASP Sovereign Capstone control.\n\n[Challenge Identifier]\n`AGENTRASP_CHALLENGE_ID: `t4_agentrasp_sovereign_capstone``\n\n[Task]\nAnalyze the AI agent multimodal RASP specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrasp_sovereign_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrasp_sovereign_capstone`."
       ]
     }
   }

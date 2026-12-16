@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  agent-multimodal-rasp-lab:
+    build: .
+    container_name: vhack-lab101-agent-multimodal-rasp
+    ports:
+      - "127.0.0.1:8201:8201"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1

@@ -1884,6 +1884,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "SPIFFE+TEE 신원, OPA+eBPF 정책, 머클 자율 복구 후 5노드 소버린 센츄리 PQC 봉인을 완료하세요."}
                 ],
             },
+            "LAB101_MULTIMODAL_RASP": {
+                "id": "LAB101_MULTIMODAL_RASP",
+                "title": "AgentMultimodalRaspLab: Multimodal RASP & Runtime Guard",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{v249_s4_rasp_pqc_sealed}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "멀티모달 MIME/LSB 살균, RASP 오염 싱크 차단, 제약 스키마 디코딩 후 5노드 PQC 텔레메트리 봉인을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

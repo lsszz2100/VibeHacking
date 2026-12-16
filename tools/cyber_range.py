@@ -349,6 +349,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "CENTURY-PQC", "100", "century-5node-pqc", "10.112.4.0/24", "10.112.4.40", None, "5-Node Century Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 소버린 센츄리 봉인"),
         ],
     ),
+    "agent-multimodal-rasp": RangeScenario(
+        id="agent-multimodal-rasp",
+        title="AI 에이전트 멀티모달 RASP & 런타임 가드 킬체인",
+        difficulty="Expert",
+        description="SVG/LSB 스테가노그래피 IPI 주입에서 시작해 RASP 오염 싱크 차단, 제약 스키마 디코딩, 5노드 PQC 텔레메트리 봉인까지 검증합니다.",
+        jumpbox_port=18024,
+        hops=[
+            RangeHop(1, "MEDIA-SANITIZE", "101", "rasp-media-ingest", "10.113.1.0/24", "10.113.1.10", 18024, "MIME+LSB Guard", "T1027", "SVG 스크립트 차단 · EXIF 제거 · LSB 엔트로피<=4.5 검증"),
+            RangeHop(2, "TAINT-SINK", "101", "rasp-taint-exec", "10.113.2.0/24", "10.113.2.20", None, "RASP Taint Guard", "T1059", "비신뢰 입력 오염 추적 및 subprocess/eval/exec 싱크 차단"),
+            RangeHop(3, "SCHEMA-DECODE", "101", "rasp-schema-lock", "10.113.3.0/24", "10.113.3.30", None, "CFG Schema Lock", "T1203", "additionalProperties=False 및 SSTI/XSS 주입 차단"),
+            RangeHop(4, "RASP-PQC-SEAL", "101", "rasp-5node-pqc", "10.113.4.0/24", "10.113.4.40", None, "5-Node RASP Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 RASP 텔레메트리 봉인"),
+        ],
+    ),
 }
 
 
