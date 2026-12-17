@@ -20,7 +20,7 @@
 > 全面覆盖**2026年Claude・GPT-6.1/GPT-5.6时代**的AI漏洞研究、云安全、无线安全与密码学。
 
 **🌐 Language / 言語 / 语言:**
-[한국어](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [中文](README.zh.md)
+[한국어](README.ko.md) · [English](README.md) · [日本語](README.ja.md) · [中文](README.zh.md)
 
 </div>
 
