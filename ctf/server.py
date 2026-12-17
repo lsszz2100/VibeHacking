@@ -1896,6 +1896,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "멀티모달 MIME/LSB 살균, RASP 오염 싱크 차단, 제약 스키마 디코딩 후 5노드 PQC 텔레메트리 봉인을 완료하세요."}
                 ],
             },
+            "LAB102_AGENT_ZT_MCP_GATEWAY": {
+                "id": "LAB102_AGENT_ZT_MCP_GATEWAY",
+                "title": "AgentZeroTrustMcpGatewayLab: Zero-Trust MCP Gateway",
+                "category": "zerotrust",
+                "initial_points": 500,
+                "flag": "FLAG{LAB102_AGENT_ZT_MCP_GATEWAY_CAPSTONE_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "JSON-RPC 2.0 SSRF 인스펙션, DPoP/RAR 바인딩, Egress DLP 살균 후 5노드 PQC 게이트웨이 증명을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

@@ -42,7 +42,7 @@ def _collect_repo_stats() -> dict[str, int]:
     if labs_dir.is_dir():
         lab_count = sum(
             1 for d in labs_dir.iterdir()
-            if d.is_dir() and re.match(r"^\d{2}_", d.name)
+            if d.is_dir() and re.match(r"^\d+_", d.name)
         )
 
     track_count, chall_count = 107, 3745

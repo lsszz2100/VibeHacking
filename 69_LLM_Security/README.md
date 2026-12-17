@@ -29,6 +29,7 @@
 | [20_agent_swarm_mesh_opa_policy_deepdive.md](./20_agent_swarm_mesh_opa_policy_deepdive.md) | **20. AI 에이전트 멀티스웜 정책 엔진 & 실시간 eBPF/OPA 가드 심층 분석 (Lab 99)** — 수십 개의 AI 에이전트가 메시(Mesh) 형태로 협업할 때 단일 에이전트의 탈옥이나 도구 오용은 즉시 전체 스웜으로 확산됩니다. |
 | [21_sovereign_agent_century_capstone_deepdive.md](./21_sovereign_agent_century_capstone_deepdive.md) | **21. 소버린 AI 에이전트 제로 트러스트 100랩 캡스톤 심층 분석 (Lab 100)** — Lab 100은 VibeHacking 100개 실전 보안 랩의 정점으로서, 하드웨어 신원 증명(SPIFFE + TEE), 정책/위임(OPA + DPoP + eBPF)... |
 | [22_agent_multimodal_rasp_and_runtime_guard_deepdive.md](./22_agent_multimodal_rasp_and_runtime_guard_deepdive.md) | **22. AI 에이전트 멀티모달 RASP & 런타임 가드 심층 분석 (Lab 101)** — 멀티모달 AI 에이전트(Vision/Audio/Document + Tool Execution)가 외부 이미지·PDF·SVG·오디오를 처리하고 도구를 실행할 때, 공격... |
+| [23_agent_zero_trust_mcp_gateway_deepdive.md](./23_agent_zero_trust_mcp_gateway_deepdive.md) | **23. AI 에이전트 제로 트러스트 MCP 게이트웨이 & 동적 인가 심층 해부 (Lab 102)** — JSON-RPC 2.0 스키마/SSRF 인스펙션, RAR/DPoP 토큰 바인딩, Egress DLP/IPI 살균 및 5노드 PQC 게이트웨이 증명... |
 
 ## 🎯 학습 목표
 

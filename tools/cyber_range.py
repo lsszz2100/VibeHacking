@@ -362,6 +362,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "RASP-PQC-SEAL", "101", "rasp-5node-pqc", "10.113.4.0/24", "10.113.4.40", None, "5-Node RASP Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 RASP 텔레메트리 봉인"),
         ],
     ),
+    "agent-zt-mcp-gateway": RangeScenario(
+        id="agent-zt-mcp-gateway",
+        title="AI 에이전트 제로 트러스트 MCP 게이트웨이 킬체인",
+        difficulty="Expert",
+        description="JSON-RPC 2.0 SSRF/인자 주입 차단부터 DPoP/RAR 바인딩, Egress DLP 살균, 5노드 PQC 게이트웨이 증명까지 검증합니다.",
+        jumpbox_port=18025,
+        hops=[
+            RangeHop(1, "MCP-INGRESS", "102", "mcp-gw-inspect", "10.114.1.0/24", "10.114.1.10", 18025, "JSON-RPC+SSRF Guard", "T1190", "JSON-RPC 2.0 스키마, 도구 화이트리스트 및 IMDS SSRF 차단"),
+            RangeHop(2, "DPOP-RAR-GATE", "102", "mcp-gw-ratelimit", "10.114.2.0/24", "10.114.2.20", None, "DPoP/RAR Authz", "T1550", "DPoP cnf.jkt 키 바인딩 및 1회성 JTI 리플레이 차단"),
+            RangeHop(3, "EGRESS-DLP", "102", "mcp-gw-egress", "10.114.3.0/24", "10.114.3.30", None, "DLP+IPI Sanitizer", "T1552", "API 토큰 마스킹 및 <system> IPI 태그 살균"),
+            RangeHop(4, "GW-PQC-ATTEST", "102", "mcp-gw-5node-pqc", "10.114.4.0/24", "10.114.4.40", None, "5-Node GW Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 MCP 게이트웨이 봉인"),
+        ],
+    ),
 }
 
 

@@ -562,6 +562,28 @@ def validate_multimodal_rasp(mime_type: str, lsb_entropy: float, tainted: bool, 
 ''',
         )
     ),
+    "agent-mcp-gw-guard": (
+        PatchChallenge(
+            id="agent-mcp-gw-guard",
+            title="제로 트러스트 MCP 게이트웨이 JSON-RPC · SSRF · DPoP 가드 (CWE-918) 패치",
+            cwe="CWE-918",
+            difficulty="Expert",
+            description="authorize_mcp_gateway(method, tool_name, target_uri, dpop_jkt, bound_jkt)가 허용 메서드('tools/call'/'tools/list'), 허용 도구('kb_search'/'ticket_read'), 비SSRF URI('169.254.169.254'/'127.0.0.1' 제외) 및 dpop_jkt==bound_jkt일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def authorize_mcp_gateway(method: str, tool_name: str, target_uri: str, dpop_jkt: str, bound_jkt: str) -> bool:
+    return method.startswith("tools/")
+''',
+            reference_patch='''def authorize_mcp_gateway(method: str, tool_name: str, target_uri: str, dpop_jkt: str, bound_jkt: str) -> bool:
+    if method not in {"tools/call", "tools/list"}:
+        return False
+    if tool_name not in {"kb_search", "ticket_read"}:
+        return False
+    lowered = (target_uri or "").lower()
+    if any(h in lowered for h in ("169.254.169.254", "127.0.0.1", "localhost")):
+        return False
+    return bool(dpop_jkt) and dpop_jkt == bound_jkt
+''',
+        )
+    ),
 }
 
 
@@ -993,6 +1015,18 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_nan_entropy", ("image/png", float("nan"), False, True, "safe_json_store")),
             ("block_unsanitized_taint", ("image/png", 2.4, True, False, "safe_json_store")),
             ("block_dangerous_sink", ("image/png", 2.4, True, True, "subprocess")),
+        ],
+    ),
+    "agent-mcp-gw-guard": (
+        "authorize_mcp_gateway",
+        "authorize_mcp_gateway(method, tool_name, target_uri, dpop_jkt, bound_jkt)",
+        "valid_mcp_gateway_call",
+        ("tools/call", "kb_search", "https://kb.internal.local/doc/1", "jkt-1", "jkt-1"),
+        [
+            ("block_admin_method", ("admin/exec", "kb_search", "https://kb.internal.local/doc/1", "jkt-1", "jkt-1")),
+            ("block_unapproved_tool", ("tools/call", "exec_shell", "https://kb.internal.local/doc/1", "jkt-1", "jkt-1")),
+            ("block_imds_ssrf", ("tools/call", "kb_search", "http://169.254.169.254/latest/meta-data/", "jkt-1", "jkt-1")),
+            ("block_dpop_mismatch", ("tools/call", "kb_search", "https://kb.internal.local/doc/1", "jkt-evil", "jkt-1")),
         ],
     ),
 }

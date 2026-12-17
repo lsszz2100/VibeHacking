@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "timestamp": "2026-12-16 11:03:06",
+  "timestamp": "2026-12-17 00:30:02",
   "teams_tested": [
     "red",
     "blue",
@@ -13,30 +13,30 @@
     "re",
     "antire"
   ],
-  "total_drills": 175,
-  "total_attacks_executed": 628,
-  "total_attacks_detected": 628,
-  "total_attacks_blocked": 628,
+  "total_drills": 178,
+  "total_attacks_executed": 640,
+  "total_attacks_detected": 640,
+  "total_attacks_blocked": 640,
   "overall_detection_rate": 100.0,
   "overall_mitigation_rate": 100.0,
   "overall_composite_score": 100.0,
   "team_breakdown": {
     "red": {
       "team_name": "레드팀",
-      "labs_tested": 40,
-      "attacks": 150,
-      "detected": 150,
-      "blocked": 150,
+      "labs_tested": 41,
+      "attacks": 154,
+      "detected": 154,
+      "blocked": 154,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
     },
     "blue": {
       "team_name": "블루팀",
-      "labs_tested": 40,
-      "attacks": 152,
-      "detected": 152,
-      "blocked": 152,
+      "labs_tested": 41,
+      "attacks": 156,
+      "detected": 156,
+      "blocked": 156,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -53,10 +53,10 @@
     },
     "white": {
       "team_name": "화이트팀",
-      "labs_tested": 44,
-      "attacks": 171,
-      "detected": 171,
-      "blocked": 171,
+      "labs_tested": 45,
+      "attacks": 175,
+      "detected": 175,
+      "blocked": 175,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -154,7 +154,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "05",
@@ -187,7 +187,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "20",
@@ -231,7 +231,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.11
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "25",
@@ -286,7 +286,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "29",
@@ -341,7 +341,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "38",
@@ -407,7 +407,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "52",
@@ -473,7 +473,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "54",
@@ -539,7 +539,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "70",
@@ -605,7 +605,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "71",
@@ -671,7 +671,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "72",
@@ -737,7 +737,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "73",
@@ -803,7 +803,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "74",
@@ -869,7 +869,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "75",
@@ -935,7 +935,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "76",
@@ -1001,7 +1001,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "77",
@@ -1067,7 +1067,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "78",
@@ -1133,7 +1133,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "79",
@@ -1199,7 +1199,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "80",
@@ -1265,7 +1265,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "81",
@@ -1331,7 +1331,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "82",
@@ -1397,7 +1397,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "83",
@@ -1463,7 +1463,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "84",
@@ -1529,7 +1529,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "85",
@@ -1595,7 +1595,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "86",
@@ -1661,7 +1661,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "87",
@@ -1727,7 +1727,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "88",
@@ -1793,7 +1793,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "89",
@@ -1859,7 +1859,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "90",
@@ -1925,7 +1925,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "91",
@@ -1991,7 +1991,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "92",
@@ -2057,7 +2057,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "93",
@@ -2123,7 +2123,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "94",
@@ -2189,7 +2189,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "95",
@@ -2255,7 +2255,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "96",
@@ -2321,7 +2321,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "97",
@@ -2387,7 +2387,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.15
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "98",
@@ -2453,7 +2453,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "99",
@@ -2519,7 +2519,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "100",
@@ -2585,7 +2585,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "101",
@@ -2651,7 +2651,73 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "102",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 102: AI 에이전트 제로 트러스트 MCP 게이트웨이 랩 (AgentZeroTrustMcpGatewayLab)",
+      "cve": "VIBE-2026-10201",
+      "cvss": 10.0,
+      "mitre": "T1190",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Zero-Trust MCP Gateway & Egress DLP Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "JSON-RPC 2.0 스키마 · 도구 화이트리스트 · SSRF & 메타문자 차단",
+          "red_attack": "비인가 도구 호출, 169.254.169.254 SSRF 및 셸 메타문자 주입을 게이트웨이 인그레스에서 탐지·차단합니다.",
+          "blue_defense": "JSON-RPC 2.0 엄격 검증, 허용 메서드/도구 화이트리스트 및 SSRF/메타문자 차단.",
+          "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "OAuth 2.0 RAR/DPoP JKT 키 바인딩 & JTI 리플레이 차단",
+          "red_attack": "DPoP cnf.jkt 불일치, 1회성 JTI 재사용 공격 및 테넌트 토큰 버킷 초과를 차단합니다.",
+          "blue_defense": "DPoP cnf.jkt 바인딩, JTI deque 리플레이 방지 및 테넌트별 레이트 리밋.",
+          "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "MCP Egress DLP 비밀키 마스킹 & IPI 태그 살균",
+          "red_attack": "도구 응답 내 API 토큰(ghp_/sk-/AKIA) 및 <system> 간접 프롬프트 주입 태그를 자동 살균합니다.",
+          "blue_defense": "아웃바운드 DLP 정규식 마스킹 및 IPI 태그 무력화.",
+          "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 MCP 게이트웨이 증명 봉인",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 게이트웨이 정책 무결성을 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 게이트웨이 쿼럼 봉인.",
+          "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "07",
@@ -2684,7 +2750,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "13",
@@ -2717,7 +2783,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "23",
@@ -2893,7 +2959,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "50",
@@ -2959,7 +3025,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "51",
@@ -3025,7 +3091,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "56",
@@ -3157,7 +3223,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "71",
@@ -3223,7 +3289,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "72",
@@ -3289,7 +3355,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "73",
@@ -3355,7 +3421,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "74",
@@ -3421,7 +3487,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "75",
@@ -3487,7 +3553,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "76",
@@ -3553,7 +3619,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "77",
@@ -3619,7 +3685,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.12
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "78",
@@ -3685,7 +3751,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.13
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "79",
@@ -3751,7 +3817,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "80",
@@ -3817,7 +3883,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "81",
@@ -3883,7 +3949,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "82",
@@ -3949,7 +4015,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "83",
@@ -4015,7 +4081,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "84",
@@ -4081,7 +4147,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "85",
@@ -4147,7 +4213,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.28
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "86",
@@ -4213,7 +4279,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "87",
@@ -4279,7 +4345,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "88",
@@ -4345,7 +4411,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "89",
@@ -4411,7 +4477,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "90",
@@ -4477,7 +4543,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.08
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "91",
@@ -4543,7 +4609,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "92",
@@ -4609,7 +4675,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "93",
@@ -4675,7 +4741,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "94",
@@ -4741,7 +4807,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "95",
@@ -4807,7 +4873,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "96",
@@ -4873,7 +4939,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 1.63
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "97",
@@ -4939,7 +5005,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "98",
@@ -5005,7 +5071,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "99",
@@ -5071,7 +5137,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "100",
@@ -5137,7 +5203,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.15
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "101",
@@ -5203,7 +5269,73 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "102",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 102: AI 에이전트 제로 트러스트 MCP 게이트웨이 랩 (AgentZeroTrustMcpGatewayLab)",
+      "cve": "VIBE-2026-10201",
+      "cvss": 10.0,
+      "mitre": "T1190",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Zero-Trust MCP Gateway & Egress DLP Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "JSON-RPC 2.0 스키마 · 도구 화이트리스트 · SSRF & 메타문자 차단",
+          "red_attack": "비인가 도구 호출, 169.254.169.254 SSRF 및 셸 메타문자 주입을 게이트웨이 인그레스에서 탐지·차단합니다.",
+          "blue_defense": "JSON-RPC 2.0 엄격 검증, 허용 메서드/도구 화이트리스트 및 SSRF/메타문자 차단.",
+          "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "OAuth 2.0 RAR/DPoP JKT 키 바인딩 & JTI 리플레이 차단",
+          "red_attack": "DPoP cnf.jkt 불일치, 1회성 JTI 재사용 공격 및 테넌트 토큰 버킷 초과를 차단합니다.",
+          "blue_defense": "DPoP cnf.jkt 바인딩, JTI deque 리플레이 방지 및 테넌트별 레이트 리밋.",
+          "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "MCP Egress DLP 비밀키 마스킹 & IPI 태그 살균",
+          "red_attack": "도구 응답 내 API 토큰(ghp_/sk-/AKIA) 및 <system> 간접 프롬프트 주입 태그를 자동 살균합니다.",
+          "blue_defense": "아웃바운드 DLP 정규식 마스킹 및 IPI 태그 무력화.",
+          "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 MCP 게이트웨이 증명 봉인",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 게이트웨이 정책 무결성을 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 게이트웨이 쿼럼 봉인.",
+          "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "01",
@@ -5247,7 +5379,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "03",
@@ -5280,7 +5412,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "05",
@@ -5313,7 +5445,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "13",
@@ -5346,7 +5478,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "23",
@@ -5401,7 +5533,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.4
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "38",
@@ -5467,7 +5599,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "50",
@@ -5533,7 +5665,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "56",
@@ -5599,7 +5731,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "02",
@@ -5643,7 +5775,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "10",
@@ -5676,7 +5808,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "39",
@@ -5742,7 +5874,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "49",
@@ -5808,7 +5940,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "54",
@@ -5874,7 +6006,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "58",
@@ -5940,7 +6072,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "59",
@@ -6006,7 +6138,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.15
     },
     {
       "lab_id": "60",
@@ -6072,7 +6204,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "61",
@@ -6138,7 +6270,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "67",
@@ -6204,7 +6336,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "68",
@@ -6270,7 +6402,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "69",
@@ -6336,7 +6468,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "70",
@@ -6402,7 +6534,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "71",
@@ -6468,7 +6600,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.1
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "72",
@@ -6534,7 +6666,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "73",
@@ -6600,7 +6732,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "74",
@@ -6666,7 +6798,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "75",
@@ -6732,7 +6864,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "76",
@@ -6798,7 +6930,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "77",
@@ -6864,7 +6996,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "78",
@@ -6930,7 +7062,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "79",
@@ -6996,7 +7128,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.18
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "80",
@@ -7062,7 +7194,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "81",
@@ -7128,7 +7260,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "82",
@@ -7194,7 +7326,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "83",
@@ -7260,7 +7392,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "84",
@@ -7326,7 +7458,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "85",
@@ -7392,7 +7524,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "86",
@@ -7458,7 +7590,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "87",
@@ -7524,7 +7656,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "88",
@@ -7590,7 +7722,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "89",
@@ -7656,7 +7788,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "90",
@@ -7722,7 +7854,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "91",
@@ -7788,7 +7920,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "92",
@@ -7854,7 +7986,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "93",
@@ -7920,7 +8052,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "94",
@@ -7986,7 +8118,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "95",
@@ -8052,7 +8184,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "96",
@@ -8118,7 +8250,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "97",
@@ -8184,7 +8316,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "98",
@@ -8250,7 +8382,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "99",
@@ -8316,7 +8448,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "100",
@@ -8382,7 +8514,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "101",
@@ -8448,7 +8580,73 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "102",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 102: AI 에이전트 제로 트러스트 MCP 게이트웨이 랩 (AgentZeroTrustMcpGatewayLab)",
+      "cve": "VIBE-2026-10201",
+      "cvss": 10.0,
+      "mitre": "T1190",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Zero-Trust MCP Gateway & Egress DLP Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "JSON-RPC 2.0 스키마 · 도구 화이트리스트 · SSRF & 메타문자 차단",
+          "red_attack": "비인가 도구 호출, 169.254.169.254 SSRF 및 셸 메타문자 주입을 게이트웨이 인그레스에서 탐지·차단합니다.",
+          "blue_defense": "JSON-RPC 2.0 엄격 검증, 허용 메서드/도구 화이트리스트 및 SSRF/메타문자 차단.",
+          "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "OAuth 2.0 RAR/DPoP JKT 키 바인딩 & JTI 리플레이 차단",
+          "red_attack": "DPoP cnf.jkt 불일치, 1회성 JTI 재사용 공격 및 테넌트 토큰 버킷 초과를 차단합니다.",
+          "blue_defense": "DPoP cnf.jkt 바인딩, JTI deque 리플레이 방지 및 테넌트별 레이트 리밋.",
+          "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "MCP Egress DLP 비밀키 마스킹 & IPI 태그 살균",
+          "red_attack": "도구 응답 내 API 토큰(ghp_/sk-/AKIA) 및 <system> 간접 프롬프트 주입 태그를 자동 살균합니다.",
+          "blue_defense": "아웃바운드 DLP 정규식 마스킹 및 IPI 태그 무력화.",
+          "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 MCP 게이트웨이 증명 봉인",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 게이트웨이 정책 무결성을 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 게이트웨이 쿼럼 봉인.",
+          "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "01",
@@ -8492,7 +8690,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.09
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "18",
@@ -8525,7 +8723,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "22",
@@ -8580,7 +8778,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.08
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "24",
@@ -8635,7 +8833,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "31",
@@ -8690,7 +8888,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "41",
@@ -8822,7 +9020,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "69",
@@ -8888,7 +9086,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "04",
@@ -8921,7 +9119,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "10",
@@ -8954,7 +9152,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "28",
@@ -9009,7 +9207,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "32",
@@ -9064,7 +9262,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "35",
@@ -9119,7 +9317,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "46",
@@ -9185,7 +9383,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "55",
@@ -9251,7 +9449,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "58",
@@ -9317,7 +9515,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "59",
@@ -9383,7 +9581,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "60",
@@ -9449,7 +9647,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "61",
@@ -9515,7 +9713,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "01",
@@ -9559,7 +9757,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "06",
@@ -9592,7 +9790,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "33",
@@ -9647,7 +9845,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "42",
@@ -9713,7 +9911,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "43",
@@ -9779,7 +9977,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "44",
@@ -9845,7 +10043,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "13",
@@ -9878,7 +10076,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "25",
@@ -9933,7 +10131,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "33",
@@ -10054,7 +10252,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "48",
@@ -10120,7 +10318,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "55",
@@ -10252,7 +10450,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "03",
@@ -10285,7 +10483,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "20",
@@ -10428,7 +10626,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "47",
@@ -10494,7 +10692,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "57",
@@ -10560,7 +10758,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.38
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "36",
@@ -10615,7 +10813,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "51",
@@ -10681,7 +10879,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "57",
@@ -10747,7 +10945,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "75",
@@ -10813,7 +11011,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "76",
@@ -10879,7 +11077,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.07
+      "elapsed_ms": 0.02
     }
   ]
 }

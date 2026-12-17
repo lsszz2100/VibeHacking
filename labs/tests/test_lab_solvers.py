@@ -4,9 +4,9 @@ import pytest
 from labs.solvers import SOLVERS, get_lab_solver, run_lab_solve_step
 
 def test_all_labs_have_solvers():
-    """Check that all 101 labs have defined solvers."""
-    assert len(SOLVERS) == 101
-    for i in range(1, 101):
+    """Check that all 102 labs have defined solvers."""
+    assert len(SOLVERS) == 102
+    for i in range(1, 103):
         key = str(i).zfill(2)
         assert key in SOLVERS, f"Lab {key} is missing a solver definition"
         solver = SOLVERS[key]
@@ -322,6 +322,11 @@ def test_run_lab_solve_step():
     assert res101["success"] is True
     assert "멀티모달" in res101["name"] or "MIME" in res101["name"]
     assert "FLAG{" in res101["output"]
+
+    res102 = run_lab_solve_step("102", 1)
+    assert res102["success"] is True
+    assert "JSON-RPC" in res102["name"] or "MCP" in res102["name"]
+    assert "FLAG{" in res102["output"]
 
 def test_invalid_lab_solver():
     """Test invalid lab handling."""

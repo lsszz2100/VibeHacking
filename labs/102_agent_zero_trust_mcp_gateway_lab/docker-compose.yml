@@ -1,0 +1,7 @@
+services:
+  agent_zero_trust_mcp_gateway_lab:
+    build: .
+    container_name: vh_lab_102_agent_zt_mcp_gateway
+    ports:
+      - "127.0.0.1:8202:8202"
+    restart: unless-stopped

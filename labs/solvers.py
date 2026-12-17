@@ -3526,6 +3526,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Multimodal RASP PQC telemetry quorum sealed -> FLAG{v249_s4_rasp_pqc_sealed}"
             }
         ]
+    },
+    "102": {
+        "title": "Lab 102: AI 에이전트 제로 트러스트 MCP 게이트웨이 랩 (AgentZeroTrustMcpGatewayLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "JSON-RPC 2.0 스키마 · 도구 화이트리스트 · SSRF & 메타문자 차단",
+                "target": "POST /api/v1/mcp/gateway/inspect",
+                "poc_explanation": "비인가 도구 호출, 169.254.169.254 SSRF 및 셸 메타문자 주입을 게이트웨이 인그레스에서 탐지·차단합니다.",
+                "exploit_payload": "{\"jsonrpc\": \"2.0\", \"method\": \"tools/call\", \"tool_name\": \"kb_search\", \"target_uri\": \"https://kb.internal.local/docs/1\", \"raw_args\": \"query=zt\"}",
+                "defense": "JSON-RPC 2.0 엄격 검증, 허용 메서드/도구 화이트리스트 및 SSRF/메타문자 차단.",
+                "sample_output": "✓ Zero-Trust MCP ingress inspected -> FLAG{v250_s1_mcp_gw_inspect}"
+            },
+            {
+                "step": 2,
+                "name": "OAuth 2.0 RAR/DPoP JKT 키 바인딩 & JTI 리플레이 차단",
+                "target": "POST /api/v1/mcp/gateway/ratelimit",
+                "poc_explanation": "DPoP cnf.jkt 불일치, 1회성 JTI 재사용 공격 및 테넌트 토큰 버킷 초과를 차단합니다.",
+                "exploit_payload": "{\"tenant_id\": \"tenant-a\", \"jti\": \"jti-102\", \"dpop_jkt\": \"jkt-1\", \"bound_jkt\": \"jkt-1\", \"rar_action\": \"read\", \"tokens_remaining\": 5}",
+                "defense": "DPoP cnf.jkt 바인딩, JTI deque 리플레이 방지 및 테넌트별 레이트 리밋.",
+                "sample_output": "✓ DPoP/RAR token binding enforced -> FLAG{v250_s2_mcp_gw_dpop_rar}"
+            },
+            {
+                "step": 3,
+                "name": "MCP Egress DLP 비밀키 마스킹 & IPI 태그 살균",
+                "target": "POST /api/v1/mcp/gateway/egress",
+                "poc_explanation": "도구 응답 내 API 토큰(ghp_/sk-/AKIA) 및 <system> 간접 프롬프트 주입 태그를 자동 살균합니다.",
+                "exploit_payload": "{\"trace_id\": \"tr-102\", \"response_text\": \"Ticket summary verified cleanly\"}",
+                "defense": "아웃바운드 DLP 정규식 마스킹 및 IPI 태그 무력화.",
+                "sample_output": "✓ Egress DLP & IPI sanitization applied -> FLAG{v250_s3_mcp_gw_egress_dlp}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 MCP 게이트웨이 증명 봉인",
+                "target": "POST /api/v1/mcp/gateway/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 게이트웨이 정책 무결성을 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"gw1\", \"gw2\", \"gw3\", \"gw4\", \"gw5\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"policy_digest\": \"aaaa...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 게이트웨이 쿼럼 봉인.",
+                "sample_output": "✓ Zero-Trust MCP Gateway PQC attested -> FLAG{LAB102_AGENT_ZT_MCP_GATEWAY_CAPSTONE_OK}"
+            }
+        ]
     }
 }
 

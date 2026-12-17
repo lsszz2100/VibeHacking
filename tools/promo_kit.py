@@ -48,6 +48,10 @@ def _collect_promo_stats() -> Dict[str, str]:
         if t_matches:
             tracks_count = len(t_matches)
 
+    sim_dir = REPO_ROOT / "wargame" / "simulators"
+    standalone_sims = len(list(sim_dir.glob("*.html"))) if sim_dir.is_dir() else 36
+    simulators_count = 31 + standalone_sims
+
     return {
         "version": version,
         "labs": str(labs_count),
@@ -55,7 +59,7 @@ def _collect_promo_stats() -> Dict[str, str]:
         "tracks": str(tracks_count),
         "challenges": str(challs_count),
         "challenges_comma": f"{challs_count:,}",
-        "simulators": "67",
+        "simulators": str(simulators_count),
     }
 
 

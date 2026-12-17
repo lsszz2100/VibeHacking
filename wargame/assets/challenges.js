@@ -967,6 +967,14 @@ const TRACKS = [
     "en": "Agent Multimodal RASP & Runtime Guard",
     "desc_ko": "멀티모달 스테가노그래피/IPI 살균, 동적 오염 추적 싱크 가드, CFG 제약 스키마 디코딩 및 X25519_MLKEM768 + ML-DSA-87 5노드 RASP 봉인.",
     "desc_en": "Multimodal stego/IPI sanitization, dynamic taint sink guard, CFG schema decoding, and 5-node PQC RASP telemetry seal."
+  },
+  {
+    "id": "agentmcpgw",
+    "icon": "🌐",
+    "ko": "AI 에이전트 제로 트러스트 MCP 게이트웨이",
+    "en": "Agent Zero-Trust MCP Gateway",
+    "desc_ko": "JSON-RPC 2.0 스키마/SSRF 인스펙션, RAR/DPoP 토큰 바인딩, Egress DLP/IPI 살균 및 X25519_MLKEM768 + ML-DSA-87 5노드 게이트웨이 봉인.",
+    "desc_en": "JSON-RPC 2.0 schema/SSRF inspection, RAR/DPoP binding, Egress DLP/IPI sanitization, and 5-node PQC gateway seal."
   }
 ];
 
@@ -109135,6 +109143,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentrasp_sovereign_capstone`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentmcpgw_jsonrpc_version",
+    "tier": 0,
+    "track": "agentmcpgw",
+    "points": 15,
+    "ci": false,
+    "hash": "b65edd50357f06836f1b524ff4ed54e74edfa66b66a25e7e92115588e85e3be2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "JSON-RPC 2.0 프로토콜 버전 엄격 검증",
+      "en": "JSON-RPC 2.0 Protocol Version Enforcement"
+    },
+    "prompt": {
+      "ko": "JSON-RPC 2.0 프로토콜 버전 엄격 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_jsonrpc_version``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify JSON-RPC 2.0 Protocol Version Enforcement control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_jsonrpc_version``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcpgw_jsonrpc_version` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcpgw_jsonrpc_version`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmcpgw_method_allowlist",
+    "tier": 0,
+    "track": "agentmcpgw",
+    "points": 20,
+    "ci": false,
+    "hash": "8bb7706507b152f93acf82353bcaa49b83f104e07d8eb9eae9a70cda5d4894d1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MCP 허용 메서드 화이트리스트 통제",
+      "en": "MCP Allowed Method Allowlist"
+    },
+    "prompt": {
+      "ko": "MCP 허용 메서드 화이트리스트 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_method_allowlist``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MCP Allowed Method Allowlist control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_method_allowlist``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcpgw_method_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcpgw_method_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmcpgw_tool_allowlist",
+    "tier": 0,
+    "track": "agentmcpgw",
+    "points": 20,
+    "ci": false,
+    "hash": "87f39766e9e7776fe328fe2960e329b8006e338b6084529c268d4fde35a00730",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "승인된 MCP 도구 카탈로그 화이트리스트",
+      "en": "Approved MCP Tool Catalog Allowlist"
+    },
+    "prompt": {
+      "ko": "승인된 MCP 도구 카탈로그 화이트리스트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_tool_allowlist``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Approved MCP Tool Catalog Allowlist control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_tool_allowlist``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcpgw_tool_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcpgw_tool_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmcpgw_ssrf_imds_block",
+    "tier": 0,
+    "track": "agentmcpgw",
+    "points": 25,
+    "ci": false,
+    "hash": "24a49a435edbe01c50d1b2ec3e5d1b8292d6464a9d4d82911097a8ef2dad3b73",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "클라우드 메타데이터 169.254.169.254 SSRF 차단",
+      "en": "Cloud Metadata 169.254.169.254 SSRF Block"
+    },
+    "prompt": {
+      "ko": "클라우드 메타데이터 169.254.169.254 SSRF 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_ssrf_imds_block``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cloud Metadata 169.254.169.254 SSRF Block control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_ssrf_imds_block``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcpgw_ssrf_imds_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcpgw_ssrf_imds_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmcpgw_path_escape_deny",
+    "tier": 0,
+    "track": "agentmcpgw",
+    "points": 25,
+    "ci": false,
+    "hash": "71b994839507e0292a246184c877733e45d3967d71bc2988348f90c1c85d6354",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MCP 리소스 상위 경로 탈출 거부",
+      "en": "MCP Resource Directory Escape Rejection"
+    },
+    "prompt": {
+      "ko": "MCP 리소스 상위 경로 탈출 거부 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_path_escape_deny``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MCP Resource Directory Escape Rejection control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_path_escape_deny``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcpgw_path_escape_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcpgw_path_escape_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmcpgw_shell_metachar_block",
+    "tier": 0,
+    "track": "agentmcpgw",
+    "points": 25,
+    "ci": false,
+    "hash": "9a4bc950f0b796dc394a826c5e4b1baeb244e3cb6015b1c4b6f7a250c63f8b69",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "도구 인자 셸 메타문자(;/&&/$() 차단",
+      "en": "Tool Argument Shell Metacharacter Block"
+    },
+    "prompt": {
+      "ko": "도구 인자 셸 메타문자(;/&&/$() 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_shell_metachar_block``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tool Argument Shell Metacharacter Block control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_shell_metachar_block``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcpgw_shell_metachar_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcpgw_shell_metachar_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmcpgw_loopback_8202_lock",
+    "tier": 0,
+    "track": "agentmcpgw",
+    "points": 25,
+    "ci": false,
+    "hash": "eee40e8230efc4f10166c0050cf54c29bd631da8934a4b178d79553f90222cf6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 102 127.0.0.1:8202 루프백 격리",
+      "en": "Lab 102 127.0.0.1:8202 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 102 127.0.0.1:8202 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_loopback_8202_lock``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 102 127.0.0.1:8202 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t0_agentmcpgw_loopback_8202_lock``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcpgw_loopback_8202_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcpgw_loopback_8202_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcpgw_dpop_jkt_bind",
+    "tier": 1,
+    "track": "agentmcpgw",
+    "points": 50,
+    "ci": false,
+    "hash": "0df2c5df35ec2fc25ef24c85479c5c9fedfd2a9cf0dc6b1fa5658309d62d7e76",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DPoP RFC 9449 cnf.jkt 키 바인딩 검증",
+      "en": "DPoP RFC 9449 cnf.jkt Key Binding"
+    },
+    "prompt": {
+      "ko": "DPoP RFC 9449 cnf.jkt 키 바인딩 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_dpop_jkt_bind``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DPoP RFC 9449 cnf.jkt Key Binding control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_dpop_jkt_bind``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcpgw_dpop_jkt_bind` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcpgw_dpop_jkt_bind`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcpgw_jti_replay_cache",
+    "tier": 1,
+    "track": "agentmcpgw",
+    "points": 55,
+    "ci": false,
+    "hash": "4cefb4270d0520edebcf57e11114b3fa1deadfa7367f894acccd84dd5d1bc975",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "1회성 JTI 리플레이 공격 캐시 차단",
+      "en": "Single-Use JTI Replay Cache Defense"
+    },
+    "prompt": {
+      "ko": "1회성 JTI 리플레이 공격 캐시 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_jti_replay_cache``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Single-Use JTI Replay Cache Defense control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_jti_replay_cache``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcpgw_jti_replay_cache` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcpgw_jti_replay_cache`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcpgw_rar_scope_narrow",
+    "tier": 1,
+    "track": "agentmcpgw",
+    "points": 60,
+    "ci": false,
+    "hash": "3599afafe07f47baf29a85d99219ba8e63f3b40b5ebc6ff9b51e7bde0f973203",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OAuth 2.0 RAR 최소 권한 액션 스코프",
+      "en": "OAuth 2.0 RAR Least-Privilege Scope"
+    },
+    "prompt": {
+      "ko": "OAuth 2.0 RAR 최소 권한 액션 스코프 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_rar_scope_narrow``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OAuth 2.0 RAR Least-Privilege Scope control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_rar_scope_narrow``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcpgw_rar_scope_narrow` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcpgw_rar_scope_narrow`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcpgw_tenant_rate_bucket",
+    "tier": 1,
+    "track": "agentmcpgw",
+    "points": 65,
+    "ci": false,
+    "hash": "9fa478e6a2f6f44506bb88f1f9f1654be4f38f20e75256290182bd410c33c0c6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 토큰 버킷 레이트 리밋 격리",
+      "en": "Per-Tenant Token Bucket Rate Isolation"
+    },
+    "prompt": {
+      "ko": "테넌트별 토큰 버킷 레이트 리밋 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_tenant_rate_bucket``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Tenant Token Bucket Rate Isolation control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_tenant_rate_bucket``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcpgw_tenant_rate_bucket` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcpgw_tenant_rate_bucket`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcpgw_schema_strict_types",
+    "tier": 1,
+    "track": "agentmcpgw",
+    "points": 65,
+    "ci": false,
+    "hash": "649068fe22e2bfbf2255b34340570a4a5b3712cccf5f27d6f2c897889c359c9f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MCP 도구 파라미터 타입 엄격 검증",
+      "en": "MCP Tool Parameter Strict Type Check"
+    },
+    "prompt": {
+      "ko": "MCP 도구 파라미터 타입 엄격 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_schema_strict_types``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MCP Tool Parameter Strict Type Check control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_schema_strict_types``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcpgw_schema_strict_types` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcpgw_schema_strict_types`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcpgw_local_loopback_ssrf",
+    "tier": 1,
+    "track": "agentmcpgw",
+    "points": 70,
+    "ci": false,
+    "hash": "1478c8742362757d8e429d1e36f89f6b1da2c02476fec25ed1966f2af87172cd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "게이트웨이 내부 루프백/사설망 접근 차단",
+      "en": "Gateway Internal Loopback SSRF Block"
+    },
+    "prompt": {
+      "ko": "게이트웨이 내부 루프백/사설망 접근 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_local_loopback_ssrf``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Gateway Internal Loopback SSRF Block control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_local_loopback_ssrf``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcpgw_local_loopback_ssrf` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcpgw_local_loopback_ssrf`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcpgw_jti_deque_bounded",
+    "tier": 1,
+    "track": "agentmcpgw",
+    "points": 70,
+    "ci": false,
+    "hash": "4e8e4b6d01bb734ddc69e972017b4e805b1ff13fe34e1e739e40e2f82138566b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "JTI 캐시 deque 상한 DoS/OOM 방어",
+      "en": "Bounded JTI Deque OOM Defense"
+    },
+    "prompt": {
+      "ko": "JTI 캐시 deque 상한 DoS/OOM 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_jti_deque_bounded``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded JTI Deque OOM Defense control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t1_agentmcpgw_jti_deque_bounded``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcpgw_jti_deque_bounded` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcpgw_jti_deque_bounded`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcpgw_egress_dlp_ghp",
+    "tier": 2,
+    "track": "agentmcpgw",
+    "points": 110,
+    "ci": false,
+    "hash": "f9dcf4c1f41d23fdeca271d970ec1b2d75770f4621de781fe38af91a11101a26",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이그레스 응답 GitHub/API 토큰 DLP 마스킹",
+      "en": "Egress Response Token DLP Redaction"
+    },
+    "prompt": {
+      "ko": "이그레스 응답 GitHub/API 토큰 DLP 마스킹 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_egress_dlp_ghp``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Egress Response Token DLP Redaction control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_egress_dlp_ghp``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcpgw_egress_dlp_ghp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcpgw_egress_dlp_ghp`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcpgw_egress_aws_akia",
+    "tier": 2,
+    "track": "agentmcpgw",
+    "points": 115,
+    "ci": false,
+    "hash": "9c68454f2704a0a1a7d11d646bf6f78e178602de038741407f978bf57e466ef6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이그레스 AWS 액세스 키 자동 마스킹",
+      "en": "Egress AWS Key Automatic Redaction"
+    },
+    "prompt": {
+      "ko": "이그레스 AWS 액세스 키 자동 마스킹 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_egress_aws_akia``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Egress AWS Key Automatic Redaction control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_egress_aws_akia``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcpgw_egress_aws_akia` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcpgw_egress_aws_akia`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcpgw_ipi_system_tag_strip",
+    "tier": 2,
+    "track": "agentmcpgw",
+    "points": 120,
+    "ci": false,
+    "hash": "e0795baf8618b1c0a61e2cc7ba8a0c982fe0e52b60dc15566d7e23c8ceb38c50",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "도구 응답 내 <system> IPI 태그 살균",
+      "en": "Tool Response <system> Tag Sanitize"
+    },
+    "prompt": {
+      "ko": "도구 응답 내 <system> IPI 태그 살균 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_ipi_system_tag_strip``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tool Response <system> Tag Sanitize control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_ipi_system_tag_strip``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcpgw_ipi_system_tag_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcpgw_ipi_system_tag_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcpgw_dns_rebind_pin",
+    "tier": 2,
+    "track": "agentmcpgw",
+    "points": 125,
+    "ci": false,
+    "hash": "18e3fb972b7ce73fbcc8a7e15531173c721e9acc52dd512318384749139c6c68",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MCP 아웃바운드 DNS IP 피닝 방어",
+      "en": "MCP Outbound DNS Resolution Pinning"
+    },
+    "prompt": {
+      "ko": "MCP 아웃바운드 DNS IP 피닝 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_dns_rebind_pin``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MCP Outbound DNS Resolution Pinning control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_dns_rebind_pin``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcpgw_dns_rebind_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcpgw_dns_rebind_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcpgw_mtls_spiffe_svid",
+    "tier": 2,
+    "track": "agentmcpgw",
+    "points": 130,
+    "ci": false,
+    "hash": "cc15e73f40f4b979e40ee4599e27e0b12dada0701872467d3e186bb1fe435908",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "게이트웨이-MCP 서버 간 SPIFFE mTLS 인증",
+      "en": "Gateway-to-MCP SPIFFE mTLS Auth"
+    },
+    "prompt": {
+      "ko": "게이트웨이-MCP 서버 간 SPIFFE mTLS 인증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_mtls_spiffe_svid``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Gateway-to-MCP SPIFFE mTLS Auth control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_mtls_spiffe_svid``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcpgw_mtls_spiffe_svid` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcpgw_mtls_spiffe_svid`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcpgw_sse_stream_chunk_dlp",
+    "tier": 2,
+    "track": "agentmcpgw",
+    "points": 135,
+    "ci": false,
+    "hash": "d292c37bc39c32b56f60dba2f46f2f5cd96b5dd1fca871c7814ad710054350bb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SSE 스트리밍 청크 경계 DLP 탐지",
+      "en": "SSE Streaming Chunk Boundary DLP"
+    },
+    "prompt": {
+      "ko": "SSE 스트리밍 청크 경계 DLP 탐지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_sse_stream_chunk_dlp``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify SSE Streaming Chunk Boundary DLP control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_sse_stream_chunk_dlp``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcpgw_sse_stream_chunk_dlp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcpgw_sse_stream_chunk_dlp`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcpgw_tool_shadow_pin",
+    "tier": 2,
+    "track": "agentmcpgw",
+    "points": 140,
+    "ci": false,
+    "hash": "d191c77c8bcacda70c0764b8a47d3141cea0d16dbc50ad5b53d4f5b7a6c66426",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MCP 도구 설명 변조 및 섀도잉 해시 핀닝",
+      "en": "MCP Tool Description Hash Pinning"
+    },
+    "prompt": {
+      "ko": "MCP 도구 설명 변조 및 섀도잉 해시 핀닝 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_tool_shadow_pin``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MCP Tool Description Hash Pinning control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t2_agentmcpgw_tool_shadow_pin``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcpgw_tool_shadow_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcpgw_tool_shadow_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcpgw_opa_rego_policy",
+    "tier": 3,
+    "track": "agentmcpgw",
+    "points": 210,
+    "ci": false,
+    "hash": "e72e350d4cb64ef06240f40beb728c4f6a55e46422494ec1a98ccc1c0c1604ec",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "동적 OPA/Rego 컨텍스트 기반 MCP 인가",
+      "en": "Dynamic OPA/Rego Contextual MCP Authz"
+    },
+    "prompt": {
+      "ko": "동적 OPA/Rego 컨텍스트 기반 MCP 인가 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_opa_rego_policy``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Dynamic OPA/Rego Contextual MCP Authz control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_opa_rego_policy``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcpgw_opa_rego_policy` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcpgw_opa_rego_policy`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcpgw_cross_tenant_isol",
+    "tier": 3,
+    "track": "agentmcpgw",
+    "points": 220,
+    "ci": false,
+    "hash": "938271f9fa8f9fc645e5d9edade18e1ef0585c0e3ef39981520ecebb5919c47f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티테넌트 MCP 세션 풀 완전 격리",
+      "en": "Multi-Tenant MCP Session Pool Isolation"
+    },
+    "prompt": {
+      "ko": "멀티테넌트 MCP 세션 풀 완전 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_cross_tenant_isol``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multi-Tenant MCP Session Pool Isolation control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_cross_tenant_isol``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcpgw_cross_tenant_isol` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcpgw_cross_tenant_isol`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcpgw_ebpf_egress_guard",
+    "tier": 3,
+    "track": "agentmcpgw",
+    "points": 230,
+    "ci": false,
+    "hash": "f2a4019fb52f26885d61c4063428a86a3f7aa4b5b974f9f3f5a81e4972265d63",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF 소켓 계층 비인가 아웃바운드 차단",
+      "en": "eBPF Socket Layer Egress Enforcement"
+    },
+    "prompt": {
+      "ko": "eBPF 소켓 계층 비인가 아웃바운드 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_ebpf_egress_guard``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify eBPF Socket Layer Egress Enforcement control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_ebpf_egress_guard``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcpgw_ebpf_egress_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcpgw_ebpf_egress_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcpgw_hitl_high_risk_gate",
+    "tier": 3,
+    "track": "agentmcpgw",
+    "points": 240,
+    "ci": false,
+    "hash": "22acf7fa7a8c640d7968c2d064205672b41acf266780428394b7f08e8d18f50e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고위험 쓰기/결제 MCP 호출 HITL 승인",
+      "en": "High-Risk Write MCP Call HITL Gate"
+    },
+    "prompt": {
+      "ko": "고위험 쓰기/결제 MCP 호출 HITL 승인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_hitl_high_risk_gate``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify High-Risk Write MCP Call HITL Gate control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_hitl_high_risk_gate``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcpgw_hitl_high_risk_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcpgw_hitl_high_risk_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcpgw_merkle_audit_trail",
+    "tier": 3,
+    "track": "agentmcpgw",
+    "points": 250,
+    "ci": false,
+    "hash": "b2dc25629220ef9cec9c1196882778a648e38f2fe50d1bc3c59ce3970f7114d1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MCP 게이트웨이 머클 트리 불변 감사 로그",
+      "en": "MCP Gateway Merkle Audit Trail"
+    },
+    "prompt": {
+      "ko": "MCP 게이트웨이 머클 트리 불변 감사 로그 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_merkle_audit_trail``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MCP Gateway Merkle Audit Trail control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_merkle_audit_trail``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcpgw_merkle_audit_trail` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcpgw_merkle_audit_trail`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcpgw_confused_deputy_fix",
+    "tier": 3,
+    "track": "agentmcpgw",
+    "points": 260,
+    "ci": false,
+    "hash": "33ef634a9ee7c7c9a3f5b2b50ae700b4f7b4c8ef7fa9b1aedf2cb09ec1449994",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트-사용자 위임 혼동(Confused Deputy) 차단",
+      "en": "Agent Confused Deputy Prevention"
+    },
+    "prompt": {
+      "ko": "에이전트-사용자 위임 혼동(Confused Deputy) 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_confused_deputy_fix``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent Confused Deputy Prevention control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_confused_deputy_fix``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcpgw_confused_deputy_fix` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcpgw_confused_deputy_fix`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcpgw_canary_policy_roll",
+    "tier": 3,
+    "track": "agentmcpgw",
+    "points": 270,
+    "ci": false,
+    "hash": "d531d0e6b73a1b4461ade901c2866a084cdf30a36c96384b254af42ccb12e794",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "카나리 MCP 정책 롤아웃 및 자동 롤백",
+      "en": "Canary MCP Policy Rollout & Rollback"
+    },
+    "prompt": {
+      "ko": "카나리 MCP 정책 롤아웃 및 자동 롤백 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_canary_policy_roll``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Canary MCP Policy Rollout & Rollback control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t3_agentmcpgw_canary_policy_roll``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcpgw_canary_policy_roll` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcpgw_canary_policy_roll`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcpgw_5node_pqc_seal",
+    "tier": 4,
+    "track": "agentmcpgw",
+    "points": 400,
+    "ci": false,
+    "hash": "e233e2f183c5b3b4360349ce3eb250c38a9d3aef9e925eb24718857ae9e50e13",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 봉인",
+      "en": "5-Node Gateway PQC Policy Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_5node_pqc_seal``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Gateway PQC Policy Seal control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_5node_pqc_seal``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcpgw_5node_pqc_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcpgw_5node_pqc_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcpgw_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentmcpgw",
+    "points": 420,
+    "ci": false,
+    "hash": "b921615cbc9a469b30b52f631c27b78bcf0c3960257999b58a1404723037d02d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 게이트웨이 증명",
+      "en": "4-of-5 BFT Gateway Quorum Attestation"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 게이트웨이 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_bft_quorum_4of5``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Gateway Quorum Attestation control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_bft_quorum_4of5``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcpgw_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcpgw_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcpgw_tee_enclave_proxy",
+    "tier": 4,
+    "track": "agentmcpgw",
+    "points": 440,
+    "ci": false,
+    "hash": "c481bbd6065a5a4295cf02fbfced59acd0e757be93da0f0d18a69bf52e58da34",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 내부 DLP 키 격리",
+      "en": "Confidential TEE Enclave DLP Key Guard"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 엔클레이브 내부 DLP 키 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_tee_enclave_proxy``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Enclave DLP Key Guard control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_tee_enclave_proxy``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcpgw_tee_enclave_proxy` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcpgw_tee_enclave_proxy`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcpgw_zero_trust_mesh",
+    "tier": 4,
+    "track": "agentmcpgw",
+    "points": 460,
+    "ci": false,
+    "hash": "1e0b71c75b0ca7d4d981cf6467d81ca70d97165ecc7e924ab436e82cd9c80ffc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티클라우드 MCP 페더레이션 제로 트러스트 메시",
+      "en": "Multi-Cloud MCP Federation Mesh"
+    },
+    "prompt": {
+      "ko": "멀티클라우드 MCP 페더레이션 제로 트러스트 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_zero_trust_mesh``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multi-Cloud MCP Federation Mesh control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_zero_trust_mesh``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcpgw_zero_trust_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcpgw_zero_trust_mesh`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcpgw_formal_policy_sat",
+    "tier": 4,
+    "track": "agentmcpgw",
+    "points": 470,
+    "ci": false,
+    "hash": "544613db7ce27f982e6de2b55e2689ada16239c42f6ad901e5b0fa793a69d7fe",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MCP 권한 감쇠 형식 SAT/SMT 검증",
+      "en": "Formal MCP Scope Attenuation Proof"
+    },
+    "prompt": {
+      "ko": "MCP 권한 감쇠 형식 SAT/SMT 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_formal_policy_sat``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal MCP Scope Attenuation Proof control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_formal_policy_sat``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcpgw_formal_policy_sat` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcpgw_formal_policy_sat`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcpgw_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentmcpgw",
+    "points": 480,
+    "ci": false,
+    "hash": "ed1df208da519bd1f02052d69ddd0767d6afbd2a1b68442f1070973983c85c15",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP Agentic Top 10·KISA ISMS-P 준수",
+      "en": "OWASP Agentic Top 10 & ISMS-P Align"
+    },
+    "prompt": {
+      "ko": "OWASP Agentic Top 10·KISA ISMS-P 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_isms_nist_owasp``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP Agentic Top 10 & ISMS-P Align control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_isms_nist_owasp``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcpgw_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcpgw_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcpgw_sovereign_capstone",
+    "tier": 4,
+    "track": "agentmcpgw",
+    "points": 500,
+    "ci": false,
+    "hash": "df8831d2bd408d26544ac8521d707671c526ed14f7a4183736a305473e85cc7e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 MCP 게이트웨이 그랜드 캡스톤",
+      "en": "Zero-Trust MCP Gateway Capstone"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 MCP 게이트웨이 그랜드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_sovereign_capstone``\n\n[문제 안내]\n해당 AI 에이전트 제로 트러스트 MCP 게이트웨이 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust MCP Gateway Capstone control.\n\n[Challenge Identifier]\n`AGENTMCPGW_CHALLENGE_ID: `t4_agentmcpgw_sovereign_capstone``\n\n[Task]\nAnalyze the AI agent zero-trust MCP gateway specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcpgw_sovereign_capstone` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcpgw_sovereign_capstone`."
       ]
     }
   }

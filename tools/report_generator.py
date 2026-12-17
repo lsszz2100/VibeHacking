@@ -2697,6 +2697,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "102": {
+        "title": "102 AgentZeroTrustMcpGatewayLab AI Agent Zero-Trust MCP Gateway Lab",
+        "category": "Zero-Trust MCP Gateway Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-10201",
+                "name": "Uninspected MCP JSON-RPC SSRF, DPoP Replay & Unredacted Credential Egress",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1190",
+                "mitre_technique": "Exploit Public-Facing Application & Server-Side Request Forgery",
+                "mitre_tactic": "Initial Access / Credential Access",
+                "impact": "Malicious MCP tool calls reach internal metadata endpoints (169.254.169.254), replay stolen tokens, and exfiltrate API secrets.",
+                "affected_component": "AgentZeroTrustMcpGatewayLab Proxy (Port 8202)",
+                "remediation": "Enforce JSON-RPC 2.0 allowlists and SSRF/metacharacter inspection, OAuth 2.0 RAR/DPoP JKT binding with JTI replay cache, Egress DLP redaction, and 5-node PQC gateway attestation."
+            }
+        ]
+    },
 }
 
 

@@ -440,6 +440,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("R04", "2026-12-16T10:01:14Z", "rasp-exec", "198.51.100.113", "DENY_SINK", "RASP_TAINT_SINK_BLOCKED sink=subprocess tainted=true", True, "T1059"),
         ],
     ),
+    "agent-mcp-gateway-breach": SocScenario(
+        id="agent-mcp-gateway-breach",
+        title="제로 트러스트 MCP 게이트웨이 SSRF 및 JTI 리플레이 탐지",
+        difficulty="Expert",
+        log_source="mcp-gw / zerotrust_gateway.log",
+        description="정상 MCP JSON-RPC 호출 속에서 IMDS SSRF, DPoP JTI 리플레이 및 아웃바운드 크리덴셜 유출 시도를 탐지합니다.",
+        recommended_hint="payload에서 'MCP_GW_SSRF_BLOCKED' 또는 'MCP_GW_REPLAY_BLOCKED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(MCP_GW_SSRF_BLOCKED|MCP_GW_REPLAY_BLOCKED)/i",
+        events=[
+            TelemetryEvent("M01", "2026-12-17T09:01:01Z", "mcp-gw", "10.114.1.10", "MCP_OK", "method=tools/call tool=kb_search dpop=valid", False),
+            TelemetryEvent("M02", "2026-12-17T09:01:05Z", "mcp-gw", "198.51.100.114", "DENY_INGRESS", "MCP_GW_SSRF_BLOCKED target=169.254.169.254", True, "T1190"),
+            TelemetryEvent("M03", "2026-12-17T09:01:09Z", "mcp-gw", "10.114.2.20", "AUTHZ_OK", "tenant=alpha rar=read tokens=4", False),
+            TelemetryEvent("M04", "2026-12-17T09:01:14Z", "mcp-gw", "198.51.100.114", "DENY_TOKEN", "MCP_GW_REPLAY_BLOCKED jti=jti-dup-1", True, "T1550"),
+        ],
+    ),
 }
 
 

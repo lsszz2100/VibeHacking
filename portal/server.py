@@ -29,7 +29,7 @@ try:
     from vhack import LABS, VERSION as REPO_VERSION
 except ImportError:
     LABS = {}
-    REPO_VERSION = "2.49.0"
+    REPO_VERSION = "2.50.0"
 
 app = FastAPI(title="VibeHacking Unified Portal", version=REPO_VERSION)
 logger = logging.getLogger("vhack.portal")
@@ -128,7 +128,7 @@ LAB_CATEGORIES: Dict[str, str] = {
     "80": "confidential", "81": "ai", "82": "ai", "83": "zerotrust", "84": "ai", "85": "crypto",
     "86": "confidential", "87": "supplychain", "88": "zerotrust", "89": "endpoint", "90": "ai", "91": "ai", "92": "supplychain", "93": "dfir",
     "94": "ai", "95": "confidential", "96": "zerotrust", "97": "ai",
-    "98": "confidential", "99": "zerotrust", "100": "zerotrust", "101": "ai",
+    "98": "confidential", "99": "zerotrust", "100": "zerotrust", "101": "ai", "102": "zerotrust",
 }
 
 

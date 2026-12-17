@@ -70,8 +70,11 @@ print(f"  ✓ All {len(dc_files)} docker-compose files strictly bound to 127.0.0
 print("[3/3] Scanning for exposed secret keys/tokens...")
 secret_patterns = [
     re.compile(r"ghp_[a-zA-Z0-9]{36}"),
+    re.compile(r"github_pat_[a-zA-Z0-9_]{22,}"),
     re.compile(r"AKIA[0-9A-Z]{16}"),
     re.compile(r"sk-[a-zA-Z0-9]{48}"),
+    re.compile(r"sk-ant-[a-zA-Z0-9-_]{20,}"),
+    re.compile(r"xox[baprs]-[0-9a-zA-Z-]{10,}"),
     re.compile(r"AIza[0-9A-Za-z-_]{35}"),
 ]
 ALLOWED_DUMMIES = [

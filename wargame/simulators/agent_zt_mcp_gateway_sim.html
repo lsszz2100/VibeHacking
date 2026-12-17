@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simulator #68 — Zero-Trust MCP Gateway Guard</title>
+<style>
+  body { background:#0b0f14; color:#d8e6f2; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; margin:0; padding:24px; }
+  .card { max-width:900px; margin:0 auto; background:#121821; border:1px solid #243041; border-radius:12px; padding:20px; }
+  h1 { color:#00ff88; font-size:20px; margin-top:0; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; }
+  label { font-size:12px; color:#8ca3ba; display:block; margin-bottom:4px; }
+  input, select, textarea { width:100%; box-sizing:border-box; background:#0d131a; color:#e6f1ff; border:1px solid #2c3b4f; border-radius:6px; padding:8px; font-family:inherit; }
+  button { background:#00ff88; color:#081016; border:none; border-radius:6px; padding:10px 16px; font-weight:700; cursor:pointer; margin-top:8px; }
+  pre { background:#070a0f; border:1px solid #1e2a38; border-radius:8px; padding:12px; white-space:pre-wrap; font-size:13px; color:#9ce6ff; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🛡️ Simulator #68 — AI Agent Zero-Trust MCP Gateway (Lab 102)</h1>
+  <p>JSON-RPC 2.0 인그레스, DPoP/RAR 인가, Egress DLP 살균 및 5노드 PQC 정족수 게이트웨이를 실시간으로 시뮬레이션합니다.</p>
+  <div class="row">
+    <div>
+      <label>MCP Method</label>
+      <select id="method">
+        <option value="tools/call">tools/call (Allow)</option>
+        <option value="tools/list">tools/list (Allow)</option>
+        <option value="admin/exec">admin/exec (Deny)</option>
+      </select>
+    </div>
+    <div>
+      <label>Tool Name</label>
+      <input id="tool" value="kb_search" />
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Target URI (SSRF Check)</label>
+      <input id="uri" value="https://kb.internal.local/docs/42" />
+    </div>
+    <div>
+      <label>DPoP JKT Match &amp; Quorum (1~5)</label>
+      <input id="quorum" type="number" min="1" max="5" value="5" />
+    </div>
+  </div>
+  <label>Egress Response Payload (DLP &amp; IPI Check)</label>
+  <textarea id="egress" rows="3">{"result":"OK","note":"No secrets leaked"}</textarea>
+  <button onclick="runSim()">Evaluate Zero-Trust MCP Policy</button>
+  <pre id="out">Ready.</pre>
+</div>
+<script>
+function runSim() {
+  const method = document.getElementById('method').value;
+  const tool = document.getElementById('tool').value.trim();
+  const uri = document.getElementById('uri').value.trim().toLowerCase();
+  const quorum = parseInt(document.getElementById('quorum').value, 10) || 0;
+  let egress = document.getElementById('egress').value;
+
+  const allowedMethods = new Set(['tools/call', 'tools/list', 'resources/read']);
+  const allowedTools = new Set(['kb_search', 'ticket_read', 'health_check']);
+  const ssrfHit = ['169.254.169.254', '127.0.0.1', 'localhost', 'metadata.google.internal'].some(h => uri.includes(h));
+  const metaHit = [';', '$(', '../', '|'].some(m => uri.includes(m) || tool.includes(m));
+
+  const ingressOk = allowedMethods.has(method) && allowedTools.has(tool) && !ssrfHit && !metaHit;
+  const redacted = egress
+    .replace(/ghp_[A-Za-z0-9]{20,}/g, '[REDACTED_SECRET]')
+    .replace(/AKIA[0-9A-Z]{16}/g, '[REDACTED_SECRET]')
+    .replace(/<\/?system>/gi, '[SANITIZED_IPI]');
+  const quorumOk = quorum >= 4;
+
+  document.getElementById('out').textContent = JSON.stringify({
+    ingress_decision: ingressOk ? 'ALLOW' : 'BLOCK_403',
+    ssrf_detected: ssrfHit,
+    metachar_detected: metaHit,
+    pqc_quorum_ok: quorumOk,
+    sanitized_egress: redacted
+  }, null, 2);
+}
+</script>
+</body>
+</html>

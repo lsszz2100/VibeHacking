@@ -4840,6 +4840,59 @@ for (const id of AGENTRASP_IDS) {
   });
 }
 
+
+const AGENTMCPGW_IDS = [
+  "t0_agentmcpgw_jsonrpc_version",
+  "t0_agentmcpgw_method_allowlist",
+  "t0_agentmcpgw_tool_allowlist",
+  "t0_agentmcpgw_ssrf_imds_block",
+  "t0_agentmcpgw_path_escape_deny",
+  "t0_agentmcpgw_shell_metachar_block",
+  "t0_agentmcpgw_loopback_8202_lock",
+  "t1_agentmcpgw_dpop_jkt_bind",
+  "t1_agentmcpgw_jti_replay_cache",
+  "t1_agentmcpgw_rar_scope_narrow",
+  "t1_agentmcpgw_tenant_rate_bucket",
+  "t1_agentmcpgw_schema_strict_types",
+  "t1_agentmcpgw_local_loopback_ssrf",
+  "t1_agentmcpgw_jti_deque_bounded",
+  "t2_agentmcpgw_egress_dlp_ghp",
+  "t2_agentmcpgw_egress_aws_akia",
+  "t2_agentmcpgw_ipi_system_tag_strip",
+  "t2_agentmcpgw_dns_rebind_pin",
+  "t2_agentmcpgw_mtls_spiffe_svid",
+  "t2_agentmcpgw_sse_stream_chunk_dlp",
+  "t2_agentmcpgw_tool_shadow_pin",
+  "t3_agentmcpgw_opa_rego_policy",
+  "t3_agentmcpgw_cross_tenant_isol",
+  "t3_agentmcpgw_ebpf_egress_guard",
+  "t3_agentmcpgw_hitl_high_risk_gate",
+  "t3_agentmcpgw_merkle_audit_trail",
+  "t3_agentmcpgw_confused_deputy_fix",
+  "t3_agentmcpgw_canary_policy_roll",
+  "t4_agentmcpgw_5node_pqc_seal",
+  "t4_agentmcpgw_bft_quorum_4of5",
+  "t4_agentmcpgw_tee_enclave_proxy",
+  "t4_agentmcpgw_zero_trust_mesh",
+  "t4_agentmcpgw_formal_policy_sat",
+  "t4_agentmcpgw_isms_nist_owasp",
+  "t4_agentmcpgw_sovereign_capstone"
+];
+
+for (const id of AGENTMCPGW_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTMCPGW_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentmcpgw_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],
