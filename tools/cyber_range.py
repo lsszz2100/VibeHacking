@@ -375,6 +375,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "GW-PQC-ATTEST", "102", "mcp-gw-5node-pqc", "10.114.4.0/24", "10.114.4.40", None, "5-Node GW Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 MCP 게이트웨이 봉인"),
         ],
     ),
+    "agent-rag-zero-trust": RangeScenario(
+        id="agent-rag-zero-trust",
+        title="AI 에이전트 RAG 제로 트러스트 & 장기 메모리 킬체인",
+        difficulty="Expert",
+        description="벡터 DB 인제스천 프로비넌스/IPI 차단부터 크로스-테넌트 ACL·임베딩 노름 가드, 장기 메모리 머클 체인, 5노드 PQC 증명까지 검증합니다.",
+        jumpbox_port=18026,
+        hops=[
+            RangeHop(1, "RAG-INGEST-HMAC", "103", "rag-ingest-guard", "10.115.1.0/24", "10.115.1.10", 18026, "Provenance+IPI Guard", "T1565", "HMAC-SHA256 출처 서명, 테넌트 격리 및 IPI 태그 차단"),
+            RangeHop(2, "RAG-RETRIEVE-ACL", "103", "rag-retrieve-acl", "10.115.2.0/24", "10.115.2.20", None, "Cross-Tenant+Norm Guard", "T1530", "테넌트/등급 ACL 및 임베딩 노름 비율(0.5~1.25) 검증"),
+            RangeHop(3, "MEMORY-MERKLE-FW", "103", "rag-memory-fw", "10.115.3.0/24", "10.115.3.30", None, "Merkle+TTL Firewall", "T1098", "장기 메모리 직전 해시 체인 및 TTL<=86400s 제한"),
+            RangeHop(4, "RAG-PQC-ATTEST", "103", "rag-5node-pqc", "10.115.4.0/24", "10.115.4.40", None, "5-Node RAG Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 RAG 프로비넌스 봉인"),
+        ],
+    ),
 }
 
 

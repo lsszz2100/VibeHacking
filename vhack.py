@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.50.0"
+VERSION = "2.51.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -970,6 +970,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 제로 트러스트 MCP 게이트웨이: http://localhost:8202",
         "difficulty": "★★★★★",
         "related": [47, 83, 91, 96, 100, 101],
+    },
+    "103": {
+        "name": "AI 에이전트 RAG 제로 트러스트 & 메모리 프로비넌스 랩",
+        "dir":  "103_agent_rag_zero_trust_lab",
+        "desc": "AgentRagZeroTrustLab: 벡터 DB 인제스천 HMAC 프로비넌스/IPI 차단 · 크로스-테넌트 ACL & 임베딩 노름 가드 · 장기 메모리 머클 체인 방화벽 · X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+        "url":  "웹 콘솔 & RAG 제로 트러스트 가드: http://localhost:8203",
+        "difficulty": "★★★★★",
+        "related": [47, 72, 90, 100, 101, 102],
     },
 }
 
@@ -2052,6 +2060,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8200, "Lab 100 (SovereignAgentCenturyCapstoneLab 100 Golden Labs Capstone)"),
         (8201, "Lab 101 (AgentMultimodalRaspLab Multimodal RASP & Runtime Guard Lab)"),
         (8202, "Lab 102 (AgentZeroTrustMcpGatewayLab Zero-Trust MCP Gateway Lab)"),
+        (8203, "Lab 103 (AgentRagZeroTrustLab Agent RAG Zero-Trust & Provenance Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

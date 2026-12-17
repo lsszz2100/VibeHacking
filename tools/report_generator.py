@@ -2714,6 +2714,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "103": {
+        "title": "103 AgentRagZeroTrustLab AI Agent RAG Zero-Trust & Provenance Lab",
+        "category": "Agentic RAG & Memory Provenance Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-10301",
+                "name": "Unverified Vector DB Ingestion, Cross-Tenant Retrieval & Long-Term Memory Poisoning",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1565",
+                "mitre_technique": "Data Manipulation & Indirect Prompt Injection",
+                "mitre_tactic": "Impact / Credential Access",
+                "impact": "Adversaries inject unsigned IPI chunks into vector stores, bypass tenant ACLs via embedding norm spoofing, and persist hijacked instructions in agent memory.",
+                "affected_component": "AgentRagZeroTrustLab Vector Guard (Port 8203)",
+                "remediation": "Enforce HMAC-SHA256 ingestion provenance, tenant/clearance ACLs with embedding norm bounds (0.5-1.25), Merkle-chained memory TTL caps, and 5-node PQC attestation."
+            }
+        ]
+    },
 }
 
 

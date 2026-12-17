@@ -41,10 +41,11 @@ def _collect_promo_stats() -> Dict[str, str]:
     chall_js = REPO_ROOT / "wargame" / "assets" / "challenges.js"
     if chall_js.exists():
         txt = chall_js.read_text(encoding="utf-8", errors="ignore")
-        c_matches = re.findall(r'id:\s*"t\d+_', txt)
+        c_matches = re.findall(r'"?id"?:\s*"t\d+_[a-zA-Z0-9_-]+"', txt)
         if c_matches:
             challs_count = len(c_matches)
-        t_matches = re.findall(r'^\s*\{\s*id:\s*"[a-z0-9_]+"', txt, re.M)
+        tracks_section = txt.split("CHALLENGES", 1)[0]
+        t_matches = re.findall(r'"?id"?:\s*"([a-z0-9_]+)"', tracks_section)
         if t_matches:
             tracks_count = len(t_matches)
 

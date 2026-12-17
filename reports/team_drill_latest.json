@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "timestamp": "2026-12-17 00:30:02",
+  "timestamp": "2026-12-17 09:57:47",
   "teams_tested": [
     "red",
     "blue",
@@ -13,30 +13,30 @@
     "re",
     "antire"
   ],
-  "total_drills": 178,
-  "total_attacks_executed": 640,
-  "total_attacks_detected": 640,
-  "total_attacks_blocked": 640,
+  "total_drills": 181,
+  "total_attacks_executed": 652,
+  "total_attacks_detected": 652,
+  "total_attacks_blocked": 652,
   "overall_detection_rate": 100.0,
   "overall_mitigation_rate": 100.0,
   "overall_composite_score": 100.0,
   "team_breakdown": {
     "red": {
       "team_name": "레드팀",
-      "labs_tested": 41,
-      "attacks": 154,
-      "detected": 154,
-      "blocked": 154,
+      "labs_tested": 42,
+      "attacks": 158,
+      "detected": 158,
+      "blocked": 158,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
     },
     "blue": {
       "team_name": "블루팀",
-      "labs_tested": 41,
-      "attacks": 156,
-      "detected": 156,
-      "blocked": 156,
+      "labs_tested": 42,
+      "attacks": 160,
+      "detected": 160,
+      "blocked": 160,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -53,10 +53,10 @@
     },
     "white": {
       "team_name": "화이트팀",
-      "labs_tested": 45,
-      "attacks": 175,
-      "detected": 175,
-      "blocked": 175,
+      "labs_tested": 46,
+      "attacks": 179,
+      "detected": 179,
+      "blocked": 179,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -154,7 +154,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "05",
@@ -605,7 +605,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "71",
@@ -671,7 +671,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "72",
@@ -1001,7 +1001,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "77",
@@ -1331,7 +1331,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "82",
@@ -1727,7 +1727,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "88",
@@ -1859,7 +1859,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "90",
@@ -2057,7 +2057,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "93",
@@ -2189,7 +2189,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "95",
@@ -2255,7 +2255,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "96",
@@ -2387,7 +2387,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "98",
@@ -2519,7 +2519,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "100",
@@ -2711,6 +2711,72 @@
           "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 게이트웨이 정책 무결성을 봉인합니다.",
           "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 게이트웨이 쿼럼 봉인.",
           "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "103",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 103: AI 에이전트 RAG 제로 트러스트 & 메모리 프로비넌스 랩 (AgentRagZeroTrustLab)",
+      "cve": "VIBE-2026-10301",
+      "cvss": 10.0,
+      "mitre": "T1565",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent RAG Zero-Trust & Long-Term Memory Merkle Firewall",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "벡터 DB 인제스천 HMAC 프로비넌스 서명 · 테넌트 격리 & IPI 차단",
+          "red_attack": "무서명 청크, 테넌트 불일치 및 <system>/HTML 주석 기반 간접 프롬프트 주입을 색인 전 차단합니다.",
+          "blue_defense": "HMAC-SHA256 상수시간 프로비넌스 검증, 테넌트 바인딩 및 IPI 태그 차단.",
+          "detection_rule": "AGENTRAGZT-HMAC-ACL-MERKLE-10301-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "크로스-테넌트 ACL · 등급 경계 & 임베딩 노름 이상치 가드",
+          "red_attack": "타 테넌트 문서 월권 검색 및 비정상 임베딩 노름/스코어 스푸핑을 차단합니다.",
+          "blue_defense": "테넌트/등급 이중 ACL 및 임베딩 노름(0.5~1.25) 바운딩.",
+          "detection_rule": "AGENTRAGZT-HMAC-ACL-MERKLE-10301-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "장기 에이전트 메모리 머클 해시 체인 & TTL 상한 방화벽",
+          "red_attack": "직전 해시(prev_hash) 체이닝과 86,400초 TTL 상한으로 장기 메모리 영구 오염을 차단합니다.",
+          "blue_defense": "장기 메모리 SHA-256 머클 체인 검증 및 TTL 상한 강제.",
+          "detection_rule": "AGENTRAGZT-HMAC-ACL-MERKLE-10301-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 RAG 프로비넌스 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 RAG 머클 루트 무결성을 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC RAG 프로비넌스 쿼럼 봉인.",
+          "detection_rule": "AGENTRAGZT-HMAC-ACL-MERKLE-10301-S4",
           "status": "DEFENDED",
           "detected": true,
           "blocked": true,
@@ -3157,7 +3223,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "70",
@@ -3685,7 +3751,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "78",
@@ -3817,7 +3883,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "80",
@@ -3883,7 +3949,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "81",
@@ -3949,7 +4015,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "82",
@@ -4015,7 +4081,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "83",
@@ -4081,7 +4147,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "84",
@@ -4279,7 +4345,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "87",
@@ -4345,7 +4411,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "88",
@@ -4477,7 +4543,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "90",
@@ -4543,7 +4609,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "91",
@@ -4675,7 +4741,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "93",
@@ -4741,7 +4807,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "94",
@@ -4939,7 +5005,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "97",
@@ -5071,7 +5137,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "99",
@@ -5137,7 +5203,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "100",
@@ -5335,6 +5401,72 @@
           "ttd_ms": 29.3
         }
       ],
+      "elapsed_ms": 0.01
+    },
+    {
+      "lab_id": "103",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 103: AI 에이전트 RAG 제로 트러스트 & 메모리 프로비넌스 랩 (AgentRagZeroTrustLab)",
+      "cve": "VIBE-2026-10301",
+      "cvss": 10.0,
+      "mitre": "T1565",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent RAG Zero-Trust & Long-Term Memory Merkle Firewall",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "벡터 DB 인제스천 HMAC 프로비넌스 서명 · 테넌트 격리 & IPI 차단",
+          "red_attack": "무서명 청크, 테넌트 불일치 및 <system>/HTML 주석 기반 간접 프롬프트 주입을 색인 전 차단합니다.",
+          "blue_defense": "HMAC-SHA256 상수시간 프로비넌스 검증, 테넌트 바인딩 및 IPI 태그 차단.",
+          "detection_rule": "AGENTRAGZT-HMAC-ACL-MERKLE-10301-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "크로스-테넌트 ACL · 등급 경계 & 임베딩 노름 이상치 가드",
+          "red_attack": "타 테넌트 문서 월권 검색 및 비정상 임베딩 노름/스코어 스푸핑을 차단합니다.",
+          "blue_defense": "테넌트/등급 이중 ACL 및 임베딩 노름(0.5~1.25) 바운딩.",
+          "detection_rule": "AGENTRAGZT-HMAC-ACL-MERKLE-10301-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "장기 에이전트 메모리 머클 해시 체인 & TTL 상한 방화벽",
+          "red_attack": "직전 해시(prev_hash) 체이닝과 86,400초 TTL 상한으로 장기 메모리 영구 오염을 차단합니다.",
+          "blue_defense": "장기 메모리 SHA-256 머클 체인 검증 및 TTL 상한 강제.",
+          "detection_rule": "AGENTRAGZT-HMAC-ACL-MERKLE-10301-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 RAG 프로비넌스 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 RAG 머클 루트 무결성을 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC RAG 프로비넌스 쿼럼 봉인.",
+          "detection_rule": "AGENTRAGZT-HMAC-ACL-MERKLE-10301-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
       "elapsed_ms": 0.02
     },
     {
@@ -5478,7 +5610,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.0
     },
     {
       "lab_id": "23",
@@ -5533,7 +5665,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "38",
@@ -5599,7 +5731,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "50",
@@ -5940,7 +6072,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "54",
@@ -6006,7 +6138,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.14
     },
     {
       "lab_id": "58",
@@ -6072,7 +6204,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "59",
@@ -6138,7 +6270,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.15
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "60",
@@ -6204,7 +6336,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "61",
@@ -6534,7 +6666,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "71",
@@ -6600,7 +6732,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "72",
@@ -6930,7 +7062,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "77",
@@ -7326,7 +7458,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "83",
@@ -7392,7 +7524,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "84",
@@ -7458,7 +7590,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "85",
@@ -7656,7 +7788,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "88",
@@ -7986,7 +8118,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "93",
@@ -8316,7 +8448,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "98",
@@ -8580,7 +8712,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "102",
@@ -8640,6 +8772,72 @@
           "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 게이트웨이 정책 무결성을 봉인합니다.",
           "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 게이트웨이 쿼럼 봉인.",
           "detection_rule": "AGENTMCPGW-SSRF-DPOP-DLP-10201-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "103",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 103: AI 에이전트 RAG 제로 트러스트 & 메모리 프로비넌스 랩 (AgentRagZeroTrustLab)",
+      "cve": "VIBE-2026-10301",
+      "cvss": 10.0,
+      "mitre": "T1565",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent RAG Zero-Trust & Long-Term Memory Merkle Firewall",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "벡터 DB 인제스천 HMAC 프로비넌스 서명 · 테넌트 격리 & IPI 차단",
+          "red_attack": "무서명 청크, 테넌트 불일치 및 <system>/HTML 주석 기반 간접 프롬프트 주입을 색인 전 차단합니다.",
+          "blue_defense": "HMAC-SHA256 상수시간 프로비넌스 검증, 테넌트 바인딩 및 IPI 태그 차단.",
+          "detection_rule": "AGENTRAGZT-HMAC-ACL-MERKLE-10301-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "크로스-테넌트 ACL · 등급 경계 & 임베딩 노름 이상치 가드",
+          "red_attack": "타 테넌트 문서 월권 검색 및 비정상 임베딩 노름/스코어 스푸핑을 차단합니다.",
+          "blue_defense": "테넌트/등급 이중 ACL 및 임베딩 노름(0.5~1.25) 바운딩.",
+          "detection_rule": "AGENTRAGZT-HMAC-ACL-MERKLE-10301-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "장기 에이전트 메모리 머클 해시 체인 & TTL 상한 방화벽",
+          "red_attack": "직전 해시(prev_hash) 체이닝과 86,400초 TTL 상한으로 장기 메모리 영구 오염을 차단합니다.",
+          "blue_defense": "장기 메모리 SHA-256 머클 체인 검증 및 TTL 상한 강제.",
+          "detection_rule": "AGENTRAGZT-HMAC-ACL-MERKLE-10301-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 RAG 프로비넌스 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 RAG 머클 루트 무결성을 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC RAG 프로비넌스 쿼럼 봉인.",
+          "detection_rule": "AGENTRAGZT-HMAC-ACL-MERKLE-10301-S4",
           "status": "DEFENDED",
           "detected": true,
           "blocked": true,
@@ -8723,7 +8921,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "22",
@@ -8954,7 +9152,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "53",
@@ -9515,7 +9713,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "59",
@@ -9977,7 +10175,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "44",
@@ -10318,7 +10516,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "55",
@@ -10384,7 +10582,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "56",
@@ -10450,7 +10648,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "03",
@@ -10692,7 +10890,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "57",
@@ -11011,7 +11209,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "76",
@@ -11077,7 +11275,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     }
   ]
 }

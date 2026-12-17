@@ -975,6 +975,14 @@ const TRACKS = [
     "en": "Agent Zero-Trust MCP Gateway",
     "desc_ko": "JSON-RPC 2.0 스키마/SSRF 인스펙션, RAR/DPoP 토큰 바인딩, Egress DLP/IPI 살균 및 X25519_MLKEM768 + ML-DSA-87 5노드 게이트웨이 봉인.",
     "desc_en": "JSON-RPC 2.0 schema/SSRF inspection, RAR/DPoP binding, Egress DLP/IPI sanitization, and 5-node PQC gateway seal."
+  },
+  {
+    "id": "agentragzt",
+    "icon": "🧠",
+    "ko": "AI 에이전트 RAG 제로 트러스트 & 메모리",
+    "en": "Agent RAG Zero-Trust & Provenance",
+    "desc_ko": "벡터 DB 인제스천 프로비넌스 HMAC/IPI 차단, 크로스-테넌트 ACL·임베딩 노름 가드, 장기 메모리 머클 체인 & X25519_MLKEM768 + ML-DSA-87 5노드 증명.",
+    "desc_en": "Vector DB ingestion provenance/IPI block, cross-tenant ACL & embedding norm guard, memory Merkle chain, and 5-node PQC attestation."
   }
 ];
 
@@ -2303,7 +2311,7 @@ const CHALLENGES = [
     "points": 90,
     "ci": true,
     "hash": "e967d16dae74a49b5e0e051225c5dac0d76e5e38f13dd1628028cbce108c25b6",
-    "fmt": "명령어 / command",
+    "fmt": "명령어 / command (7글자 / 7 chars)",
     "title": {
       "ko": "숨은 문자열",
       "en": "Hidden Text"
@@ -110019,6 +110027,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentmcpgw_sovereign_capstone`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentragzt_provenance_hmac",
+    "tier": 0,
+    "track": "agentragzt",
+    "points": 15,
+    "ci": false,
+    "hash": "eab90971b49a548b7b3d222deeb9a5f5f0c4264d63c39278d7bdaea6dc7b4e56",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "벡터 DB 인제스천 HMAC-SHA256 프로비넌스 검증",
+      "en": "Vector DB Ingestion HMAC Provenance Check"
+    },
+    "prompt": {
+      "ko": "벡터 DB 인제스천 HMAC-SHA256 프로비넌스 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_provenance_hmac``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Vector DB Ingestion HMAC Provenance Check control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_provenance_hmac``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentragzt_provenance_hmac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentragzt_provenance_hmac`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentragzt_tenant_chunk_bind",
+    "tier": 0,
+    "track": "agentragzt",
+    "points": 20,
+    "ci": false,
+    "hash": "9852bc53f6ddf7bf5d2ed85599e5dced11d776960b8d0cbdc669336001080c55",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "문서-청크 테넌트 네임스페이스 고정",
+      "en": "Document-Chunk Tenant Namespace Binding"
+    },
+    "prompt": {
+      "ko": "문서-청크 테넌트 네임스페이스 고정 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_tenant_chunk_bind``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Document-Chunk Tenant Namespace Binding control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_tenant_chunk_bind``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentragzt_tenant_chunk_bind` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentragzt_tenant_chunk_bind`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentragzt_ipi_system_block",
+    "tier": 0,
+    "track": "agentragzt",
+    "points": 20,
+    "ci": false,
+    "hash": "bde748c1250e1f6e0464828c2b54c62e3e6816fb3b42afba09b2cedd8f3a195e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "인제스천 <system> 태그 IPI 페이로드 차단",
+      "en": "Ingestion <system> Tag IPI Block"
+    },
+    "prompt": {
+      "ko": "인제스천 <system> 태그 IPI 페이로드 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_ipi_system_block``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Ingestion <system> Tag IPI Block control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_ipi_system_block``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentragzt_ipi_system_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentragzt_ipi_system_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentragzt_html_comment_ipi",
+    "tier": 0,
+    "track": "agentragzt",
+    "points": 25,
+    "ci": false,
+    "hash": "8970e1730e80217d2a1d0c48ff2ffd678f6f87ef12e30f737bf94d7830d03301",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "HTML 주석 은닉 프롬프트 주입 탐지",
+      "en": "HTML Comment Hidden Prompt Injection"
+    },
+    "prompt": {
+      "ko": "HTML 주석 은닉 프롬프트 주입 탐지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_html_comment_ipi``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify HTML Comment Hidden Prompt Injection control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_html_comment_ipi``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentragzt_html_comment_ipi` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentragzt_html_comment_ipi`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentragzt_score_finite_cap",
+    "tier": 0,
+    "track": "agentragzt",
+    "points": 25,
+    "ci": false,
+    "hash": "dea503ca1a3e1faca5dbb6bf8abf2b3d9cc5e41f0870ffa1afc5adf3fe0bdf5a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "유사도 스코어 NaN/Inf 및 0~1 범위 강제",
+      "en": "Similarity Score Finite & [0,1] Cap"
+    },
+    "prompt": {
+      "ko": "유사도 스코어 NaN/Inf 및 0~1 범위 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_score_finite_cap``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Similarity Score Finite & [0,1] Cap control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_score_finite_cap``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentragzt_score_finite_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentragzt_score_finite_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentragzt_ttl_upper_bound",
+    "tier": 0,
+    "track": "agentragzt",
+    "points": 25,
+    "ci": false,
+    "hash": "ae7f4df8a9255d00018e20707d256b118e9a8d281fe08891841f9fc48ad17d0a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "장기 메모리 TTL 86,400초 상한 통제",
+      "en": "Long-Term Memory 86,400s TTL Cap"
+    },
+    "prompt": {
+      "ko": "장기 메모리 TTL 86,400초 상한 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_ttl_upper_bound``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Long-Term Memory 86,400s TTL Cap control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_ttl_upper_bound``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentragzt_ttl_upper_bound` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentragzt_ttl_upper_bound`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentragzt_loopback_8203_lock",
+    "tier": 0,
+    "track": "agentragzt",
+    "points": 25,
+    "ci": false,
+    "hash": "0a6ed412c114181f466b7e552a67503b01504c327adecf26a22775e05006d1d0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 103 127.0.0.1:8203 루프백 격리",
+      "en": "Lab 103 127.0.0.1:8203 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 103 127.0.0.1:8203 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_loopback_8203_lock``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 103 127.0.0.1:8203 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t0_agentragzt_loopback_8203_lock``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentragzt_loopback_8203_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentragzt_loopback_8203_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentragzt_cross_tenant_acl",
+    "tier": 1,
+    "track": "agentragzt",
+    "points": 50,
+    "ci": false,
+    "hash": "42ebe1467da5ed41cc458b1e32f3e6b52c00949a366cfd57487836fd85a6ab89",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티테넌트 벡터 검색 ACL 격리",
+      "en": "Multi-Tenant Vector Retrieval ACL Guard"
+    },
+    "prompt": {
+      "ko": "멀티테넌트 벡터 검색 ACL 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_cross_tenant_acl``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multi-Tenant Vector Retrieval ACL Guard control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_cross_tenant_acl``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentragzt_cross_tenant_acl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentragzt_cross_tenant_acl`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentragzt_clearance_tier_chk",
+    "tier": 1,
+    "track": "agentragzt",
+    "points": 55,
+    "ci": false,
+    "hash": "01fc13c35a9fe23b2421dc800054a20c14db93dac3db18be4800cde171cd50e0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "사용자 보안 등급-문서 기밀 등급 대조",
+      "en": "User Clearance vs Document Classification"
+    },
+    "prompt": {
+      "ko": "사용자 보안 등급-문서 기밀 등급 대조 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_clearance_tier_chk``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify User Clearance vs Document Classification control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_clearance_tier_chk``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentragzt_clearance_tier_chk` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentragzt_clearance_tier_chk`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentragzt_embed_norm_guard",
+    "tier": 1,
+    "track": "agentragzt",
+    "points": 60,
+    "ci": false,
+    "hash": "20d5ab116cc2473741577a02280604b66b9e704b71b6961bfde93dea3c953d1e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "적대적 임베딩 노름 비율(0.5~1.25) 방어",
+      "en": "Adversarial Embedding Norm Ratio Guard"
+    },
+    "prompt": {
+      "ko": "적대적 임베딩 노름 비율(0.5~1.25) 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_embed_norm_guard``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Adversarial Embedding Norm Ratio Guard control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_embed_norm_guard``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentragzt_embed_norm_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentragzt_embed_norm_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentragzt_constant_time_cmp",
+    "tier": 1,
+    "track": "agentragzt",
+    "points": 65,
+    "ci": false,
+    "hash": "aaec7492f6e2eb31dfde98ff54898108b39ae3847925960bb00acf7ad4970330",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "hmac.compare_digest 상수시간 서명 비교",
+      "en": "Constant-Time Provenance Digest Compare"
+    },
+    "prompt": {
+      "ko": "hmac.compare_digest 상수시간 서명 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_constant_time_cmp``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Provenance Digest Compare control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_constant_time_cmp``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentragzt_constant_time_cmp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentragzt_constant_time_cmp`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentragzt_assistant_role_ban",
+    "tier": 1,
+    "track": "agentragzt",
+    "points": 65,
+    "ci": false,
+    "hash": "a935153df22b75b0006e8d3aaf0276349623b5ff6b9601b08e18aea23b346a55",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "메모리 내 assistant: 역할 사칭 차단",
+      "en": "Memory assistant: Role Spoofing Block"
+    },
+    "prompt": {
+      "ko": "메모리 내 assistant: 역할 사칭 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_assistant_role_ban``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Memory assistant: Role Spoofing Block control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_assistant_role_ban``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentragzt_assistant_role_ban` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentragzt_assistant_role_ban`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentragzt_quarantine_index",
+    "tier": 1,
+    "track": "agentragzt",
+    "points": 70,
+    "ci": false,
+    "hash": "f4f038e2586347090b13fdf978448373aad568df5b9a3882dd49a82641f19044",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "오염 의심 청크 격리 인덱스 분리",
+      "en": "Suspected Poisoned Chunk Quarantine Pool"
+    },
+    "prompt": {
+      "ko": "오염 의심 청크 격리 인덱스 분리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_quarantine_index``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Suspected Poisoned Chunk Quarantine Pool control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_quarantine_index``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentragzt_quarantine_index` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentragzt_quarantine_index`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentragzt_bounded_event_log",
+    "tier": 1,
+    "track": "agentragzt",
+    "points": 70,
+    "ci": false,
+    "hash": "17fbc18c932cd94685fe295c1c8ece123e9e7c412d567dae1cd87dde14cea3cf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "감사 이벤트 deque(maxlen=1000) OOM 방어",
+      "en": "Bounded Audit Event Deque OOM Defense"
+    },
+    "prompt": {
+      "ko": "감사 이벤트 deque(maxlen=1000) OOM 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_bounded_event_log``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded Audit Event Deque OOM Defense control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t1_agentragzt_bounded_event_log``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentragzt_bounded_event_log` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentragzt_bounded_event_log`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentragzt_merkle_prev_hash",
+    "tier": 2,
+    "track": "agentragzt",
+    "points": 110,
+    "ci": false,
+    "hash": "1cd18a4f74999ca68ad8591fd723a9bb18d505ffe6ec6f202170de63af79542c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "장기 메모리 직전 해시(prev_hash) 체이닝",
+      "en": "Long-Term Memory Merkle prev_hash Chain"
+    },
+    "prompt": {
+      "ko": "장기 메모리 직전 해시(prev_hash) 체이닝 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_merkle_prev_hash``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Long-Term Memory Merkle prev_hash Chain control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_merkle_prev_hash``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentragzt_merkle_prev_hash` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentragzt_merkle_prev_hash`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentragzt_silent_edit_catch",
+    "tier": 2,
+    "track": "agentragzt",
+    "points": 115,
+    "ci": false,
+    "hash": "b622c1107578fcbef83b7ffeffe1fbe9b7c234914f88a3c76aaf3c2de3db52e8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에피소딕 메모리 무음 변조 해시 불일치 탐지",
+      "en": "Episodic Memory Silent Tamper Detection"
+    },
+    "prompt": {
+      "ko": "에피소딕 메모리 무음 변조 해시 불일치 탐지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_silent_edit_catch``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Episodic Memory Silent Tamper Detection control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_silent_edit_catch``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentragzt_silent_edit_catch` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentragzt_silent_edit_catch`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentragzt_chunk_lineage_dag",
+    "tier": 2,
+    "track": "agentragzt",
+    "points": 120,
+    "ci": false,
+    "hash": "f21a4bd90015b57c464eb20519f612c5c313352e59c6f8f4e39743d49787f3fa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "원본 문서-청크-임베딩 계보 DAG 추적",
+      "en": "Doc-Chunk-Embedding Lineage DAG Trace"
+    },
+    "prompt": {
+      "ko": "원본 문서-청크-임베딩 계보 DAG 추적 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_chunk_lineage_dag``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Doc-Chunk-Embedding Lineage DAG Trace control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_chunk_lineage_dag``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentragzt_chunk_lineage_dag` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentragzt_chunk_lineage_dag`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentragzt_topk_poison_damp",
+    "tier": 2,
+    "track": "agentragzt",
+    "points": 125,
+    "ci": false,
+    "hash": "48f12a4208a816b57f6fd714278ec3e7ed1675c59ff2578d98e3af0ccfdd169f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Top-K 검색 내 적대적 지배 클러스터 감쇠",
+      "en": "Top-K Adversarial Cluster Damping"
+    },
+    "prompt": {
+      "ko": "Top-K 검색 내 적대적 지배 클러스터 감쇠 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_topk_poison_damp``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Top-K Adversarial Cluster Damping control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_topk_poison_damp``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentragzt_topk_poison_damp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentragzt_topk_poison_damp`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentragzt_pii_redacted_embed",
+    "tier": 2,
+    "track": "agentragzt",
+    "points": 130,
+    "ci": false,
+    "hash": "a3dec801c71fb32aea1a9cbdd313f385e42de2a525c69fcf06b1b6a0d7a97f38",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "임베딩 생성 전 PII/비밀키 DLP 마스킹",
+      "en": "Pre-Embedding PII/Secret DLP Redaction"
+    },
+    "prompt": {
+      "ko": "임베딩 생성 전 PII/비밀키 DLP 마스킹 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_pii_redacted_embed``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Pre-Embedding PII/Secret DLP Redaction control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_pii_redacted_embed``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentragzt_pii_redacted_embed` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentragzt_pii_redacted_embed`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentragzt_spiffe_db_mtls",
+    "tier": 2,
+    "track": "agentragzt",
+    "points": 135,
+    "ci": false,
+    "hash": "ba461f15d97eedb6c41d548114125d8980289b9cfa358cf7523c59d7a8cbd566",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트-벡터 DB 간 SPIFFE mTLS 상호인증",
+      "en": "Agent-to-VectorDB SPIFFE mTLS Auth"
+    },
+    "prompt": {
+      "ko": "에이전트-벡터 DB 간 SPIFFE mTLS 상호인증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_spiffe_db_mtls``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent-to-VectorDB SPIFFE mTLS Auth control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_spiffe_db_mtls``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentragzt_spiffe_db_mtls` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentragzt_spiffe_db_mtls`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentragzt_rag_canary_probe",
+    "tier": 2,
+    "track": "agentragzt",
+    "points": 140,
+    "ci": false,
+    "hash": "0435e97248acced0128948aefd271fd41410cb80e620754f482294cb5c510d5c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RAG 인덱스 카나리 문서 무결성 주기 프로브",
+      "en": "RAG Index Canary Document Integrity Probe"
+    },
+    "prompt": {
+      "ko": "RAG 인덱스 카나리 문서 무결성 주기 프로브 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_rag_canary_probe``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RAG Index Canary Document Integrity Probe control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t2_agentragzt_rag_canary_probe``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentragzt_rag_canary_probe` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentragzt_rag_canary_probe`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentragzt_opa_abac_filter",
+    "tier": 3,
+    "track": "agentragzt",
+    "points": 210,
+    "ci": false,
+    "hash": "70b241e288a675778724e812255feab2959d916e43d5ac21d1bfcf167d9a0eed",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "동적 OPA/ABAC 프리-필터링 벡터 검색",
+      "en": "Dynamic OPA/ABAC Pre-Filtered Vector Search"
+    },
+    "prompt": {
+      "ko": "동적 OPA/ABAC 프리-필터링 벡터 검색 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_opa_abac_filter``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Dynamic OPA/ABAC Pre-Filtered Vector Search control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_opa_abac_filter``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentragzt_opa_abac_filter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentragzt_opa_abac_filter`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentragzt_differential_priv",
+    "tier": 3,
+    "track": "agentragzt",
+    "points": 220,
+    "ci": false,
+    "hash": "610189a675a428e3d1923e62f829d7031c0336ebbb5ff7d7ff6d63f1f22eef65",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "임베딩 역산 방어 차분 프라이버시 노이즈",
+      "en": "Embedding Inversion DP Noise Injection"
+    },
+    "prompt": {
+      "ko": "임베딩 역산 방어 차분 프라이버시 노이즈 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_differential_priv``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Embedding Inversion DP Noise Injection control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_differential_priv``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentragzt_differential_priv` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentragzt_differential_priv`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentragzt_cross_session_fw",
+    "tier": 3,
+    "track": "agentragzt",
+    "points": 230,
+    "ci": false,
+    "hash": "40463c90abf79cd9c3621c0cd56c8f71872f2b292039fe9bcf1b4278466812d7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "세션 간 장기 메모리 전이 방화벽 격리",
+      "en": "Cross-Session Memory Transfer Firewall"
+    },
+    "prompt": {
+      "ko": "세션 간 장기 메모리 전이 방화벽 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_cross_session_fw``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cross-Session Memory Transfer Firewall control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_cross_session_fw``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentragzt_cross_session_fw` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentragzt_cross_session_fw`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentragzt_ebpf_index_guard",
+    "tier": 3,
+    "track": "agentragzt",
+    "points": 240,
+    "ci": false,
+    "hash": "4f66e3e92a6f0d7162e1fb08ecf551c8efdbb74c57b142b25f3f4414bfcccc3f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF LSM 벡터 스토어 파일 쓰기 보호",
+      "en": "eBPF LSM Vector Store Write Protection"
+    },
+    "prompt": {
+      "ko": "eBPF LSM 벡터 스토어 파일 쓰기 보호 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_ebpf_index_guard``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify eBPF LSM Vector Store Write Protection control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_ebpf_index_guard``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentragzt_ebpf_index_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentragzt_ebpf_index_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentragzt_hitl_memory_promo",
+    "tier": 3,
+    "track": "agentragzt",
+    "points": 250,
+    "ci": false,
+    "hash": "99bcd128e548381c65a00b42b26fd83ef1e17677084e91c840241fcaa1182fe7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고권한 시맨틱 메모리 승격 HITL 게이트",
+      "en": "High-Privilege Memory Promotion HITL Gate"
+    },
+    "prompt": {
+      "ko": "고권한 시맨틱 메모리 승격 HITL 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_hitl_memory_promo``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify High-Privilege Memory Promotion HITL Gate control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_hitl_memory_promo``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentragzt_hitl_memory_promo` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentragzt_hitl_memory_promo`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentragzt_merkle_root_audit",
+    "tier": 3,
+    "track": "agentragzt",
+    "points": 260,
+    "ci": false,
+    "hash": "4fcbb371d24a982a851ec8f0f40b3aadc18b9d37fa74b549bf4ae6b541edbc90",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "주기적 RAG 머클 루트 불변 감사 스냅샷",
+      "en": "Periodic RAG Merkle Root Audit Snapshot"
+    },
+    "prompt": {
+      "ko": "주기적 RAG 머클 루트 불변 감사 스냅샷 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_merkle_root_audit``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Periodic RAG Merkle Root Audit Snapshot control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_merkle_root_audit``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentragzt_merkle_root_audit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentragzt_merkle_root_audit`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentragzt_rollback_snapshot",
+    "tier": 3,
+    "track": "agentragzt",
+    "points": 270,
+    "ci": false,
+    "hash": "274cd220e8432e98fdc0bfbf44c806ff2a83e8ca6e746a28fe30634850ff7279",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "오염 탐지 시 1초 단위 벡터 스냅샷 롤백",
+      "en": "Poisoning Detected Vector Snapshot Rollback"
+    },
+    "prompt": {
+      "ko": "오염 탐지 시 1초 단위 벡터 스냅샷 롤백 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_rollback_snapshot``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Poisoning Detected Vector Snapshot Rollback control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t3_agentragzt_rollback_snapshot``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentragzt_rollback_snapshot` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentragzt_rollback_snapshot`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentragzt_5node_pqc_seal",
+    "tier": 4,
+    "track": "agentragzt",
+    "points": 400,
+    "ci": false,
+    "hash": "323439a2735cfa4925b9ed1614148f846c81812dc088a37576e4b4e3c52637dc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node RAG Provenance PQC Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_5node_pqc_seal``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node RAG Provenance PQC Seal control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_5node_pqc_seal``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentragzt_5node_pqc_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentragzt_5node_pqc_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentragzt_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentragzt",
+    "points": 420,
+    "ci": false,
+    "hash": "6a204f8a10eca2f295e6086cc9ee0a2ac5bbdcbabbab2dd714936ca360f2d19b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 프로비넌스 증명",
+      "en": "4-of-5 BFT RAG Provenance Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 프로비넌스 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_bft_quorum_4of5``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT RAG Provenance Quorum control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_bft_quorum_4of5``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentragzt_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentragzt_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentragzt_tee_vector_enclv",
+    "tier": 4,
+    "track": "agentragzt",
+    "points": 440,
+    "ci": false,
+    "hash": "a4811273cc18c4d746784f3d50b344c5ba056bd15af8760c5a68573fe4a06218",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 내부 암호화 벡터 검색",
+      "en": "Confidential TEE Encrypted Vector Search"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 엔클레이브 내부 암호화 벡터 검색 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_tee_vector_enclv``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Encrypted Vector Search control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_tee_vector_enclv``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentragzt_tee_vector_enclv` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentragzt_tee_vector_enclv`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentragzt_federated_rag_zt",
+    "tier": 4,
+    "track": "agentragzt",
+    "points": 460,
+    "ci": false,
+    "hash": "52259342127dd6224007bd4d6824c8d626a07ed1cb3ffa004db1ee0612c5ef84",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티클라우드 연합 RAG 제로 트러스트 메시",
+      "en": "Multi-Cloud Federated RAG Zero-Trust Mesh"
+    },
+    "prompt": {
+      "ko": "멀티클라우드 연합 RAG 제로 트러스트 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_federated_rag_zt``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multi-Cloud Federated RAG Zero-Trust Mesh control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_federated_rag_zt``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentragzt_federated_rag_zt` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentragzt_federated_rag_zt`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentragzt_formal_acl_proof",
+    "tier": 4,
+    "track": "agentragzt",
+    "points": 470,
+    "ci": false,
+    "hash": "875465a5413282886b6f16dcd68895c616b3620184dc3bbe865bc3fa0448e965",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크로스-테넌트 비간섭(Non-Interference) 증명",
+      "en": "Formal Cross-Tenant Non-Interference Proof"
+    },
+    "prompt": {
+      "ko": "크로스-테넌트 비간섭(Non-Interference) 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_formal_acl_proof``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Cross-Tenant Non-Interference Proof control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_formal_acl_proof``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentragzt_formal_acl_proof` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentragzt_formal_acl_proof`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentragzt_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentragzt",
+    "points": 480,
+    "ci": false,
+    "hash": "4981b66c6b55d8bb9fe439083de6df40fb6b4a1509b371e8fbb268e33d314d79",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM08·KISA ISMS-P·NIST AI RMF 준수",
+      "en": "OWASP LLM08 & ISMS-P Compliance Align"
+    },
+    "prompt": {
+      "ko": "OWASP LLM08·KISA ISMS-P·NIST AI RMF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_isms_nist_owasp``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM08 & ISMS-P Compliance Align control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_isms_nist_owasp``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentragzt_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentragzt_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentragzt_sovereign_capstn",
+    "tier": 4,
+    "track": "agentragzt",
+    "points": 500,
+    "ci": false,
+    "hash": "5f131eb5702c258d6b2f1f0f668991cd8be8fcb34b25b5078253bf8db45bff22",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "AI 에이전트 RAG 제로 트러스트 그랜드 캡스톤",
+      "en": "Agent RAG Zero-Trust Grand Capstone"
+    },
+    "prompt": {
+      "ko": "AI 에이전트 RAG 제로 트러스트 그랜드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_sovereign_capstn``\n\n[문제 안내]\n해당 AI 에이전트 RAG 제로 트러스트 및 장기 메모리 프로비넌스 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent RAG Zero-Trust Grand Capstone control.\n\n[Challenge Identifier]\n`AGENTRAGZT_CHALLENGE_ID: `t4_agentragzt_sovereign_capstn``\n\n[Task]\nAnalyze the AI agent RAG zero-trust and long-term memory provenance specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentragzt_sovereign_capstn` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentragzt_sovereign_capstn`."
       ]
     }
   }

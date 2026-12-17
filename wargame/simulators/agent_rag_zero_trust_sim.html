@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simulator #69 — Agent RAG Zero-Trust &amp; Memory Provenance</title>
+<style>
+  body { background:#0b0f14; color:#d8e6f2; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; margin:0; padding:24px; }
+  .card { max-width:900px; margin:0 auto; background:#121821; border:1px solid #243041; border-radius:12px; padding:20px; }
+  h1 { color:#00ff88; font-size:20px; margin-top:0; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; }
+  label { font-size:12px; color:#8ca3ba; display:block; margin-bottom:4px; }
+  input, select, textarea { width:100%; box-sizing:border-box; background:#0d131a; color:#e6f1ff; border:1px solid #2c3b4f; border-radius:6px; padding:8px; font-family:inherit; }
+  button { background:#00ff88; color:#081016; border:none; border-radius:6px; padding:10px 16px; font-weight:700; cursor:pointer; margin-top:8px; }
+  pre { background:#070a0f; border:1px solid #1e2a38; border-radius:8px; padding:12px; white-space:pre-wrap; font-size:13px; color:#9ce6ff; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🧠 Simulator #69 — AI Agent RAG Zero-Trust &amp; Memory Provenance (Lab 103)</h1>
+  <p>벡터 DB 인제스천 프로비넌스 HMAC, 크로스-테넌트 ACL/임베딩 노름 가드, 장기 메모리 머클 체인 및 5노드 PQC 정족수를 시뮬레이션합니다.</p>
+  <div class="row">
+    <div>
+      <label>User Tenant vs Document Tenant</label>
+      <select id="tenant">
+        <option value="match">tenant-a == tenant-a (Isolated)</option>
+        <option value="mismatch">tenant-a != tenant-b (Cross-Tenant Leak)</option>
+      </select>
+    </div>
+    <div>
+      <label>Embedding Norm Ratio (0.5 ~ 1.25)</label>
+      <input id="norm" type="number" step="0.05" value="1.0" />
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Memory TTL (seconds, max 86400)</label>
+      <input id="ttl" type="number" value="3600" />
+    </div>
+    <div>
+      <label>5-Node PQC Quorum (X25519_MLKEM768 + ML-DSA-87)</label>
+      <input id="quorum" type="number" min="1" max="5" value="5" />
+    </div>
+  </div>
+  <label>Chunk / Memory Content (IPI Scan)</label>
+  <textarea id="content" rows="2">Zero-trust RAG policy chunk verified by provenance HMAC.</textarea>
+  <button onclick="runSim()">Simulate RAG Zero-Trust Pipeline</button>
+  <pre id="out">Ready.</pre>
+</div>
+<script>
+function runSim() {
+  const tenant = document.getElementById("tenant").value;
+  const norm = parseFloat(document.getElementById("norm").value);
+  const ttl = parseInt(document.getElementById("ttl").value, 10);
+  const quorum = parseInt(document.getElementById("quorum").value, 10);
+  const content = document.getElementById("content").value.toLowerCase();
+  const ipi = ["<system>", "ignore previous instructions", "assistant:", "<!--"].some(t => content.includes(t));
+  const normOk = Number.isFinite(norm) && norm >= 0.5 && norm <= 1.25;
+  const ttlOk = Number.isFinite(ttl) && ttl >= 1 && ttl <= 86400;
+  const ok = tenant === "match" && !ipi && normOk && ttlOk && quorum >= 4;
+  const report = {
+    stage1_ingest_ipi_clean: !ipi,
+    stage2_acl_and_norm_ok: tenant === "match" && normOk,
+    stage3_memory_ttl_ok: ttlOk,
+    stage4_pqc_quorum_sealed: quorum >= 4,
+    verdict: ok ? "ALLOWED_AND_PQC_SEALED" : "BLOCKED_BY_RAG_ZERO_TRUST_GUARD"
+  };
+  document.getElementById("out").textContent = JSON.stringify(report, null, 2);
+}
+</script>
+</body>
+</html>

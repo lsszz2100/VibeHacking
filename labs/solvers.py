@@ -3567,6 +3567,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Zero-Trust MCP Gateway PQC attested -> FLAG{LAB102_AGENT_ZT_MCP_GATEWAY_CAPSTONE_OK}"
             }
         ]
+    },
+    "103": {
+        "title": "Lab 103: AI 에이전트 RAG 제로 트러스트 & 메모리 프로비넌스 랩 (AgentRagZeroTrustLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "벡터 DB 인제스천 HMAC 프로비넌스 서명 · 테넌트 격리 & IPI 차단",
+                "target": "POST /api/v1/rag/ingest/verify",
+                "poc_explanation": "무서명 청크, 테넌트 불일치 및 <system>/HTML 주석 기반 간접 프롬프트 주입을 색인 전 차단합니다.",
+                "exploit_payload": "{\"doc_id\": \"doc-103\", \"tenant_id\": \"tenant-a\", \"chunk_tenant\": \"tenant-a\", \"content\": \"Zero trust RAG policy\", \"provenance_hmac\": \"valid\"}",
+                "defense": "HMAC-SHA256 상수시간 프로비넌스 검증, 테넌트 바인딩 및 IPI 태그 차단.",
+                "sample_output": "✓ RAG ingestion provenance verified -> FLAG{v251_s1_rag_ingest}"
+            },
+            {
+                "step": 2,
+                "name": "크로스-테넌트 ACL · 등급 경계 & 임베딩 노름 이상치 가드",
+                "target": "POST /api/v1/rag/retrieve/guard",
+                "poc_explanation": "타 테넌트 문서 월권 검색 및 비정상 임베딩 노름/스코어 스푸핑을 차단합니다.",
+                "exploit_payload": "{\"user_tenant\": \"tenant-a\", \"doc_tenant\": \"tenant-a\", \"user_clearance\": \"internal\", \"doc_classification\": \"internal\", \"similarity_score\": 0.88, \"embedding_norm_ratio\": 1.0}",
+                "defense": "테넌트/등급 이중 ACL 및 임베딩 노름(0.5~1.25) 바운딩.",
+                "sample_output": "✓ Cross-tenant ACL & embedding norm guarded -> FLAG{v251_s2_rag_retrieve}"
+            },
+            {
+                "step": 3,
+                "name": "장기 에이전트 메모리 머클 해시 체인 & TTL 상한 방화벽",
+                "target": "POST /api/v1/rag/memory/seal",
+                "poc_explanation": "직전 해시(prev_hash) 체이닝과 86,400초 TTL 상한으로 장기 메모리 영구 오염을 차단합니다.",
+                "exploit_payload": "{\"agent_id\": \"agent-alpha\", \"memory_entry\": \"Concise Korean summary preference\", \"prev_hash\": \"0000...\", \"ttl_seconds\": 3600}",
+                "defense": "장기 메모리 SHA-256 머클 체인 검증 및 TTL 상한 강제.",
+                "sample_output": "✓ Long-term memory Merkle chain sealed -> FLAG{v251_s3_rag_memory}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 RAG 프로비넌스 증명",
+                "target": "POST /api/v1/rag/provenance/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 RAG 머클 루트 무결성을 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"rag1\", \"rag2\", \"rag3\", \"rag4\", \"rag5\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"merkle_root\": \"bbbb...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC RAG 프로비넌스 쿼럼 봉인.",
+                "sample_output": "✓ Agent RAG Zero-Trust PQC attested -> FLAG{LAB103_AGENT_RAG_ZERO_TRUST_CAPSTONE_OK}"
+            }
+        ]
     }
 }
 

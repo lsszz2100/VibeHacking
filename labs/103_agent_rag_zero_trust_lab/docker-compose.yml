@@ -1,0 +1,7 @@
+services:
+  agent_rag_zero_trust_lab:
+    build: .
+    container_name: vh_lab_103_agent_rag_zero_trust
+    ports:
+      - "127.0.0.1:8203:8203"
+    restart: unless-stopped

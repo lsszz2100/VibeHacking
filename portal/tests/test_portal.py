@@ -460,6 +460,7 @@ def test_portal_security_hardening_and_dynamic_metadata(client):
     assert cats_by_id.get("100") == "zerotrust"
     assert cats_by_id.get("101") == "ai"
     assert cats_by_id.get("102") == "zerotrust"
+    assert cats_by_id.get("103") == "ai"
 
     missing_solve = client.get("/api/labs/999/solve?step=1")
     assert missing_solve.status_code == 404

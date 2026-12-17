@@ -4893,6 +4893,59 @@ for (const id of AGENTMCPGW_IDS) {
   });
 }
 
+
+const AGENTRAGZT_IDS = [
+  "t0_agentragzt_provenance_hmac",
+  "t0_agentragzt_tenant_chunk_bind",
+  "t0_agentragzt_ipi_system_block",
+  "t0_agentragzt_html_comment_ipi",
+  "t0_agentragzt_score_finite_cap",
+  "t0_agentragzt_ttl_upper_bound",
+  "t0_agentragzt_loopback_8203_lock",
+  "t1_agentragzt_cross_tenant_acl",
+  "t1_agentragzt_clearance_tier_chk",
+  "t1_agentragzt_embed_norm_guard",
+  "t1_agentragzt_constant_time_cmp",
+  "t1_agentragzt_assistant_role_ban",
+  "t1_agentragzt_quarantine_index",
+  "t1_agentragzt_bounded_event_log",
+  "t2_agentragzt_merkle_prev_hash",
+  "t2_agentragzt_silent_edit_catch",
+  "t2_agentragzt_chunk_lineage_dag",
+  "t2_agentragzt_topk_poison_damp",
+  "t2_agentragzt_pii_redacted_embed",
+  "t2_agentragzt_spiffe_db_mtls",
+  "t2_agentragzt_rag_canary_probe",
+  "t3_agentragzt_opa_abac_filter",
+  "t3_agentragzt_differential_priv",
+  "t3_agentragzt_cross_session_fw",
+  "t3_agentragzt_ebpf_index_guard",
+  "t3_agentragzt_hitl_memory_promo",
+  "t3_agentragzt_merkle_root_audit",
+  "t3_agentragzt_rollback_snapshot",
+  "t4_agentragzt_5node_pqc_seal",
+  "t4_agentragzt_bft_quorum_4of5",
+  "t4_agentragzt_tee_vector_enclv",
+  "t4_agentragzt_federated_rag_zt",
+  "t4_agentragzt_formal_acl_proof",
+  "t4_agentragzt_isms_nist_owasp",
+  "t4_agentragzt_sovereign_capstn"
+];
+
+for (const id of AGENTRAGZT_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTRAGZT_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentragzt_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

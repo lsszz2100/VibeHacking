@@ -1908,6 +1908,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "JSON-RPC 2.0 SSRF 인스펙션, DPoP/RAR 바인딩, Egress DLP 살균 후 5노드 PQC 게이트웨이 증명을 완료하세요."}
                 ],
             },
+            "LAB103_AGENT_RAG_ZERO_TRUST": {
+                "id": "LAB103_AGENT_RAG_ZERO_TRUST",
+                "title": "AgentRagZeroTrustLab: Agent RAG Zero-Trust & Provenance",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{LAB103_AGENT_RAG_ZERO_TRUST_CAPSTONE_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "인제스천 HMAC 프로비넌스/IPI 차단, 크로스-테넌트 ACL·임베딩 노름 가드, 장기 메모리 머클 체인 후 5노드 PQC 증명을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

@@ -455,6 +455,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("M04", "2026-12-17T09:01:14Z", "mcp-gw", "198.51.100.114", "DENY_TOKEN", "MCP_GW_REPLAY_BLOCKED jti=jti-dup-1", True, "T1550"),
         ],
     ),
+    "agent-rag-poison-breach": SocScenario(
+        id="agent-rag-poison-breach",
+        title="에이전트 RAG 프로비넌스 오염 및 크로스-테넌트 유출 탐지",
+        difficulty="Expert",
+        log_source="rag-guard / vector_zerotrust.log",
+        description="정상 벡터 검색 요청 속에서 무서명 IPI 청크 인제스천 및 크로스-테넌트/임베딩 노름 스푸핑 시도를 탐지합니다.",
+        recommended_hint="payload에서 'RAG_IPI_INGEST_BLOCKED' 또는 'RAG_CROSS_TENANT_BLOCKED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(RAG_IPI_INGEST_BLOCKED|RAG_CROSS_TENANT_BLOCKED)/i",
+        events=[
+            TelemetryEvent("G01", "2026-12-17T10:01:01Z", "rag-guard", "10.115.1.10", "INGEST_OK", "doc=policy-1 tenant=alpha hmac=verified", False),
+            TelemetryEvent("G02", "2026-12-17T10:01:05Z", "rag-guard", "198.51.100.115", "DENY_INGEST", "RAG_IPI_INGEST_BLOCKED tag=system_prompt", True, "T1565"),
+            TelemetryEvent("G03", "2026-12-17T10:01:09Z", "rag-acl", "10.115.2.20", "RETRIEVE_OK", "tenant=alpha norm=1.02 score=0.88", False),
+            TelemetryEvent("G04", "2026-12-17T10:01:14Z", "rag-acl", "198.51.100.115", "DENY_ACL", "RAG_CROSS_TENANT_BLOCKED src=alpha dst=beta", True, "T1530"),
+        ],
+    ),
 }
 
 
