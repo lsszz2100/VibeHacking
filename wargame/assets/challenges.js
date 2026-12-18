@@ -983,6 +983,14 @@ const TRACKS = [
     "en": "Agent RAG Zero-Trust & Provenance",
     "desc_ko": "벡터 DB 인제스천 프로비넌스 HMAC/IPI 차단, 크로스-테넌트 ACL·임베딩 노름 가드, 장기 메모리 머클 체인 & X25519_MLKEM768 + ML-DSA-87 5노드 증명.",
     "desc_en": "Vector DB ingestion provenance/IPI block, cross-tenant ACL & embedding norm guard, memory Merkle chain, and 5-node PQC attestation."
+  },
+  {
+    "id": "agentoidc",
+    "icon": "🪪",
+    "ko": "AI 에이전트 OIDC-A 신원 위임",
+    "en": "Agent OIDC-A Identity & SPIFFE",
+    "desc_ko": "OIDC-A act/may_act 위임 체인 깊이·jti 리플레이 차단, RFC 9449 DPoP/SPIFFE 바인딩, 스코프 축소 & 5노드 PQC 신원 쿼럼 증명.",
+    "desc_en": "OIDC-A act/may_act delegation depth & jti replay guard, RFC 9449 DPoP/SPIFFE binding, scope attenuation, and 5-node PQC identity quorum."
   }
 ];
 
@@ -110903,6 +110911,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentragzt_sovereign_capstn`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentoidc_act_chain_hmac",
+    "tier": 0,
+    "track": "agentoidc",
+    "points": 15,
+    "ci": false,
+    "hash": "33eb343f57c4e08bcc0b1e96b834cfccc25466aaf698b1ade372ee630419de55",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OIDC-A 위임 체인 HMAC-SHA256 무결성 검증",
+      "en": "OIDC-A Delegation Chain HMAC Integrity"
+    },
+    "prompt": {
+      "ko": "OIDC-A 위임 체인 HMAC-SHA256 무결성 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_act_chain_hmac``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OIDC-A Delegation Chain HMAC Integrity control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_act_chain_hmac``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentoidc_act_chain_hmac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentoidc_act_chain_hmac`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentoidc_may_act_allowlist",
+    "tier": 0,
+    "track": "agentoidc",
+    "points": 20,
+    "ci": false,
+    "hash": "be6a09236a216df2ac703ec2ab42c87667d0caa41a2474fb1a1a51d69f7d6b4d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "may_act 허용 에이전트 목록 대조",
+      "en": "may_act Allowed Actor List Check"
+    },
+    "prompt": {
+      "ko": "may_act 허용 에이전트 목록 대조 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_may_act_allowlist``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify may_act Allowed Actor List Check control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_may_act_allowlist``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentoidc_may_act_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentoidc_may_act_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentoidc_chain_depth_cap3",
+    "tier": 0,
+    "track": "agentoidc",
+    "points": 20,
+    "ci": false,
+    "hash": "9dd475bb77b4b1fa4adce6ce1d35c68da54e4118b7d8a0ba0b109058ad2b7922",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "위임 체인 깊이 최대 3홉 상한 통제",
+      "en": "Delegation Chain Depth Max-3 Cap"
+    },
+    "prompt": {
+      "ko": "위임 체인 깊이 최대 3홉 상한 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_chain_depth_cap3``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Delegation Chain Depth Max-3 Cap control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_chain_depth_cap3``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentoidc_chain_depth_cap3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentoidc_chain_depth_cap3`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentoidc_jti_replay_guard",
+    "tier": 0,
+    "track": "agentoidc",
+    "points": 25,
+    "ci": false,
+    "hash": "9344355e152c93960be6f78496b11bae5ef75da9c9bd1b5c4cbf51be45f433e5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "위임 토큰 jti 일회성 리플레이 차단",
+      "en": "Delegation Token jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "위임 토큰 jti 일회성 리플레이 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_jti_replay_guard``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Delegation Token jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_jti_replay_guard``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentoidc_jti_replay_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentoidc_jti_replay_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentoidc_dpop_htm_htu_bind",
+    "tier": 0,
+    "track": "agentoidc",
+    "points": 25,
+    "ci": false,
+    "hash": "dc4d29c381ec6a3a013fea6f8d08c0963b156c0c7c055e659a15fe5ac6e998cd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RFC 9449 DPoP htm/htu 메서드·URI 바인딩",
+      "en": "RFC 9449 DPoP htm/htu Binding"
+    },
+    "prompt": {
+      "ko": "RFC 9449 DPoP htm/htu 메서드·URI 바인딩 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_dpop_htm_htu_bind``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RFC 9449 DPoP htm/htu Binding control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_dpop_htm_htu_bind``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentoidc_dpop_htm_htu_bind` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentoidc_dpop_htm_htu_bind`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentoidc_ttl_3600s_cap",
+    "tier": 0,
+    "track": "agentoidc",
+    "points": 25,
+    "ci": false,
+    "hash": "0a5fa089ecf506b8a26ee63488ab2e313e1cdf42c765ef94dcc12e9e50e0714b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "위임 액세스 토큰 TTL 3,600초 상한",
+      "en": "Delegated Token 3,600s TTL Cap"
+    },
+    "prompt": {
+      "ko": "위임 액세스 토큰 TTL 3,600초 상한 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_ttl_3600s_cap``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Delegated Token 3,600s TTL Cap control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_ttl_3600s_cap``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentoidc_ttl_3600s_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentoidc_ttl_3600s_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentoidc_loopback_8204_lock",
+    "tier": 0,
+    "track": "agentoidc",
+    "points": 25,
+    "ci": false,
+    "hash": "477e2b2e0974cd8b1b9595964b3426d1a3bac84256db33b726cef21a3451d054",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 104 127.0.0.1:8204 루프백 격리",
+      "en": "Lab 104 127.0.0.1:8204 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 104 127.0.0.1:8204 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_loopback_8204_lock``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 104 127.0.0.1:8204 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t0_agentoidc_loopback_8204_lock``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentoidc_loopback_8204_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentoidc_loopback_8204_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentoidc_dpop_ath_digest",
+    "tier": 1,
+    "track": "agentoidc",
+    "points": 50,
+    "ci": false,
+    "hash": "4d33f555126d9ae6ef6e2fb1189a8f8e5fa4437125ab658ba7e357f9ce34f4bd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DPoP ath 액세스 토큰 해시 상수시간 대조",
+      "en": "DPoP ath Constant-Time Digest Check"
+    },
+    "prompt": {
+      "ko": "DPoP ath 액세스 토큰 해시 상수시간 대조 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_dpop_ath_digest``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DPoP ath Constant-Time Digest Check control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_dpop_ath_digest``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentoidc_dpop_ath_digest` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentoidc_dpop_ath_digest`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentoidc_iat_60s_freshness",
+    "tier": 1,
+    "track": "agentoidc",
+    "points": 55,
+    "ci": false,
+    "hash": "f207500ec7d9b135d48ab0a8a9796e4d291c2a5ea93bebfb405be1cb5dd4cef7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DPoP 증명 iat 60초 신선도 윈도우",
+      "en": "DPoP Proof 60s iat Freshness Window"
+    },
+    "prompt": {
+      "ko": "DPoP 증명 iat 60초 신선도 윈도우 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_iat_60s_freshness``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DPoP Proof 60s iat Freshness Window control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_iat_60s_freshness``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentoidc_iat_60s_freshness` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentoidc_iat_60s_freshness`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentoidc_spiffe_trust_dom",
+    "tier": 1,
+    "track": "agentoidc",
+    "points": 60,
+    "ci": false,
+    "hash": "620f53079a65b8d1e6fe1041e24bdc0237752089b4227094ce99c01ad518e2c4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SPIFFE SVID 신뢰 도메인 접두사 검증",
+      "en": "SPIFFE SVID Trust Domain Verification"
+    },
+    "prompt": {
+      "ko": "SPIFFE SVID 신뢰 도메인 접두사 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_spiffe_trust_dom``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify SPIFFE SVID Trust Domain Verification control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_spiffe_trust_dom``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentoidc_spiffe_trust_dom` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentoidc_spiffe_trust_dom`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentoidc_scope_subset_chk",
+    "tier": 1,
+    "track": "agentoidc",
+    "points": 65,
+    "ci": false,
+    "hash": "ceba7614f2270d3c4964c4e15ada580cdcb769390c97fece2f37b7d81b7e511e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "하위 에이전트 스코프 부분집합(Subset) 강제",
+      "en": "Child Scope Subset Attenuation Guard"
+    },
+    "prompt": {
+      "ko": "하위 에이전트 스코프 부분집합(Subset) 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_scope_subset_chk``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Child Scope Subset Attenuation Guard control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_scope_subset_chk``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentoidc_scope_subset_chk` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentoidc_scope_subset_chk`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentoidc_budget_finite_cap",
+    "tier": 1,
+    "track": "agentoidc",
+    "points": 65,
+    "ci": false,
+    "hash": "115f8f37a53026c14be65a9bad4bba9a55c403a7ee18c8d1d183a21ec08124e2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "위임 예산 NaN/Inf 차단 및 상한 통제",
+      "en": "Finite Budget Cap & Escalation Block"
+    },
+    "prompt": {
+      "ko": "위임 예산 NaN/Inf 차단 및 상한 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_budget_finite_cap``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Finite Budget Cap & Escalation Block control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_budget_finite_cap``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentoidc_budget_finite_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentoidc_budget_finite_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentoidc_constant_time_sig",
+    "tier": 1,
+    "track": "agentoidc",
+    "points": 70,
+    "ci": false,
+    "hash": "b2eb48151b937182aa7eb07b581ed305d3a1c4f16ae72f105edae225fbae23f1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "hmac.compare_digest 상수시간 서명 비교",
+      "en": "Constant-Time Signature Comparison"
+    },
+    "prompt": {
+      "ko": "hmac.compare_digest 상수시간 서명 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_constant_time_sig``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Signature Comparison control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_constant_time_sig``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentoidc_constant_time_sig` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentoidc_constant_time_sig`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentoidc_bounded_jti_cache",
+    "tier": 1,
+    "track": "agentoidc",
+    "points": 70,
+    "ci": false,
+    "hash": "cfc3519bc1ac5ba1481a1f0131697df271db7a0abba415686573af9459e1bdaf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "jti 캐시 deque(maxlen=1000) OOM 방어",
+      "en": "Bounded jti Replay Cache OOM Defense"
+    },
+    "prompt": {
+      "ko": "jti 캐시 deque(maxlen=1000) OOM 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_bounded_jti_cache``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded jti Replay Cache OOM Defense control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t1_agentoidc_bounded_jti_cache``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentoidc_bounded_jti_cache` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentoidc_bounded_jti_cache`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentoidc_token_exch_8693",
+    "tier": 2,
+    "track": "agentoidc",
+    "points": 110,
+    "ci": false,
+    "hash": "6267fa94c6dd5770584b83829c30771d8fcba65472e72ced202818ad742c3dfc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RFC 8693 Token Exchange 주체-행위자 분리",
+      "en": "RFC 8693 Subject-Actor Separation"
+    },
+    "prompt": {
+      "ko": "RFC 8693 Token Exchange 주체-행위자 분리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_token_exch_8693``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RFC 8693 Subject-Actor Separation control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_token_exch_8693``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentoidc_token_exch_8693` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentoidc_token_exch_8693`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentoidc_confused_deputy",
+    "tier": 2,
+    "track": "agentoidc",
+    "points": 115,
+    "ci": false,
+    "hash": "78afe588b74a8eb3fbfbd2278941b110b486841f127d10983cbe0795f31e76f9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티 에이전트 Confused Deputy 권한 탈취 차단",
+      "en": "Multi-Agent Confused Deputy Prevention"
+    },
+    "prompt": {
+      "ko": "멀티 에이전트 Confused Deputy 권한 탈취 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_confused_deputy``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multi-Agent Confused Deputy Prevention control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_confused_deputy``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentoidc_confused_deputy` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentoidc_confused_deputy`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentoidc_par_pushed_auth",
+    "tier": 2,
+    "track": "agentoidc",
+    "points": 120,
+    "ci": false,
+    "hash": "fc82504d7d4818ac4003941d18ec040ed9901a4f5c8a64c41f29f7c73114e1f3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RFC 9126 PAR 기반 위임 파라미터 변조 방어",
+      "en": "RFC 9126 PAR Parameter Tamper Guard"
+    },
+    "prompt": {
+      "ko": "RFC 9126 PAR 기반 위임 파라미터 변조 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_par_pushed_auth``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RFC 9126 PAR Parameter Tamper Guard control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_par_pushed_auth``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentoidc_par_pushed_auth` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentoidc_par_pushed_auth`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentoidc_jwk_thumbprint_pin",
+    "tier": 2,
+    "track": "agentoidc",
+    "points": 125,
+    "ci": false,
+    "hash": "f2fadceec41a60ca6e9632c8f22230ee5788e50ff16af776650ddf014d8d8566",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DPoP cnf.jkt 공개키 지문 키 고정",
+      "en": "DPoP cnf.jkt Public Key Thumbprint Pin"
+    },
+    "prompt": {
+      "ko": "DPoP cnf.jkt 공개키 지문 키 고정 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_jwk_thumbprint_pin``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DPoP cnf.jkt Public Key Thumbprint Pin control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_jwk_thumbprint_pin``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentoidc_jwk_thumbprint_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentoidc_jwk_thumbprint_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentoidc_cross_tenant_iss",
+    "tier": 2,
+    "track": "agentoidc",
+    "points": 130,
+    "ci": false,
+    "hash": "3c9b51ae6c41b78b53a6913d124bc9cef851b55dba0707eb9e2c3bcdee073a30",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크로스-테넌트 OIDC Issuer 혼동 방어",
+      "en": "Cross-Tenant OIDC Issuer Confusion Guard"
+    },
+    "prompt": {
+      "ko": "크로스-테넌트 OIDC Issuer 혼동 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_cross_tenant_iss``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cross-Tenant OIDC Issuer Confusion Guard control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_cross_tenant_iss``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentoidc_cross_tenant_iss` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentoidc_cross_tenant_iss`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentoidc_svid_short_lived",
+    "tier": 2,
+    "track": "agentoidc",
+    "points": 135,
+    "ci": false,
+    "hash": "d27a59ae14fd3457ff040673e326a0c4afc3f9fc5a43180f4e12c9888861a13f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "단명 SPIFFE X.509-SVID 자동 로테이션",
+      "en": "Short-Lived SPIFFE X.509-SVID Rotation"
+    },
+    "prompt": {
+      "ko": "단명 SPIFFE X.509-SVID 자동 로테이션 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_svid_short_lived``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Short-Lived SPIFFE X.509-SVID Rotation control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_svid_short_lived``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentoidc_svid_short_lived` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentoidc_svid_short_lived`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentoidc_session_revoke_bus",
+    "tier": 2,
+    "track": "agentoidc",
+    "points": 140,
+    "ci": false,
+    "hash": "4bfb2a444f51287b48617985a414d315b3a9454d4242de647c0aedb348fd2cae",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "글로벌 CAEP/SSF 세션 즉시 철회 버스",
+      "en": "Global CAEP/SSF Instant Session Revoke"
+    },
+    "prompt": {
+      "ko": "글로벌 CAEP/SSF 세션 즉시 철회 버스 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_session_revoke_bus``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Global CAEP/SSF Instant Session Revoke control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t2_agentoidc_session_revoke_bus``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentoidc_session_revoke_bus` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentoidc_session_revoke_bus`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentoidc_opa_delegation_pol",
+    "tier": 3,
+    "track": "agentoidc",
+    "points": 210,
+    "ci": false,
+    "hash": "a12fcce3c4920cf610f7ce2fb62ae7eb444c5cc339725735bfe50a3403f5e52d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OPA/Rego 기반 다중 홉 위임 정책 평가",
+      "en": "OPA/Rego Multi-Hop Delegation Policy"
+    },
+    "prompt": {
+      "ko": "OPA/Rego 기반 다중 홉 위임 정책 평가 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_opa_delegation_pol``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OPA/Rego Multi-Hop Delegation Policy control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_opa_delegation_pol``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentoidc_opa_delegation_pol` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentoidc_opa_delegation_pol`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentoidc_ebpf_svid_socket",
+    "tier": 3,
+    "track": "agentoidc",
+    "points": 220,
+    "ci": false,
+    "hash": "11427be7ec46ac6dcf8c6ebdfc2536aeede7f718c6e64b2b7112e69cc9f40c2b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF 소켓 레벨 SPIFFE 워크로드 바인딩",
+      "en": "eBPF Socket-Level SPIFFE Binding"
+    },
+    "prompt": {
+      "ko": "eBPF 소켓 레벨 SPIFFE 워크로드 바인딩 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_ebpf_svid_socket``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify eBPF Socket-Level SPIFFE Binding control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_ebpf_svid_socket``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentoidc_ebpf_svid_socket` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentoidc_ebpf_svid_socket`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentoidc_hitl_high_scope",
+    "tier": 3,
+    "track": "agentoidc",
+    "points": 230,
+    "ci": false,
+    "hash": "72e964f65818e0716425e61f12d6f32b21a362ec2b1dc705060b8168ede739de",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고위험 스코프 위임 시 HITL CIBA 승인",
+      "en": "High-Risk Scope HITL CIBA Approval"
+    },
+    "prompt": {
+      "ko": "고위험 스코프 위임 시 HITL CIBA 승인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_hitl_high_scope``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify High-Risk Scope HITL CIBA Approval control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_hitl_high_scope``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentoidc_hitl_high_scope` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentoidc_hitl_high_scope`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentoidc_merkle_audit_log",
+    "tier": 3,
+    "track": "agentoidc",
+    "points": 240,
+    "ci": false,
+    "hash": "f8000ca13a0de579c06dcf245d00d4e2a3e1404b4205f3d3a17feed9e4e7c1b8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "위임 체인 전수 불변 머클 감사 원장",
+      "en": "Immutable Delegation Merkle Audit Log"
+    },
+    "prompt": {
+      "ko": "위임 체인 전수 불변 머클 감사 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_merkle_audit_log``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable Delegation Merkle Audit Log control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_merkle_audit_log``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentoidc_merkle_audit_log` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentoidc_merkle_audit_log`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentoidc_zero_trust_gateway",
+    "tier": 3,
+    "track": "agentoidc",
+    "points": 250,
+    "ci": false,
+    "hash": "20b9f7d3edcd2900030dc39c4493633f97d3b5cfaee86410cc9edbc235c22aa1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MCP 게이트웨이 DPoP+SVID 이중 검증",
+      "en": "MCP Gateway DPoP+SVID Dual Gate"
+    },
+    "prompt": {
+      "ko": "MCP 게이트웨이 DPoP+SVID 이중 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_zero_trust_gateway``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MCP Gateway DPoP+SVID Dual Gate control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_zero_trust_gateway``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentoidc_zero_trust_gateway` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentoidc_zero_trust_gateway`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentoidc_step_up_acr_vals",
+    "tier": 3,
+    "track": "agentoidc",
+    "points": 260,
+    "ci": false,
+    "hash": "148d8c7821bb9ee46d13a9aad0bb614a05e5ea0a32339d5e23eed992ea28d3d2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "민감 도구 호출 시 Step-Up ACR 상향 강제",
+      "en": "Sensitive Tool Step-Up ACR Enforcement"
+    },
+    "prompt": {
+      "ko": "민감 도구 호출 시 Step-Up ACR 상향 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_step_up_acr_vals``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sensitive Tool Step-Up ACR Enforcement control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_step_up_acr_vals``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentoidc_step_up_acr_vals` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentoidc_step_up_acr_vals`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentoidc_auto_quarantine",
+    "tier": 3,
+    "track": "agentoidc",
+    "points": 270,
+    "ci": false,
+    "hash": "645dfa6c5dd727f8cc32a00ab69d424c3e4cb06f6edaaf93d2cee044dae74cfc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이상 위임 탐지 시 에이전트 SVID 즉시 격리",
+      "en": "Anomalous Delegation SVID Quarantine"
+    },
+    "prompt": {
+      "ko": "이상 위임 탐지 시 에이전트 SVID 즉시 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_auto_quarantine``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Anomalous Delegation SVID Quarantine control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t3_agentoidc_auto_quarantine``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentoidc_auto_quarantine` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentoidc_auto_quarantine`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentoidc_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentoidc",
+    "points": 400,
+    "ci": false,
+    "hash": "9194cca8409ac7b4550a2282c15660d323017f9a3580825ed55de92d1c24796e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 신원 증명",
+      "en": "5-Node Identity PQC Quorum Attestation"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 신원 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_5node_pqc_quorum``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Identity PQC Quorum Attestation control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_5node_pqc_quorum``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentoidc_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentoidc_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentoidc_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentoidc",
+    "points": 420,
+    "ci": false,
+    "hash": "fbfbfdb5fd5bb65f2066318fa106aa71d56a349533e907a5c386d5e53841fb2d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 IdP 쿼럼",
+      "en": "4-of-5 BFT Federated IdP Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 IdP 쿼럼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_bft_quorum_4of5``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Federated IdP Quorum control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_bft_quorum_4of5``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentoidc_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentoidc_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentoidc_tee_kms_signer",
+    "tier": 4,
+    "track": "agentoidc",
+    "points": 440,
+    "ci": false,
+    "hash": "8b2374899de1f424d4a1b758f9a20e3a40ee1d092ecdabefcf7fef644f79e9fb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 내부 OIDC-A 서명기",
+      "en": "Confidential TEE OIDC-A Key Signer"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 엔클레이브 내부 OIDC-A 서명기 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_tee_kms_signer``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE OIDC-A Key Signer control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_tee_kms_signer``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentoidc_tee_kms_signer` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentoidc_tee_kms_signer`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentoidc_federated_mesh_zt",
+    "tier": 4,
+    "track": "agentoidc",
+    "points": 460,
+    "ci": false,
+    "hash": "67f965361889f4b4c2d7434b83a07ea9d5ea837cbbe4d4ec0997c779cd059eae",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티클라우드 SPIFFE 연합 트러스트 번들",
+      "en": "Multi-Cloud SPIFFE Federated Bundle"
+    },
+    "prompt": {
+      "ko": "멀티클라우드 SPIFFE 연합 트러스트 번들 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_federated_mesh_zt``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multi-Cloud SPIFFE Federated Bundle control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_federated_mesh_zt``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentoidc_federated_mesh_zt` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentoidc_federated_mesh_zt`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentoidc_formal_attenuate",
+    "tier": 4,
+    "track": "agentoidc",
+    "points": 470,
+    "ci": false,
+    "hash": "210d734366e8b5a4290a1a6fe366e734bb9ce3a2244b0e67e5d16077c94b771d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "단조 감소 스코프 격자(Lattice) 정형 증명",
+      "en": "Formal Monotonic Scope Lattice Proof"
+    },
+    "prompt": {
+      "ko": "단조 감소 스코프 격자(Lattice) 정형 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_formal_attenuate``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Monotonic Scope Lattice Proof control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_formal_attenuate``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentoidc_formal_attenuate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentoidc_formal_attenuate`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentoidc_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentoidc",
+    "points": 480,
+    "ci": false,
+    "hash": "bb5888876c2b69773afb50d1d00a0114b2ed02d5092f6ffad9b1de8ef3dc9c35",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP ASI·KISA ISMS-P·NIST 800-63 준수",
+      "en": "OWASP ASI & ISMS-P Compliance Align"
+    },
+    "prompt": {
+      "ko": "OWASP ASI·KISA ISMS-P·NIST 800-63 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_isms_nist_owasp``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP ASI & ISMS-P Compliance Align control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_isms_nist_owasp``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentoidc_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentoidc_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentoidc_sovereign_capstn",
+    "tier": 4,
+    "track": "agentoidc",
+    "points": 500,
+    "ci": false,
+    "hash": "40df09faf5b0e496b581663d8af9e8e3f74c2310c89c4b119164d044f4405a12",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "AI 에이전트 OIDC-A 신원 위임 그랜드 캡스톤",
+      "en": "Agent OIDC-A Identity Grand Capstone"
+    },
+    "prompt": {
+      "ko": "AI 에이전트 OIDC-A 신원 위임 그랜드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_sovereign_capstn``\n\n[문제 안내]\n해당 AI 에이전트 OIDC-A 신원 위임 및 SPIFFE 제로 트러스트 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent OIDC-A Identity Grand Capstone control.\n\n[Challenge Identifier]\n`AGENTOIDC_CHALLENGE_ID: `t4_agentoidc_sovereign_capstn``\n\n[Task]\nAnalyze the AI agent OIDC-A identity delegation and SPIFFE zero-trust specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentoidc_sovereign_capstn` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentoidc_sovereign_capstn`."
       ]
     }
   }

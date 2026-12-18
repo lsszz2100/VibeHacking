@@ -23,44 +23,16 @@ if str(REPO_ROOT) not in sys.path:
 
 def _collect_promo_stats() -> Dict[str, str]:
     """Dynamically collect repository version, labs, tracks, challenges, and chapter counts."""
-    version = "2.49.0"
-    try:
-        import vhack
-        version = getattr(vhack, "VERSION", version)
-    except Exception:
-        pass
-
-    labs_count = sum(1 for p in (REPO_ROOT / "labs").iterdir() if p.is_dir() and re.match(r"^\d+_", p.name))
-    chapters_count = 0
-    for sec in sorted(REPO_ROOT.iterdir()):
-        if sec.is_dir() and re.match(r"^\d{2}_", sec.name):
-            chapters_count += sum(1 for f in sec.iterdir() if f.is_file() and f.suffix == ".md" and f.name != "README.md")
-
-    tracks_count = 113
-    challs_count = 3955
-    chall_js = REPO_ROOT / "wargame" / "assets" / "challenges.js"
-    if chall_js.exists():
-        txt = chall_js.read_text(encoding="utf-8", errors="ignore")
-        c_matches = re.findall(r'"?id"?:\s*"t\d+_[a-zA-Z0-9_-]+"', txt)
-        if c_matches:
-            challs_count = len(c_matches)
-        tracks_section = txt.split("CHALLENGES", 1)[0]
-        t_matches = re.findall(r'"?id"?:\s*"([a-z0-9_]+)"', tracks_section)
-        if t_matches:
-            tracks_count = len(t_matches)
-
-    sim_dir = REPO_ROOT / "wargame" / "simulators"
-    standalone_sims = len(list(sim_dir.glob("*.html"))) if sim_dir.is_dir() else 36
-    simulators_count = 31 + standalone_sims
-
+    from tools.repo_stats import collect_repo_stats
+    stats = collect_repo_stats(REPO_ROOT)
     return {
-        "version": version,
-        "labs": str(labs_count),
-        "chapters": str(chapters_count),
-        "tracks": str(tracks_count),
-        "challenges": str(challs_count),
-        "challenges_comma": f"{challs_count:,}",
-        "simulators": str(simulators_count),
+        "version": stats["version"],
+        "labs": str(stats["labs_count"]),
+        "chapters": str(stats["chapters_count"]),
+        "tracks": str(stats["tracks_count"]),
+        "challenges": str(stats["challenges_count"]),
+        "challenges_comma": stats["challenges_comma"],
+        "simulators": str(stats["simulators_count"]),
     }
 
 
@@ -82,8 +54,8 @@ PROMO_TEMPLATES = {
         "url": SITE_URL,
         "body": f"""안녕하세요, 사이버보안 완전 정복 오픈소스 프로젝트 VibeHacking v{VERSION}을 공유합니다.
 
-- 📖 75개 섹션 종합 바이블 ({CHAPTERS_N}개 챕터: 리버싱, 시스템해킹, EDR 우회, 제로 트러스트 API, AI 에이전트 BFT 합의/영지식 TEE 감사, 하드웨어 TEE 엔클레이브, 멀티스웜 OPA/eBPF 정책, 100랩 소버린 캡스톤, 멀티모달 RASP 가드)
-- 🔬 {LABS_N}개 도커 핸즈온 실습 랩 (Lab 101 AI 에이전트 멀티모달 RASP & 런타임 가드 랩 포함, 127.0.0.1 격리 루프백, 원클릭 환경 구성 및 자동 채점 지원)
+- 📖 75개 섹션 종합 바이블 ({CHAPTERS_N}개 챕터: 리버싱, 시스템해킹, EDR 우회, 제로 트러스트 MCP/RAG, 하드웨어 TEE 엔클레이브, 멀티스웜 OPA/eBPF 정책, 100랩 소버린 캡스톤, 멀티모달 RASP 가드)
+- 🔬 {LABS_N}개 도커 핸즈온 실습 랩 (127.0.0.1 격리 루프백, 원클릭 환경 구성 및 자동 채점 지원)
 - 🎮 브라우저 터미널 워게임 ({TRACKS_N}개 트랙, {CHALLS_FMT}개 단계별 침투 챌린지, {SIMS_N}대 인터랙티브 취약점 시뮬레이터 탑재)
 - 🤖 AI 보안 에이전트 벤치마크 엔진 & 리더보드 (Pass@1 정확도, 레드/블루팀 공방전 및 KISA/NIST 컴플라이언스 다각도 평가)
 - 🌐 GitHub Pages 포털: https://lsszz2100.github.io/VibeHacking/
@@ -100,8 +72,8 @@ PROMO_TEMPLATES = {
 
 Features:
 • 75 In-Depth Sections: Binary exploitation, reverse engineering, kernel internals, EDR telemetry evasion, cloud/Kubernetes security, AI red teaming, and Zero Trust API architectures.
-• {LABS_N} Reproducible Docker Labs: Ready-to-deploy hands-on testing environments with automated validation and red/blue solvers (including Lab 101 Agent Multimodal RASP & Runtime Guard Lab).
-• In-Browser Terminal Wargame: {TRACKS_N} tracks with {CHALLS_FMT} progressive challenges and {SIMS_N} interactive security architecture simulators (Track 113 agentrasp, Track 112 century100, Track 111 agentpolicy, Track 110 agenttee, Track 109 agentheal, AI Agent MCP Security, ZTNA API, BGP, OAuth2, DBShield, TLS, Cache, K8s, CAN Bus, EDRShield, PQCMigrate, eBPFShield, AntiReversingShield, HypervisorEscapeLab, TEEConfidentialLab).
+• {LABS_N} Reproducible Docker Labs: Ready-to-deploy hands-on testing environments with automated validation and red/blue solvers (127.0.0.1 loopback-isolated).
+• In-Browser Terminal Wargame: {TRACKS_N} tracks with {CHALLS_FMT} progressive challenges and {SIMS_N} interactive security architecture simulators (AI Agent OIDC/RAG/MCP Zero-Trust, Multimodal RASP, Century 100 Capstone, Swarm OPA/eBPF Policy, Hardware TEE, ZTNA API, BGP, OAuth2, DBShield, TLS, K8s, EDRShield, PQCMigrate, eBPFShield).
 • AI Security Agent Benchmark: Interactive web leaderboard evaluating LLM security models on Pass@1 accuracy, exploit synthesis, and zero-defect remediation.
 • 100% Free & Open Source under MIT License. No installation required to play.""",
         "maker_comment": f"""Hey Product Hunt community! 👋
@@ -119,8 +91,8 @@ We'd love to hear your feedback, bug reports, and challenge suggestions! Let us 
 
 Key Highlights:
 * 75 Comprehensive Sections: Binary reversing, exploit development, kernel exploitation, EDR telemetry bypass, cloud/k8s security, AI security, and zero-trust API security.
-* {LABS_N} Docker Hands-on Labs: Self-contained reproducible vulnerable lab environments with automated regression tests and solvers (including Lab 101 Agent Multimodal RASP & Runtime Guard Lab).
-* In-Browser Infiltration Wargame: A full terminal simulation covering {TRACKS_N} tracks with {CHALLS_FMT} progressive challenges and {SIMS_N} interactive simulators (AgentRASP, Century100, AgentPolicy, AgentTEE, AgentHeal, AgentA2A, AgentZK, AgentBFT, PQC TLS 1.3, eBPF LSM, AI MCP Sandbox, ZTNA API, BGP, OAuth2, DBShield, TLS, Cache, K8s, CanBus, EDRShield, PQCMigrate, eBPFShield, AntiReversingShield, HypervisorEscapeLab, TEEConfidentialLab, FedLearningSim).
+* {LABS_N} Docker Hands-on Labs: Self-contained reproducible vulnerable lab environments with automated regression tests and solvers (127.0.0.1 loopback-isolated).
+* In-Browser Infiltration Wargame: A full terminal simulation covering {TRACKS_N} tracks with {CHALLS_FMT} progressive challenges and {SIMS_N} interactive simulators (AgentOIDC, AgentRAGZT, AgentMCPGW, AgentRASP, Century100, AgentPolicy, AgentTEE, AgentHeal, PQC TLS 1.3, eBPF LSM, ZTNA API, BGP, OAuth2, DBShield, K8s, EDRShield, PQCMigrate, eBPFShield, HypervisorEscapeLab, TEEConfidentialLab).
 * AI Agent Evaluation Engine & Portal Leaderboard: Built-in benchmark evaluating autonomous security agents on Pass@1 and zero-defect remediation.
 * Live Portal: https://lsszz2100.github.io/VibeHacking/
 * Interactive Wargame: https://lsszz2100.github.io/VibeHacking/wargame/

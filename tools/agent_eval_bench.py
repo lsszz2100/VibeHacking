@@ -44,27 +44,13 @@ except ImportError:
 
 def _collect_bench_stats() -> Dict[str, Any]:
     """Dynamically collect current repository version, track, challenge, and lab counts."""
-    version = "2.48.0"
-    vhack_file = ROOT_DIR / "vhack.py"
-    if vhack_file.exists():
-        m = re.search(r'^(?:APP_)?VERSION\s*=\s*"([^"]+)"', vhack_file.read_text(encoding="utf-8"), re.MULTILINE)
-        if m:
-            version = m.group(1)
-
-    total_tracks, total_challenges = 112, 3920
-    try:
-        from wargame.cli import load_wargame_db
-        _, tracks, challenges = load_wargame_db()
-        total_tracks = len(tracks)
-        total_challenges = len(challenges)
-    except Exception:
-        pass
-
-    total_labs = max(len(SOLVERS), len(LAB_CATALOG), 100)
+    from tools.repo_stats import collect_repo_stats
+    stats = collect_repo_stats(ROOT_DIR)
+    total_labs = max(len(SOLVERS), len(LAB_CATALOG), stats["labs_count"])
     return {
-        "version": version,
-        "total_tracks": total_tracks,
-        "total_challenges": total_challenges,
+        "version": stats["version"],
+        "total_tracks": stats["tracks_count"],
+        "total_challenges": stats["challenges_count"],
         "total_labs": total_labs,
     }
 

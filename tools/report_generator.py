@@ -2731,6 +2731,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "104": {
+        "title": "104 AgentIdentityOidcDelegationLab AI Agent OIDC-A Identity & SPIFFE Lab",
+        "category": "Agentic Identity & Delegation Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-10401",
+                "name": "Unbounded OIDC-A Delegation Chain, DPoP/SPIFFE Spoofing & Scope Escalation",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1550",
+                "mitre_technique": "Use Alternate Authentication Material & Delegation Abuse",
+                "mitre_tactic": "Lateral Movement / Privilege Escalation",
+                "impact": "Adversaries replay delegated agent tokens, spoof untrusted SPIFFE SVIDs, and escalate child agent scopes/budgets beyond principal boundaries.",
+                "affected_component": "AgentIdentityOidcDelegationLab Guard (Port 8204)",
+                "remediation": "Enforce OIDC-A act/may_act depth-3 caps with jti replay cache, RFC 9449 DPoP + SPIFFE trust domain binding, monotonic scope attenuation, and 5-node PQC quorum."
+            }
+        ]
+    },
 }
 
 

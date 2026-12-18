@@ -96,15 +96,15 @@ def create_bundle_archive(out_path):
     out_file = Path(out_path).resolve()
     out_file.parent.mkdir(parents=True, exist_ok=True)
     print(f"[5/5] Creating Offline Distribution Archive: {out_file}...")
-    exclude_prefixes = [
+    exclude_parts = {
         ".git", "__pycache__", ".pytest_cache", ".gemini", "node_modules",
-        "release", "venv", ".venv", ".mcp.json", ".tar.gz", "build"
-    ]
-    
+        "release", "venv", ".venv", ".mcp.json", "build",
+    }
+
     def filter_func(tarinfo):
-        for excl in exclude_prefixes:
-            if excl in tarinfo.name:
-                return None
+        parts = set(Path(tarinfo.name).parts)
+        if parts & exclude_parts or tarinfo.name.endswith(".tar.gz"):
+            return None
         return tarinfo
 
     with tarfile.open(out_file, "w:gz") as tar:

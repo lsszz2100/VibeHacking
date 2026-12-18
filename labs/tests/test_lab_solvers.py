@@ -4,9 +4,9 @@ import pytest
 from labs.solvers import SOLVERS, get_lab_solver, run_lab_solve_step
 
 def test_all_labs_have_solvers():
-    """Check that all 103 labs have defined solvers."""
-    assert len(SOLVERS) == 103
-    for i in range(1, 103):
+    """Check that all 104 labs have defined solvers."""
+    assert len(SOLVERS) == 104
+    for i in range(1, 105):
         key = str(i).zfill(2)
         assert key in SOLVERS, f"Lab {key} is missing a solver definition"
         solver = SOLVERS[key]
@@ -332,6 +332,11 @@ def test_run_lab_solve_step():
     assert res103["success"] is True
     assert "HMAC" in res103["name"] or "RAG" in res103["name"]
     assert "FLAG{" in res103["output"]
+
+    res104 = run_lab_solve_step("104", 1)
+    assert res104["success"] is True
+    assert "OIDC-A" in res104["name"]
+    assert "FLAG{" in res104["output"]
 
 def test_invalid_lab_solver():
     """Test invalid lab handling."""

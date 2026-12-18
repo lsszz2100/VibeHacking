@@ -19,54 +19,26 @@ from datetime import datetime
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 OUTPUT_DIR = REPO_ROOT / "build" / "books"
 
 def _load_version() -> str:
-    try:
-        if str(REPO_ROOT) not in sys.path:
-            sys.path.insert(0, str(REPO_ROOT))
-        from vhack import VERSION as _v
-        return f"v{_v}"
-    except ImportError:
-        return "v2.48.0"
+    from tools.repo_stats import collect_repo_stats
+    return f"v{collect_repo_stats(REPO_ROOT)['version']}"
 
 
 def _collect_repo_stats() -> dict[str, int]:
     """저장소 내 섹션, 챕터, 랩, 워게임 트랙/문제, 시뮬레이터 수치를 동적으로 집계합니다."""
-    sections = get_section_dirs()
-    sec_count = len(sections)
-    ch_count = sum(len(get_chapter_files(sec_dir)) for _, sec_dir in sections)
-
-    labs_dir = REPO_ROOT / "labs"
-    lab_count = 0
-    if labs_dir.is_dir():
-        lab_count = sum(
-            1 for d in labs_dir.iterdir()
-            if d.is_dir() and re.match(r"^\d+_", d.name)
-        )
-
-    track_count, chall_count = 107, 3745
-    try:
-        if str(REPO_ROOT) not in sys.path:
-            sys.path.insert(0, str(REPO_ROOT))
-        from wargame.cli import load_wargame_db
-        _, _tracks, _challs = load_wargame_db()
-        track_count = len(_tracks)
-        chall_count = len(_challs)
-    except Exception:
-        pass
-
-    sim_dir = REPO_ROOT / "wargame" / "simulators"
-    standalone_sims = len(list(sim_dir.glob("*.html"))) if sim_dir.is_dir() else 27
-    sim_count = 31 + standalone_sims
-
+    from tools.repo_stats import collect_repo_stats
+    stats = collect_repo_stats(REPO_ROOT)
     return {
-        "sec_count": sec_count,
-        "ch_count": ch_count,
-        "lab_count": lab_count,
-        "track_count": track_count,
-        "chall_count": chall_count,
-        "sim_count": sim_count,
+        "sec_count": stats["sections_count"],
+        "ch_count": stats["chapters_count"],
+        "lab_count": stats["labs_count"],
+        "track_count": stats["tracks_count"],
+        "chall_count": stats["challenges_count"],
+        "sim_count": stats["simulators_count"],
     }
 
 

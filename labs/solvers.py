@@ -3608,6 +3608,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agent RAG Zero-Trust PQC attested -> FLAG{LAB103_AGENT_RAG_ZERO_TRUST_CAPSTONE_OK}"
             }
         ]
+    },
+    "104": {
+        "title": "Lab 104: AI 에이전트 OIDC-A 신원 위임 & SPIFFE 제로 트러스트 랩 (AgentIdentityOidcDelegationLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "OIDC-A act/may_act 위임 체인 깊이 · 서명 및 jti 리플레이 차단",
+                "target": "POST /api/v1/oidc/delegation/verify",
+                "poc_explanation": "3홉 초과 위임 체인, 미승인 액터 및 jti 토큰 리플레이를 차단합니다.",
+                "exploit_payload": "{\"sub\": \"user-alice\", \"act_chain\": [\"agent-a\", \"agent-b\"], \"may_act_allowed\": [\"agent-a\", \"agent-b\"], \"jti\": \"jti-001\", \"signature_hmac\": \"valid\"}",
+                "defense": "HMAC-SHA256 상수시간 검증, 3홉 깊이 제한 및 jti 일회성 캐시.",
+                "sample_output": "✓ OIDC-A delegation chain verified -> FLAG{v252_s1_oidc_deleg}"
+            },
+            {
+                "step": 2,
+                "name": "RFC 9449 DPoP 증명 & SPIFFE SVID 신뢰 도메인 바인딩",
+                "target": "POST /api/v1/oidc/dpop/verify",
+                "poc_explanation": "만료된 DPoP(iat > 60s), ath 불일치 및 비신뢰 SPIFFE 도메인을 차단합니다.",
+                "exploit_payload": "{\"htm\": \"POST\", \"htu\": \"https://api.vhack.internal/v1/tools\", \"ath\": \"sha256\", \"expected_ath\": \"sha256\", \"dpop_jti\": \"dpop-1\", \"iat_age_seconds\": 5, \"spiffe_id\": \"spiffe://prod.vhack.internal/agent-a\"}",
+                "defense": "DPoP ath/iat 신선도 검증 및 SPIFFE 트러스트 도메인 강제.",
+                "sample_output": "✓ DPoP & SPIFFE SVID bound -> FLAG{v252_s2_dpop_spiffe}"
+            },
+            {
+                "step": 3,
+                "name": "하위 에이전트 스코프 축소(Attenuation) & 유한 예산 상한 가드",
+                "target": "POST /api/v1/oidc/scope/attenuate",
+                "poc_explanation": "자식 에이전트가 부모 스코프를 초과하거나 NaN/초과 예산을 요청하는 권한 상승을 차단합니다.",
+                "exploit_payload": "{\"parent_scopes\": [\"read:docs\", \"search:kb\"], \"child_scopes\": [\"read:docs\"], \"parent_budget\": 100.0, \"child_budget\": 25.0, \"ttl_seconds\": 900}",
+                "defense": "스코프 부분집합(issubset) 및 math.isfinite 예산/3600s TTL 통제.",
+                "sample_output": "✓ Child scope attenuated -> FLAG{v252_s3_scope_attenuate}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 연합 신원 쿼럼 증명",
+                "target": "POST /api/v1/oidc/identity/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 SVID 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"idp1\", \"idp2\", \"idp3\", \"idp4\", \"idp5\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"svid_merkle_root\": \"cccc...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 신원 쿼럼 봉인.",
+                "sample_output": "✓ Agent OIDC-A Identity PQC attested -> FLAG{LAB104_AGENT_IDENTITY_OIDC_CAPSTONE_OK}"
+            }
+        ]
     }
 }
 

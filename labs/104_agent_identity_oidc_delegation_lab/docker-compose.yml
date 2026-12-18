@@ -1,0 +1,7 @@
+services:
+  agent_identity_oidc_delegation_lab:
+    build: .
+    container_name: vh_lab_104_agent_identity_oidc_delegation
+    ports:
+      - "127.0.0.1:8204:8204"
+    restart: unless-stopped

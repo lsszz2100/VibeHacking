@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.51.0"
+VERSION = "2.52.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -978,6 +978,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & RAG 제로 트러스트 가드: http://localhost:8203",
         "difficulty": "★★★★★",
         "related": [47, 72, 90, 100, 101, 102],
+    },
+    "104": {
+        "name": "AI 에이전트 OIDC-A 신원 위임 & SPIFFE 제로 트러스트 랩",
+        "dir":  "104_agent_identity_oidc_delegation_lab",
+        "desc": "AgentIdentityOidcDelegationLab: OIDC-A act/may_act 위임 체인 깊이·jti 리플레이 차단 · RFC 9449 DPoP/SPIFFE SVID 바인딩 · 스코프 축소 가드 · X25519_MLKEM768 + ML-DSA-87 5노드 신원 쿼럼",
+        "url":  "웹 콘솔 & OIDC-A 신원 위임 가드: http://localhost:8204",
+        "difficulty": "★★★★★",
+        "related": [47, 83, 91, 100, 102, 103],
     },
 }
 
@@ -2061,6 +2069,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8201, "Lab 101 (AgentMultimodalRaspLab Multimodal RASP & Runtime Guard Lab)"),
         (8202, "Lab 102 (AgentZeroTrustMcpGatewayLab Zero-Trust MCP Gateway Lab)"),
         (8203, "Lab 103 (AgentRagZeroTrustLab Agent RAG Zero-Trust & Provenance Lab)"),
+        (8204, "Lab 104 (AgentIdentityOidcDelegationLab Agent OIDC-A Identity & SPIFFE Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]
