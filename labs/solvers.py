@@ -3649,6 +3649,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agent OIDC-A Identity PQC attested -> FLAG{LAB104_AGENT_IDENTITY_OIDC_CAPSTONE_OK}"
             }
         ]
+    },
+    "105": {
+        "title": "Lab 105: AI 에이전트 실시간 도구·이그레스 방화벽 & HITL 승인 가드 랩 (AgentToolEgressFirewallLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "도구 화이트리스트 · IPI 오염 차단 및 셸 메타문자 인자 살균",
+                "target": "POST /api/v1/firewall/tool/inspect",
+                "poc_explanation": "IPI 오염 컨텍스트 및 셸 메타문자·경로 이탈 도구 인자를 차단합니다.",
+                "exploit_payload": "{\"tool_name\": \"kb_search\", \"arguments\": {\"query\": \"zero trust\"}, \"ipi_tainted\": false}",
+                "defense": "허용 도구 집합 화이트리스트 및 정규식/오염 태깅 이중 검증.",
+                "sample_output": "✓ Agent tool call inspected -> FLAG{v253_s1_tool_fw}"
+            },
+            {
+                "step": 2,
+                "name": "SSRF / DNS Rebinding / 클라우드 IMDS 이그레스 방화벽",
+                "target": "POST /api/v1/firewall/egress/check",
+                "poc_explanation": "169.254.169.254 및 사설 CIDR로 향하는 아웃바운드 SSRF 요청을 차단합니다.",
+                "exploit_payload": "{\"target_url\": \"https://api.vhack.internal/v1/kb\", \"resolved_ip\": \"93.184.216.34\", \"method\": \"POST\"}",
+                "defense": "HTTPS 강제, 호스트 화이트리스트 및 ipaddress 기반 공인 IP 검증.",
+                "sample_output": "✓ Egress SSRF firewall passed -> FLAG{v253_s2_egress_fw}"
+            },
+            {
+                "step": 3,
+                "name": "고위험 도구 HITL HMAC-SHA256 승인 및 jti 리플레이 차단",
+                "target": "POST /api/v1/firewall/hitl/authorize",
+                "poc_explanation": "deploy_prod·export_secrets 호출 전 승인자 서명과 일회성 jti를 검증합니다.",
+                "exploit_payload": "{\"tool_name\": \"deploy_prod\", \"approver_id\": \"sec-lead\", \"jti\": \"hitl-1\", \"approval_hmac\": \"valid\"}",
+                "defense": "hmac.compare_digest 상수시간 서명 비교 및 deque(maxlen=1000) jti 캐시.",
+                "sample_output": "✓ HITL cryptographic gate authorized -> FLAG{v253_s3_hitl_gate}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 방화벽 감사 원장 쿼럼 증명",
+                "target": "POST /api/v1/firewall/audit/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 정책 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"fw1\", \"fw2\", \"fw3\", \"fw4\", \"fw5\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"policy_merkle_root\": \"bbbb...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 방화벽 감사 원장 봉인.",
+                "sample_output": "✓ Agent Firewall PQC attested -> FLAG{LAB105_AGENT_TOOL_EGRESS_FW_CAPSTONE_OK}"
+            }
+        ]
     }
 }
 

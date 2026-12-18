@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent Tool &amp; Egress Firewall Simulator (#71)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🛡️ Simulator #71: Agent Tool &amp; Egress Firewall</h1>
+    <p>Lab 105 (<code>127.0.0.1:8205</code>) 기반 도구 인자 IPI 차단, SSRF/IMDS 이그레스 방어, HITL HMAC 승인 및 5노드 PQC 감사 원장 시뮬레이터</p>
+    <div class="row">
+      <div><label>Tool Argument Payload</label><input id="arg" type="text" value="zero trust architecture" /></div>
+      <div><label>Egress Resolved IP</label><input id="ip" type="text" value="93.184.216.34" /></div>
+      <div><label>High-Risk HITL HMAC Gate</label><select id="hitl"><option value="true">Verified + Fresh jti</option><option value="false">Missing / Replayed jti</option></select></div>
+      <div><label>PQC Audit Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateFirewall()">Evaluate Agent Firewall</button>
+    <pre id="out">Ready. Click "Evaluate Agent Firewall" to simulate Lab 105 inspection.</pre>
+  </div>
+  <script>
+    function evaluateFirewall() {
+      const arg = document.getElementById('arg').value;
+      const ip = document.getElementById('ip').value.trim();
+      const hitl = document.getElementById('hitl').value === 'true';
+      const quorum = parseInt(document.getElementById('quorum').value, 10);
+      const argOk = !/(;|\|\||&&|`|\$\(|\.\.\/|curl\s|wget\s|nc\s)/i.test(arg);
+      const privateIp = /^(10\.|127\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.)/.test(ip);
+      const ipOk = /^\d+\.\d+\.\d+\.\d+$/.test(ip) && !privateIp;
+      const allowed = argOk && ipOk && hitl && quorum >= 4;
+      document.getElementById('out').textContent = JSON.stringify({
+        status: allowed ? 'FIREWALL_ALLOWED_AND_SEALED' : 'BLOCKED_403_AGENT_FIREWALL',
+        tool_arg_clean: argOk,
+        egress_public_ip_ok: ipOk,
+        hitl_hmac_verified: hitl,
+        pqc_quorum_ok: quorum >= 4,
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

@@ -2748,6 +2748,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "105": {
+        "title": "105 AgentToolEgressFirewallLab AI Agent Tool & Egress Firewall Lab",
+        "category": "Agentic Tool & Egress Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-10501",
+                "name": "IPI Tool Argument Injection, Egress SSRF/IMDS Exfiltration & Missing HITL Gate",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1059",
+                "mitre_technique": "Command and Scripting Interpreter & Server-Side Request Forgery",
+                "mitre_tactic": "Execution / Exfiltration",
+                "impact": "Indirect prompt injection manipulates agent tool arguments, leaks cloud IMDS/private network data via SSRF, and executes high-risk tools without HITL approval.",
+                "affected_component": "AgentToolEgressFirewallLab Guard (Port 8205)",
+                "remediation": "Enforce tool allowlists and IPI taint checks, block private/IMDS CIDR egress via ipaddress validation, require HMAC-SHA256 HITL approval with jti replay cache, and seal logs via 5-node PQC quorum."
+            }
+        ]
+    },
 }
 
 

@@ -32,6 +32,7 @@
 | [23_agent_zero_trust_mcp_gateway_deepdive.md](./23_agent_zero_trust_mcp_gateway_deepdive.md) | **23. AI 에이전트 제로 트러스트 MCP 게이트웨이 & 동적 인가 심층 해부 (Lab 102)** — JSON-RPC 2.0 스키마/SSRF 인스펙션, RAR/DPoP 토큰 바인딩, Egress DLP/IPI 살균 및 5노드 PQC 게이트웨이 증명... |
 | [24_agent_rag_zero_trust_and_memory_provenance_deepdive.md](./24_agent_rag_zero_trust_and_memory_provenance_deepdive.md) | **AI 에이전트 RAG 제로 트러스트 & 장기 메모리 프로비넌스 방어 (Deepdive #72)** — 기존 RAG(Retrieval-Augmented Generation)는 정적 지식 베이스 조회에 머물렀으나, 현대 자율 AI 에이전트(Claude Opus 5.5 /... |
 | [25_agent_identity_oidc_delegation_and_spiffe_deepdive.md](./25_agent_identity_oidc_delegation_and_spiffe_deepdive.md) | **AI 에이전트 OIDC-A 신원 위임, DPoP/SPIFFE 바인딩 및 양자내성 신원 쿼럼 심층 해부 (Deepdive #73)** — 엔터프라이즈 AI 에이전트가 사용자 대신 하위 에이전트·MCP 도구·클라우드 API를 연쇄 호출할 때, 정적 Bearer 토큰이나 무제한 위임(Delegation)을... |
+| [26_agent_tool_egress_firewall_and_hitl_deepdive.md](./26_agent_tool_egress_firewall_and_hitl_deepdive.md) | **AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 게이트 (Agent Tool & Egress Firewall)** — 자율 AI 에이전트가 외부 API, 데이터베이스, 배포 파이프라인을 직접 호출할 수 있게 되면서 간접 프롬프트 주입(IPI) 한 번으로 다음 3대 치명적 사고가 연쇄... |
 
 ## 🎯 학습 목표
 

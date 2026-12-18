@@ -250,7 +250,7 @@ if (!totalEn || Number(totalEn[1]) !== total) {
 // names the wargame. wargame/README.md is not in the list — it has its own
 // total and tier-table checks above, and its prose legitimately counts other
 // things ("6문제 중 4문제"), which this sweep would have to allowlist.
-const DOCS_WITH_COUNT = ['README.md', 'README.en.md', 'README.ja.md', 'README.zh.md', 'USAGE.md', 'AI_LEARNING.md'];
+const DOCS_WITH_COUNT = ['README.md', 'README.ko.md', 'README.ja.md', 'README.zh.md', 'USAGE.md', 'AI_LEARNING.md'];
 const COUNT_PHRASE = /(\d[\d,]*)\s*(문제|challenges?|問題?|道挑战|道题|题)/g;
 const WARGAME_LINE = /워게임|wargame|ワーゲーム|战争游戏|vibe\.corp|LAYER BREACHED/i;
 // Shield badges spell the count with no unit at all (`...infiltration·315-9933ff`),

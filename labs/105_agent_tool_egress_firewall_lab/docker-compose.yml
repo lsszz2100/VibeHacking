@@ -1,0 +1,7 @@
+services:
+  agent_tool_egress_firewall_lab:
+    build: .
+    container_name: vh_lab_105_agent_tool_egress_firewall
+    ports:
+      - "127.0.0.1:8205:8205"
+    restart: unless-stopped

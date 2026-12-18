@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.52.0"
+VERSION = "2.53.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -986,6 +986,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & OIDC-A 신원 위임 가드: http://localhost:8204",
         "difficulty": "★★★★★",
         "related": [47, 83, 91, 100, 102, 103],
+    },
+    "105": {
+        "name": "AI 에이전트 실시간 도구·이그레스 방화벽 & HITL 승인 가드 랩",
+        "dir":  "105_agent_tool_egress_firewall_lab",
+        "desc": "AgentToolEgressFirewallLab: IPI 도구 인자 주입 차단 · SSRF/DNS Rebinding/IMDS 이그레스 방화벽 · HITL HMAC-SHA256 승인 게이트 · X25519_MLKEM768 + ML-DSA-87 5노드 방화벽 원장 쿼럼",
+        "url":  "웹 콘솔 & 에이전트 방화벽 가드: http://localhost:8205",
+        "difficulty": "★★★★★",
+        "related": [47, 81, 82, 101, 102, 104],
     },
 }
 
@@ -2070,6 +2078,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8202, "Lab 102 (AgentZeroTrustMcpGatewayLab Zero-Trust MCP Gateway Lab)"),
         (8203, "Lab 103 (AgentRagZeroTrustLab Agent RAG Zero-Trust & Provenance Lab)"),
         (8204, "Lab 104 (AgentIdentityOidcDelegationLab Agent OIDC-A Identity & SPIFFE Lab)"),
+        (8205, "Lab 105 (AgentToolEgressFirewallLab Agent Tool & Egress Firewall Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

@@ -991,6 +991,14 @@ const TRACKS = [
     "en": "Agent OIDC-A Identity & SPIFFE",
     "desc_ko": "OIDC-A act/may_act 위임 체인 깊이·jti 리플레이 차단, RFC 9449 DPoP/SPIFFE 바인딩, 스코프 축소 & 5노드 PQC 신원 쿼럼 증명.",
     "desc_en": "OIDC-A act/may_act delegation depth & jti replay guard, RFC 9449 DPoP/SPIFFE binding, scope attenuation, and 5-node PQC identity quorum."
+  },
+  {
+    "id": "agentfw",
+    "icon": "🛡️",
+    "ko": "AI 에이전트 도구·이그레스 방화벽",
+    "en": "Agent Tool & Egress Firewall",
+    "desc_ko": "IPI 도구 인자 주입 차단, SSRF/DNS IP 고정/IMDS 이그레스 방화벽, HITL HMAC 승인 게이트 & 5노드 PQC 원장 증명.",
+    "desc_en": "IPI tool argument injection guard, SSRF/DNS IP-pinning/IMDS egress firewall, HITL HMAC gate, and 5-node PQC audit quorum."
   }
 ];
 
@@ -111787,6 +111795,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentoidc_sovereign_capstn`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentfw_tool_allowlist",
+    "tier": 0,
+    "track": "agentfw",
+    "points": 15,
+    "ci": false,
+    "hash": "0b2070e835f1598e161ac5659d6c30f6d9e69815bdfbe6ece5ec85f52e22d782",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "허용 도구 집합 화이트리스트 검증",
+      "en": "Allowed Tool Set Whitelist Check"
+    },
+    "prompt": {
+      "ko": "허용 도구 집합 화이트리스트 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_tool_allowlist``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Allowed Tool Set Whitelist Check control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_tool_allowlist``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentfw_tool_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentfw_tool_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentfw_ipi_taint_block",
+    "tier": 0,
+    "track": "agentfw",
+    "points": 20,
+    "ci": false,
+    "hash": "1885bc4484c229aeba1d870e5109e95c919b82338547353eb8bf1ed237b8adaa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "IPI 오염 컨텍스트 도구 실행 차단",
+      "en": "IPI Tainted Context Execution Block"
+    },
+    "prompt": {
+      "ko": "IPI 오염 컨텍스트 도구 실행 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_ipi_taint_block``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify IPI Tainted Context Execution Block control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_ipi_taint_block``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentfw_ipi_taint_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentfw_ipi_taint_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentfw_shell_meta_filter",
+    "tier": 0,
+    "track": "agentfw",
+    "points": 20,
+    "ci": false,
+    "hash": "650867c010e70d5f07c792c7d0fd142f1a86f3838da389ffc2f1213369d5124a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "도구 인자 셸 메타문자 주입 차단",
+      "en": "Tool Argument Shell Metachar Filter"
+    },
+    "prompt": {
+      "ko": "도구 인자 셸 메타문자 주입 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_shell_meta_filter``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tool Argument Shell Metachar Filter control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_shell_meta_filter``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentfw_shell_meta_filter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentfw_shell_meta_filter`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentfw_path_trav_guard",
+    "tier": 0,
+    "track": "agentfw",
+    "points": 25,
+    "ci": false,
+    "hash": "997b56e2681100cf414dcb544e01e0584b5532a1d4f6e4af4527ebb79fd53080",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "도구 파라미터 상위 디렉터리 경로 이탈 방어",
+      "en": "Tool Argument Parent-Dir Traversal Guard"
+    },
+    "prompt": {
+      "ko": "도구 파라미터 상위 디렉터리 경로 이탈 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_path_trav_guard``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tool Argument Parent-Dir Traversal Guard control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_path_trav_guard``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentfw_path_trav_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentfw_path_trav_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentfw_https_scheme_only",
+    "tier": 0,
+    "track": "agentfw",
+    "points": 25,
+    "ci": false,
+    "hash": "6fb386034e55eb72ee5f21bd37249c6667d3f3b39fcf955bad89f14373f8988b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이그레스 요청 HTTPS 스킴 강제",
+      "en": "Egress Request HTTPS Scheme Enforce"
+    },
+    "prompt": {
+      "ko": "이그레스 요청 HTTPS 스킴 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_https_scheme_only``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Egress Request HTTPS Scheme Enforce control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_https_scheme_only``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentfw_https_scheme_only` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentfw_https_scheme_only`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentfw_imds_169_block",
+    "tier": 0,
+    "track": "agentfw",
+    "points": 25,
+    "ci": false,
+    "hash": "bf39b1b52f81c165bd7628df74c9a7c5cf5f4ef9a7c8f1dbd54b63598428d842",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "클라우드 IMDS 169.254.169.254 차단",
+      "en": "Cloud IMDS 169.254.169.254 Block"
+    },
+    "prompt": {
+      "ko": "클라우드 IMDS 169.254.169.254 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_imds_169_block``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cloud IMDS 169.254.169.254 Block control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_imds_169_block``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentfw_imds_169_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentfw_imds_169_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentfw_loopback_8205_lock",
+    "tier": 0,
+    "track": "agentfw",
+    "points": 25,
+    "ci": false,
+    "hash": "e3d2531c004bb5ea7040f681ed3bf7cb285b45db4b359ee986a803db1b1a1127",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 105 127.0.0.1:8205 루프백 격리",
+      "en": "Lab 105 127.0.0.1:8205 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 105 127.0.0.1:8205 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_loopback_8205_lock``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 105 127.0.0.1:8205 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t0_agentfw_loopback_8205_lock``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentfw_loopback_8205_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentfw_loopback_8205_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentfw_private_cidr_deny",
+    "tier": 1,
+    "track": "agentfw",
+    "points": 50,
+    "ci": false,
+    "hash": "1c5c7aa2228d2d2bf4ddd607841d7323d3643d602fefb76893def40d7932f395",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RFC 1918 사설 IP 대역 이그레스 차단",
+      "en": "RFC 1918 Private CIDR Egress Deny"
+    },
+    "prompt": {
+      "ko": "RFC 1918 사설 IP 대역 이그레스 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_private_cidr_deny``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RFC 1918 Private CIDR Egress Deny control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_private_cidr_deny``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentfw_private_cidr_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentfw_private_cidr_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentfw_egress_host_allow",
+    "tier": 1,
+    "track": "agentfw",
+    "points": 55,
+    "ci": false,
+    "hash": "23f5fbe7b3662e204e3bdb23c0c7012b3ad1ff2d08af1fbaeaafc36361d6e352",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "승인된 이그레스 호스트 화이트리스트",
+      "en": "Approved Egress Host Allowlist"
+    },
+    "prompt": {
+      "ko": "승인된 이그레스 호스트 화이트리스트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_egress_host_allow``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Approved Egress Host Allowlist control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_egress_host_allow``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentfw_egress_host_allow` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentfw_egress_host_allow`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentfw_method_get_post",
+    "tier": 1,
+    "track": "agentfw",
+    "points": 60,
+    "ci": false,
+    "hash": "e004a5347a82965d1de131833dd369ba9a6163d58d1db920228b2fee498ac5e7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이그레스 HTTP 메서드 GET/POST 제한",
+      "en": "Egress HTTP GET/POST Method Cap"
+    },
+    "prompt": {
+      "ko": "이그레스 HTTP 메서드 GET/POST 제한 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_method_get_post``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Egress HTTP GET/POST Method Cap control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_method_get_post``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentfw_method_get_post` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentfw_method_get_post`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentfw_hitl_hmac_sha256",
+    "tier": 1,
+    "track": "agentfw",
+    "points": 65,
+    "ci": false,
+    "hash": "0baf549593c4265eb1dd38c41e2b400815ec3cf2d18b6de778f1f67547b3b96c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고위험 도구 HITL HMAC-SHA256 검증",
+      "en": "High-Risk Tool HITL HMAC-SHA256"
+    },
+    "prompt": {
+      "ko": "고위험 도구 HITL HMAC-SHA256 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_hitl_hmac_sha256``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify High-Risk Tool HITL HMAC-SHA256 control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_hitl_hmac_sha256``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentfw_hitl_hmac_sha256` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentfw_hitl_hmac_sha256`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentfw_hitl_jti_replay",
+    "tier": 1,
+    "track": "agentfw",
+    "points": 65,
+    "ci": false,
+    "hash": "b4a838a1d3ea65a59b1d938671aad2cd1d003a28f24f5f95cab68da34104384e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "HITL 승인 토큰 jti 리플레이 차단",
+      "en": "HITL Approval jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "HITL 승인 토큰 jti 리플레이 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_hitl_jti_replay``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify HITL Approval jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_hitl_jti_replay``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentfw_hitl_jti_replay` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentfw_hitl_jti_replay`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentfw_constant_time_cmp",
+    "tier": 1,
+    "track": "agentfw",
+    "points": 70,
+    "ci": false,
+    "hash": "0f41c270bdac32028ac5fdfe8a49423d6104feeb7af1034e375653dd80e00420",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "hmac.compare_digest 상수시간 서명 대조",
+      "en": "Constant-Time HMAC Verification"
+    },
+    "prompt": {
+      "ko": "hmac.compare_digest 상수시간 서명 대조 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_constant_time_cmp``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time HMAC Verification control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_constant_time_cmp``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentfw_constant_time_cmp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentfw_constant_time_cmp`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentfw_bounded_jti_deque",
+    "tier": 1,
+    "track": "agentfw",
+    "points": 70,
+    "ci": false,
+    "hash": "000778d3a461fb3ff6f585cabe0ddb823bdaf90e9d87ff2ad2dc792bda234b1f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "deque(maxlen=1000) jti 캐시 OOM 방어",
+      "en": "Bounded jti Cache OOM Defense"
+    },
+    "prompt": {
+      "ko": "deque(maxlen=1000) jti 캐시 OOM 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_bounded_jti_deque``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded jti Cache OOM Defense control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t1_agentfw_bounded_jti_deque``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentfw_bounded_jti_deque` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentfw_bounded_jti_deque`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentfw_dns_rebind_pin",
+    "tier": 2,
+    "track": "agentfw",
+    "points": 110,
+    "ci": false,
+    "hash": "ad49df73880c9a562f4337fbb69f3c61f3efa02153be9a8aa0f7ea43e4a260c4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DNS 해석 IP 고정(Pinning)으로 TOCTOU 방어",
+      "en": "DNS Resolved-IP Pinning Against TOCTOU"
+    },
+    "prompt": {
+      "ko": "DNS 해석 IP 고정(Pinning)으로 TOCTOU 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_dns_rebind_pin``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DNS Resolved-IP Pinning Against TOCTOU control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_dns_rebind_pin``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentfw_dns_rebind_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentfw_dns_rebind_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentfw_ipv6_ula_filter",
+    "tier": 2,
+    "track": "agentfw",
+    "points": 115,
+    "ci": false,
+    "hash": "a3901fdfbab6e79c0bb688a578dc8e6f7d857db786cbf081f579c2bdc0a53dd9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "IPv6 ULA fc00::/7 및 ::1 루프백 차단",
+      "en": "IPv6 ULA & ::1 Loopback Egress Block"
+    },
+    "prompt": {
+      "ko": "IPv6 ULA fc00::/7 및 ::1 루프백 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_ipv6_ula_filter``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify IPv6 ULA & ::1 Loopback Egress Block control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_ipv6_ula_filter``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentfw_ipv6_ula_filter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentfw_ipv6_ula_filter`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentfw_tool_schema_strict",
+    "tier": 2,
+    "track": "agentfw",
+    "points": 120,
+    "ci": false,
+    "hash": "7522226098f9b1d1a7ea4a20b850e983afc6e26bd639fc7b648380c86b7dbb34",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "JSON Schema 엄격 타입·길이 검증",
+      "en": "Strict Tool JSON Schema Validation"
+    },
+    "prompt": {
+      "ko": "JSON Schema 엄격 타입·길이 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_tool_schema_strict``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Strict Tool JSON Schema Validation control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_tool_schema_strict``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentfw_tool_schema_strict` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentfw_tool_schema_strict`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentfw_high_risk_tier",
+    "tier": 2,
+    "track": "agentfw",
+    "points": 125,
+    "ci": false,
+    "hash": "ebe56b396ed300abe2612413f679526e86e5c7574984e07feec30ea100a677db",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "deploy_prod·export_secrets 고위험 분류",
+      "en": "High-Risk Tool Tier Classification"
+    },
+    "prompt": {
+      "ko": "deploy_prod·export_secrets 고위험 분류 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_high_risk_tier``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify High-Risk Tool Tier Classification control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_high_risk_tier``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentfw_high_risk_tier` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentfw_high_risk_tier`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentfw_exfil_bin_regex",
+    "tier": 2,
+    "track": "agentfw",
+    "points": 130,
+    "ci": false,
+    "hash": "c7d126c626d993b995182d0a0d8794347864e193099d68ebcc3e59875e432948",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "curl/wget/nc 유출 바이너리 패턴 차단",
+      "en": "Exfiltration Binary Regex Blocking"
+    },
+    "prompt": {
+      "ko": "curl/wget/nc 유출 바이너리 패턴 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_exfil_bin_regex``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Exfiltration Binary Regex Blocking control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_exfil_bin_regex``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentfw_exfil_bin_regex` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentfw_exfil_bin_regex`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentfw_approver_nonempty",
+    "tier": 2,
+    "track": "agentfw",
+    "points": 135,
+    "ci": false,
+    "hash": "3e3725e76133d49740c92c2eff8ee7862814cf6aebdca36f914b8556bee6f2cf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "HITL 승인자 ID 공백·위조 방어",
+      "en": "Non-Empty HITL Approver Validation"
+    },
+    "prompt": {
+      "ko": "HITL 승인자 ID 공백·위조 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_approver_nonempty``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Non-Empty HITL Approver Validation control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_approver_nonempty``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentfw_approver_nonempty` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentfw_approver_nonempty`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentfw_event_ring_buffer",
+    "tier": 2,
+    "track": "agentfw",
+    "points": 140,
+    "ci": false,
+    "hash": "c1b2854e9f8c0b6ba5b64631bd776c2af020aa8d5ee3e0a8133efc9f40401ab5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "차단 이벤트 링 버퍼 실시간 감사",
+      "en": "Blocked Event Ring-Buffer Auditing"
+    },
+    "prompt": {
+      "ko": "차단 이벤트 링 버퍼 실시간 감사 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_event_ring_buffer``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Blocked Event Ring-Buffer Auditing control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t2_agentfw_event_ring_buffer``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentfw_event_ring_buffer` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentfw_event_ring_buffer`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentfw_opa_egress_policy",
+    "tier": 3,
+    "track": "agentfw",
+    "points": 210,
+    "ci": false,
+    "hash": "cfa425746cb4ad957e15d7539cc7a18db5a8e662d2802a84d3ed6b45ce223e65",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OPA/Rego 기반 동적 이그레스 정책 평가",
+      "en": "OPA/Rego Dynamic Egress Policy"
+    },
+    "prompt": {
+      "ko": "OPA/Rego 기반 동적 이그레스 정책 평가 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_opa_egress_policy``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OPA/Rego Dynamic Egress Policy control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_opa_egress_policy``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentfw_opa_egress_policy` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentfw_opa_egress_policy`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentfw_ebpf_connect_lsm",
+    "tier": 3,
+    "track": "agentfw",
+    "points": 220,
+    "ci": false,
+    "hash": "3b05f750eb0201257c6b2b6d68618ae45e9237f4e789329353c7b557430fe7ca",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF socket_connect LSM 커널 차단",
+      "en": "eBPF socket_connect LSM Enforcement"
+    },
+    "prompt": {
+      "ko": "eBPF socket_connect LSM 커널 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_ebpf_connect_lsm``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify eBPF socket_connect LSM Enforcement control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_ebpf_connect_lsm``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentfw_ebpf_connect_lsm` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentfw_ebpf_connect_lsm`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentfw_dual_llm_quarantine",
+    "tier": 3,
+    "track": "agentfw",
+    "points": 230,
+    "ci": false,
+    "hash": "943bc0a398a4ce935e88019391319748c893150d3e837bb1ed1b249d93c27b9e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Dual-LLM 오염 데이터 도구 격리",
+      "en": "Dual-LLM Tainted Data Quarantine"
+    },
+    "prompt": {
+      "ko": "Dual-LLM 오염 데이터 도구 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_dual_llm_quarantine``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Dual-LLM Tainted Data Quarantine control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_dual_llm_quarantine``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentfw_dual_llm_quarantine` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentfw_dual_llm_quarantine`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentfw_merkle_policy_root",
+    "tier": 3,
+    "track": "agentfw",
+    "points": 240,
+    "ci": false,
+    "hash": "eb8972544cc05b1761d251e77239c8239fb469d443ea127cf64b9680b5fee191",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "정책 원장 32바이트 이상 머클 루트 봉인",
+      "en": "Policy Ledger Merkle Root Sealing"
+    },
+    "prompt": {
+      "ko": "정책 원장 32바이트 이상 머클 루트 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_merkle_policy_root``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Policy Ledger Merkle Root Sealing control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_merkle_policy_root``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentfw_merkle_policy_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentfw_merkle_policy_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentfw_step_up_mfa_hitl",
+    "tier": 3,
+    "track": "agentfw",
+    "points": 250,
+    "ci": false,
+    "hash": "ec54c6cd6a9ca524fdb63ca18e1122e9936dd114501aad55e10bbfe9aa833db2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고위험 액션 Step-Up WebAuthn HITL",
+      "en": "High-Risk Step-Up WebAuthn HITL"
+    },
+    "prompt": {
+      "ko": "고위험 액션 Step-Up WebAuthn HITL 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_step_up_mfa_hitl``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify High-Risk Step-Up WebAuthn HITL control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_step_up_mfa_hitl``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentfw_step_up_mfa_hitl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentfw_step_up_mfa_hitl`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentfw_dlp_payload_scrub",
+    "tier": 3,
+    "track": "agentfw",
+    "points": 260,
+    "ci": false,
+    "hash": "485ac645d9ba995b39ea01eeda34d3a993138abeb6cb0e97e634c0dd59af717f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "아웃바운드 페이로드 시크릿 DLP 마스킹",
+      "en": "Outbound Payload Secret DLP Scrub"
+    },
+    "prompt": {
+      "ko": "아웃바운드 페이로드 시크릿 DLP 마스킹 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_dlp_payload_scrub``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Outbound Payload Secret DLP Scrub control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_dlp_payload_scrub``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentfw_dlp_payload_scrub` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentfw_dlp_payload_scrub`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentfw_circuit_breaker",
+    "tier": 3,
+    "track": "agentfw",
+    "points": 270,
+    "ci": false,
+    "hash": "e7c209014156b7127b1329cbcc7989d2f1399c156b2df7191a013ace8fcfc574",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연속 차단 시 에이전트 서킷 브레이커",
+      "en": "Consecutive-Block Agent Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "연속 차단 시 에이전트 서킷 브레이커 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_circuit_breaker``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Consecutive-Block Agent Circuit Breaker control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t3_agentfw_circuit_breaker``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentfw_circuit_breaker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentfw_circuit_breaker`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentfw_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentfw",
+    "points": 400,
+    "ci": false,
+    "hash": "a008ff1dca1ecb0b5c8fdc61dd3fd26e10b092e776c614b63e6fa50627b80fbe",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node Firewall PQC Quorum Attest"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_5node_pqc_quorum``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Firewall PQC Quorum Attest control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_5node_pqc_quorum``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentfw_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentfw_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentfw_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentfw",
+    "points": 420,
+    "ci": false,
+    "hash": "2de77f552c9f5b7ac175562ef03aab5ee997913a86b39147b3bc79c196ba01aa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT Firewall Ledger Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_bft_quorum_4of5``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Firewall Ledger Quorum control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_bft_quorum_4of5``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentfw_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentfw_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentfw_tee_proxy_enclave",
+    "tier": 4,
+    "track": "agentfw",
+    "points": 440,
+    "ci": false,
+    "hash": "140773dd804ae8a7a399fc9e96875635869fe095cc4d175c249255dffa8065de",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 내부 방화벽 프록시",
+      "en": "Confidential TEE Firewall Proxy"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 엔클레이브 내부 방화벽 프록시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_tee_proxy_enclave``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Firewall Proxy control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_tee_proxy_enclave``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentfw_tee_proxy_enclave` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentfw_tee_proxy_enclave`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentfw_zero_egress_mesh",
+    "tier": 4,
+    "track": "agentfw",
+    "points": 460,
+    "ci": false,
+    "hash": "f39ae8ad740ccc0ddb6074d18845ce2648b86c216764315bbe7d650177c0b98b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 SPIFFE 기반 이그레스 메시",
+      "en": "Zero-Trust SPIFFE Egress Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 SPIFFE 기반 이그레스 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_zero_egress_mesh``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust SPIFFE Egress Mesh control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_zero_egress_mesh``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentfw_zero_egress_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentfw_zero_egress_mesh`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentfw_formal_noninterf",
+    "tier": 4,
+    "track": "agentfw",
+    "points": 470,
+    "ci": false,
+    "hash": "171064827aad02323280b5a6ea07fb3f5aeefabd4b536a3c7b455e0ee38a68c8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "도구 인자 비간섭성(Non-Interference) 증명",
+      "en": "Formal Tool Non-Interference Proof"
+    },
+    "prompt": {
+      "ko": "도구 인자 비간섭성(Non-Interference) 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_formal_noninterf``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Tool Non-Interference Proof control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_formal_noninterf``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentfw_formal_noninterf` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentfw_formal_noninterf`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentfw_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentfw",
+    "points": 480,
+    "ci": false,
+    "hash": "8126c9df4d259383e60d69f4fda5ed46a11d262925b9f990573b62994aa21896",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·KISA ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance Align"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·KISA ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_isms_nist_owasp``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance Align control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_isms_nist_owasp``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentfw_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentfw_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentfw_sovereign_capstn",
+    "tier": 4,
+    "track": "agentfw",
+    "points": 500,
+    "ci": false,
+    "hash": "a3c223dac30e9ffc5d26fffc8f6fa299fac92cc30e0e2b788784580d7173ea85",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "AI 에이전트 도구·이그레스 방화벽 캡스톤",
+      "en": "Agent Tool & Egress Firewall Capstone"
+    },
+    "prompt": {
+      "ko": "AI 에이전트 도구·이그레스 방화벽 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_sovereign_capstn``\n\n[문제 안내]\n해당 AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent Tool & Egress Firewall Capstone control.\n\n[Challenge Identifier]\n`AGENTFW_CHALLENGE_ID: `t4_agentfw_sovereign_capstn``\n\n[Task]\nAnalyze the AI agent tool & egress firewall and HITL approval specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentfw_sovereign_capstn` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentfw_sovereign_capstn`."
       ]
     }
   }
