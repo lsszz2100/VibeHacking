@@ -1,5 +1,6 @@
 * **시작하기**
-  * [🏠 프로젝트 소개](README.md)
+  * [🏠 프로젝트 소개](README.ko.md)
+  * [🌐 English README](README.md)
   * [⚖️ 법적 고지 및 면책조항](DISCLAIMER.md)
   * [🛡️ 보안 정책 및 윤리 지침](SECURITY.md)
   * [🔬 실습 랩 가이드 (1~89)](labs/README.md)

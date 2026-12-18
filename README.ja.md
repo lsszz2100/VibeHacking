@@ -20,7 +20,7 @@
 > **2026年Claude・GPT-6.1/GPT-5.6時代**のAIベース脆弱性研究からクラウド・無線・暗号理論まで完全網羅。
 
 **🌐 Language / 言語 / 语言:**
-[한국어](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [中文](README.zh.md)
+[한국어](README.ko.md) · [English](README.md) · [日本語](README.ja.md) · [中文](README.zh.md)
 
 </div>
 
