@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.53.0"
+VERSION = "2.54.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -994,6 +994,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 에이전트 방화벽 가드: http://localhost:8205",
         "difficulty": "★★★★★",
         "related": [47, 81, 82, 101, 102, 104],
+    },
+    "106": {
+        "name": "AI 에이전트 KV-Cache 테넌트 격리 & 추론 측채널 방어 랩",
+        "dir":  "106_agent_kv_cache_sidechannel_lab",
+        "desc": "AgentKvCacheSidechannelLab: 크로스-테넌트 KV-Cache 프리픽스 솔트 격리 · 64토큰 블록 패딩/2ms 지터 정규화 · HBM 제로화/투기적 드래프트 플러시 · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & KV-Cache 격리 가드: http://localhost:8206",
+        "difficulty": "★★★★★",
+        "related": [67, 71, 86, 98, 101, 103],
     },
 }
 
@@ -2079,6 +2087,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8203, "Lab 103 (AgentRagZeroTrustLab Agent RAG Zero-Trust & Provenance Lab)"),
         (8204, "Lab 104 (AgentIdentityOidcDelegationLab Agent OIDC-A Identity & SPIFFE Lab)"),
         (8205, "Lab 105 (AgentToolEgressFirewallLab Agent Tool & Egress Firewall Lab)"),
+        (8206, "Lab 106 (AgentKvCacheSidechannelLab Agent KV-Cache Isolation & Side-Channel Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

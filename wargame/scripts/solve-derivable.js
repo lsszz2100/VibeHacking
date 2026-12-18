@@ -5052,6 +5052,59 @@ for (const id of AGENTFW_IDS) {
   });
 }
 
+
+const AGENTKV_IDS = [
+  "t0_agentkv_tenant_ns_split",
+  "t0_agentkv_no_global_share",
+  "t0_agentkv_salted_key_mac",
+  "t0_agentkv_64tok_block_pad",
+  "t0_agentkv_jitter_2ms_cap",
+  "t0_agentkv_hbm_zero_on_swap",
+  "t0_agentkv_loopback_8206_lock",
+  "t1_agentkv_ttft_probe_stop",
+  "t1_agentkv_spec_draft_flush",
+  "t1_agentkv_evict_50us_sla",
+  "t1_agentkv_nan_jitter_deny",
+  "t1_agentkv_const_time_mask",
+  "t1_agentkv_const_time_cmp",
+  "t1_agentkv_ring_event_log",
+  "t2_agentkv_paged_attn_iso",
+  "t2_agentkv_radix_tree_salt",
+  "t2_agentkv_l2_cache_partition",
+  "t2_agentkv_cuda_stream_iso",
+  "t2_agentkv_pcie_dma_bounce",
+  "t2_agentkv_batch_padding_eq",
+  "t2_agentkv_stale_kv_scrub",
+  "t3_agentkv_mig_hw_slice",
+  "t3_agentkv_hbm3_xts_encrypt",
+  "t3_agentkv_nvlink_spdm_auth",
+  "t3_agentkv_merkle_kv_ledger",
+  "t3_agentkv_power_dpa_mask",
+  "t3_agentkv_flush_reload_def",
+  "t3_agentkv_auto_evict_alert",
+  "t4_agentkv_5node_pqc_quorum",
+  "t4_agentkv_bft_quorum_4of5",
+  "t4_agentkv_cc_gpu_tee_rot",
+  "t4_agentkv_zero_leak_infer",
+  "t4_agentkv_formal_noninterf",
+  "t4_agentkv_isms_nist_owasp",
+  "t4_agentkv_sovereign_capstn"
+];
+
+for (const id of AGENTKV_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTKV_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentkvcache_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

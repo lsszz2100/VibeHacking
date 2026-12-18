@@ -6,8 +6,8 @@
 
 ## 1. 프로젝트 개요 및 현재 상태 (Current Status)
 
-- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 517개 챕터)
-  - **74대 심층 인제스천 챕터 완비**:
+- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 518개 챕터)
+  - **75대 심층 인제스천 챕터 완비**:
     1. `02_Network_Hacking/07_practical_packet_analysis_deepdive.md` (Wireshark 심층 해부, 패킷 분석, DNS 터널링, TLS 복호화)
     2. `06_Malware_Analysis/08_advanced_pdf_maldoc_structure_analysis_deepdive.md` (PDF 바이너리 객체, OLE/CFBF 매크로, CVE-2017-11882, CVE-2021-40444, 힙 스프레이)
     3. `06_Malware_Analysis/09_python_malware_analysis_automation_deepdive.md` (파이썬 오픈소스 기반 정적/동적 악성코드 분석 자동화, pefile/peframe, Shannon 엔트로피 패킹 판별, YARA 시그니처 룰셋, Cuckoo 가상 샌드박스 API 후킹 및 안티 분석 회피 무력화)
@@ -50,7 +50,8 @@
     50. `69_LLM_Security/09_agentic_commerce_and_delegated_payment_security_deepdive.md` (AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 심층 분석: OAuth 2.0 RAR RFC 9396, DPoP RFC 9449, `NaN`/`Inf` 한도 우회 방어, TOCTOU 가격 변조 차단, 웹훅 멱등성 및 `X25519_MLKEM768` + `ML-DSA-87` 원장 증명)
   - **75개 전 챕터 웹 뷰어 / 온라인 리더 포털 구축**: Docsify 기반 다크 테마 웹 리더(`index.html`, `docs/`, `docs/vendor/` 오프라인 자산화 완비), `vhack docs [--port 3000]` 로컬 포털 CLI 완비
   - **75개 전 섹션 README.md 인덱스 동기화 완비**: [tools/sync_section_readmes.py](tools/sync_section_readmes.py)를 통한 자동 동기화 (26개 섹션 목차 테이블 코드 누출 전면 정제 완료)
-- **인터랙티브 실습 랩 (Docker Labs)**: **총 105개 골든 실전 랩 완비** (`labs/01` ~ `labs/105`)
+- **인터랙티브 실습 랩 (Docker Labs)**: **총 106개 골든 실전 랩 완비** (`labs/01` ~ `labs/106`)
+  - **Lab 106 (AgentKvCacheSidechannelLab)**: AI 에이전트 KV-Cache 테넌트 격리 & 추론 측채널 방어 랩 (포트: `8206`, `127.0.0.1` 루프백 격리)
   - **Lab 105 (AgentToolEgressFirewallLab)**: AI 에이전트 실시간 도구·이그레스 방화벽 & HITL 승인 가드 랩 (포트: `8205`, `127.0.0.1` 루프백 격리)
   - **Lab 104 (AgentIdentityOidcDelegationLab)**: AI 에이전트 OIDC-A 신원 위임 & SPIFFE 제로 트러스트 랩 (포트: `8204`, `127.0.0.1` 루프백 격리)
   - **Lab 103 (AgentRagZeroTrustLab)**: AI 에이전트 RAG 제로 트러스트 & 장기 메모리 프로비넌스 랩 (포트: `8203`, `127.0.0.1` 루프백 격리)

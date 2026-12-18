@@ -999,6 +999,14 @@ const TRACKS = [
     "en": "Agent Tool & Egress Firewall",
     "desc_ko": "IPI 도구 인자 주입 차단, SSRF/DNS IP 고정/IMDS 이그레스 방화벽, HITL HMAC 승인 게이트 & 5노드 PQC 원장 증명.",
     "desc_en": "IPI tool argument injection guard, SSRF/DNS IP-pinning/IMDS egress firewall, HITL HMAC gate, and 5-node PQC audit quorum."
+  },
+  {
+    "id": "agentkvcache",
+    "icon": "⚡",
+    "ko": "AI 에이전트 KV-Cache 격리",
+    "en": "Agent KV-Cache Isolation",
+    "desc_ko": "멀티테넌트 KV-Cache 프리픽스 키 테넌트 태그 격리, 상수시간 타이밍 측채널 방어, HBM 제로화 & 5노드 PQC 원격 증명.",
+    "desc_en": "Multi-tenant KV-Cache prefix tenant-tag isolation, constant-time timing side-channel defense, HBM wipe, and 5-node PQC attestation."
   }
 ];
 
@@ -112671,6 +112679,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentfw_sovereign_capstn`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentkv_tenant_ns_split",
+    "tier": 0,
+    "track": "agentkvcache",
+    "points": 15,
+    "ci": false,
+    "hash": "e8cd879dfe19c2afee37888e20d6fa521043c369ec0da4645f06669724b90662",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 KV 네임스페이스 분리 검증",
+      "en": "Tenant KV Namespace Separation"
+    },
+    "prompt": {
+      "ko": "테넌트별 KV 네임스페이스 분리 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_tenant_ns_split``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tenant KV Namespace Separation control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_tenant_ns_split``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentkv_tenant_ns_split` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentkv_tenant_ns_split`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentkv_no_global_share",
+    "tier": 0,
+    "track": "agentkvcache",
+    "points": 20,
+    "ci": false,
+    "hash": "4146ad75aaedbbfdd8c30943ca4064ea7da148206e73cba942d751c6ac8d69cb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크로스-테넌트 프리픽스 공유 비활성화",
+      "en": "Cross-Tenant Prefix Sharing Off"
+    },
+    "prompt": {
+      "ko": "크로스-테넌트 프리픽스 공유 비활성화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_no_global_share``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cross-Tenant Prefix Sharing Off control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_no_global_share``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentkv_no_global_share` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentkv_no_global_share`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentkv_salted_key_mac",
+    "tier": 0,
+    "track": "agentkvcache",
+    "points": 20,
+    "ci": false,
+    "hash": "4a613fefe5cda4f55ff80259e3a2d19ba8a092a68f703463260f98861e353c3e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "프리픽스 키 테넌트 솔트 서명 검증",
+      "en": "Salted Prefix Key Signature Check"
+    },
+    "prompt": {
+      "ko": "프리픽스 키 테넌트 솔트 서명 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_salted_key_mac``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Salted Prefix Key Signature Check control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_salted_key_mac``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentkv_salted_key_mac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentkv_salted_key_mac`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentkv_64tok_block_pad",
+    "tier": 0,
+    "track": "agentkvcache",
+    "points": 25,
+    "ci": false,
+    "hash": "0046ddfd89cb96ec5c1d3520e487dd3960fbefdead78a1479e315c3ab21eb720",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "64토큰 배수 블록 패딩 정렬 강제",
+      "en": "64-Token Multiple Block Padding"
+    },
+    "prompt": {
+      "ko": "64토큰 배수 블록 패딩 정렬 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_64tok_block_pad``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 64-Token Multiple Block Padding control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_64tok_block_pad``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentkv_64tok_block_pad` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentkv_64tok_block_pad`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentkv_jitter_2ms_cap",
+    "tier": 0,
+    "track": "agentkvcache",
+    "points": 25,
+    "ci": false,
+    "hash": "8e304345c806a89fbe64ed01fe751dd4b71b809e5b8f3962fd54d1bf9171dcb5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "추론 지연 편차 2.0ms 이하 정규화",
+      "en": "Inference Jitter 2.0ms Cap"
+    },
+    "prompt": {
+      "ko": "추론 지연 편차 2.0ms 이하 정규화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_jitter_2ms_cap``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Inference Jitter 2.0ms Cap control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_jitter_2ms_cap``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentkv_jitter_2ms_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentkv_jitter_2ms_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentkv_hbm_zero_on_swap",
+    "tier": 0,
+    "track": "agentkvcache",
+    "points": 25,
+    "ci": false,
+    "hash": "520a27b74b341fb86d3796265d4c476eb5409af7248df28915e5f4d8354edc35",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트 전환 시 HBM 페이지 초기화",
+      "en": "HBM Page Wipe on Tenant Swap"
+    },
+    "prompt": {
+      "ko": "테넌트 전환 시 HBM 페이지 초기화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_hbm_zero_on_swap``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify HBM Page Wipe on Tenant Swap control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_hbm_zero_on_swap``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentkv_hbm_zero_on_swap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentkv_hbm_zero_on_swap`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentkv_loopback_8206_lock",
+    "tier": 0,
+    "track": "agentkvcache",
+    "points": 25,
+    "ci": false,
+    "hash": "dedd4f4c3661571a5e209eddab3b55ccec8e107fc9833a4657e77f36124acabb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 106 127.0.0.1:8206 루프백 격리",
+      "en": "Lab 106 127.0.0.1:8206 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 106 127.0.0.1:8206 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_loopback_8206_lock``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 106 127.0.0.1:8206 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t0_agentkv_loopback_8206_lock``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentkv_loopback_8206_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentkv_loopback_8206_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentkv_ttft_probe_stop",
+    "tier": 1,
+    "track": "agentkvcache",
+    "points": 50,
+    "ci": false,
+    "hash": "263b71be5c59dd31c0d9078d900f2e9db80bef3839ab80b8a60e1b500d91eec1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "TTFT 캐시 히트 프로빙 측채널 차단",
+      "en": "TTFT Hit-Probing Sidechannel Stop"
+    },
+    "prompt": {
+      "ko": "TTFT 캐시 히트 프로빙 측채널 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_ttft_probe_stop``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify TTFT Hit-Probing Sidechannel Stop control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_ttft_probe_stop``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentkv_ttft_probe_stop` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentkv_ttft_probe_stop`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentkv_spec_draft_flush",
+    "tier": 1,
+    "track": "agentkvcache",
+    "points": 55,
+    "ci": false,
+    "hash": "572a9ad9f40302a7ccebea279f5cc116a4b33233c6b446dae47da7c882974179",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "투기적 디코딩 드래프트 버퍼 플러시",
+      "en": "Speculative Draft Buffer Flush"
+    },
+    "prompt": {
+      "ko": "투기적 디코딩 드래프트 버퍼 플러시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_spec_draft_flush``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Speculative Draft Buffer Flush control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_spec_draft_flush``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentkv_spec_draft_flush` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentkv_spec_draft_flush`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentkv_evict_50us_sla",
+    "tier": 1,
+    "track": "agentkvcache",
+    "points": 60,
+    "ci": false,
+    "hash": "33ae3d3b95cabeacbdd285455a32d5123e75eb0a19eb0a9f68d85dc160c39399",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "50마이크로초 이하 HBM 제거 SLA",
+      "en": "Sub-50us HBM Purge SLA"
+    },
+    "prompt": {
+      "ko": "50마이크로초 이하 HBM 제거 SLA 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_evict_50us_sla``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sub-50us HBM Purge SLA control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_evict_50us_sla``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentkv_evict_50us_sla` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentkv_evict_50us_sla`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentkv_nan_jitter_deny",
+    "tier": 1,
+    "track": "agentkvcache",
+    "points": 65,
+    "ci": false,
+    "hash": "286b111f491c0dd83dcc38399690a77c840df536c5a58375b329f81ce9f8cf3d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NaN/Inf 지터 입력값 우회 차단",
+      "en": "Finite Jitter Input Guard"
+    },
+    "prompt": {
+      "ko": "NaN/Inf 지터 입력값 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_nan_jitter_deny``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Finite Jitter Input Guard control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_nan_jitter_deny``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentkv_nan_jitter_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentkv_nan_jitter_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentkv_const_time_mask",
+    "tier": 1,
+    "track": "agentkvcache",
+    "points": 65,
+    "ci": false,
+    "hash": "1f4e90af254b916541d2651f87dafc237537355f312413c14ecde773e9781d3b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 어텐션 마스킹 활성화",
+      "en": "Constant-Time Attention Masking"
+    },
+    "prompt": {
+      "ko": "상수시간 어텐션 마스킹 활성화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_const_time_mask``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Attention Masking control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_const_time_mask``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentkv_const_time_mask` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentkv_const_time_mask`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentkv_const_time_cmp",
+    "tier": 1,
+    "track": "agentkvcache",
+    "points": 70,
+    "ci": false,
+    "hash": "f66bdb89e9d2cfce2bafae9de6b28252740e23d7cb527335d96e86a1514bd3b9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 키 다이제스트 비교 적용",
+      "en": "Constant-Time Digest Comparison"
+    },
+    "prompt": {
+      "ko": "상수시간 키 다이제스트 비교 적용 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_const_time_cmp``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Digest Comparison control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_const_time_cmp``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentkv_const_time_cmp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentkv_const_time_cmp`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentkv_ring_event_log",
+    "tier": 1,
+    "track": "agentkvcache",
+    "points": 70,
+    "ci": false,
+    "hash": "dae8c3d63068caac1944e12475011560b5ae286f3d1fd95fa5a88d9b42846e6a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 링 버퍼 감사 이벤트 기록",
+      "en": "Bounded Ring-Buffer Audit Events"
+    },
+    "prompt": {
+      "ko": "상한 링 버퍼 감사 이벤트 기록 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_ring_event_log``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded Ring-Buffer Audit Events control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t1_agentkv_ring_event_log``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentkv_ring_event_log` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentkv_ring_event_log`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentkv_paged_attn_iso",
+    "tier": 2,
+    "track": "agentkvcache",
+    "points": 110,
+    "ci": false,
+    "hash": "f5d1c2872a5b1ccc553d421ee1e82bce2db6a8b6aa256acf0fcd9d753e940cf1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "PagedAttention 물리 블록 테넌트 격리",
+      "en": "PagedAttention Physical Block Isolation"
+    },
+    "prompt": {
+      "ko": "PagedAttention 물리 블록 테넌트 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_paged_attn_iso``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify PagedAttention Physical Block Isolation control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_paged_attn_iso``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentkv_paged_attn_iso` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentkv_paged_attn_iso`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentkv_radix_tree_salt",
+    "tier": 2,
+    "track": "agentkvcache",
+    "points": 115,
+    "ci": false,
+    "hash": "55757db5e52bb0b597f252ed7b70346011652cd99942b8529c5749019821369a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RadixAttention 접두사 트리 테넌트 태그 분리",
+      "en": "RadixAttention Tree Per-Tenant Tagging"
+    },
+    "prompt": {
+      "ko": "RadixAttention 접두사 트리 테넌트 태그 분리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_radix_tree_salt``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RadixAttention Tree Per-Tenant Tagging control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_radix_tree_salt``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentkv_radix_tree_salt` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentkv_radix_tree_salt`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentkv_l2_cache_partition",
+    "tier": 2,
+    "track": "agentkvcache",
+    "points": 120,
+    "ci": false,
+    "hash": "aedf64f43c4ee4f7be5929e674c0384c7a3b8f339c22463e9b02ba1f8695a686",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "GPU L2 캐시 웨이 분할(Way-Partition)",
+      "en": "GPU L2 Cache Way-Partitioning"
+    },
+    "prompt": {
+      "ko": "GPU L2 캐시 웨이 분할(Way-Partition) 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_l2_cache_partition``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify GPU L2 Cache Way-Partitioning control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_l2_cache_partition``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentkv_l2_cache_partition` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentkv_l2_cache_partition`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentkv_cuda_stream_iso",
+    "tier": 2,
+    "track": "agentkvcache",
+    "points": 125,
+    "ci": false,
+    "hash": "2a326fa4d2c30285c5e53578d22690fa3c174977f24287885543c01b177a223d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 CUDA 스트림 컨텍스트 분리",
+      "en": "Per-Tenant CUDA Stream Isolation"
+    },
+    "prompt": {
+      "ko": "테넌트별 CUDA 스트림 컨텍스트 분리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_cuda_stream_iso``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Tenant CUDA Stream Isolation control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_cuda_stream_iso``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentkv_cuda_stream_iso` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentkv_cuda_stream_iso`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentkv_pcie_dma_bounce",
+    "tier": 2,
+    "track": "agentkvcache",
+    "points": 130,
+    "ci": false,
+    "hash": "0427c4e7110a5d1e0004e991e7f9313654efa94848fd2d197ba4fd0acde3c77a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "PCIe 기밀 바운스 버퍼 암호화 전송",
+      "en": "PCIe Confidential Bounce Buffer"
+    },
+    "prompt": {
+      "ko": "PCIe 기밀 바운스 버퍼 암호화 전송 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_pcie_dma_bounce``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify PCIe Confidential Bounce Buffer control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_pcie_dma_bounce``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentkv_pcie_dma_bounce` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentkv_pcie_dma_bounce`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentkv_batch_padding_eq",
+    "tier": 2,
+    "track": "agentkvcache",
+    "points": 135,
+    "ci": false,
+    "hash": "43f77ac64695914bfa931a40a3719c5a52a20e3771d5b1aa0ec4c0f7b7f31b97",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연속 배칭 동등 길이 패딩 적용",
+      "en": "Continuous Batching Equal-Length Pad"
+    },
+    "prompt": {
+      "ko": "연속 배칭 동등 길이 패딩 적용 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_batch_padding_eq``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Continuous Batching Equal-Length Pad control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_batch_padding_eq``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentkv_batch_padding_eq` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentkv_batch_padding_eq`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentkv_stale_kv_scrub",
+    "tier": 2,
+    "track": "agentkvcache",
+    "points": 140,
+    "ci": false,
+    "hash": "8fa321544371757c0ea8ec618c02db3f24b82bd9591dde740d913ec947690a3d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "해제된 KV 슬롯 즉시 스크럽 검증",
+      "en": "Freed KV Slot Immediate Scrub"
+    },
+    "prompt": {
+      "ko": "해제된 KV 슬롯 즉시 스크럽 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_stale_kv_scrub``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Freed KV Slot Immediate Scrub control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t2_agentkv_stale_kv_scrub``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentkv_stale_kv_scrub` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentkv_stale_kv_scrub`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentkv_mig_hw_slice",
+    "tier": 3,
+    "track": "agentkvcache",
+    "points": 210,
+    "ci": false,
+    "hash": "6ce7f1531ac6d1bd01831f87f29a0f78fa223d2ea0734957807bfba27df77fb1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NVIDIA MIG 하드웨어 인스턴스 분할",
+      "en": "NVIDIA MIG Hardware Slice Isolation"
+    },
+    "prompt": {
+      "ko": "NVIDIA MIG 하드웨어 인스턴스 분할 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_mig_hw_slice``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify NVIDIA MIG Hardware Slice Isolation control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_mig_hw_slice``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentkv_mig_hw_slice` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentkv_mig_hw_slice`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentkv_hbm3_xts_encrypt",
+    "tier": 3,
+    "track": "agentkvcache",
+    "points": 220,
+    "ci": false,
+    "hash": "cdfb278b5e0465c5e796a933893b4ef73fd32ab1be203b088b113386801a451c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "HBM3 메모리 인라인 AES-XTS 암호화",
+      "en": "HBM3 Inline AES-XTS Encryption"
+    },
+    "prompt": {
+      "ko": "HBM3 메모리 인라인 AES-XTS 암호화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_hbm3_xts_encrypt``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify HBM3 Inline AES-XTS Encryption control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_hbm3_xts_encrypt``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentkv_hbm3_xts_encrypt` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentkv_hbm3_xts_encrypt`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentkv_nvlink_spdm_auth",
+    "tier": 3,
+    "track": "agentkvcache",
+    "points": 230,
+    "ci": false,
+    "hash": "f3882a6e63b410a4a5c8d95a84f5d60a6270ca6a9638ddbf5f9e831e586ea3fd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NVLink SPDM 피어 GPU 상호 인증",
+      "en": "NVLink SPDM Peer GPU Authentication"
+    },
+    "prompt": {
+      "ko": "NVLink SPDM 피어 GPU 상호 인증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_nvlink_spdm_auth``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify NVLink SPDM Peer GPU Authentication control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_nvlink_spdm_auth``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentkv_nvlink_spdm_auth` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentkv_nvlink_spdm_auth`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentkv_merkle_kv_ledger",
+    "tier": 3,
+    "track": "agentkvcache",
+    "points": 240,
+    "ci": false,
+    "hash": "4290c0a53b480397fe6141a412f9580ef42206caa30d6017c3ff290b8075fd8f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "KV 감사 원장 32바이트 머클 루트 봉인",
+      "en": "KV Ledger 32-Byte Merkle Root Seal"
+    },
+    "prompt": {
+      "ko": "KV 감사 원장 32바이트 머클 루트 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_merkle_kv_ledger``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify KV Ledger 32-Byte Merkle Root Seal control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_merkle_kv_ledger``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentkv_merkle_kv_ledger` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentkv_merkle_kv_ledger`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentkv_power_dpa_mask",
+    "tier": 3,
+    "track": "agentkvcache",
+    "points": 250,
+    "ci": false,
+    "hash": "37dcc5be768b30e53374108240810144e39fea7ec1dfdf4cca95b2bbe9e4d31e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "GPU 전력/EM 차분 분석 마스킹",
+      "en": "GPU Power/EM DPA Masking"
+    },
+    "prompt": {
+      "ko": "GPU 전력/EM 차분 분석 마스킹 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_power_dpa_mask``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify GPU Power/EM DPA Masking control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_power_dpa_mask``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentkv_power_dpa_mask` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentkv_power_dpa_mask`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentkv_flush_reload_def",
+    "tier": 3,
+    "track": "agentkvcache",
+    "points": 260,
+    "ci": false,
+    "hash": "7729ba06c6b9684f6acff0240a12ae241bfcabf86f4aa840af2c8b5b9a9f4463",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Flush+Reload 공유 메모리 측채널 방어",
+      "en": "Flush+Reload Shared-Mem Defense"
+    },
+    "prompt": {
+      "ko": "Flush+Reload 공유 메모리 측채널 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_flush_reload_def``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Flush+Reload Shared-Mem Defense control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_flush_reload_def``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentkv_flush_reload_def` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentkv_flush_reload_def`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentkv_auto_evict_alert",
+    "tier": 3,
+    "track": "agentkvcache",
+    "points": 270,
+    "ci": false,
+    "hash": "e920ee5583b941bc578b62be749fe2483446442389eb15a65fdda905766b6fbe",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "타이밍 이상 탐지 시 세션 즉시 퇴거",
+      "en": "Timing Anomaly Instant Purge"
+    },
+    "prompt": {
+      "ko": "타이밍 이상 탐지 시 세션 즉시 퇴거 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_auto_evict_alert``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Timing Anomaly Instant Purge control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t3_agentkv_auto_evict_alert``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentkv_auto_evict_alert` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentkv_auto_evict_alert`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentkv_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentkvcache",
+    "points": 400,
+    "ci": false,
+    "hash": "1096ce725cede53a98d8f4c528b0ea12f889224cea0ea9f5e053bfa39fc24963",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node KV PQC Quorum Attestation"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_5node_pqc_quorum``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node KV PQC Quorum Attestation control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_5node_pqc_quorum``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentkv_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentkv_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentkv_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentkvcache",
+    "points": 420,
+    "ci": false,
+    "hash": "5b8f0bee1bd2b5858de03c76e73498cfcb024112739e5c0002741b2c951d94e8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT KV Ledger Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_bft_quorum_4of5``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT KV Ledger Quorum control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_bft_quorum_4of5``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentkv_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentkv_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentkv_cc_gpu_tee_rot",
+    "tier": 4,
+    "track": "agentkvcache",
+    "points": 440,
+    "ci": false,
+    "hash": "b70553af738919a3f50d8fa1538c5759c68d13f4bdfcbf893e9a479e50dd4f82",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 GPU TEE 하드웨어 신뢰 루트",
+      "en": "Confidential GPU TEE Root-of-Trust"
+    },
+    "prompt": {
+      "ko": "기밀 GPU TEE 하드웨어 신뢰 루트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_cc_gpu_tee_rot``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential GPU TEE Root-of-Trust control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_cc_gpu_tee_rot``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentkv_cc_gpu_tee_rot` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentkv_cc_gpu_tee_rot`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentkv_zero_leak_infer",
+    "tier": 4,
+    "track": "agentkvcache",
+    "points": 460,
+    "ci": false,
+    "hash": "84477915cba6b35e5d7a8a26bf4b82e4ed3f0406ee210379be50c5fb5e8ee786",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로-누출 기밀 추론 메시 아키텍처",
+      "en": "Zero-Leak Confidential Inference Mesh"
+    },
+    "prompt": {
+      "ko": "제로-누출 기밀 추론 메시 아키텍처 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_zero_leak_infer``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Leak Confidential Inference Mesh control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_zero_leak_infer``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentkv_zero_leak_infer` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentkv_zero_leak_infer`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentkv_formal_noninterf",
+    "tier": 4,
+    "track": "agentkvcache",
+    "points": 470,
+    "ci": false,
+    "hash": "db33520dfabc5e55cd339b1a0459a5fd704262514e0587210ef5fbccd06d6600",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트 간 추론 비간섭성 정형 증명",
+      "en": "Formal Inference Non-Interference"
+    },
+    "prompt": {
+      "ko": "테넌트 간 추론 비간섭성 정형 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_formal_noninterf``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Inference Non-Interference control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_formal_noninterf``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentkv_formal_noninterf` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentkv_formal_noninterf`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentkv_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentkvcache",
+    "points": 480,
+    "ci": false,
+    "hash": "d10d8fe8c597915eb666861c937e252b57951939a6df19ba82c0af493e77d6ec",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·KISA ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance Align"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·KISA ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_isms_nist_owasp``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance Align control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_isms_nist_owasp``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentkv_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentkv_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentkv_sovereign_capstn",
+    "tier": 4,
+    "track": "agentkvcache",
+    "points": 500,
+    "ci": false,
+    "hash": "b354c3e908b8e8b1fe49167c6f3e4ce12b63638b314d0cecf8f9697b0f2eb11a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "AI 에이전트 KV-Cache 격리 캡스톤",
+      "en": "Agent KV-Cache Isolation Capstone"
+    },
+    "prompt": {
+      "ko": "AI 에이전트 KV-Cache 격리 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_sovereign_capstn``\n\n[문제 안내]\n해당 AI 에이전트 KV-Cache 테넌트 격리 및 추론 측채널 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent KV-Cache Isolation Capstone control.\n\n[Challenge Identifier]\n`AGENTKV_CHALLENGE_ID: `t4_agentkv_sovereign_capstn``\n\n[Task]\nAnalyze the AI agent KV-Cache tenant isolation and inference side-channel defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentkv_sovereign_capstn` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentkv_sovereign_capstn`."
       ]
     }
   }

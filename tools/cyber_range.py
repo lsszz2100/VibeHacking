@@ -388,6 +388,45 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "RAG-PQC-ATTEST", "103", "rag-5node-pqc", "10.115.4.0/24", "10.115.4.40", None, "5-Node RAG Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 RAG 프로비넌스 봉인"),
         ],
     ),
+    "agent-oidc-identity": RangeScenario(
+        id="agent-oidc-identity",
+        title="AI 에이전트 OIDC-A 신원 위임 & SPIFFE 제로 트러스트 킬체인",
+        difficulty="Expert",
+        description="OIDC-A act/may_act 3홉 위임 체인과 jti 리플레이 차단부터 RFC 9449 DPoP/SPIFFE 바인딩, 스코프 축소 가드, 5노드 PQC 신원 쿼럼까지 검증합니다.",
+        jumpbox_port=18027,
+        hops=[
+            RangeHop(1, "OIDC-ACT-EDGE", "104", "oidc-delegation-gw", "10.116.1.0/24", "10.116.1.10", 18027, "OIDC-A Chain+JTI Guard", "T1550", "act_chain<=3, may_act 허용목록 및 jti 리플레이 차단"),
+            RangeHop(2, "DPOP-SPIFFE", "104", "dpop-spiffe-binder", "10.116.2.0/24", "10.116.2.20", None, "DPoP+SPIFFE Binding", "T1550", "ath 해시, iat<=60s 및 신뢰 SPIFFE 트러스트 도메인 검증"),
+            RangeHop(3, "SCOPE-ATTEN", "104", "scope-attenuator", "10.116.3.0/24", "10.116.3.30", None, "Scope+Budget Attenuation", "T1078", "자식 스코프 부분집합 및 유한 예산/3600s TTL 통제"),
+            RangeHop(4, "OIDC-PQC-QUORUM", "104", "oidc-5node-pqc", "10.116.4.0/24", "10.116.4.40", None, "5-Node OIDC-A Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 신원 쿼럼 원격 증명"),
+        ],
+    ),
+    "agent-tool-firewall": RangeScenario(
+        id="agent-tool-firewall",
+        title="AI 에이전트 실시간 도구·이그레스 방화벽 & HITL 킬체인",
+        difficulty="Expert",
+        description="IPI 도구 인자 주입 차단부터 SSRF/IMDS 사설망 이그레스 방화벽, HITL HMAC-SHA256 승인 게이트, 5노드 PQC 감사 원장까지 검증합니다.",
+        jumpbox_port=18028,
+        hops=[
+            RangeHop(1, "TOOL-INSPECT", "105", "tool-schema-fw", "10.117.1.0/24", "10.117.1.10", 18028, "Tool Arg+IPI Guard", "T1059", "허용 도구 화이트리스트, ipi_tainted 차단 및 셸 메타문자 필터링"),
+            RangeHop(2, "EGRESS-SSRF", "105", "egress-ssrf-fw", "10.117.2.0/24", "10.117.2.20", None, "SSRF+IMDS Egress Guard", "T1048", "HTTPS 강제, 호스트 허용목록 및 사설/IMDS IP 차단"),
+            RangeHop(3, "HITL-GATE", "105", "hitl-hmac-gate", "10.117.3.0/24", "10.117.3.30", None, "HITL HMAC+JTI Gate", "T1078", "고위험 도구 실행 전 HMAC-SHA256 서명 및 일회성 jti 검증"),
+            RangeHop(4, "FW-PQC-SEAL", "105", "fw-5node-pqc", "10.117.4.0/24", "10.117.4.40", None, "5-Node FW Audit Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 방화벽 감사 원장 봉인"),
+        ],
+    ),
+    "agent-kvcache-sidechannel": RangeScenario(
+        id="agent-kvcache-sidechannel",
+        title="AI 에이전트 KV-Cache 테넌트 격리 & 추론 측채널 킬체인",
+        difficulty="Expert",
+        description="크로스-테넌트 KV 프리픽스 솔트 격리부터 64토큰 블록 패딩/2ms 지터 정규화, HBM 제로화/드래프트 플러시, 5노드 PQC 쿼럼까지 검증합니다.",
+        jumpbox_port=18029,
+        hops=[
+            RangeHop(1, "KV-PREFIX-SALT", "106", "kv-prefix-guard", "10.118.1.0/24", "10.118.1.10", 18029, "Tenant KV Salt+NS", "T1005", "kv-{tenant} 네임스페이스 분리 및 프리픽스 HMAC 솔트 검증"),
+            RangeHop(2, "KV-TIMING-PAD", "106", "kv-timing-normalizer", "10.118.2.0/24", "10.118.2.20", None, "64-Tok Pad+2ms Jitter", "T1005", "64토큰 배수 패딩, <=2.0ms 유한 지터 및 상수시간 마스킹 검증"),
+            RangeHop(3, "HBM-ZEROIZE", "106", "hbm-draft-scrubber", "10.118.3.0/24", "10.118.3.30", None, "HBM Wipe+Draft Flush", "T1005", "테넌트 전환 시 HBM 페이지 제로화 및 투기적 드래프트 50us 내 플러시"),
+            RangeHop(4, "KV-PQC-QUORUM", "106", "kv-5node-pqc", "10.118.4.0/24", "10.118.4.40", None, "5-Node KV Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 KV-Cache 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

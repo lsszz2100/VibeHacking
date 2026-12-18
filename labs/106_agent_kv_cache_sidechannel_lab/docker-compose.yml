@@ -1,0 +1,7 @@
+services:
+  agent_kv_cache_sidechannel_lab:
+    build: .
+    container_name: vh_lab_106_agent_kv_cache_sidechannel
+    ports:
+      - "127.0.0.1:8206:8206"
+    restart: unless-stopped

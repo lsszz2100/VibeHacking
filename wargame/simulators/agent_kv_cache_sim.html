@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent KV-Cache Isolation &amp; Side-Channel Simulator (#72)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>⚡ Simulator #72: Agent KV-Cache Isolation &amp; Side-Channel Defense</h1>
+    <p>Lab 106 (<code>127.0.0.1:8206</code>) 기반 테넌트 KV 프리픽스 솔트 격리, 64토큰 블록 패딩·지터 정규화, HBM 제로화 및 5노드 PQC 쿼럼 시뮬레이터</p>
+    <div class="row">
+      <div><label>Cross-Tenant KV Sharing</label><select id="shared"><option value="false">Isolated (kv-tenant-a + HMAC)</option><option value="true">Shared Global Prefix</option></select></div>
+      <div><label>Inference Jitter (ms, &le;2.0)</label><input id="jitter" type="number" step="0.1" value="1.2" min="0" max="50" /></div>
+      <div><label>HBM Zeroize &amp; Draft Flush</label><select id="zeroize"><option value="true">Zeroized &amp; Flushed (&le;50us)</option><option value="false">Stale HBM Residue</option></select></div>
+      <div><label>PQC KV Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateKv()">Evaluate KV-Cache Security</button>
+    <pre id="out">Ready. Click "Evaluate KV-Cache Security" to simulate Lab 106 inspection.</pre>
+  </div>
+  <script>
+    function evaluateKv() {
+      const isolated = document.getElementById('shared').value === 'false';
+      const jitter = parseFloat(document.getElementById('jitter').value);
+      const zeroize = document.getElementById('zeroize').value === 'true';
+      const quorum = parseInt(document.getElementById('quorum').value, 10);
+      const timingOk = Number.isFinite(jitter) && jitter >= 0 && jitter <= 2.0;
+      const allowed = isolated && timingOk && zeroize && quorum >= 4;
+      document.getElementById('out').textContent = JSON.stringify({
+        status: allowed ? 'KV_CACHE_ISOLATED_AND_SEALED' : 'BLOCKED_403_SIDECHANNEL_RISK',
+        prefix_isolated: isolated,
+        timing_normalized: timingOk,
+        hbm_zeroized: zeroize,
+        pqc_quorum_ok: quorum >= 4,
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

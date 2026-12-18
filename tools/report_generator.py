@@ -2765,6 +2765,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "106": {
+        "title": "106 AgentKvCacheSidechannelLab Agent KV-Cache Isolation & Side-Channel Lab",
+        "category": "Confidential AI & Inference Side-Channel Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-10601",
+                "name": "Cross-Tenant KV-Cache Prefix Leakage, Inference Timing Side-Channel & Stale HBM Residue",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:L",
+                "mitre_id": "T1005",
+                "mitre_technique": "Data from Local System & Inference Cache Side-Channel",
+                "mitre_tactic": "Collection / Exfiltration",
+                "impact": "Adversaries probe shared KV-Cache prefix hits via TTFT timing differences and recover residual prompt tokens from unzeroized HBM pages or speculative decoding drafts.",
+                "affected_component": "AgentKvCacheSidechannelLab Guard (Port 8206)",
+                "remediation": "Isolate per-tenant KV namespaces with salted HMAC keys, enforce 64-token block padding with <=2.0ms jitter, zeroize HBM and flush speculative drafts on tenant switch, and seal via 5-node PQC quorum."
+            }
+        ]
+    },
 }
 
 

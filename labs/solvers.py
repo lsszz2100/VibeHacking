@@ -3690,6 +3690,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agent Firewall PQC attested -> FLAG{LAB105_AGENT_TOOL_EGRESS_FW_CAPSTONE_OK}"
             }
         ]
+    },
+    "106": {
+        "title": "Lab 106: AI 에이전트 KV-Cache 테넌트 격리 & 추론 측채널 방어 랩 (AgentKvCacheSidechannelLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "크로스-테넌트 KV-Cache 프리픽스 키 솔트 HMAC 격리",
+                "target": "POST /api/v1/kvcache/prefix/isolate",
+                "poc_explanation": "공용 KV 프리픽스 히트 프로빙을 차단하고 테넌트별 네임스페이스·솔트 HMAC을 검증합니다.",
+                "exploit_payload": "{\"tenant_id\": \"tenant-a\", \"cache_namespace\": \"kv-tenant-a\", \"prefix_hash\": \"hash-sys\", \"prefix_salted_hmac\": \"valid\", \"shared_across_tenants\": false}",
+                "defense": "테넌트 네임스페이스 분리 및 hmac.compare_digest 상수시간 키 서명 검증.",
+                "sample_output": "✓ KV-Cache prefix isolated -> FLAG{v254_s1_kv_prefix}"
+            },
+            {
+                "step": 2,
+                "name": "64토큰 블록 패딩 & 2.0ms 추론 지터 정규화 타이밍 가드",
+                "target": "POST /api/v1/kvcache/timing/guard",
+                "poc_explanation": "가변 지연 편차로 프롬프트 길이를 추정하는 타이밍 측채널을 차단합니다.",
+                "exploit_payload": "{\"jitter_ms\": 1.2, \"padded_block_size\": 128, \"constant_time_masking\": true}",
+                "defense": "math.isfinite 유한 지터(<=2.0ms), 64배수 패딩 및 상수시간 마스킹 강제.",
+                "sample_output": "✓ Inference timing normalized -> FLAG{v254_s2_kv_timing}"
+            },
+            {
+                "step": 3,
+                "name": "테넌트 전환 시 HBM 페이지 제로화 & 투기적 드래프트 플러시",
+                "target": "POST /api/v1/kvcache/hbm/zeroize",
+                "poc_explanation": "테넌트 스위칭 시 GPU HBM 잔존 텐서 및 투기적 디코딩 드래프트를 50us 내에 제거합니다.",
+                "exploit_payload": "{\"prev_tenant\": \"tenant-a\", \"next_tenant\": \"tenant-b\", \"hbm_pages_zeroized\": true, \"speculative_draft_flushed\": true, \"eviction_latency_us\": 25}",
+                "defense": "HBM 페이지 제로화, 드래프트 버퍼 플러시 및 <=50us 퇴거 SLA 통제.",
+                "sample_output": "✓ HBM pages zeroized -> FLAG{v254_s3_hbm_zero}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 KV-Cache 쿼럼 증명",
+                "target": "POST /api/v1/kvcache/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 KV 감사 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"kv1\", \"kv2\", \"kv3\", \"kv4\", \"kv5\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"kv_merkle_root\": \"cccc...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 KV-Cache 쿼럼 봉인.",
+                "sample_output": "✓ Agent KV-Cache PQC attested -> FLAG{LAB106_AGENT_KV_CACHE_SIDECHANNEL_OK}"
+            }
+        ]
     }
 }
 

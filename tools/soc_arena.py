@@ -470,6 +470,51 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("G04", "2026-12-17T10:01:14Z", "rag-acl", "198.51.100.115", "DENY_ACL", "RAG_CROSS_TENANT_BLOCKED src=alpha dst=beta", True, "T1530"),
         ],
     ),
+    "agent-oidc-delegation-breach": SocScenario(
+        id="agent-oidc-delegation-breach",
+        title="에이전트 OIDC-A 위임 체인 탈취 및 SPIFFE/DPoP 스푸핑 탐지",
+        difficulty="Expert",
+        log_source="oidc-guard / spiffe_delegation.log",
+        description="정상 OIDC-A 위임 트래픽 속에서 3홉 초과 위임·jti 리플레이 및 비신뢰 SPIFFE 도메인 스푸핑 시도를 탐지합니다.",
+        recommended_hint="payload에서 'OIDC_DELEG_BLOCKED' 또는 'DPOP_SPIFFE_DENIED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(OIDC_DELEG_BLOCKED|DPOP_SPIFFE_DENIED)/i",
+        events=[
+            TelemetryEvent("I01", "2026-12-18T09:01:01Z", "oidc-gw", "10.116.1.10", "OIDC_OK", "sub=alice depth=2 may_act=verified", False),
+            TelemetryEvent("I02", "2026-12-18T09:01:05Z", "oidc-gw", "198.51.100.116", "DENY_DELEG", "OIDC_DELEG_BLOCKED reason=depth_4_rogue_actor", True, "T1550"),
+            TelemetryEvent("I03", "2026-12-18T09:01:09Z", "dpop-gw", "10.116.2.20", "DPOP_OK", "spiffe=spiffe://prod.vhack.internal/agent-a iat=5s", False),
+            TelemetryEvent("I04", "2026-12-18T09:01:14Z", "dpop-gw", "198.51.100.116", "DENY_DPOP", "DPOP_SPIFFE_DENIED spiffe=spiffe://evil.org/x", True, "T1550"),
+        ],
+    ),
+    "agent-tool-egress-breach": SocScenario(
+        id="agent-tool-egress-breach",
+        title="에이전트 도구 인자 주입 및 IMDS SSRF 이그레스 탈취 탐지",
+        difficulty="Expert",
+        log_source="agent-fw / egress_hitl.log",
+        description="정상 에이전트 도구 호출 속에서 IPI 셸 메타문자 주입 및 169.254.169.254 IMDS SSRF 이그레스 시도를 탐지합니다.",
+        recommended_hint="payload에서 'AGENTFW_TOOL_BLOCKED' 또는 'AGENTFW_IMDS_SSRF_BLOCKED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(AGENTFW_TOOL_BLOCKED|AGENTFW_IMDS_SSRF_BLOCKED)/i",
+        events=[
+            TelemetryEvent("F01", "2026-12-18T11:01:01Z", "agent-fw", "10.117.1.10", "TOOL_OK", "tool=kb_search tainted=false args=clean", False),
+            TelemetryEvent("F02", "2026-12-18T11:01:05Z", "agent-fw", "198.51.100.117", "DENY_TOOL", "AGENTFW_TOOL_BLOCKED tool=kb_search meta=curl_sh", True, "T1059"),
+            TelemetryEvent("F03", "2026-12-18T11:01:09Z", "egress-fw", "10.117.2.20", "EGRESS_OK", "host=api.vhack.internal ip=93.184.216.34", False),
+            TelemetryEvent("F04", "2026-12-18T11:01:14Z", "egress-fw", "198.51.100.117", "DENY_EGRESS", "AGENTFW_IMDS_SSRF_BLOCKED ip=169.254.169.254", True, "T1048"),
+        ],
+    ),
+    "agent-kvcache-breach": SocScenario(
+        id="agent-kvcache-breach",
+        title="에이전트 KV-Cache 프리픽스 프로빙 및 HBM 잔존 데이터 탈취 탐지",
+        difficulty="Expert",
+        log_source="kvcache-guard / inference_sidechannel.log",
+        description="정상 추론 요청 속에서 크로스-테넌트 KV 프리픽스 히트 프로빙 및 HBM 미제로화 전환 시도를 탐지합니다.",
+        recommended_hint="payload에서 'KVCACHE_PREFIX_LEAK_BLOCKED' 또는 'KVCACHE_HBM_RESIDUE_ALERT' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(KVCACHE_PREFIX_LEAK_BLOCKED|KVCACHE_HBM_RESIDUE_ALERT)/i",
+        events=[
+            TelemetryEvent("K01", "2026-12-19T00:10:01Z", "kv-guard", "10.118.1.10", "KV_OK", "ns=kv-alpha pad=128 jitter=1.1ms", False),
+            TelemetryEvent("K02", "2026-12-19T00:10:05Z", "kv-guard", "198.51.100.118", "DENY_KV", "KVCACHE_PREFIX_LEAK_BLOCKED shared=true tenant=beta", True, "T1005"),
+            TelemetryEvent("K03", "2026-12-19T00:10:09Z", "hbm-wipe", "10.118.3.30", "WIPE_OK", "zeroized=true draft_flushed=true us=22", False),
+            TelemetryEvent("K04", "2026-12-19T00:10:14Z", "hbm-wipe", "198.51.100.118", "DENY_SWAP", "KVCACHE_HBM_RESIDUE_ALERT zeroized=false", True, "T1005"),
+        ],
+    ),
 }
 
 
