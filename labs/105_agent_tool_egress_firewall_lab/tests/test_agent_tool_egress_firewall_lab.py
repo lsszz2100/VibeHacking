@@ -134,3 +134,17 @@ def test_lab105_tool_egress_hitl_and_pqc_lifecycle():
     })
     assert ok4.status_code == 200
     assert ok4.json()["status"] == "pqc_firewall_quorum_sealed"
+
+    # Regression: whitespace-padded jti replay and CRLF/key injection must be rejected
+    ws_sig = _MOD.compute_hitl_hmac("deploy_prod", "sec-lead", " hitl-valid-1 ")
+    assert client.post("/api/v1/firewall/hitl/authorize", json={
+        "tool_name": "deploy_prod",
+        "approver_id": "sec-lead",
+        "jti": " hitl-valid-1 ",
+        "approval_hmac": ws_sig,
+    }).status_code == 403
+    assert client.post("/api/v1/firewall/tool/inspect", json={
+        "tool_name": "kb_search",
+        "arguments": {"bad\nkey": "safe"},
+        "ipi_tainted": False,
+    }).status_code == 403

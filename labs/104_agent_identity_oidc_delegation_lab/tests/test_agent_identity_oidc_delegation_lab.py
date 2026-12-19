@@ -177,3 +177,13 @@ def test_lab104_delegation_dpop_attenuation_and_pqc_lifecycle():
         "iat_age_seconds": 5,
         "spiffe_id": "spiffe://prod.vhack.internal/",
     }).status_code == 403
+
+    # Regression: whitespace-padded jti replay must be rejected
+    ws_sig = compute_delegation_hmac("user-alice", ["agent-a", "agent-b"], " jti-valid-1 ")
+    assert client.post("/api/v1/oidc/delegation/verify", json={
+        "sub": "user-alice",
+        "act_chain": ["agent-a", "agent-b"],
+        "may_act_allowed": ["agent-a", "agent-b"],
+        "jti": " jti-valid-1 ",
+        "signature_hmac": ws_sig,
+    }).status_code == 403

@@ -2799,6 +2799,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "108": {
+        "title": "108 AgentVoiceStreamGuardLab Agent Voice Stream & Audio IPI Guard Lab",
+        "category": "Multimodal & Real-Time Voice Agent Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-10801",
+                "name": "Ultrasonic Audio IPI Injection, Deepfake Voice Cloning & Unauthenticated Voice Tool Execution",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:M",
+                "mitre_id": "T1059",
+                "mitre_technique": "Command & Scripting Interpreter: Ultrasonic Audio & Voice Cloning Injection",
+                "mitre_tactic": "Execution / Initial Access",
+                "impact": "Attackers embed inaudible ultrasonic commands (>20kHz) or use deepfake voice clones to hijack real-time speech-to-speech agents into executing high-risk tools without 2FA HITL confirmation.",
+                "affected_component": "AgentVoiceStreamGuardLab Guard (Port 8208)",
+                "remediation": "Enforce <=20kHz low-pass band filtering, ultrasonic energy caps, speaker liveness/anti-spoof verification, 2FA OTP + whitespace-normalized jti HITL authorization, and 5-node PQC attestation."
+            }
+        ]
+    },
 }
 
 

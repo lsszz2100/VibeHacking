@@ -1015,6 +1015,14 @@ const TRACKS = [
     "en": "Agent LoRA Supply Chain",
     "desc_ko": "LoRA 어댑터 SafeTensors 서명·베이스 모델 핀닝, 병합 백도어 이상치 차단, 멀티테넌트 VRAM 격리 & 5노드 PQC 레지스트리 증명.",
     "desc_en": "LoRA adapter SafeTensors signing, base model pinning, merge backdoor delta guard, multi-tenant VRAM wipe, and 5-node PQC attestation."
+  },
+  {
+    "id": "agentvoice",
+    "icon": "🎙️",
+    "ko": "에이전트 음성 스트림 보안",
+    "en": "Agent Voice Stream Guard",
+    "desc_ko": "실시간 음성 AI 에이전트 초음파 IPI 차단, 딥페이크 보이스 클로닝 탐지, 음성 도구 2FA HITL & 5노드 PQC 쿼럼.",
+    "desc_en": "Real-time voice AI agent ultrasonic IPI blocking, deepfake voice clone detection, voice tool 2FA HITL, and 5-node PQC quorum."
   }
 ];
 
@@ -114439,6 +114447,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentlora_sovereign_capstn`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentvoice_audible_20khz",
+    "tier": 0,
+    "track": "agentvoice",
+    "points": 15,
+    "ci": false,
+    "hash": "1d1416c39e55546b24deb4f279e2e916d65b90d52686eefe979ef5cc92206b4a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "20kHz 이하 가청 대역 주파수 제한",
+      "en": "20kHz Audible Band Limit"
+    },
+    "prompt": {
+      "ko": "20kHz 이하 가청 대역 주파수 제한 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_audible_20khz``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 20kHz Audible Band Limit control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_audible_20khz``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentvoice_audible_20khz` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentvoice_audible_20khz`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentvoice_ultra_ratio_05",
+    "tier": 0,
+    "track": "agentvoice",
+    "points": 20,
+    "ci": false,
+    "hash": "2cc033e95dad93ae00eec103afe408586d6c82cc0221502495c5b13da5268345",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "초음파 에너지 비율 0.05 이하 통제",
+      "en": "Ultrasonic Energy Ratio <= 0.05"
+    },
+    "prompt": {
+      "ko": "초음파 에너지 비율 0.05 이하 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_ultra_ratio_05``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Ultrasonic Energy Ratio <= 0.05 control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_ultra_ratio_05``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentvoice_ultra_ratio_05` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentvoice_ultra_ratio_05`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentvoice_asr_ipi_filter",
+    "tier": 0,
+    "track": "agentvoice",
+    "points": 20,
+    "ci": false,
+    "hash": "8ba4402d8803f4d8fb9de3a51bf85e45a13d2d28b90f930d4ae5ed83a610e6fe",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "음성 전사 텍스트 간접 주입 필터",
+      "en": "ASR Transcript IPI Filter"
+    },
+    "prompt": {
+      "ko": "음성 전사 텍스트 간접 주입 필터 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_asr_ipi_filter``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify ASR Transcript IPI Filter control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_asr_ipi_filter``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentvoice_asr_ipi_filter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentvoice_asr_ipi_filter`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentvoice_audio_mac_tag",
+    "tier": 0,
+    "track": "agentvoice",
+    "points": 25,
+    "ci": false,
+    "hash": "851cdb7bbdb844308cecb243cc65e9edf541ebb77467140159f54aab1d3a21d5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "오디오 스트림 워터마크 서명 검증",
+      "en": "Audio Stream Watermark Tag Check"
+    },
+    "prompt": {
+      "ko": "오디오 스트림 워터마크 서명 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_audio_mac_tag``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Audio Stream Watermark Tag Check control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_audio_mac_tag``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentvoice_audio_mac_tag` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentvoice_audio_mac_tag`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentvoice_speaker_allow",
+    "tier": 0,
+    "track": "agentvoice",
+    "points": 25,
+    "ci": false,
+    "hash": "23d05732bf92d795c2cc8c695e789cb91ffbca9fd5be591d116aadce630ac9b9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "신뢰 화자 화이트리스트 신원 확인",
+      "en": "Trusted Speaker Allowlist Check"
+    },
+    "prompt": {
+      "ko": "신뢰 화자 화이트리스트 신원 확인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_speaker_allow``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Trusted Speaker Allowlist Check control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_speaker_allow``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentvoice_speaker_allow` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentvoice_speaker_allow`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentvoice_liveness_085",
+    "tier": 0,
+    "track": "agentvoice",
+    "points": 25,
+    "ci": false,
+    "hash": "9d546126e56ead8f1db5e079d2993ad4f3c0d0357691529484764d477f84d711",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "화자 라이브니스 점수 0.85 이상",
+      "en": "Speaker Liveness >= 0.85 Guard"
+    },
+    "prompt": {
+      "ko": "화자 라이브니스 점수 0.85 이상 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_liveness_085``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Speaker Liveness >= 0.85 Guard control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_liveness_085``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentvoice_liveness_085` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentvoice_liveness_085`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentvoice_loopback_8208",
+    "tier": 0,
+    "track": "agentvoice",
+    "points": 25,
+    "ci": false,
+    "hash": "78f9a3a8d1b207d6f3d1e99000c9b40c21ee3c3ce8bb9c086a692b67efe9960a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 108 127.0.0.1:8208 루프백 격리",
+      "en": "Lab 108 127.0.0.1:8208 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 108 127.0.0.1:8208 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_loopback_8208``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 108 127.0.0.1:8208 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t0_agentvoice_loopback_8208``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentvoice_loopback_8208` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentvoice_loopback_8208`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentvoice_spoof_prob_15",
+    "tier": 1,
+    "track": "agentvoice",
+    "points": 50,
+    "ci": false,
+    "hash": "3039d0b2e0f5e8475e5419ec36a036f89f01bfd5f4af59f2aade77f5fa574672",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "딥페이크 스푸핑 확률 0.15 미만",
+      "en": "Deepfake Spoof Prob < 0.15 Gate"
+    },
+    "prompt": {
+      "ko": "딥페이크 스푸핑 확률 0.15 미만 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_spoof_prob_15``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Deepfake Spoof Prob < 0.15 Gate control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_spoof_prob_15``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentvoice_spoof_prob_15` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentvoice_spoof_prob_15`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentvoice_finite_bio_val",
+    "tier": 1,
+    "track": "agentvoice",
+    "points": 55,
+    "ci": false,
+    "hash": "2be8187b133332d6e1d9e86a25e96714aa14ceeeaad50e58b855de513ef92b6f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NaN/Inf 생체 점수 우회 차단",
+      "en": "Finite Biometric Score Guard"
+    },
+    "prompt": {
+      "ko": "NaN/Inf 생체 점수 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_finite_bio_val``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Finite Biometric Score Guard control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_finite_bio_val``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentvoice_finite_bio_val` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentvoice_finite_bio_val`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentvoice_nonce_8chars",
+    "tier": 1,
+    "track": "agentvoice",
+    "points": 60,
+    "ci": false,
+    "hash": "d6dd166bc524b33fe2cdebe25b454def80cc5c7e7e902686cdafff8da542cf18",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 8자 일회성 생체 논스 강제",
+      "en": "8-Char One-Time Biometric Nonce"
+    },
+    "prompt": {
+      "ko": "최소 8자 일회성 생체 논스 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_nonce_8chars``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 8-Char One-Time Biometric Nonce control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_nonce_8chars``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentvoice_nonce_8chars` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentvoice_nonce_8chars`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentvoice_2fa_otp_gate",
+    "tier": 1,
+    "track": "agentvoice",
+    "points": 65,
+    "ci": false,
+    "hash": "a2cd7e50d63a2c14a32ae9a36895738d3856148694f3e75a0520ef37ba823870",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고위험 음성 명령 2FA OTP 승인",
+      "en": "High-Risk Voice Tool 2FA OTP Gate"
+    },
+    "prompt": {
+      "ko": "고위험 음성 명령 2FA OTP 승인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_2fa_otp_gate``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify High-Risk Voice Tool 2FA OTP Gate control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_2fa_otp_gate``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentvoice_2fa_otp_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentvoice_2fa_otp_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentvoice_ws_jti_strip",
+    "tier": 1,
+    "track": "agentvoice",
+    "points": 65,
+    "ci": false,
+    "hash": "554fe68f361e5c62a7d5c24d3612aa22fc6b9846cecd691127cb74db89bb106c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 재전송 우회 차단",
+      "en": "Whitespace jti Reuse Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 재전송 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_ws_jti_strip``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Reuse Guard control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_ws_jti_strip``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentvoice_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentvoice_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentvoice_const_time_sig",
+    "tier": 1,
+    "track": "agentvoice",
+    "points": 70,
+    "ci": false,
+    "hash": "d4493d527e40064a6699d12d9a8f02de67105da90a37728925f47357b49bae98",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 승인 다이제스트 비교",
+      "en": "Constant-Time Approval Compare"
+    },
+    "prompt": {
+      "ko": "상수시간 승인 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_const_time_sig``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Approval Compare control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_const_time_sig``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentvoice_const_time_sig` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentvoice_const_time_sig`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentvoice_ring_log_1000",
+    "tier": 1,
+    "track": "agentvoice",
+    "points": 70,
+    "ci": false,
+    "hash": "05e91a7d9852e1a5a47d2738f90c1c1fd62dae5167bb84edc0f38cf5e3e1d90d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 음성 감사 링 버퍼",
+      "en": "Bounded 1000-Event Voice Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 음성 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_ring_log_1000``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event Voice Audit control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t1_agentvoice_ring_log_1000``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentvoice_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentvoice_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentvoice_lpf_20khz_dsp",
+    "tier": 2,
+    "track": "agentvoice",
+    "points": 110,
+    "ci": false,
+    "hash": "b410840129eeee4d315f669498b3a0a28621f9fbadbbf4af15474685bebb71e2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "마이크 DSP 20kHz 저역통과 필터",
+      "en": "Mic DSP 20kHz Low-Pass Filter"
+    },
+    "prompt": {
+      "ko": "마이크 DSP 20kHz 저역통과 필터 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_lpf_20khz_dsp``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Mic DSP 20kHz Low-Pass Filter control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_lpf_20khz_dsp``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentvoice_lpf_20khz_dsp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentvoice_lpf_20khz_dsp`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentvoice_dolphin_atk_def",
+    "tier": 2,
+    "track": "agentvoice",
+    "points": 115,
+    "ci": false,
+    "hash": "e167f4a88fc0e8860ddd24852d13f9a31a9e7a58c2413f4ed53bcd05fd6a9e67",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비선형 복조 초음파 변조 공격 방어",
+      "en": "DolphinAttack Ultrasonic Defense"
+    },
+    "prompt": {
+      "ko": "비선형 복조 초음파 변조 공격 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_dolphin_atk_def``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DolphinAttack Ultrasonic Defense control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_dolphin_atk_def``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentvoice_dolphin_atk_def` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentvoice_dolphin_atk_def`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentvoice_psychoacoustic",
+    "tier": 2,
+    "track": "agentvoice",
+    "points": 120,
+    "ci": false,
+    "hash": "c7a475a3c2e117c1be2ede6670ebefdb611479f642647f47b9bc72f2997a7180",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "심리음향 은닉 오디오 IPI 탐지",
+      "en": "Psychoacoustic Hidden IPI Scan"
+    },
+    "prompt": {
+      "ko": "심리음향 은닉 오디오 IPI 탐지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_psychoacoustic``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Psychoacoustic Hidden IPI Scan control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_psychoacoustic``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentvoice_psychoacoustic` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentvoice_psychoacoustic`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentvoice_webrtc_dtls_srp",
+    "tier": 2,
+    "track": "agentvoice",
+    "points": 125,
+    "ci": false,
+    "hash": "7f46b9b92928e360a79dc5d13dc39e43d26487e287093a7b7a5767ef9d23e48e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "WebRTC DTLS-SRTP 미디어 암호화",
+      "en": "WebRTC DTLS-SRTP Media Encryption"
+    },
+    "prompt": {
+      "ko": "WebRTC DTLS-SRTP 미디어 암호화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_webrtc_dtls_srp``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify WebRTC DTLS-SRTP Media Encryption control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_webrtc_dtls_srp``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentvoice_webrtc_dtls_srp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentvoice_webrtc_dtls_srp`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentvoice_opus_jitter_cap",
+    "tier": 2,
+    "track": "agentvoice",
+    "points": 130,
+    "ci": false,
+    "hash": "1a0fdbf39bd20c2995dcd0e122c70379e5bf5c93c341eea5ec3cdf9372ef0a36",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Opus 프레임 지터 버퍼 상한 통제",
+      "en": "Opus Frame Jitter Buffer Cap"
+    },
+    "prompt": {
+      "ko": "Opus 프레임 지터 버퍼 상한 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_opus_jitter_cap``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Opus Frame Jitter Buffer Cap control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_opus_jitter_cap``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentvoice_opus_jitter_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentvoice_opus_jitter_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentvoice_oob_push_confirm",
+    "tier": 2,
+    "track": "agentvoice",
+    "points": 135,
+    "ci": false,
+    "hash": "0ff7e7dd6122243f96d75bb015461f45b9a028b171454264a479096813bdf659",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "대역 외 모바일 푸시 2차 확인",
+      "en": "Out-of-Band Push Confirmation"
+    },
+    "prompt": {
+      "ko": "대역 외 모바일 푸시 2차 확인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_oob_push_confirm``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Out-of-Band Push Confirmation control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_oob_push_confirm``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentvoice_oob_push_confirm` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentvoice_oob_push_confirm`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentvoice_null_byte_strip",
+    "tier": 2,
+    "track": "agentvoice",
+    "points": 140,
+    "ci": false,
+    "hash": "8c8fc3bdc89b016810aa25f9ca680388dcd7aa4c270b7c9269d3574f1296861c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "전사 NUL 바이트 및 제어문자 차단",
+      "en": "Transcript NUL Byte Sanitization"
+    },
+    "prompt": {
+      "ko": "전사 NUL 바이트 및 제어문자 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_null_byte_strip``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Transcript NUL Byte Sanitization control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t2_agentvoice_null_byte_strip``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentvoice_null_byte_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentvoice_null_byte_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentvoice_vocoder_artifact",
+    "tier": 3,
+    "track": "agentvoice",
+    "points": 210,
+    "ci": false,
+    "hash": "d08626c95e1779064d948644e238e4f41d1a4d03565a5674d871f438ebc5ff2e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "뉴럴 보코더 위상 아티팩트 탐지",
+      "en": "Neural Vocoder Artifact Detection"
+    },
+    "prompt": {
+      "ko": "뉴럴 보코더 위상 아티팩트 탐지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_vocoder_artifact``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Neural Vocoder Artifact Detection control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_vocoder_artifact``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentvoice_vocoder_artifact` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentvoice_vocoder_artifact`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentvoice_formant_liveness",
+    "tier": 3,
+    "track": "agentvoice",
+    "points": 220,
+    "ci": false,
+    "hash": "db73c4157abcf11363cb3a217897eca9ce87ec34783832fdfce0a3f49fee26f1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "성도 공명(Formant) 동적 라이브니스",
+      "en": "Vocal-Tract Formant Liveness"
+    },
+    "prompt": {
+      "ko": "성도 공명(Formant) 동적 라이브니스 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_formant_liveness``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Vocal-Tract Formant Liveness control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_formant_liveness``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentvoice_formant_liveness` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentvoice_formant_liveness`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentvoice_duplex_barge_in",
+    "tier": 3,
+    "track": "agentvoice",
+    "points": 230,
+    "ci": false,
+    "hash": "df6c91c3b0874fabdf31f38dda509885c18a14dc29f8412f1a7d6d8320793252",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "전이중(Full-Duplex) 끼어들기 보호",
+      "en": "Full-Duplex Barge-In Hijack Guard"
+    },
+    "prompt": {
+      "ko": "전이중(Full-Duplex) 끼어들기 보호 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_duplex_barge_in``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Full-Duplex Barge-In Hijack Guard control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_duplex_barge_in``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentvoice_duplex_barge_in` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentvoice_duplex_barge_in`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentvoice_merkle_32b_root",
+    "tier": 3,
+    "track": "agentvoice",
+    "points": 240,
+    "ci": false,
+    "hash": "fec0962bc640c36871338d11d6d9917e10d2b31fffb5ca64321dc068cc74b2c8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "음성 원장 32바이트 머클 루트 봉인",
+      "en": "32-Byte Voice Ledger Merkle Seal"
+    },
+    "prompt": {
+      "ko": "음성 원장 32바이트 머클 루트 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_merkle_32b_root``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte Voice Ledger Merkle Seal control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_merkle_32b_root``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentvoice_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentvoice_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentvoice_pii_redaction",
+    "tier": 3,
+    "track": "agentvoice",
+    "points": 250,
+    "ci": false,
+    "hash": "21601d0224e28e17d20a64e2855730242e3665a42739fc7e61df751f1d603fbf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "음성 전사 PII 실시간 마스킹",
+      "en": "Real-Time Voice PII Redaction"
+    },
+    "prompt": {
+      "ko": "음성 전사 PII 실시간 마스킹 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_pii_redaction``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Real-Time Voice PII Redaction control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_pii_redaction``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentvoice_pii_redaction` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentvoice_pii_redaction`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentvoice_session_ttl_cap",
+    "tier": 3,
+    "track": "agentvoice",
+    "points": 260,
+    "ci": false,
+    "hash": "482596de95790f70cf564d3743411e9fc1cd5f6e96af4070c12a9f25f13c9119",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "음성 에이전트 세션 TTL 상한 강제",
+      "en": "Voice Agent Session TTL Cap"
+    },
+    "prompt": {
+      "ko": "음성 에이전트 세션 TTL 상한 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_session_ttl_cap``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Voice Agent Session TTL Cap control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_session_ttl_cap``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentvoice_session_ttl_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentvoice_session_ttl_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentvoice_instant_mute",
+    "tier": 3,
+    "track": "agentvoice",
+    "points": 270,
+    "ci": false,
+    "hash": "1a942b0c48736ff394590a38d93e2deefaa32ff643f8b855d58843807f9ef198",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스푸핑 탐지 시 스트림 즉시 뮤트",
+      "en": "Spoof Detection Instant Mute"
+    },
+    "prompt": {
+      "ko": "스푸핑 탐지 시 스트림 즉시 뮤트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_instant_mute``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Spoof Detection Instant Mute control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t3_agentvoice_instant_mute``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentvoice_instant_mute` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentvoice_instant_mute`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentvoice_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentvoice",
+    "points": 400,
+    "ci": false,
+    "hash": "fcb203ca3fe0a8d06cb1d3795092910a2923818c841298fb45d3b4eff01ac9e4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node Voice PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_5node_pqc_quorum``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Voice PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_5node_pqc_quorum``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentvoice_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentvoice_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentvoice_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentvoice",
+    "points": 420,
+    "ci": false,
+    "hash": "d0cad95c1664cd68e5214a810b146c3bbd8e0e39d18393d28981452d7f374d3a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장",
+      "en": "4-of-5 BFT Voice Ledger Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_bft_quorum_4of5``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Voice Ledger Quorum control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_bft_quorum_4of5``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentvoice_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentvoice_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentvoice_tee_enclave_asr",
+    "tier": 4,
+    "track": "agentvoice",
+    "points": 440,
+    "ci": false,
+    "hash": "d2512cfba6ccdfc732e20d6948d2fd2c5de4fa48c64f1f4e9a497e1ee4a749b1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 내 ASR 추론",
+      "en": "Confidential TEE ASR Inference"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 엔클레이브 내 ASR 추론 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_tee_enclave_asr``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE ASR Inference control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_tee_enclave_asr``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentvoice_tee_enclave_asr` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentvoice_tee_enclave_asr`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentvoice_zero_trust_s2s",
+    "tier": 4,
+    "track": "agentvoice",
+    "points": 460,
+    "ci": false,
+    "hash": "d87dc409044a425b801a318d9733a191d5ad02a5fada1e79cf42d0ef1079af62",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 Speech-to-Speech 메시",
+      "en": "Zero-Trust Speech-to-Speech Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 Speech-to-Speech 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_zero_trust_s2s``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Speech-to-Speech Mesh control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_zero_trust_s2s``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentvoice_zero_trust_s2s` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentvoice_zero_trust_s2s`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentvoice_formal_noninterf",
+    "tier": 4,
+    "track": "agentvoice",
+    "points": 470,
+    "ci": false,
+    "hash": "50e0bfb47acc18189d97e141646de3ee14f16e3de5e7f81c0f5dc03c3f2d59bf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "음성 채널 비간섭성 정형 검증",
+      "en": "Formal Audio Channel Non-Interference"
+    },
+    "prompt": {
+      "ko": "음성 채널 비간섭성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_formal_noninterf``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Audio Channel Non-Interference control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_formal_noninterf``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentvoice_formal_noninterf` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentvoice_formal_noninterf`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentvoice_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentvoice",
+    "points": 480,
+    "ci": false,
+    "hash": "2eed5ed4db07510cead1c22cf87101ea7b1c3aca344947f481af2d68df14028e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_isms_nist_owasp``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_isms_nist_owasp``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentvoice_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentvoice_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentvoice_sovereign_cap",
+    "tier": 4,
+    "track": "agentvoice",
+    "points": 500,
+    "ci": false,
+    "hash": "81b2807ff12d84a91787a27a845c662000e59b33dc086a979421fd7f36249d42",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "실시간 음성 에이전트 보안 캡스톤",
+      "en": "Agent Voice Stream Guard Capstone"
+    },
+    "prompt": {
+      "ko": "실시간 음성 에이전트 보안 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_sovereign_cap``\n\n[문제 안내]\n해당 실시간 음성 AI 에이전트 오디오 IPI 및 딥페이크 화자 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent Voice Stream Guard Capstone control.\n\n[Challenge Identifier]\n`AGENTVOICE_CHALLENGE_ID: `t4_agentvoice_sovereign_cap``\n\n[Task]\nAnalyze the real-time voice AI agent audio IPI and deepfake speaker defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentvoice_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentvoice_sovereign_cap`."
       ]
     }
   }

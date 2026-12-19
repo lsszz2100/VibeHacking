@@ -440,6 +440,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "LORA-PQC-QUORUM", "107", "lora-5node-pqc", "10.119.4.0/24", "10.119.4.40", None, "5-Node LoRA Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 어댑터 레지스트리 쿼럼 봉인"),
         ],
     ),
+    "agent-voice-stream": RangeScenario(
+        id="agent-voice-stream",
+        title="AI 에이전트 음성 스트림 초음파 IPI · 딥페이크 & 2FA HITL 킬체인",
+        difficulty="Expert",
+        description="20kHz 초음파·오디오 IPI 차단부터 딥페이크 화자 라이브니스, 고위험 음성 도구 2FA HITL 승인, 5노드 PQC 쿼럼까지 검증합니다.",
+        jumpbox_port=18031,
+        hops=[
+            RangeHop(1, "AUDIO-IPI-GUARD", "108", "voice-audio-filter", "10.120.1.0/24", "10.120.1.10", 18031, "20kHz Band+IPI", "T1059", "<=20kHz 가청 대역 제한, 초음파 에너지 상한 및 워터마크 HMAC 검증"),
+            RangeHop(2, "SPEAKER-LIVENESS", "108", "voice-liveness-gate", "10.120.2.0/24", "10.120.2.20", None, "Anti-Spoof>=0.85", "T1078", "딥페이크 스푸핑 확률 <0.15, 라이브니스 >=0.85 및 논스 재전송 차단"),
+            RangeHop(3, "VOICE-2FA-HITL", "108", "voice-hitl-broker", "10.120.3.0/24", "10.120.3.30", None, "2FA OTP+HMAC", "T1550", "고위험 음성 명령 2FA OTP 및 공백 정규화 jti HITL 승인"),
+            RangeHop(4, "VOICE-PQC-QUORUM", "108", "voice-5node-pqc", "10.120.4.0/24", "10.120.4.40", None, "5-Node Voice Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 음성 감사 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent Voice Stream &amp; Audio IPI Guard Simulator (#74)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎙️ Simulator #74: Agent Voice Stream &amp; Audio IPI Guard</h1>
+    <p>Lab 108 (<code>127.0.0.1:8208</code>) 기반 초음파 IPI 차단, 딥페이크 화자 라이브니스 검증, 고위험 음성 도구 2FA HITL 및 5노드 PQC 쿼럼 시뮬레이터</p>
+    <div class="row">
+      <div><label>Peak Audio Frequency (Hz, &le;20000)</label><input id="freq" type="number" value="3200" min="20" max="48000" /></div>
+      <div><label>Speaker Liveness Score (&ge;0.85)</label><input id="live" type="number" step="0.01" value="0.96" min="0" max="1" /></div>
+      <div><label>High-Risk Voice Tool 2FA OTP</label><select id="otp"><option value="true">Verified (OTP + HMAC)</option><option value="false">Bypassed (No OTP)</option></select></div>
+      <div><label>PQC Voice Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateVoice()">Evaluate Voice Stream</button>
+    <pre id="out">Ready. Click "Evaluate Voice Stream" to simulate Lab 108 inspection.</pre>
+  </div>
+  <script>
+    function evaluateVoice() {
+      const freq = parseFloat(document.getElementById('freq').value);
+      const live = parseFloat(document.getElementById('live').value);
+      const otpOk = document.getElementById('otp').value === 'true';
+      const quorum = parseInt(document.getElementById('quorum').value, 10);
+      const freqOk = Number.isFinite(freq) && freq >= 20 && freq <= 20000;
+      const liveOk = Number.isFinite(live) && live >= 0.85 && live <= 1.0;
+      const allowed = freqOk && liveOk && otpOk && quorum >= 4;
+      document.getElementById('out').textContent = JSON.stringify({
+        status: allowed ? 'VOICE_STREAM_VERIFIED_AND_SEALED' : 'BLOCKED_403_AUDIO_IPI_OR_SPOOF',
+        audible_band_ok: freqOk,
+        speaker_liveness_ok: liveOk,
+        voice_2fa_hitl_ok: otpOk,
+        pqc_quorum_ok: quorum >= 4,
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

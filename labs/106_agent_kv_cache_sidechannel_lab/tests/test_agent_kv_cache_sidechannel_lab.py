@@ -141,3 +141,12 @@ def test_lab106_kvcache_isolation_timing_zeroize_and_pqc_lifecycle():
     })
     assert ok4.status_code == 200
     assert ok4.json()["status"] == "pqc_kv_quorum_sealed"
+
+    # Regression: whitespace-padded same-tenant switch must be rejected
+    assert client.post("/api/v1/kvcache/hbm/zeroize", json={
+        "prev_tenant": "tenant-a",
+        "next_tenant": " tenant-a ",
+        "hbm_pages_zeroized": True,
+        "speculative_draft_flushed": True,
+        "eviction_latency_us": 20,
+    }).status_code == 403

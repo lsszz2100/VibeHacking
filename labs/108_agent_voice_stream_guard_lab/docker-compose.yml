@@ -1,0 +1,7 @@
+services:
+  agent-voice-stream-guard-lab:
+    build: .
+    container_name: vhack_lab_108_agent_voice_stream_guard
+    ports:
+      - "127.0.0.1:8208:8208"
+    restart: unless-stopped

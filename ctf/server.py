@@ -1920,6 +1920,66 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "인제스천 HMAC 프로비넌스/IPI 차단, 크로스-테넌트 ACL·임베딩 노름 가드, 장기 메모리 머클 체인 후 5노드 PQC 증명을 완료하세요."}
                 ],
             },
+            "LAB104_AGENT_IDENTITY_OIDC": {
+                "id": "LAB104_AGENT_IDENTITY_OIDC",
+                "title": "AgentIdentityOidcDelegationLab: OIDC-A Identity & SPIFFE Zero Trust",
+                "category": "zerotrust",
+                "initial_points": 500,
+                "flag": "FLAG{LAB104_AGENT_IDENTITY_OIDC_CAPSTONE_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "OIDC-A act/may_act 3홉 위임·jti 리플레이 차단, DPoP/SPIFFE 바인딩, 스코프 축소 후 5노드 PQC 신원 쿼럼을 완료하세요."}
+                ],
+            },
+            "LAB105_AGENT_TOOL_EGRESS_FW": {
+                "id": "LAB105_AGENT_TOOL_EGRESS_FW",
+                "title": "AgentToolEgressFirewallLab: Agent Tool & Egress Firewall",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{LAB105_AGENT_TOOL_EGRESS_FW_CAPSTONE_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "도구 인자 IPI/메타문자 필터, 사설망/IMDS SSRF 차단, HITL HMAC-SHA256 승인 후 5노드 PQC 감사 원장을 봉인하세요."}
+                ],
+            },
+            "LAB106_AGENT_KV_CACHE": {
+                "id": "LAB106_AGENT_KV_CACHE",
+                "title": "AgentKvCacheSidechannelLab: KV-Cache Isolation & Side-Channel",
+                "category": "confidential",
+                "initial_points": 500,
+                "flag": "FLAG{LAB106_AGENT_KV_CACHE_SIDECHANNEL_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "테넌트 KV 프리픽스 솔트 격리, 64토큰 패딩/2ms 지터 정규화, HBM 제로화/드래프트 플러시 후 5노드 PQC 쿼럼을 완료하세요."}
+                ],
+            },
+            "LAB107_AGENT_LORA_SUPPLY_CHAIN": {
+                "id": "LAB107_AGENT_LORA_SUPPLY_CHAIN",
+                "title": "AgentLoraAdapterSupplyChainLab: LoRA Adapter Zero-Trust Supply Chain",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{LAB107_AGENT_LORA_SUPPLY_CHAIN_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "SafeTensors 서명·베이스 핀닝, 병합 Rank/Alpha/L2 백도어 차단, 멀티테넌트 VRAM 슬롯 제로화 후 5노드 PQC 쿼럼을 완료하세요."}
+                ],
+            },
+            "LAB108_AGENT_VOICE_STREAM": {
+                "id": "LAB108_AGENT_VOICE_STREAM",
+                "title": "AgentVoiceStreamGuardLab: Voice Stream & Audio IPI Defense",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{LAB108_AGENT_VOICE_STREAM_GUARD_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "비가청 초음파 IPI 차단, 딥페이크 화자 라이브니스 검증, 음성 도구 2FA HITL 승인 후 5노드 PQC 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

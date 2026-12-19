@@ -6,8 +6,8 @@
 
 ## 1. 프로젝트 개요 및 현재 상태 (Current Status)
 
-- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 519개 챕터)
-  - **76대 심층 인제스천 챕터 완비**:
+- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 520개 챕터)
+  - **77대 심층 인제스천 챕터 완비**:
     1. `02_Network_Hacking/07_practical_packet_analysis_deepdive.md` (Wireshark 심층 해부, 패킷 분석, DNS 터널링, TLS 복호화)
     2. `06_Malware_Analysis/08_advanced_pdf_maldoc_structure_analysis_deepdive.md` (PDF 바이너리 객체, OLE/CFBF 매크로, CVE-2017-11882, CVE-2021-40444, 힙 스프레이)
     3. `06_Malware_Analysis/09_python_malware_analysis_automation_deepdive.md` (파이썬 오픈소스 기반 정적/동적 악성코드 분석 자동화, pefile/peframe, Shannon 엔트로피 패킹 판별, YARA 시그니처 룰셋, Cuckoo 가상 샌드박스 API 후킹 및 안티 분석 회피 무력화)
@@ -50,7 +50,8 @@
     50. `69_LLM_Security/09_agentic_commerce_and_delegated_payment_security_deepdive.md` (AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 심층 분석: OAuth 2.0 RAR RFC 9396, DPoP RFC 9449, `NaN`/`Inf` 한도 우회 방어, TOCTOU 가격 변조 차단, 웹훅 멱등성 및 `X25519_MLKEM768` + `ML-DSA-87` 원장 증명)
   - **75개 전 챕터 웹 뷰어 / 온라인 리더 포털 구축**: Docsify 기반 다크 테마 웹 리더(`index.html`, `docs/`, `docs/vendor/` 오프라인 자산화 완비), `vhack docs [--port 3000]` 로컬 포털 CLI 완비
   - **75개 전 섹션 README.md 인덱스 동기화 완비**: [tools/sync_section_readmes.py](tools/sync_section_readmes.py)를 통한 자동 동기화 (26개 섹션 목차 테이블 코드 누출 전면 정제 완료)
-- **인터랙티브 실습 랩 (Docker Labs)**: **총 107개 골든 실전 랩 완비** (`labs/01` ~ `labs/107`)
+- **인터랙티브 실습 랩 (Docker Labs)**: **총 108개 골든 실전 랩 완비** (`labs/01` ~ `labs/108`)
+  - **Lab 108 (AgentVoiceStreamGuardLab)**: AI 에이전트 음성 스트림 & 오디오 IPI 방어 랩 (포트: `8208`, `127.0.0.1` 루프백 격리)
   - **Lab 107 (AgentLoraAdapterSupplyChainLab)**: AI 에이전트 LoRA 어댑터 무결성 & 가중치 제로 트러스트 랩 (포트: `8207`, `127.0.0.1` 루프백 격리)
   - **Lab 106 (AgentKvCacheSidechannelLab)**: AI 에이전트 KV-Cache 테넌트 격리 & 추론 측채널 방어 랩 (포트: `8206`, `127.0.0.1` 루프백 격리)
   - **Lab 105 (AgentToolEgressFirewallLab)**: AI 에이전트 실시간 도구·이그레스 방화벽 & HITL 승인 가드 랩 (포트: `8205`, `127.0.0.1` 루프백 격리)
@@ -143,8 +144,8 @@
   - **Lab 66 (AiSandboxEscapeSupplyChainLab)**: AI 에이전트 샌드박스 탈출 & 공급망 패키지 격리 방어 실전 랩 (포트: `8066`, `127.0.0.1` 루프백 격리, Stage 1: 악성 PyPI Typosquatting 공급망 패키지 주입 vs SHA-256 해시 락파일 & 무결성 오딧, Stage 2: sys.modules 오염 및 런타임 몽키패치 탈취 vs 런타임 무결성 가드 & 불변 모듈 봉쇄, Stage 3: Python ctype/ptrace 기반 샌드박스 탈출 메모리 오염 vs 엄격 Seccomp-BPF & Landlock LSM 프로세스 격리, Stage 4: 사이드채널 기반 외부 C2 데이터 유출 vs 제로 트러스트 egress 방화벽 & 감사 로깅 4단계 구축)
   - **Lab 67 (ConfidentialAiInferenceLab)**: 기밀 AI 추론 & 하드웨어 TEE 원격 증명/가중치 보호/캐시 부채널 방어 실전 랩 (포트: `8067`, `127.0.0.1` 루프백 격리, Stage 1: 비보호 호스트 메모리 내 평문 신경망 가중치 탈취 vs AES-256-GCM TEE 봉인 및 메모리 암호화, Stage 2: 가짜 원격 증명 보고서 위조 vs 하드웨어 기반 Quote/PCR 서명 및 EPID/ECDSA 암호 검증, Stage 3: Flush+Reload 캐시 타이밍 부채널 추론 토큰 스누핑 vs 불리언 마스킹 활성화 텐서 & 캐시 노이즈 지터링, Stage 4: 악성 가중치 변조 공급망 주입 vs hmac.compare_digest 상수 시간 해시 검증 & 불변 락 4단계 구축)
   - **Lab 68 (AutonomousAgentSwarmLab)**: 자율 멀티에이전트 스웜 침투 협업 & 비잔틴 분산 방어 실전 랩 (포트: `8068`, `127.0.0.1` 루프백 격리, Stage 1: 사칭 워커 에이전트 무단 RPC 등록 시도 vs X.509 mTLS 및 SPIFFE ID 신원 고정 검증, Stage 2: 스웜 비잔틴 고장 가중치 투표 오염 vs PBFT 3단계 합의 쿼럼 및 이상치 격리, Stage 3: 프롬프트 주입을 통한 공유 컨텍스트 윈도우 메모리 탈취 vs Linux Landlock LSM 무특권 네임스페이스 격리 및 불변 읽기전용 락, Stage 4: 워커 간 로컬 IPC 연쇄 횡적 이동 전파 vs Cilium Tetragon eBPF sys_enter_connect 실시간 감지 및 0ms SIGKILL 즉시 사살 4단계 구축)
-- **브라우저 & 터미널 워게임**: **총 119개 트랙 / 4,165문제 돌파** (`wargame/index.html`, HUD `0/4165`, `vhack play`)
-  - **터미널 네이티브 워게임 클라이언트 (`vhack play`)**: 119개 트랙 로드맵, 문제 검색, 지문/힌트 열람, 플래그 제출 및 로컬 진행도(`~/.vhack_wargame_progress.json`, `0o600` 권한 보호) 자동 저장 완비
+- **브라우저 & 터미널 워게임**: **총 120개 트랙 / 4,200문제 돌파** (`wargame/index.html`, HUD `0/4200`, `vhack play`)
+  - **터미널 네이티브 워게임 클라이언트 (`vhack play`)**: 120개 트랙 로드맵, 문제 검색, 지문/힌트 열람, 플래그 제출 및 로컬 진행도(`~/.vhack_wargame_progress.json`, `0o600` 권한 보호) 자동 저장 완비
   - **PWA 및 오프라인 지원 완비**: `manifest.json`, `sw.js` 서비스 워커 적용 및 데스크톱/모바일 앱 설치 지원
   - **워게임 UX 기능 고도화**: 진행도 JSON 파일 백업/복원(`export json`, `import [file]`, 💾/📂 버튼), 10대 요원 업적/뱃지 시스템(`badges` 명령어, 🏆 HUD 버튼 및 모달 팝업, CRT 토스트 알림) 완비
   - **Web Audio API 8-bit 치프튠 사운드 FX 엔진**: 브라우저 사운드 합성 탑재
@@ -1026,6 +1027,11 @@ node wargame/scripts/solve-derivable.js
   - **Docsify 웹 뷰어 플러그인 고도화**: Mermaid 10 실시간 다이어그램 렌더링, `docsify-pagination` 챕터 이동 네비게이션, `docsify-copy-code` 코드 복사, `zoom-image` 이미지 확대, 상단 고정 네비게이션 바 & 실습 랩/워게임 원클릭 연동 배너 배치
   - **17개 랩 124개 무결성 테스트 통과**: `vhack lab test --all` -> 17개 랩 124개 테스트 100% All Green, 전체 Pytest 127개 테스트 통과
   - **원격 저장소 동기화**: `main` 브랜치 커밋(`64e82c1`, `4f0fdfc`) 원격 저장소(`https://github.com/lsszz2100/VibeHacking.git`) 푸시 완료
+- **2026-12-19 (v2.56.0 — 108번째 골든 랩 · 77대 심층 인제스천 · AI 에이전트 음성 스트림 & 오디오 IPI 방어 / CTF·회귀테스트·e-Book·전사 감사 완결 — 520챕터 · 108랩 · 120트랙 / 4,200제 · 74시뮬레이터)**:
+  - **코드리뷰 · 보안점검 · CTF 정합성 교정**: `ctf/server.py`에 누락되어 있던 Lab 104~108 CTF 챌린지(`LAB104_AGENT_IDENTITY_OIDC`, `LAB105_AGENT_TOOL_EGRESS_FW`, `LAB106_AGENT_KV_CACHE`, `LAB107_AGENT_LORA_SUPPLY_CHAIN`, `LAB108_AGENT_VOICE_STREAM`) 일괄 등록; Labs 104~106 공백 `jti`/인자 키/공백 테넌트 회귀 테스트 추가
+  - **Lab 108 `AgentVoiceStreamGuardLab` 신설**: `labs/108_agent_voice_stream_guard_lab/` (`<=20kHz` 가청 대역·초음파 에너지 `<=0.05`·전사 IPI/워터마크 HMAC, 딥페이크 라이브니스 `>=0.85`·스푸핑 `<0.15`·논스 재전송 차단, 고위험 음성 도구 2FA OTP·공백 정규화 `jti` HITL, `X25519_MLKEM768` + `ML-DSA-87` 5노드 쿼럼, 포트 `8208`, `127.0.0.1` 루프백 격리, non-root Dockerfile)
+  - **교재 520챕터(77대 심층 인제스천) & 워게임 120트랙 / 4,200제 · Simulator #74 완비**: `69_LLM_Security/29_agent_voice_stream_and_audio_ipi_guard_deepdive.md`, Track 120 `agentvoice` (`tools/add_track_120_agentvoice.py`), `wargame/simulators/agent_voice_sim.html` 신설 및 4대 사전 감사 게이트 통과
+  - **전사 연동 · 산출물 · 전수 검증**: `vhack.py`(`VERSION="2.56.0"`, 108포트 진단), `labs/solvers.py`, `portal/server.py`, `tools/report_generator.py`, `tools/team_drill_runner.py`, `tools/cyber_range.py`(`agent-voice-stream`), `tools/soc_arena.py`(`agent-voice-breach`), `tools/patch_arena.py`(`agent-voice-guard`), `tools/ai_duel_arena.py`, `build/books/vibe-hacking-curriculum-v2.56.0.{md,html}`, `reports/v2.56.0_enterprise_audit.{md,json}`, `release/v2.56.0/` 오프라인 번들 완비
 - **2026-12-19 (v2.55.0 — 107번째 골든 랩 · 76대 심층 인제스천 · AI 에이전트 LoRA 어댑터 무결성 & 가중치 제로 트러스트 / 코드리뷰·보안하드닝·리팩터링 완결 — 519챕터 · 107랩 · 119트랙 / 4,165제 · 73시뮬레이터)**:
   - **코드리뷰 · 보안점검 · 리팩터링 · 버그수정**: `tools/check_repo_integrity.py` AST 스캔을 디렉터리 프루닝(`os.walk` + `SKIP_DIRS`)으로 최적화; `tools/repo_stats.py` 폴백 버전 `2.55.0` 현행화; `labs/104_agent_identity_oidc_delegation_lab/app/main.py` `sub`/`jti`/`ath`/`dpop_jti` 공백 제거(Whitespace 리플레이 우회 차단); `labs/105_agent_tool_egress_firewall_lab/app/main.py` `jti` 공백 정규화 및 인자 키/CRLF/NUL 바이트 인젝션 차단 강화; `labs/106_agent_kv_cache_sidechannel_lab/app/main.py` `prev_tenant.strip() != next_tenant.strip()` 테넌트 스위칭 비교 강화
   - **Lab 107 `AgentLoraAdapterSupplyChainLab` 신설**: `labs/107_agent_lora_supply_chain_lab/` (`safetensors` 전용 포맷, 베이스 모델 SHA-256 핀닝·HMAC-SHA256 서명, Rank<=64·유한 Alpha<=2.0·L2 델타<=5.0·백도어 트리거<0.35 병합 가드, `lora-{tenant}` 격리 및 `<=100us` VRAM 슬롯 제로화, `X25519_MLKEM768` + `ML-DSA-87` 5노드 쿼럼, 포트 `8207`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 단위 테스트 통과)

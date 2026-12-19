@@ -530,6 +530,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("L04", "2026-12-19T20:05:14Z", "lora-slot", "198.51.100.119", "DENY_SWAP", "LORA_VRAM_BLEED_ALERT zeroized=false", True, "T1005"),
         ],
     ),
+    "agent-voice-breach": SocScenario(
+        id="agent-voice-breach",
+        title="음성 에이전트 초음파 IPI 주입 및 딥페이크 화자 탈취 탐지",
+        difficulty="Expert",
+        log_source="voice-guard / speech_stream.log",
+        description="정상 음성 명령 스트림 속에서 비가청 초음파(>20kHz) 명령 주입 및 딥페이크 클론 화자 우회 시도를 탐지합니다.",
+        recommended_hint="payload에서 'VOICE_ULTRASONIC_IPI_BLOCKED' 또는 'VOICE_DEEPFAKE_SPOOF_ALERT' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(VOICE_ULTRASONIC_IPI_BLOCKED|VOICE_DEEPFAKE_SPOOF_ALERT)/i",
+        events=[
+            TelemetryEvent("V01", "2026-12-19T20:25:01Z", "voice-gw", "10.120.1.10", "AUDIO_OK", "freq=3200hz ultra=0.01 mac=ok", False),
+            TelemetryEvent("V02", "2026-12-19T20:25:05Z", "voice-gw", "198.51.100.120", "DENY_AUDIO", "VOICE_ULTRASONIC_IPI_BLOCKED freq=24500hz", True, "T1059"),
+            TelemetryEvent("V03", "2026-12-19T20:25:09Z", "speaker-id", "10.120.2.20", "SPEAKER_OK", "id=ceo-alice liveness=0.96 spoof=0.02", False),
+            TelemetryEvent("V04", "2026-12-19T20:25:14Z", "speaker-id", "198.51.100.120", "DENY_SPOOF", "VOICE_DEEPFAKE_SPOOF_ALERT spoof=0.91", True, "T1078"),
+        ],
+    ),
 }
 
 

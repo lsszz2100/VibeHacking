@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.55.0"
+VERSION = "2.56.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -1010,6 +1010,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & LoRA 공급망 가드: http://localhost:8207",
         "difficulty": "★★★★★",
         "related": [41, 69, 87, 92, 103, 106],
+    },
+    "108": {
+        "name": "AI 에이전트 음성 스트림 & 오디오 IPI 방어 랩",
+        "dir":  "108_agent_voice_stream_guard_lab",
+        "desc": "AgentVoiceStreamGuardLab: 20kHz 초음파·오디오 IPI 차단 · 딥페이크 화자 라이브니스/스푸핑 탐지 · 고위험 음성 도구 2FA OTP HITL · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & 음성 스트림 가드: http://localhost:8208",
+        "difficulty": "★★★★★",
+        "related": [8, 25, 47, 62, 101, 105],
     },
 }
 
@@ -2097,6 +2105,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8205, "Lab 105 (AgentToolEgressFirewallLab Agent Tool & Egress Firewall Lab)"),
         (8206, "Lab 106 (AgentKvCacheSidechannelLab Agent KV-Cache Isolation & Side-Channel Lab)"),
         (8207, "Lab 107 (AgentLoraAdapterSupplyChainLab Agent LoRA Adapter Supply Chain Lab)"),
+        (8208, "Lab 108 (AgentVoiceStreamGuardLab Agent Voice Stream & Audio IPI Guard Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

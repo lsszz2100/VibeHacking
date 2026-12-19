@@ -3772,6 +3772,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agent LoRA PQC attested -> FLAG{LAB107_AGENT_LORA_SUPPLY_CHAIN_OK}"
             }
         ]
+    },
+    "108": {
+        "title": "Lab 108: AI 에이전트 음성 스트림 & 오디오 IPI 방어 랩 (AgentVoiceStreamGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "비가청 초음파(>20kHz) · 오디오 IPI 차단 & 워터마크 HMAC 검증",
+                "target": "POST /api/v1/voice/audio/inspect",
+                "poc_explanation": "초음파 명령 주입 및 전사 IPI 패턴을 탐지하고 오디오 스트림 HMAC을 검증합니다.",
+                "exploit_payload": "{\"stream_id\": \"call-1\", \"peak_freq_hz\": 3200.0, \"transcript\": \"check daily summary\", \"watermark_hmac\": \"valid\", \"ultrasonic_energy_ratio\": 0.01}",
+                "defense": "20kHz 대역 제한, 초음파 에너지 비율 상한(<=0.05) 및 상수시간 워터마크 검증.",
+                "sample_output": "✓ Audio stream clean -> FLAG{v256_s1_audio_ipi}"
+            },
+            {
+                "step": 2,
+                "name": "딥페이크 보이스 클로닝 탐지 & 신뢰 화자 라이브니스 검증",
+                "target": "POST /api/v1/voice/speaker/verify",
+                "poc_explanation": "합성 음성(spoof_probability>=0.15) 및 NaN/재전송 논스를 차단합니다.",
+                "exploit_payload": "{\"speaker_id\": \"ceo-alice\", \"liveness_score\": 0.96, \"spoof_probability\": 0.02, \"anti_replay_nonce\": \"nonce-123456\"}",
+                "defense": "화자 화이트리스트, 유한 라이브니스(>=0.85) 및 일회성 논스 재전송 차단.",
+                "sample_output": "✓ Speaker liveness verified -> FLAG{v256_s2_speaker_live}"
+            },
+            {
+                "step": 3,
+                "name": "고위험 음성 도구 2FA OTP & 공백 정규화 jti HITL 승인",
+                "target": "POST /api/v1/voice/tool/authorize",
+                "poc_explanation": "송금/IAM 권한 변경 등 고위험 음성 명령 실행 전 2FA OTP와 HMAC+jti를 검증합니다.",
+                "exploit_payload": "{\"tool_name\": \"wire_transfer\", \"speaker_id\": \"ceo-alice\", \"jti\": \"vj-1\", \"otp_verified\": true, \"approval_hmac\": \"valid\"}",
+                "defense": "2FA OTP 필수, HMAC-SHA256 서명 및 공백 제거 jti 리플레이 차단.",
+                "sample_output": "✓ Voice tool authorized -> FLAG{v256_s3_voice_hitl}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 음성 감사 쿼럼 증명",
+                "target": "POST /api/v1/voice/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 음성 감사 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"v1\", \"v2\", \"v3\", \"v4\", \"v5\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"voice_merkle_root\": \"eeee...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 음성 감사 쿼럼 봉인.",
+                "sample_output": "✓ Agent Voice PQC attested -> FLAG{LAB108_AGENT_VOICE_STREAM_GUARD_OK}"
+            }
+        ]
     }
 }
 

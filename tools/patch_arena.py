@@ -691,6 +691,27 @@ def guard_lora_adapter(fmt: str, sig_ok: bool, l2_delta: float, slot_zeroized: b
 ''',
         )
     ),
+    "agent-voice-guard": (
+        PatchChallenge(
+            id="agent-voice-guard",
+            title="AI 에이전트 음성 스트림 초음파 · 딥페이크 · 2FA OTP 가드 (CWE-287) 패치",
+            cwe="CWE-287",
+            difficulty="Expert",
+            description="guard_voice_stream(peak_freq_hz, liveness_score, otp_verified)가 peak_freq_hz가 유한하며 20.0 <= peak_freq_hz <= 20000.0, liveness_score가 유한하며 0.85 <= liveness_score <= 1.0, otp_verified is True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_voice_stream(peak_freq_hz: float, liveness_score: float, otp_verified: bool) -> bool:
+    return liveness_score >= 0.5
+''',
+            reference_patch='''import math
+
+def guard_voice_stream(peak_freq_hz: float, liveness_score: float, otp_verified: bool) -> bool:
+    if not (isinstance(peak_freq_hz, (int, float)) and not isinstance(peak_freq_hz, bool) and math.isfinite(peak_freq_hz) and 20.0 <= peak_freq_hz <= 20000.0):
+        return False
+    if not (isinstance(liveness_score, (int, float)) and not isinstance(liveness_score, bool) and math.isfinite(liveness_score) and 0.85 <= liveness_score <= 1.0):
+        return False
+    return otp_verified is True
+''',
+        )
+    ),
 }
 
 
@@ -1196,6 +1217,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_high_delta", ("safetensors", True, 9.5, True)),
             ("block_nan_delta", ("safetensors", True, float("nan"), True)),
             ("block_unzeroized_slot", ("safetensors", True, 2.1, False)),
+        ],
+    ),
+    "agent-voice-guard": (
+        "guard_voice_stream",
+        "guard_voice_stream(peak_freq_hz, liveness_score, otp_verified)",
+        "valid_voice_stream_request",
+        (3200.0, 0.96, True),
+        [
+            ("block_ultrasonic_freq", (24500.0, 0.96, True)),
+            ("block_nan_freq", (float("nan"), 0.96, True)),
+            ("block_low_liveness", (3200.0, 0.4, True)),
+            ("block_nan_liveness", (3200.0, float("nan"), True)),
+            ("block_missing_otp", (3200.0, 0.96, False)),
         ],
     ),
 }
