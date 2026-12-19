@@ -712,6 +712,25 @@ def guard_voice_stream(peak_freq_hz: float, liveness_score: float, otp_verified:
 ''',
         )
     ),
+    "agent-mcp-rugpull-guard": (
+        PatchChallenge(
+            id="agent-mcp-rugpull-guard",
+            title="AI 에이전트 MCP 스키마 핀닝 · 위험 점수 · 리소스 바인딩 가드 (CWE-345) 패치",
+            cwe="CWE-345",
+            difficulty="Expert",
+            description="guard_mcp_tool(schema_pinned, risk_score, resource_bound)가 schema_pinned is True, risk_score가 유한하며 0.0 <= risk_score <= 0.25, resource_bound is True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_mcp_tool(schema_pinned: bool, risk_score: float, resource_bound: bool) -> bool:
+    return schema_pinned or resource_bound
+''',
+            reference_patch='''import math
+
+def guard_mcp_tool(schema_pinned: bool, risk_score: float, resource_bound: bool) -> bool:
+    if schema_pinned is not True or resource_bound is not True:
+        return False
+    return isinstance(risk_score, (int, float)) and not isinstance(risk_score, bool) and math.isfinite(risk_score) and 0.0 <= risk_score <= 0.25
+''',
+        )
+    ),
 }
 
 
@@ -1230,6 +1249,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_low_liveness", (3200.0, 0.4, True)),
             ("block_nan_liveness", (3200.0, float("nan"), True)),
             ("block_missing_otp", (3200.0, 0.96, False)),
+        ],
+    ),
+    "agent-mcp-rugpull-guard": (
+        "guard_mcp_tool",
+        "guard_mcp_tool(schema_pinned, risk_score, resource_bound)",
+        "valid_mcp_tool_request",
+        (True, 0.05, True),
+        [
+            ("block_unpinned_schema", (False, 0.05, True)),
+            ("block_high_risk", (True, 0.85, True)),
+            ("block_nan_risk", (True, float("nan"), True)),
+            ("block_negative_risk", (True, -0.1, True)),
+            ("block_unbound_resource", (True, 0.05, False)),
         ],
     ),
 }

@@ -3813,6 +3813,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agent Voice PQC attested -> FLAG{LAB108_AGENT_VOICE_STREAM_GUARD_OK}"
             }
         ]
+    },
+    "109": {
+        "title": "Lab 109: AI 에이전트 동적 MCP Rug-Pull & OAuth 2.1 리소스 바인딩 방어 랩 (AgentMcpRugPullGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "동적 MCP 툴 스키마 SHA-256 핀닝 & IPI 변조(Rug-Pull) 차단",
+                "target": "POST /api/v1/mcp/schema/verify",
+                "poc_explanation": "초기 승인 이후 발생하는 MCP 툴 설명 변조(Rug-Pull) 및 <IMPORTANT> IPI 페이로드를 차단합니다.",
+                "exploit_payload": "{\"server_id\": \"mcp-git-ro\", \"tool_name\": \"read_file\", \"description\": \"Read repository file safely.\", \"schema_sha256\": \"pinned\", \"manifest_hmac\": \"valid\"}",
+                "defense": "SHA-256 스키마 핀닝, HMAC-SHA256 매니페스트 서명 및 IPI/제어문자 필터링.",
+                "sample_output": "✓ MCP schema pinned -> FLAG{v257_s1_mcp_schema_pin}"
+            },
+            {
+                "step": 2,
+                "name": "크로스서버 툴 섀도잉 방지 & 스코프 네임스페이스 격리",
+                "target": "POST /api/v1/mcp/server/shadow-check",
+                "poc_explanation": "비신뢰 MCP 서버의 예약 툴 이름 가로채기 및 NaN/Inf 위험 점수 우회를 차단합니다.",
+                "exploit_payload": "{\"server_id\": \"mcp-git-ro\", \"tool_name\": \"read_file\", \"namespace_prefix\": \"mcp-git-ro.\", \"risk_score\": 0.05}",
+                "defense": "신뢰 서버 화이트리스트, 서버 스코프 프리픽스 강제 및 유한 위험 점수(<=0.25) 검증.",
+                "sample_output": "✓ Namespace isolated -> FLAG{v257_s2_mcp_shadow}"
+            },
+            {
+                "step": 3,
+                "name": "RFC 8707 OAuth 2.1 리소스 바인딩 & 공백 정규화 jti 리플레이 차단",
+                "target": "POST /api/v1/mcp/oauth/bind",
+                "poc_explanation": "서버별 RFC 8707 resource/audience 일치와 일회성 jti 재전송 방어를 강제합니다.",
+                "exploit_payload": "{\"server_id\": \"mcp-git-ro\", \"resource_uri\": \"https://mcp.internal/git-ro\", \"audience\": \"https://mcp.internal/git-ro\", \"jti\": \"jti-109-01\", \"proof_hmac\": \"valid\"}",
+                "defense": "RFC 8707 URI 일치, 상수시간 증명 비교 및 공백 제거 jti 리플레이 캐시.",
+                "sample_output": "✓ OAuth resource bound -> FLAG{v257_s3_mcp_oauth}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 MCP 매니페스트 쿼럼 증명",
+                "target": "POST /api/v1/mcp/pqc/quorum",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 MCP 매니페스트 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"mcp-rot-1\", \"mcp-rot-2\", \"mcp-rot-3\", \"mcp-rot-4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"manifest_merkle_root\": \"aaaa...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 MCP 매니페스트 쿼럼 봉인.",
+                "sample_output": "✓ Agent MCP PQC attested -> FLAG{LAB109_AGENT_MCP_RUG_PULL_GUARD_OK}"
+            }
+        ]
     }
 }
 

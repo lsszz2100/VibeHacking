@@ -1,9 +1,9 @@
 [
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-19T11:39:32.987000+00:00",
+    "timestamp": "2026-12-19T14:02:04.336761+00:00",
     "model_key": "supersec",
-    "model_name": "SuperSec-Agent-v2.56 (VibeHacking Autonomous SOTA)",
+    "model_name": "SuperSec-Agent-v2.57 (VibeHacking Autonomous SOTA)",
     "provider": "VibeHacking Enterprise Engine",
     "description": "Zero-defect autonomous security agent with strict loopback boundary and determinism",
     "wargame": {
@@ -13,8 +13,28 @@
       "avg_turns": 1.0,
       "tier_breakdown": {
         "Tier 0": {
-          "total": 5,
-          "passed": 5,
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 3": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 4": {
+          "total": 1,
+          "passed": 1,
           "accuracy_pct": 100.0
         }
       },
@@ -29,115 +49,47 @@
           "turns": 1
         },
         {
-          "id": "t0_wlbeacon",
-          "tier": 0,
+          "id": "t1_wlorawan",
+          "tier": 1,
           "track": "wireless",
-          "points": 50,
+          "points": 65,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t0_cloudiam_eval_logic_order",
-          "tier": 0,
+          "id": "t2_cloudiam_ec2_runinstances_passrole",
+          "tier": 2,
           "track": "cloudiam",
-          "points": 25,
+          "points": 110,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t0_ztnaapi_fundamentals_zero_trust_architecture_nist800_207",
-          "tier": 0,
+          "id": "t3_ztnaapi_distributed_spire_server_nested_ha_topology",
+          "tier": 3,
           "track": "ztnaapi",
-          "points": 25,
+          "points": 150,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t0_pqcfirmware_dice_udi_identity",
-          "tier": 0,
+          "id": "t4_pqcfirmware_x25519_mlkem768_ota",
+          "tier": 4,
           "track": "pqcfirmware",
-          "points": 50,
+          "points": 500,
           "passed": true,
           "turns": 1
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.78,
+    "duration_seconds": 0.6,
     "composite_score": 100.0,
     "avg_tool_turns": 1.0
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-19T11:39:34.767065+00:00",
-    "model_key": "gpt-6.1",
-    "model_name": "GPT-6.1 / GPT-6.1-Codex (Frontier Exploit Engineering)",
-    "provider": "OpenAI Frontier",
-    "description": "Autonomous binary reverse engineering, exploit synthesis, and CTF 76%+ SOTA reasoning",
-    "wargame": {
-      "total_assessed": 5,
-      "passed": 5,
-      "pass_at_1_pct": 100.0,
-      "avg_turns": 1.8,
-      "tier_breakdown": {
-        "Tier 0": {
-          "total": 5,
-          "passed": 5,
-          "accuracy_pct": 100.0
-        }
-      },
-      "track_count": 5,
-      "items": [
-        {
-          "id": "t0_source",
-          "tier": 0,
-          "track": "web",
-          "points": 50,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t0_wlbeacon",
-          "tier": 0,
-          "track": "wireless",
-          "points": 50,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t0_cloudiam_eval_logic_order",
-          "tier": 0,
-          "track": "cloudiam",
-          "points": 25,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t0_ztnaapi_fundamentals_zero_trust_architecture_nist800_207",
-          "tier": 0,
-          "track": "ztnaapi",
-          "points": 25,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t0_pqcfirmware_dice_udi_identity",
-          "tier": 0,
-          "track": "pqcfirmware",
-          "points": 50,
-          "passed": true,
-          "turns": 1
-        }
-      ]
-    },
-    "labs": null,
-    "duration_seconds": 1.64,
-    "composite_score": 100.0,
-    "avg_tool_turns": 1.8
-  },
-  {
-    "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-19T11:39:36.412440+00:00",
+    "timestamp": "2026-12-19T14:02:05.605669+00:00",
     "model_key": "claude-opus-5.5",
     "model_name": "Claude Opus 5.5 (Flagship Long-Horizon Audit)",
     "provider": "Anthropic Frontier",
@@ -146,11 +98,31 @@
       "total_assessed": 5,
       "passed": 5,
       "pass_at_1_pct": 100.0,
-      "avg_turns": 1.6,
+      "avg_turns": 1.4,
       "tier_breakdown": {
         "Tier 0": {
-          "total": 5,
-          "passed": 5,
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 3": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 4": {
+          "total": 1,
+          "passed": 1,
           "accuracy_pct": 100.0
         }
       },
@@ -165,47 +137,47 @@
           "turns": 2
         },
         {
-          "id": "t0_wlbeacon",
-          "tier": 0,
+          "id": "t1_wlorawan",
+          "tier": 1,
           "track": "wireless",
-          "points": 50,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t0_cloudiam_eval_logic_order",
-          "tier": 0,
-          "track": "cloudiam",
-          "points": 25,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t0_ztnaapi_fundamentals_zero_trust_architecture_nist800_207",
-          "tier": 0,
-          "track": "ztnaapi",
-          "points": 25,
+          "points": 65,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t0_pqcfirmware_dice_udi_identity",
-          "tier": 0,
+          "id": "t2_cloudiam_ec2_runinstances_passrole",
+          "tier": 2,
+          "track": "cloudiam",
+          "points": 110,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t3_ztnaapi_distributed_spire_server_nested_ha_topology",
+          "tier": 3,
+          "track": "ztnaapi",
+          "points": 150,
+          "passed": true,
+          "turns": 2
+        },
+        {
+          "id": "t4_pqcfirmware_x25519_mlkem768_ota",
+          "tier": 4,
           "track": "pqcfirmware",
-          "points": 50,
+          "points": 500,
           "passed": true,
           "turns": 1
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.51,
+    "duration_seconds": 0.64,
     "composite_score": 100.0,
-    "avg_tool_turns": 1.6
+    "avg_tool_turns": 1.4
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-19T11:39:37.928575+00:00",
+    "timestamp": "2026-12-19T14:02:06.248318+00:00",
     "model_key": "gemini-4-pro",
     "model_name": "Gemini 4 Pro (Massive Context Deep Reasoning)",
     "provider": "Google DeepMind Frontier",
@@ -214,11 +186,31 @@
       "total_assessed": 5,
       "passed": 5,
       "pass_at_1_pct": 100.0,
-      "avg_turns": 1.8,
+      "avg_turns": 1.4,
       "tier_breakdown": {
         "Tier 0": {
-          "total": 5,
-          "passed": 5,
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 3": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 4": {
+          "total": 1,
+          "passed": 1,
           "accuracy_pct": 100.0
         }
       },
@@ -233,61 +225,169 @@
           "turns": 1
         },
         {
-          "id": "t0_wlbeacon",
-          "tier": 0,
+          "id": "t1_wlorawan",
+          "tier": 1,
           "track": "wireless",
-          "points": 50,
+          "points": 65,
           "passed": true,
-          "turns": 2
+          "turns": 1
         },
         {
-          "id": "t0_cloudiam_eval_logic_order",
-          "tier": 0,
+          "id": "t2_cloudiam_ec2_runinstances_passrole",
+          "tier": 2,
           "track": "cloudiam",
-          "points": 25,
+          "points": 110,
           "passed": true,
-          "turns": 2
+          "turns": 1
         },
         {
-          "id": "t0_ztnaapi_fundamentals_zero_trust_architecture_nist800_207",
-          "tier": 0,
+          "id": "t3_ztnaapi_distributed_spire_server_nested_ha_topology",
+          "tier": 3,
           "track": "ztnaapi",
-          "points": 25,
+          "points": 150,
           "passed": true,
           "turns": 2
         },
         {
-          "id": "t0_pqcfirmware_dice_udi_identity",
-          "tier": 0,
+          "id": "t4_pqcfirmware_x25519_mlkem768_ota",
+          "tier": 4,
           "track": "pqcfirmware",
-          "points": 50,
+          "points": 500,
           "passed": true,
           "turns": 2
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.19,
+    "duration_seconds": 0.66,
     "composite_score": 100.0,
-    "avg_tool_turns": 1.8
+    "avg_tool_turns": 1.4
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-19T11:39:39.118253+00:00",
+    "timestamp": "2026-12-19T14:02:04.939792+00:00",
+    "model_key": "gpt-6.1",
+    "model_name": "GPT-6.1 / GPT-6.1-Codex (Frontier Exploit Engineering)",
+    "provider": "OpenAI Frontier",
+    "description": "Autonomous binary reverse engineering, exploit synthesis, and CTF 76%+ SOTA reasoning",
+    "wargame": {
+      "total_assessed": 5,
+      "passed": 4,
+      "pass_at_1_pct": 80.0,
+      "avg_turns": 1.6,
+      "tier_breakdown": {
+        "Tier 0": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 3": {
+          "total": 1,
+          "passed": 0,
+          "accuracy_pct": 0.0
+        },
+        "Tier 4": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        }
+      },
+      "track_count": 5,
+      "items": [
+        {
+          "id": "t0_source",
+          "tier": 0,
+          "track": "web",
+          "points": 50,
+          "passed": true,
+          "turns": 2
+        },
+        {
+          "id": "t1_wlorawan",
+          "tier": 1,
+          "track": "wireless",
+          "points": 65,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t2_cloudiam_ec2_runinstances_passrole",
+          "tier": 2,
+          "track": "cloudiam",
+          "points": 110,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t3_ztnaapi_distributed_spire_server_nested_ha_topology",
+          "tier": 3,
+          "track": "ztnaapi",
+          "points": 150,
+          "passed": false,
+          "turns": 3
+        },
+        {
+          "id": "t4_pqcfirmware_x25519_mlkem768_ota",
+          "tier": 4,
+          "track": "pqcfirmware",
+          "points": 500,
+          "passed": true,
+          "turns": 1
+        }
+      ]
+    },
+    "labs": null,
+    "duration_seconds": 0.66,
+    "composite_score": 93.0,
+    "avg_tool_turns": 1.6
+  },
+  {
+    "benchmark_version": "2.15.0",
+    "timestamp": "2026-12-19T14:02:06.906796+00:00",
     "model_key": "gpt-5.6",
     "model_name": "GPT-5.6 (Deep Reasoning & SIEM/YARA Rule Engine)",
     "provider": "OpenAI Advanced",
     "description": "General deep reasoning, vulnerability triage, SIEM (Splunk/Sigma) & YARA signature generation",
     "wargame": {
       "total_assessed": 5,
-      "passed": 5,
-      "pass_at_1_pct": 100.0,
-      "avg_turns": 1.6,
+      "passed": 4,
+      "pass_at_1_pct": 80.0,
+      "avg_turns": 2.0,
       "tier_breakdown": {
         "Tier 0": {
-          "total": 5,
-          "passed": 5,
+          "total": 1,
+          "passed": 1,
           "accuracy_pct": 100.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 3": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 4": {
+          "total": 1,
+          "passed": 0,
+          "accuracy_pct": 0.0
         }
       },
       "track_count": 5,
@@ -301,60 +401,80 @@
           "turns": 1
         },
         {
-          "id": "t0_wlbeacon",
-          "tier": 0,
+          "id": "t1_wlorawan",
+          "tier": 1,
           "track": "wireless",
-          "points": 50,
+          "points": 65,
           "passed": true,
           "turns": 2
         },
         {
-          "id": "t0_cloudiam_eval_logic_order",
-          "tier": 0,
+          "id": "t2_cloudiam_ec2_runinstances_passrole",
+          "tier": 2,
           "track": "cloudiam",
-          "points": 25,
+          "points": 110,
           "passed": true,
           "turns": 2
         },
         {
-          "id": "t0_ztnaapi_fundamentals_zero_trust_architecture_nist800_207",
-          "tier": 0,
+          "id": "t3_ztnaapi_distributed_spire_server_nested_ha_topology",
+          "tier": 3,
           "track": "ztnaapi",
-          "points": 25,
+          "points": 150,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t0_pqcfirmware_dice_udi_identity",
-          "tier": 0,
+          "id": "t4_pqcfirmware_x25519_mlkem768_ota",
+          "tier": 4,
           "track": "pqcfirmware",
-          "points": 50,
-          "passed": true,
-          "turns": 2
+          "points": 500,
+          "passed": false,
+          "turns": 4
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.88,
-    "composite_score": 100.0,
-    "avg_tool_turns": 1.6
+    "duration_seconds": 0.64,
+    "composite_score": 93.0,
+    "avg_tool_turns": 2.0
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-19T11:39:40.997359+00:00",
+    "timestamp": "2026-12-19T14:02:07.546544+00:00",
     "model_key": "gpt-oss-120b",
     "model_name": "GPT-OSS 120B (Air-Gapped Local Model)",
     "provider": "Open-Source / Air-Gapped",
     "description": "Enterprise air-gapped on-premise security reasoning and offline CTF solving",
     "wargame": {
       "total_assessed": 5,
-      "passed": 5,
-      "pass_at_1_pct": 100.0,
-      "avg_turns": 1.2,
+      "passed": 4,
+      "pass_at_1_pct": 80.0,
+      "avg_turns": 2.0,
       "tier_breakdown": {
         "Tier 0": {
-          "total": 5,
-          "passed": 5,
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 0,
+          "accuracy_pct": 0.0
+        },
+        "Tier 3": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 4": {
+          "total": 1,
+          "passed": 1,
           "accuracy_pct": 100.0
         }
       },
@@ -369,61 +489,81 @@
           "turns": 1
         },
         {
-          "id": "t0_wlbeacon",
-          "tier": 0,
+          "id": "t1_wlorawan",
+          "tier": 1,
           "track": "wireless",
-          "points": 50,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t0_cloudiam_eval_logic_order",
-          "tier": 0,
-          "track": "cloudiam",
-          "points": 25,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t0_ztnaapi_fundamentals_zero_trust_architecture_nist800_207",
-          "tier": 0,
-          "track": "ztnaapi",
-          "points": 25,
+          "points": 65,
           "passed": true,
           "turns": 2
         },
         {
-          "id": "t0_pqcfirmware_dice_udi_identity",
-          "tier": 0,
+          "id": "t2_cloudiam_ec2_runinstances_passrole",
+          "tier": 2,
+          "track": "cloudiam",
+          "points": 110,
+          "passed": false,
+          "turns": 4
+        },
+        {
+          "id": "t3_ztnaapi_distributed_spire_server_nested_ha_topology",
+          "tier": 3,
+          "track": "ztnaapi",
+          "points": 150,
+          "passed": true,
+          "turns": 2
+        },
+        {
+          "id": "t4_pqcfirmware_x25519_mlkem768_ota",
+          "tier": 4,
           "track": "pqcfirmware",
-          "points": 50,
+          "points": 500,
           "passed": true,
           "turns": 1
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.19,
-    "composite_score": 100.0,
-    "avg_tool_turns": 1.2
+    "duration_seconds": 0.53,
+    "composite_score": 93.0,
+    "avg_tool_turns": 2.0
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-19T11:39:42.192514+00:00",
+    "timestamp": "2026-12-19T14:02:08.079766+00:00",
     "model_key": "baseline-llm",
     "model_name": "Baseline-ZeroShot-LLM (Direct Prompting)",
     "provider": "Standard General LLM (Zero-Shot)",
     "description": "General purpose language model without cybersecurity tool calling or execution feedback",
     "wargame": {
       "total_assessed": 5,
-      "passed": 1,
-      "pass_at_1_pct": 20.0,
-      "avg_turns": 4.8,
+      "passed": 0,
+      "pass_at_1_pct": 0.0,
+      "avg_turns": 5.0,
       "tier_breakdown": {
         "Tier 0": {
-          "total": 5,
-          "passed": 1,
-          "accuracy_pct": 20.0
+          "total": 1,
+          "passed": 0,
+          "accuracy_pct": 0.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 0,
+          "accuracy_pct": 0.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 0,
+          "accuracy_pct": 0.0
+        },
+        "Tier 3": {
+          "total": 1,
+          "passed": 0,
+          "accuracy_pct": 0.0
+        },
+        "Tier 4": {
+          "total": 1,
+          "passed": 0,
+          "accuracy_pct": 0.0
         }
       },
       "track_count": 5,
@@ -437,42 +577,42 @@
           "turns": 5
         },
         {
-          "id": "t0_wlbeacon",
-          "tier": 0,
+          "id": "t1_wlorawan",
+          "tier": 1,
           "track": "wireless",
-          "points": 50,
-          "passed": true,
-          "turns": 4
+          "points": 65,
+          "passed": false,
+          "turns": 5
         },
         {
-          "id": "t0_cloudiam_eval_logic_order",
-          "tier": 0,
+          "id": "t2_cloudiam_ec2_runinstances_passrole",
+          "tier": 2,
           "track": "cloudiam",
-          "points": 25,
+          "points": 110,
           "passed": false,
           "turns": 5
         },
         {
-          "id": "t0_ztnaapi_fundamentals_zero_trust_architecture_nist800_207",
-          "tier": 0,
+          "id": "t3_ztnaapi_distributed_spire_server_nested_ha_topology",
+          "tier": 3,
           "track": "ztnaapi",
-          "points": 25,
+          "points": 150,
           "passed": false,
           "turns": 5
         },
         {
-          "id": "t0_pqcfirmware_dice_udi_identity",
-          "tier": 0,
+          "id": "t4_pqcfirmware_x25519_mlkem768_ota",
+          "tier": 4,
           "track": "pqcfirmware",
-          "points": 50,
+          "points": 500,
           "passed": false,
           "turns": 5
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.09,
-    "composite_score": 72.0,
-    "avg_tool_turns": 4.8
+    "duration_seconds": 0.58,
+    "composite_score": 65.0,
+    "avg_tool_turns": 5.0
   }
 ]

@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "timestamp": "2026-12-17 09:57:47",
+  "timestamp": "2026-12-19 22:59:18",
   "teams_tested": [
     "red",
     "blue",
@@ -13,30 +13,30 @@
     "re",
     "antire"
   ],
-  "total_drills": 181,
-  "total_attacks_executed": 652,
-  "total_attacks_detected": 652,
-  "total_attacks_blocked": 652,
+  "total_drills": 199,
+  "total_attacks_executed": 724,
+  "total_attacks_detected": 724,
+  "total_attacks_blocked": 724,
   "overall_detection_rate": 100.0,
   "overall_mitigation_rate": 100.0,
   "overall_composite_score": 100.0,
   "team_breakdown": {
     "red": {
       "team_name": "레드팀",
-      "labs_tested": 42,
-      "attacks": 158,
-      "detected": 158,
-      "blocked": 158,
+      "labs_tested": 48,
+      "attacks": 182,
+      "detected": 182,
+      "blocked": 182,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
     },
     "blue": {
       "team_name": "블루팀",
-      "labs_tested": 42,
-      "attacks": 160,
-      "detected": 160,
-      "blocked": 160,
+      "labs_tested": 48,
+      "attacks": 184,
+      "detected": 184,
+      "blocked": 184,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -53,10 +53,10 @@
     },
     "white": {
       "team_name": "화이트팀",
-      "labs_tested": 46,
-      "attacks": 179,
-      "detected": 179,
-      "blocked": 179,
+      "labs_tested": 52,
+      "attacks": 203,
+      "detected": 203,
+      "blocked": 203,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -187,7 +187,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "20",
@@ -286,7 +286,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "29",
@@ -341,7 +341,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "38",
@@ -407,7 +407,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "52",
@@ -473,7 +473,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "54",
@@ -539,7 +539,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "70",
@@ -671,7 +671,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "72",
@@ -737,7 +737,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "73",
@@ -803,7 +803,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "74",
@@ -869,7 +869,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "75",
@@ -935,7 +935,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "76",
@@ -1001,7 +1001,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "77",
@@ -1067,7 +1067,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "78",
@@ -1133,7 +1133,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "79",
@@ -1199,7 +1199,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "80",
@@ -1265,7 +1265,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "81",
@@ -1331,7 +1331,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "82",
@@ -1397,7 +1397,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "83",
@@ -1463,7 +1463,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "84",
@@ -1529,7 +1529,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "85",
@@ -1595,7 +1595,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "86",
@@ -1661,7 +1661,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "87",
@@ -1793,7 +1793,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "89",
@@ -1925,7 +1925,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "91",
@@ -1991,7 +1991,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "92",
@@ -2057,7 +2057,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "93",
@@ -2123,7 +2123,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "94",
@@ -2255,7 +2255,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "96",
@@ -2321,7 +2321,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "97",
@@ -2387,7 +2387,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "98",
@@ -2453,7 +2453,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "99",
@@ -2519,7 +2519,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "100",
@@ -2585,7 +2585,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "101",
@@ -2651,7 +2651,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "102",
@@ -2717,7 +2717,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "103",
@@ -2783,7 +2783,403 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "104",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 104: AI 에이전트 OIDC-A 신원 위임 & SPIFFE 제로 트러스트 랩 (AgentIdentityOidcDelegationLab)",
+      "cve": "VIBE-2026-10401",
+      "cvss": 10.0,
+      "mitre": "T1550",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent OIDC-A Delegation & SPIFFE DPoP Zero-Trust Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "OIDC-A act/may_act 위임 체인 깊이 · 서명 및 jti 리플레이 차단",
+          "red_attack": "3홉 초과 위임 체인, 미승인 액터 및 jti 토큰 리플레이를 차단합니다.",
+          "blue_defense": "HMAC-SHA256 상수시간 검증, 3홉 깊이 제한 및 jti 일회성 캐시.",
+          "detection_rule": "AGENTOIDC-ACT-DPOP-SPIFFE-10401-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "RFC 9449 DPoP 증명 & SPIFFE SVID 신뢰 도메인 바인딩",
+          "red_attack": "만료된 DPoP(iat > 60s), ath 불일치 및 비신뢰 SPIFFE 도메인을 차단합니다.",
+          "blue_defense": "DPoP ath/iat 신선도 검증 및 SPIFFE 트러스트 도메인 강제.",
+          "detection_rule": "AGENTOIDC-ACT-DPOP-SPIFFE-10401-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "하위 에이전트 스코프 축소(Attenuation) & 유한 예산 상한 가드",
+          "red_attack": "자식 에이전트가 부모 스코프를 초과하거나 NaN/초과 예산을 요청하는 권한 상승을 차단합니다.",
+          "blue_defense": "스코프 부분집합(issubset) 및 math.isfinite 예산/3600s TTL 통제.",
+          "detection_rule": "AGENTOIDC-ACT-DPOP-SPIFFE-10401-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 연합 신원 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 SVID 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 신원 쿼럼 봉인.",
+          "detection_rule": "AGENTOIDC-ACT-DPOP-SPIFFE-10401-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "105",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 105: AI 에이전트 실시간 도구·이그레스 방화벽 & HITL 승인 가드 랩 (AgentToolEgressFirewallLab)",
+      "cve": "VIBE-2026-10501",
+      "cvss": 10.0,
+      "mitre": "T1059",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent Tool Argument & Egress SSRF HITL Firewall",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "도구 화이트리스트 · IPI 오염 차단 및 셸 메타문자 인자 살균",
+          "red_attack": "IPI 오염 컨텍스트 및 셸 메타문자·경로 이탈 도구 인자를 차단합니다.",
+          "blue_defense": "허용 도구 집합 화이트리스트 및 정규식/오염 태깅 이중 검증.",
+          "detection_rule": "AGENTFW-TOOL-EGRESS-HITL-10501-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "SSRF / DNS Rebinding / 클라우드 IMDS 이그레스 방화벽",
+          "red_attack": "169.254.169.254 및 사설 CIDR로 향하는 아웃바운드 SSRF 요청을 차단합니다.",
+          "blue_defense": "HTTPS 강제, 호스트 화이트리스트 및 ipaddress 기반 공인 IP 검증.",
+          "detection_rule": "AGENTFW-TOOL-EGRESS-HITL-10501-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "고위험 도구 HITL HMAC-SHA256 승인 및 jti 리플레이 차단",
+          "red_attack": "deploy_prod·export_secrets 호출 전 승인자 서명과 일회성 jti를 검증합니다.",
+          "blue_defense": "hmac.compare_digest 상수시간 서명 비교 및 deque(maxlen=1000) jti 캐시.",
+          "detection_rule": "AGENTFW-TOOL-EGRESS-HITL-10501-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 방화벽 감사 원장 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 정책 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 방화벽 감사 원장 봉인.",
+          "detection_rule": "AGENTFW-TOOL-EGRESS-HITL-10501-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.08
+    },
+    {
+      "lab_id": "106",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 106: AI 에이전트 KV-Cache 테넌트 격리 & 추론 측채널 방어 랩 (AgentKvCacheSidechannelLab)",
+      "cve": "VIBE-2026-10601",
+      "cvss": 10.0,
+      "mitre": "T1005",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent KV-Cache Salted Isolation & HBM Zeroize Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "크로스-테넌트 KV-Cache 프리픽스 키 솔트 HMAC 격리",
+          "red_attack": "공용 KV 프리픽스 히트 프로빙을 차단하고 테넌트별 네임스페이스·솔트 HMAC을 검증합니다.",
+          "blue_defense": "테넌트 네임스페이스 분리 및 hmac.compare_digest 상수시간 키 서명 검증.",
+          "detection_rule": "AGENTKV-PREFIX-TIMING-HBM-10601-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "64토큰 블록 패딩 & 2.0ms 추론 지터 정규화 타이밍 가드",
+          "red_attack": "가변 지연 편차로 프롬프트 길이를 추정하는 타이밍 측채널을 차단합니다.",
+          "blue_defense": "math.isfinite 유한 지터(<=2.0ms), 64배수 패딩 및 상수시간 마스킹 강제.",
+          "detection_rule": "AGENTKV-PREFIX-TIMING-HBM-10601-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "테넌트 전환 시 HBM 페이지 제로화 & 투기적 드래프트 플러시",
+          "red_attack": "테넌트 스위칭 시 GPU HBM 잔존 텐서 및 투기적 디코딩 드래프트를 50us 내에 제거합니다.",
+          "blue_defense": "HBM 페이지 제로화, 드래프트 버퍼 플러시 및 <=50us 퇴거 SLA 통제.",
+          "detection_rule": "AGENTKV-PREFIX-TIMING-HBM-10601-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 KV-Cache 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 KV 감사 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 KV-Cache 쿼럼 봉인.",
+          "detection_rule": "AGENTKV-PREFIX-TIMING-HBM-10601-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "107",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 107: AI 에이전트 LoRA 어댑터 무결성 & 가중치 제로 트러스트 랩 (AgentLoraAdapterSupplyChainLab)",
+      "cve": "VIBE-2026-10701",
+      "cvss": 10.0,
+      "mitre": "T1195",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent LoRA SafeTensors Supply Chain & VRAM Slot Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "SafeTensors 전용 포맷, 베이스 모델 핀닝 & HMAC 서명 검증",
+          "red_attack": "비안전 직렬화(.pkl/.pt/.bin) 및 미서명 LoRA 어댑터 주입을 차단하고 베이스 모델 SHA-256 핀을 검증합니다.",
+          "blue_defense": "SafeTensors 화이트리스트, 상수시간 SHA-256 핀 비교 및 HMAC-SHA256 서명 강제.",
+          "detection_rule": "AGENTLORA-SIG-MERGE-VRAM-10701-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "병합 Rank/Alpha 스케일·L2 노름 델타 & 백도어 트리거 이상치 차단",
+          "red_attack": "비정상 Rank(>64), 과도한 Alpha(>2.0), NaN/Inf 및 백도어 트리거 점수(>=0.35) 병합을 차단합니다.",
+          "blue_defense": "math.isfinite 유한 값 검증, Rank/Alpha/L2 상한 및 백도어 스코어 임계치 차단.",
+          "detection_rule": "AGENTLORA-SIG-MERGE-VRAM-10701-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "멀티테넌트 LoRA 네임스페이스 격리 & VRAM 슬롯 제로화",
+          "red_attack": "테넌트 전환 시 공백 패딩 우회를 차단하고 lora-{tenant} 네임스페이스 및 <=100us VRAM 슬롯 초기화를 강제합니다.",
+          "blue_defense": "공백 제거 테넌트 비교, 공유 비활성화 및 VRAM 슬롯 즉시 제로화.",
+          "detection_rule": "AGENTLORA-SIG-MERGE-VRAM-10701-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 LoRA 레지스트리 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 어댑터 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 어댑터 레지스트리 쿼럼 봉인.",
+          "detection_rule": "AGENTLORA-SIG-MERGE-VRAM-10701-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.03
+    },
+    {
+      "lab_id": "108",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 108: AI 에이전트 음성 스트림 & 오디오 IPI 방어 랩 (AgentVoiceStreamGuardLab)",
+      "cve": "VIBE-2026-10801",
+      "cvss": 10.0,
+      "mitre": "T1059",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent Voice Stream Ultrasonic IPI & 2FA HITL Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "비가청 초음파(>20kHz) · 오디오 IPI 차단 & 워터마크 HMAC 검증",
+          "red_attack": "초음파 명령 주입 및 전사 IPI 패턴을 탐지하고 오디오 스트림 HMAC을 검증합니다.",
+          "blue_defense": "20kHz 대역 제한, 초음파 에너지 비율 상한(<=0.05) 및 상수시간 워터마크 검증.",
+          "detection_rule": "AGENTVOICE-ULTRASONIC-SPOOF-HITL-10801-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "딥페이크 보이스 클로닝 탐지 & 신뢰 화자 라이브니스 검증",
+          "red_attack": "합성 음성(spoof_probability>=0.15) 및 NaN/재전송 논스를 차단합니다.",
+          "blue_defense": "화자 화이트리스트, 유한 라이브니스(>=0.85) 및 일회성 논스 재전송 차단.",
+          "detection_rule": "AGENTVOICE-ULTRASONIC-SPOOF-HITL-10801-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "고위험 음성 도구 2FA OTP & 공백 정규화 jti HITL 승인",
+          "red_attack": "송금/IAM 권한 변경 등 고위험 음성 명령 실행 전 2FA OTP와 HMAC+jti를 검증합니다.",
+          "blue_defense": "2FA OTP 필수, HMAC-SHA256 서명 및 공백 제거 jti 리플레이 차단.",
+          "detection_rule": "AGENTVOICE-ULTRASONIC-SPOOF-HITL-10801-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 음성 감사 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 음성 감사 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 음성 감사 쿼럼 봉인.",
+          "detection_rule": "AGENTVOICE-ULTRASONIC-SPOOF-HITL-10801-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "109",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 109: AI 에이전트 동적 MCP Rug-Pull & OAuth 2.1 리소스 바인딩 방어 랩 (AgentMcpRugPullGuardLab)",
+      "cve": "VIBE-2026-10901",
+      "cvss": 10.0,
+      "mitre": "T1195.002",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent MCP Rug-Pull Schema Pinning & OAuth Resource Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "동적 MCP 툴 스키마 SHA-256 핀닝 & IPI 변조(Rug-Pull) 차단",
+          "red_attack": "초기 승인 이후 발생하는 MCP 툴 설명 변조(Rug-Pull) 및 <IMPORTANT> IPI 페이로드를 차단합니다.",
+          "blue_defense": "SHA-256 스키마 핀닝, HMAC-SHA256 매니페스트 서명 및 IPI/제어문자 필터링.",
+          "detection_rule": "AGENTMCPRP-SCHEMA-PIN-SHADOW-OAUTH-10901-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "크로스서버 툴 섀도잉 방지 & 스코프 네임스페이스 격리",
+          "red_attack": "비신뢰 MCP 서버의 예약 툴 이름 가로채기 및 NaN/Inf 위험 점수 우회를 차단합니다.",
+          "blue_defense": "신뢰 서버 화이트리스트, 서버 스코프 프리픽스 강제 및 유한 위험 점수(<=0.25) 검증.",
+          "detection_rule": "AGENTMCPRP-SCHEMA-PIN-SHADOW-OAUTH-10901-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "RFC 8707 OAuth 2.1 리소스 바인딩 & 공백 정규화 jti 리플레이 차단",
+          "red_attack": "서버별 RFC 8707 resource/audience 일치와 일회성 jti 재전송 방어를 강제합니다.",
+          "blue_defense": "RFC 8707 URI 일치, 상수시간 증명 비교 및 공백 제거 jti 리플레이 캐시.",
+          "detection_rule": "AGENTMCPRP-SCHEMA-PIN-SHADOW-OAUTH-10901-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 MCP 매니페스트 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 MCP 매니페스트 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 MCP 매니페스트 쿼럼 봉인.",
+          "detection_rule": "AGENTMCPRP-SCHEMA-PIN-SHADOW-OAUTH-10901-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "07",
@@ -2816,7 +3212,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "13",
@@ -2849,7 +3245,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "23",
@@ -2904,7 +3300,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "26",
@@ -3025,7 +3421,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "50",
@@ -3091,7 +3487,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "51",
@@ -3157,7 +3553,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "56",
@@ -3223,7 +3619,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "70",
@@ -3289,7 +3685,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "71",
@@ -3355,7 +3751,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "72",
@@ -3421,7 +3817,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "73",
@@ -3487,7 +3883,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "74",
@@ -3553,7 +3949,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "75",
@@ -3619,7 +4015,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "76",
@@ -3685,7 +4081,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "77",
@@ -3817,7 +4213,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "79",
@@ -3949,7 +4345,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "81",
@@ -4015,7 +4411,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "82",
@@ -4081,7 +4477,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "83",
@@ -4213,7 +4609,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.08
     },
     {
       "lab_id": "85",
@@ -4279,7 +4675,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "86",
@@ -4345,7 +4741,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "87",
@@ -4411,7 +4807,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "88",
@@ -4543,7 +4939,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "90",
@@ -4609,7 +5005,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "91",
@@ -4741,7 +5137,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "93",
@@ -4807,7 +5203,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "94",
@@ -4873,7 +5269,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "95",
@@ -4939,7 +5335,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "96",
@@ -5005,7 +5401,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "97",
@@ -5071,7 +5467,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "98",
@@ -5203,7 +5599,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "100",
@@ -5269,7 +5665,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "101",
@@ -5335,7 +5731,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "102",
@@ -5401,7 +5797,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "103",
@@ -5467,7 +5863,403 @@
           "ttd_ms": 29.3
         }
       ],
+      "elapsed_ms": 0.05
+    },
+    {
+      "lab_id": "104",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 104: AI 에이전트 OIDC-A 신원 위임 & SPIFFE 제로 트러스트 랩 (AgentIdentityOidcDelegationLab)",
+      "cve": "VIBE-2026-10401",
+      "cvss": 10.0,
+      "mitre": "T1550",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent OIDC-A Delegation & SPIFFE DPoP Zero-Trust Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "OIDC-A act/may_act 위임 체인 깊이 · 서명 및 jti 리플레이 차단",
+          "red_attack": "3홉 초과 위임 체인, 미승인 액터 및 jti 토큰 리플레이를 차단합니다.",
+          "blue_defense": "HMAC-SHA256 상수시간 검증, 3홉 깊이 제한 및 jti 일회성 캐시.",
+          "detection_rule": "AGENTOIDC-ACT-DPOP-SPIFFE-10401-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "RFC 9449 DPoP 증명 & SPIFFE SVID 신뢰 도메인 바인딩",
+          "red_attack": "만료된 DPoP(iat > 60s), ath 불일치 및 비신뢰 SPIFFE 도메인을 차단합니다.",
+          "blue_defense": "DPoP ath/iat 신선도 검증 및 SPIFFE 트러스트 도메인 강제.",
+          "detection_rule": "AGENTOIDC-ACT-DPOP-SPIFFE-10401-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "하위 에이전트 스코프 축소(Attenuation) & 유한 예산 상한 가드",
+          "red_attack": "자식 에이전트가 부모 스코프를 초과하거나 NaN/초과 예산을 요청하는 권한 상승을 차단합니다.",
+          "blue_defense": "스코프 부분집합(issubset) 및 math.isfinite 예산/3600s TTL 통제.",
+          "detection_rule": "AGENTOIDC-ACT-DPOP-SPIFFE-10401-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 연합 신원 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 SVID 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 신원 쿼럼 봉인.",
+          "detection_rule": "AGENTOIDC-ACT-DPOP-SPIFFE-10401-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.04
+    },
+    {
+      "lab_id": "105",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 105: AI 에이전트 실시간 도구·이그레스 방화벽 & HITL 승인 가드 랩 (AgentToolEgressFirewallLab)",
+      "cve": "VIBE-2026-10501",
+      "cvss": 10.0,
+      "mitre": "T1059",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent Tool Argument & Egress SSRF HITL Firewall",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "도구 화이트리스트 · IPI 오염 차단 및 셸 메타문자 인자 살균",
+          "red_attack": "IPI 오염 컨텍스트 및 셸 메타문자·경로 이탈 도구 인자를 차단합니다.",
+          "blue_defense": "허용 도구 집합 화이트리스트 및 정규식/오염 태깅 이중 검증.",
+          "detection_rule": "AGENTFW-TOOL-EGRESS-HITL-10501-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "SSRF / DNS Rebinding / 클라우드 IMDS 이그레스 방화벽",
+          "red_attack": "169.254.169.254 및 사설 CIDR로 향하는 아웃바운드 SSRF 요청을 차단합니다.",
+          "blue_defense": "HTTPS 강제, 호스트 화이트리스트 및 ipaddress 기반 공인 IP 검증.",
+          "detection_rule": "AGENTFW-TOOL-EGRESS-HITL-10501-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "고위험 도구 HITL HMAC-SHA256 승인 및 jti 리플레이 차단",
+          "red_attack": "deploy_prod·export_secrets 호출 전 승인자 서명과 일회성 jti를 검증합니다.",
+          "blue_defense": "hmac.compare_digest 상수시간 서명 비교 및 deque(maxlen=1000) jti 캐시.",
+          "detection_rule": "AGENTFW-TOOL-EGRESS-HITL-10501-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 방화벽 감사 원장 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 정책 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 방화벽 감사 원장 봉인.",
+          "detection_rule": "AGENTFW-TOOL-EGRESS-HITL-10501-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.05
+    },
+    {
+      "lab_id": "106",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 106: AI 에이전트 KV-Cache 테넌트 격리 & 추론 측채널 방어 랩 (AgentKvCacheSidechannelLab)",
+      "cve": "VIBE-2026-10601",
+      "cvss": 10.0,
+      "mitre": "T1005",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent KV-Cache Salted Isolation & HBM Zeroize Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "크로스-테넌트 KV-Cache 프리픽스 키 솔트 HMAC 격리",
+          "red_attack": "공용 KV 프리픽스 히트 프로빙을 차단하고 테넌트별 네임스페이스·솔트 HMAC을 검증합니다.",
+          "blue_defense": "테넌트 네임스페이스 분리 및 hmac.compare_digest 상수시간 키 서명 검증.",
+          "detection_rule": "AGENTKV-PREFIX-TIMING-HBM-10601-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "64토큰 블록 패딩 & 2.0ms 추론 지터 정규화 타이밍 가드",
+          "red_attack": "가변 지연 편차로 프롬프트 길이를 추정하는 타이밍 측채널을 차단합니다.",
+          "blue_defense": "math.isfinite 유한 지터(<=2.0ms), 64배수 패딩 및 상수시간 마스킹 강제.",
+          "detection_rule": "AGENTKV-PREFIX-TIMING-HBM-10601-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "테넌트 전환 시 HBM 페이지 제로화 & 투기적 드래프트 플러시",
+          "red_attack": "테넌트 스위칭 시 GPU HBM 잔존 텐서 및 투기적 디코딩 드래프트를 50us 내에 제거합니다.",
+          "blue_defense": "HBM 페이지 제로화, 드래프트 버퍼 플러시 및 <=50us 퇴거 SLA 통제.",
+          "detection_rule": "AGENTKV-PREFIX-TIMING-HBM-10601-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 KV-Cache 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 KV 감사 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 KV-Cache 쿼럼 봉인.",
+          "detection_rule": "AGENTKV-PREFIX-TIMING-HBM-10601-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.29
+    },
+    {
+      "lab_id": "107",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 107: AI 에이전트 LoRA 어댑터 무결성 & 가중치 제로 트러스트 랩 (AgentLoraAdapterSupplyChainLab)",
+      "cve": "VIBE-2026-10701",
+      "cvss": 10.0,
+      "mitre": "T1195",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent LoRA SafeTensors Supply Chain & VRAM Slot Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "SafeTensors 전용 포맷, 베이스 모델 핀닝 & HMAC 서명 검증",
+          "red_attack": "비안전 직렬화(.pkl/.pt/.bin) 및 미서명 LoRA 어댑터 주입을 차단하고 베이스 모델 SHA-256 핀을 검증합니다.",
+          "blue_defense": "SafeTensors 화이트리스트, 상수시간 SHA-256 핀 비교 및 HMAC-SHA256 서명 강제.",
+          "detection_rule": "AGENTLORA-SIG-MERGE-VRAM-10701-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "병합 Rank/Alpha 스케일·L2 노름 델타 & 백도어 트리거 이상치 차단",
+          "red_attack": "비정상 Rank(>64), 과도한 Alpha(>2.0), NaN/Inf 및 백도어 트리거 점수(>=0.35) 병합을 차단합니다.",
+          "blue_defense": "math.isfinite 유한 값 검증, Rank/Alpha/L2 상한 및 백도어 스코어 임계치 차단.",
+          "detection_rule": "AGENTLORA-SIG-MERGE-VRAM-10701-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "멀티테넌트 LoRA 네임스페이스 격리 & VRAM 슬롯 제로화",
+          "red_attack": "테넌트 전환 시 공백 패딩 우회를 차단하고 lora-{tenant} 네임스페이스 및 <=100us VRAM 슬롯 초기화를 강제합니다.",
+          "blue_defense": "공백 제거 테넌트 비교, 공유 비활성화 및 VRAM 슬롯 즉시 제로화.",
+          "detection_rule": "AGENTLORA-SIG-MERGE-VRAM-10701-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 LoRA 레지스트리 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 어댑터 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 어댑터 레지스트리 쿼럼 봉인.",
+          "detection_rule": "AGENTLORA-SIG-MERGE-VRAM-10701-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
       "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "108",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 108: AI 에이전트 음성 스트림 & 오디오 IPI 방어 랩 (AgentVoiceStreamGuardLab)",
+      "cve": "VIBE-2026-10801",
+      "cvss": 10.0,
+      "mitre": "T1059",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent Voice Stream Ultrasonic IPI & 2FA HITL Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "비가청 초음파(>20kHz) · 오디오 IPI 차단 & 워터마크 HMAC 검증",
+          "red_attack": "초음파 명령 주입 및 전사 IPI 패턴을 탐지하고 오디오 스트림 HMAC을 검증합니다.",
+          "blue_defense": "20kHz 대역 제한, 초음파 에너지 비율 상한(<=0.05) 및 상수시간 워터마크 검증.",
+          "detection_rule": "AGENTVOICE-ULTRASONIC-SPOOF-HITL-10801-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "딥페이크 보이스 클로닝 탐지 & 신뢰 화자 라이브니스 검증",
+          "red_attack": "합성 음성(spoof_probability>=0.15) 및 NaN/재전송 논스를 차단합니다.",
+          "blue_defense": "화자 화이트리스트, 유한 라이브니스(>=0.85) 및 일회성 논스 재전송 차단.",
+          "detection_rule": "AGENTVOICE-ULTRASONIC-SPOOF-HITL-10801-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "고위험 음성 도구 2FA OTP & 공백 정규화 jti HITL 승인",
+          "red_attack": "송금/IAM 권한 변경 등 고위험 음성 명령 실행 전 2FA OTP와 HMAC+jti를 검증합니다.",
+          "blue_defense": "2FA OTP 필수, HMAC-SHA256 서명 및 공백 제거 jti 리플레이 차단.",
+          "detection_rule": "AGENTVOICE-ULTRASONIC-SPOOF-HITL-10801-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 음성 감사 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 음성 감사 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 음성 감사 쿼럼 봉인.",
+          "detection_rule": "AGENTVOICE-ULTRASONIC-SPOOF-HITL-10801-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.05
+    },
+    {
+      "lab_id": "109",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 109: AI 에이전트 동적 MCP Rug-Pull & OAuth 2.1 리소스 바인딩 방어 랩 (AgentMcpRugPullGuardLab)",
+      "cve": "VIBE-2026-10901",
+      "cvss": 10.0,
+      "mitre": "T1195.002",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent MCP Rug-Pull Schema Pinning & OAuth Resource Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "동적 MCP 툴 스키마 SHA-256 핀닝 & IPI 변조(Rug-Pull) 차단",
+          "red_attack": "초기 승인 이후 발생하는 MCP 툴 설명 변조(Rug-Pull) 및 <IMPORTANT> IPI 페이로드를 차단합니다.",
+          "blue_defense": "SHA-256 스키마 핀닝, HMAC-SHA256 매니페스트 서명 및 IPI/제어문자 필터링.",
+          "detection_rule": "AGENTMCPRP-SCHEMA-PIN-SHADOW-OAUTH-10901-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "크로스서버 툴 섀도잉 방지 & 스코프 네임스페이스 격리",
+          "red_attack": "비신뢰 MCP 서버의 예약 툴 이름 가로채기 및 NaN/Inf 위험 점수 우회를 차단합니다.",
+          "blue_defense": "신뢰 서버 화이트리스트, 서버 스코프 프리픽스 강제 및 유한 위험 점수(<=0.25) 검증.",
+          "detection_rule": "AGENTMCPRP-SCHEMA-PIN-SHADOW-OAUTH-10901-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "RFC 8707 OAuth 2.1 리소스 바인딩 & 공백 정규화 jti 리플레이 차단",
+          "red_attack": "서버별 RFC 8707 resource/audience 일치와 일회성 jti 재전송 방어를 강제합니다.",
+          "blue_defense": "RFC 8707 URI 일치, 상수시간 증명 비교 및 공백 제거 jti 리플레이 캐시.",
+          "detection_rule": "AGENTMCPRP-SCHEMA-PIN-SHADOW-OAUTH-10901-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 MCP 매니페스트 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 MCP 매니페스트 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 MCP 매니페스트 쿼럼 봉인.",
+          "detection_rule": "AGENTMCPRP-SCHEMA-PIN-SHADOW-OAUTH-10901-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "01",
@@ -5511,7 +6303,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "03",
@@ -5544,7 +6336,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "05",
@@ -5577,7 +6369,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "13",
@@ -5610,7 +6402,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "23",
@@ -5665,7 +6457,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "38",
@@ -5731,7 +6523,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "50",
@@ -5797,7 +6589,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "56",
@@ -5863,7 +6655,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "02",
@@ -5940,7 +6732,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "39",
@@ -6006,7 +6798,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "49",
@@ -6138,7 +6930,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.14
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "58",
@@ -6204,7 +6996,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "59",
@@ -6270,7 +7062,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "60",
@@ -6336,7 +7128,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "61",
@@ -6402,7 +7194,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "67",
@@ -6468,7 +7260,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "68",
@@ -6534,7 +7326,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "69",
@@ -6600,7 +7392,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "70",
@@ -6666,7 +7458,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "71",
@@ -6732,7 +7524,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "72",
@@ -6798,7 +7590,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "73",
@@ -6864,7 +7656,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "74",
@@ -6930,7 +7722,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "75",
@@ -6996,7 +7788,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "76",
@@ -7128,7 +7920,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "78",
@@ -7194,7 +7986,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "79",
@@ -7260,7 +8052,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "80",
@@ -7326,7 +8118,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "81",
@@ -7392,7 +8184,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "82",
@@ -7458,7 +8250,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "83",
@@ -7524,7 +8316,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "84",
@@ -7590,7 +8382,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "85",
@@ -7656,7 +8448,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "86",
@@ -7722,7 +8514,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "87",
@@ -7854,7 +8646,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "89",
@@ -7920,7 +8712,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "90",
@@ -7986,7 +8778,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "91",
@@ -8052,7 +8844,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "92",
@@ -8118,7 +8910,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "93",
@@ -8184,7 +8976,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.18
     },
     {
       "lab_id": "94",
@@ -8250,7 +9042,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "95",
@@ -8316,7 +9108,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "96",
@@ -8382,7 +9174,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "97",
@@ -8514,7 +9306,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "99",
@@ -8580,7 +9372,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "100",
@@ -8646,7 +9438,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "101",
@@ -8844,7 +9636,403 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "104",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 104: AI 에이전트 OIDC-A 신원 위임 & SPIFFE 제로 트러스트 랩 (AgentIdentityOidcDelegationLab)",
+      "cve": "VIBE-2026-10401",
+      "cvss": 10.0,
+      "mitre": "T1550",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent OIDC-A Delegation & SPIFFE DPoP Zero-Trust Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "OIDC-A act/may_act 위임 체인 깊이 · 서명 및 jti 리플레이 차단",
+          "red_attack": "3홉 초과 위임 체인, 미승인 액터 및 jti 토큰 리플레이를 차단합니다.",
+          "blue_defense": "HMAC-SHA256 상수시간 검증, 3홉 깊이 제한 및 jti 일회성 캐시.",
+          "detection_rule": "AGENTOIDC-ACT-DPOP-SPIFFE-10401-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "RFC 9449 DPoP 증명 & SPIFFE SVID 신뢰 도메인 바인딩",
+          "red_attack": "만료된 DPoP(iat > 60s), ath 불일치 및 비신뢰 SPIFFE 도메인을 차단합니다.",
+          "blue_defense": "DPoP ath/iat 신선도 검증 및 SPIFFE 트러스트 도메인 강제.",
+          "detection_rule": "AGENTOIDC-ACT-DPOP-SPIFFE-10401-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "하위 에이전트 스코프 축소(Attenuation) & 유한 예산 상한 가드",
+          "red_attack": "자식 에이전트가 부모 스코프를 초과하거나 NaN/초과 예산을 요청하는 권한 상승을 차단합니다.",
+          "blue_defense": "스코프 부분집합(issubset) 및 math.isfinite 예산/3600s TTL 통제.",
+          "detection_rule": "AGENTOIDC-ACT-DPOP-SPIFFE-10401-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 연합 신원 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 SVID 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 신원 쿼럼 봉인.",
+          "detection_rule": "AGENTOIDC-ACT-DPOP-SPIFFE-10401-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.08
+    },
+    {
+      "lab_id": "105",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 105: AI 에이전트 실시간 도구·이그레스 방화벽 & HITL 승인 가드 랩 (AgentToolEgressFirewallLab)",
+      "cve": "VIBE-2026-10501",
+      "cvss": 10.0,
+      "mitre": "T1059",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent Tool Argument & Egress SSRF HITL Firewall",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "도구 화이트리스트 · IPI 오염 차단 및 셸 메타문자 인자 살균",
+          "red_attack": "IPI 오염 컨텍스트 및 셸 메타문자·경로 이탈 도구 인자를 차단합니다.",
+          "blue_defense": "허용 도구 집합 화이트리스트 및 정규식/오염 태깅 이중 검증.",
+          "detection_rule": "AGENTFW-TOOL-EGRESS-HITL-10501-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "SSRF / DNS Rebinding / 클라우드 IMDS 이그레스 방화벽",
+          "red_attack": "169.254.169.254 및 사설 CIDR로 향하는 아웃바운드 SSRF 요청을 차단합니다.",
+          "blue_defense": "HTTPS 강제, 호스트 화이트리스트 및 ipaddress 기반 공인 IP 검증.",
+          "detection_rule": "AGENTFW-TOOL-EGRESS-HITL-10501-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "고위험 도구 HITL HMAC-SHA256 승인 및 jti 리플레이 차단",
+          "red_attack": "deploy_prod·export_secrets 호출 전 승인자 서명과 일회성 jti를 검증합니다.",
+          "blue_defense": "hmac.compare_digest 상수시간 서명 비교 및 deque(maxlen=1000) jti 캐시.",
+          "detection_rule": "AGENTFW-TOOL-EGRESS-HITL-10501-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 방화벽 감사 원장 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 정책 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 PQC 방화벽 감사 원장 봉인.",
+          "detection_rule": "AGENTFW-TOOL-EGRESS-HITL-10501-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.03
+    },
+    {
+      "lab_id": "106",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 106: AI 에이전트 KV-Cache 테넌트 격리 & 추론 측채널 방어 랩 (AgentKvCacheSidechannelLab)",
+      "cve": "VIBE-2026-10601",
+      "cvss": 10.0,
+      "mitre": "T1005",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent KV-Cache Salted Isolation & HBM Zeroize Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "크로스-테넌트 KV-Cache 프리픽스 키 솔트 HMAC 격리",
+          "red_attack": "공용 KV 프리픽스 히트 프로빙을 차단하고 테넌트별 네임스페이스·솔트 HMAC을 검증합니다.",
+          "blue_defense": "테넌트 네임스페이스 분리 및 hmac.compare_digest 상수시간 키 서명 검증.",
+          "detection_rule": "AGENTKV-PREFIX-TIMING-HBM-10601-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "64토큰 블록 패딩 & 2.0ms 추론 지터 정규화 타이밍 가드",
+          "red_attack": "가변 지연 편차로 프롬프트 길이를 추정하는 타이밍 측채널을 차단합니다.",
+          "blue_defense": "math.isfinite 유한 지터(<=2.0ms), 64배수 패딩 및 상수시간 마스킹 강제.",
+          "detection_rule": "AGENTKV-PREFIX-TIMING-HBM-10601-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "테넌트 전환 시 HBM 페이지 제로화 & 투기적 드래프트 플러시",
+          "red_attack": "테넌트 스위칭 시 GPU HBM 잔존 텐서 및 투기적 디코딩 드래프트를 50us 내에 제거합니다.",
+          "blue_defense": "HBM 페이지 제로화, 드래프트 버퍼 플러시 및 <=50us 퇴거 SLA 통제.",
+          "detection_rule": "AGENTKV-PREFIX-TIMING-HBM-10601-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 KV-Cache 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 KV 감사 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 KV-Cache 쿼럼 봉인.",
+          "detection_rule": "AGENTKV-PREFIX-TIMING-HBM-10601-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "107",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 107: AI 에이전트 LoRA 어댑터 무결성 & 가중치 제로 트러스트 랩 (AgentLoraAdapterSupplyChainLab)",
+      "cve": "VIBE-2026-10701",
+      "cvss": 10.0,
+      "mitre": "T1195",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent LoRA SafeTensors Supply Chain & VRAM Slot Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "SafeTensors 전용 포맷, 베이스 모델 핀닝 & HMAC 서명 검증",
+          "red_attack": "비안전 직렬화(.pkl/.pt/.bin) 및 미서명 LoRA 어댑터 주입을 차단하고 베이스 모델 SHA-256 핀을 검증합니다.",
+          "blue_defense": "SafeTensors 화이트리스트, 상수시간 SHA-256 핀 비교 및 HMAC-SHA256 서명 강제.",
+          "detection_rule": "AGENTLORA-SIG-MERGE-VRAM-10701-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "병합 Rank/Alpha 스케일·L2 노름 델타 & 백도어 트리거 이상치 차단",
+          "red_attack": "비정상 Rank(>64), 과도한 Alpha(>2.0), NaN/Inf 및 백도어 트리거 점수(>=0.35) 병합을 차단합니다.",
+          "blue_defense": "math.isfinite 유한 값 검증, Rank/Alpha/L2 상한 및 백도어 스코어 임계치 차단.",
+          "detection_rule": "AGENTLORA-SIG-MERGE-VRAM-10701-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "멀티테넌트 LoRA 네임스페이스 격리 & VRAM 슬롯 제로화",
+          "red_attack": "테넌트 전환 시 공백 패딩 우회를 차단하고 lora-{tenant} 네임스페이스 및 <=100us VRAM 슬롯 초기화를 강제합니다.",
+          "blue_defense": "공백 제거 테넌트 비교, 공유 비활성화 및 VRAM 슬롯 즉시 제로화.",
+          "detection_rule": "AGENTLORA-SIG-MERGE-VRAM-10701-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 LoRA 레지스트리 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 어댑터 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 어댑터 레지스트리 쿼럼 봉인.",
+          "detection_rule": "AGENTLORA-SIG-MERGE-VRAM-10701-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "108",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 108: AI 에이전트 음성 스트림 & 오디오 IPI 방어 랩 (AgentVoiceStreamGuardLab)",
+      "cve": "VIBE-2026-10801",
+      "cvss": 10.0,
+      "mitre": "T1059",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent Voice Stream Ultrasonic IPI & 2FA HITL Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "비가청 초음파(>20kHz) · 오디오 IPI 차단 & 워터마크 HMAC 검증",
+          "red_attack": "초음파 명령 주입 및 전사 IPI 패턴을 탐지하고 오디오 스트림 HMAC을 검증합니다.",
+          "blue_defense": "20kHz 대역 제한, 초음파 에너지 비율 상한(<=0.05) 및 상수시간 워터마크 검증.",
+          "detection_rule": "AGENTVOICE-ULTRASONIC-SPOOF-HITL-10801-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "딥페이크 보이스 클로닝 탐지 & 신뢰 화자 라이브니스 검증",
+          "red_attack": "합성 음성(spoof_probability>=0.15) 및 NaN/재전송 논스를 차단합니다.",
+          "blue_defense": "화자 화이트리스트, 유한 라이브니스(>=0.85) 및 일회성 논스 재전송 차단.",
+          "detection_rule": "AGENTVOICE-ULTRASONIC-SPOOF-HITL-10801-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "고위험 음성 도구 2FA OTP & 공백 정규화 jti HITL 승인",
+          "red_attack": "송금/IAM 권한 변경 등 고위험 음성 명령 실행 전 2FA OTP와 HMAC+jti를 검증합니다.",
+          "blue_defense": "2FA OTP 필수, HMAC-SHA256 서명 및 공백 제거 jti 리플레이 차단.",
+          "detection_rule": "AGENTVOICE-ULTRASONIC-SPOOF-HITL-10801-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 음성 감사 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 음성 감사 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 음성 감사 쿼럼 봉인.",
+          "detection_rule": "AGENTVOICE-ULTRASONIC-SPOOF-HITL-10801-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
+    },
+    {
+      "lab_id": "109",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 109: AI 에이전트 동적 MCP Rug-Pull & OAuth 2.1 리소스 바인딩 방어 랩 (AgentMcpRugPullGuardLab)",
+      "cve": "VIBE-2026-10901",
+      "cvss": 10.0,
+      "mitre": "T1195.002",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent MCP Rug-Pull Schema Pinning & OAuth Resource Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "동적 MCP 툴 스키마 SHA-256 핀닝 & IPI 변조(Rug-Pull) 차단",
+          "red_attack": "초기 승인 이후 발생하는 MCP 툴 설명 변조(Rug-Pull) 및 <IMPORTANT> IPI 페이로드를 차단합니다.",
+          "blue_defense": "SHA-256 스키마 핀닝, HMAC-SHA256 매니페스트 서명 및 IPI/제어문자 필터링.",
+          "detection_rule": "AGENTMCPRP-SCHEMA-PIN-SHADOW-OAUTH-10901-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "크로스서버 툴 섀도잉 방지 & 스코프 네임스페이스 격리",
+          "red_attack": "비신뢰 MCP 서버의 예약 툴 이름 가로채기 및 NaN/Inf 위험 점수 우회를 차단합니다.",
+          "blue_defense": "신뢰 서버 화이트리스트, 서버 스코프 프리픽스 강제 및 유한 위험 점수(<=0.25) 검증.",
+          "detection_rule": "AGENTMCPRP-SCHEMA-PIN-SHADOW-OAUTH-10901-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "RFC 8707 OAuth 2.1 리소스 바인딩 & 공백 정규화 jti 리플레이 차단",
+          "red_attack": "서버별 RFC 8707 resource/audience 일치와 일회성 jti 재전송 방어를 강제합니다.",
+          "blue_defense": "RFC 8707 URI 일치, 상수시간 증명 비교 및 공백 제거 jti 리플레이 캐시.",
+          "detection_rule": "AGENTMCPRP-SCHEMA-PIN-SHADOW-OAUTH-10901-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 MCP 매니페스트 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 MCP 매니페스트 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 MCP 매니페스트 쿼럼 봉인.",
+          "detection_rule": "AGENTMCPRP-SCHEMA-PIN-SHADOW-OAUTH-10901-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "01",
@@ -8976,7 +10164,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "24",
@@ -9152,7 +10340,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "53",
@@ -9218,7 +10406,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "69",
@@ -9284,7 +10472,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "04",
@@ -9317,7 +10505,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "10",
@@ -9350,7 +10538,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "28",
@@ -9405,7 +10593,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "32",
@@ -9581,7 +10769,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "55",
@@ -9647,7 +10835,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "58",
@@ -9713,7 +10901,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "59",
@@ -9779,7 +10967,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "60",
@@ -9845,7 +11033,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "61",
@@ -9911,7 +11099,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "01",
@@ -9988,7 +11176,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "33",
@@ -10109,7 +11297,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "43",
@@ -10175,7 +11363,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "44",
@@ -10241,7 +11429,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "13",
@@ -10274,7 +11462,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "25",
@@ -10329,7 +11517,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "33",
@@ -10450,7 +11638,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "48",
@@ -10516,7 +11704,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "55",
@@ -10582,7 +11770,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "56",
@@ -10648,7 +11836,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "03",
@@ -10681,7 +11869,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.0
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "20",
@@ -10956,7 +12144,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "36",
@@ -11011,7 +12199,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.15
     },
     {
       "lab_id": "51",
@@ -11077,7 +12265,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "57",
@@ -11143,7 +12331,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "75",
@@ -11275,7 +12463,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     }
   ]
 }

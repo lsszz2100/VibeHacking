@@ -225,12 +225,108 @@ def broadcast_discord_webhook(webhook_url: str) -> bool:
         print(f"[-] Discord broadcast failed: {e}")
         return False
 
+def sync_launch_files(repo_root: Path = REPO_ROOT) -> None:
+    """Sync launch/producthunt/launch_brief.md and launch/reddit/reddit_post.md with current stats."""
+    ph = PROMO_TEMPLATES["producthunt"]
+    ph_dir = repo_root / "launch" / "producthunt"
+    ph_dir.mkdir(parents=True, exist_ok=True)
+    intents = get_share_intents()
+    ph_md = f"""# Product Hunt Launch Package: VibeHacking v{VERSION}
+
+## 1. Product Metadata
+
+- **Product Name**: {ph['name']}
+- **Tagline**: {ph['tagline']}
+- **Target URL**: [{SITE_URL}]({SITE_URL})
+- **Repository URL**: [{REPO_URL}]({REPO_URL})
+- **License**: MIT License (100% Free & Open Source) / Enterprise Commercial Available
+- **Topics**: `{ph['topics']}`
+- **Pricing**: Free / Open Source (Community) & B2B Enterprise / Air-Gapped License
+
+---
+
+## 2. Product Description
+
+{ph['description']}
+
+---
+
+## 3. Maker's First Comment
+
+```markdown
+{ph['maker_comment']}
+```
+
+---
+
+## 4. Asset Specifications
+
+- **Thumbnail / Avatar**: SVG/PNG 240x240px ([og-preview.svg](../../wargame/assets/og-preview.svg)).
+- **Share Intents**:
+  - X / Twitter: `{intents['Twitter / X']}`
+  - LinkedIn: `{intents['LinkedIn']}`
+"""
+    (ph_dir / "launch_brief.md").write_text(ph_md, encoding="utf-8")
+
+    rd_dir = repo_root / "launch" / "reddit"
+    rd_dir.mkdir(parents=True, exist_ok=True)
+    rd_md = f"""# Reddit Launch Post Package: VibeHacking v{VERSION}
+
+This package provides tailored, high-converting posts for cybersecurity, developer, and machine learning communities on Reddit.
+
+---
+
+## 1. r/netsec (Technical Architecture & Whitepaper Focus)
+
+- **Direct Submit URL**: [{intents['Reddit (r/netsec)']}]({intents['Reddit (r/netsec)']})
+- **Title**: `{PROMO_TEMPLATES['reddit_netsec']['title']}`
+- **Link Target**: `{PROMO_TEMPLATES['reddit_netsec']['url']}`
+
+### Body Text:
+```markdown
+{PROMO_TEMPLATES['reddit_netsec']['body']}
+```
+
+---
+
+## 2. r/cybersecurity (Learning Platform & Hands-on Training Focus)
+
+- **Direct Submit URL**: [{intents['Reddit (r/cybersecurity)']}]({intents['Reddit (r/cybersecurity)']})
+- **Title**: `{PROMO_TEMPLATES['reddit_cybersecurity']['title']}`
+- **Link Target**: `{PROMO_TEMPLATES['reddit_cybersecurity']['url']}`
+
+### Body Text:
+```markdown
+{PROMO_TEMPLATES['reddit_cybersecurity']['body']}
+```
+
+---
+
+## 3. r/SideProject (Indie Hacking & Architecture Showcase)
+
+- **Direct Submit URL**: [{intents['Reddit (r/SideProject)']}]({intents['Reddit (r/SideProject)']})
+- **Title**: `{PROMO_TEMPLATES['reddit_sideproject']['title']}`
+- **Link Target**: `{PROMO_TEMPLATES['reddit_sideproject']['url']}`
+
+### Body Text:
+```markdown
+{PROMO_TEMPLATES['reddit_sideproject']['body']}
+```
+"""
+    (rd_dir / "reddit_post.md").write_text(rd_md, encoding="utf-8")
+    print(f"[+] Synced launch/producthunt/launch_brief.md and launch/reddit/reddit_post.md for v{VERSION}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="VibeHacking Social Promotion & Broadcast Toolkit")
     parser.add_argument("--platform", choices=["all", "producthunt", "reddit", "geeknews", "twitter", "disquiet"], default="all")
     parser.add_argument("--broadcast", action="store_true", help="Broadcast to Discord webhook if DISCORD_WEBHOOK_URL env is set.")
     parser.add_argument("--print-links", action="store_true", help="Print one-click social share links.")
+    parser.add_argument("--sync-launch", action="store_true", help="Sync launch/ markdown briefs with current repo stats.")
     args = parser.parse_args()
+
+    if args.sync_launch:
+        sync_launch_files(REPO_ROOT)
 
     print("=" * 65)
     print(" VibeHacking Promotion Automation Toolkit")

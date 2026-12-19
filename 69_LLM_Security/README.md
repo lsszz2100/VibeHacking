@@ -36,6 +36,7 @@
 | [27_agent_kv_cache_isolation_and_sidechannel_deepdive.md](./27_agent_kv_cache_isolation_and_sidechannel_deepdive.md) | **AI 에이전트 KV-Cache 테넌트 격리 & 추론 측채널 방어 (KV-Cache Isolation & Side-Channel Defense)** — 대규모 AI 에이전트 서빙 환경(vLLM, SGLang, TensorRT-LLM)에서는 추론 지연 시간을 줄이기 위해 Prefix KV-Cache 공유와 투기적 디코... |
 | [28_agent_lora_adapter_supply_chain_deepdive.md](./28_agent_lora_adapter_supply_chain_deepdive.md) | **28 AI 에이전트 LoRA 어댑터 무결성 & 가중치 제로 트러스트 공급망 방어 (Deepdive #76)** — 멀티테넌트 AI 에이전트 서빙 인프라에서는 단일 베이스 모델 위에 고객·업무별 LoRA(Low-Rank Adaptation) 어댑터를 동적으로 적재·병합(Hot-Sw... |
 | [29_agent_voice_stream_and_audio_ipi_guard_deepdive.md](./29_agent_voice_stream_and_audio_ipi_guard_deepdive.md) | **29 실시간 음성 AI 에이전트 오디오 IPI · 딥페이크 화자 인증 & 음성 도구 인가 (Deepdive #77)** — WebRTC 및 실시간 음성 모델(Speech-to-Speech) 기반 AI 에이전트는 텍스트 가드레일을 우회하는 새로운 오디오 공격 벡터에 노출됩니다. |
+| [30_agent_mcp_rug_pull_and_token_binding_deepdive.md](./30_agent_mcp_rug_pull_and_token_binding_deepdive.md) | **30 동적 MCP 툴 스키마 변조(Rug-Pull) · 크로스서버 섀도잉 & OAuth 2.1 리소스 바인딩 (Deepdive #78)** — AI 에이전트가 외부 MCP 서버에 동적으로 연결해 툴(tools/list)을 탐색·호출하는 환경에서는 초기화 이후 발생하는 동적 스키마 변조와 토큰 오용이 치명적인... |
 
 ## 🎯 학습 목표
 

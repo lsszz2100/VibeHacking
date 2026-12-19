@@ -453,6 +453,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "VOICE-PQC-QUORUM", "108", "voice-5node-pqc", "10.120.4.0/24", "10.120.4.40", None, "5-Node Voice Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 음성 감사 쿼럼 봉인"),
         ],
     ),
+    "agent-mcp-rugpull": RangeScenario(
+        id="agent-mcp-rugpull",
+        title="AI 에이전트 동적 MCP 툴 Rug-Pull · 크로스서버 섀도잉 & OAuth 2.1 바인딩 킬체인",
+        difficulty="Expert",
+        description="MCP 툴 스키마 SHA-256 핀닝부터 크로스서버 네임스페이스 격리, RFC 8707 OAuth 리소스 바인딩, 5노드 PQC 쿼럼까지 검증합니다.",
+        jumpbox_port=18032,
+        hops=[
+            RangeHop(1, "SCHEMA-SHA256-PIN", "109", "mcp-schema-pin", "10.121.1.0/24", "10.121.1.10", 18032, "SHA-256+HMAC", "T1195.002", "MCP 툴 스키마 SHA-256 핀닝 및 IPI 설명 변조(Rug-Pull) 차단"),
+            RangeHop(2, "NAMESPACE-ISOLATION", "109", "mcp-shadow-guard", "10.121.2.0/24", "10.121.2.20", None, "Prefix+Risk<=0.25", "T1036", "신뢰 서버 화이트리스트, 스코프 프리픽스 강제 및 크로스서버 섀도잉 차단"),
+            RangeHop(3, "OAUTH-RFC8707-BIND", "109", "mcp-oauth-broker", "10.121.3.0/24", "10.121.3.30", None, "RFC8707+JTI", "T1550", "RFC 8707 resource/audience 일치 검증 및 공백 정규화 jti 리플레이 차단"),
+            RangeHop(4, "MCP-PQC-QUORUM", "109", "mcp-5node-pqc", "10.121.4.0/24", "10.121.4.40", None, "5-Node MCP Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 MCP 매니페스트 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

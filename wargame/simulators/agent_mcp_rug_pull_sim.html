@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent MCP Rug-Pull &amp; Token Binding Guard Simulator (#75)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔌 Simulator #75: Agent MCP Rug-Pull &amp; OAuth 2.1 Token Binding Guard</h1>
+    <p>Lab 109 (<code>127.0.0.1:8209</code>) 기반 MCP 툴 스키마 SHA-256 핀닝, 크로스서버 툴 섀도잉 차단, RFC 8707 OAuth 리소스 바인딩 및 5노드 PQC 쿼럼 시뮬레이터</p>
+    <div class="row">
+      <div><label>MCP Tool Schema Pinning</label><select id="pin"><option value="true">SHA-256 Pinned + HMAC Verified</option><option value="false">Mutated (Rug-Pull / IPI)</option></select></div>
+      <div><label>Cross-Server Namespace Isolation</label><select id="shadow"><option value="true">Trusted Server (mcp-git-ro.)</option><option value="false">Rogue Shadowing (untrusted)</option></select></div>
+      <div><label>OAuth 2.1 RFC 8707 Resource Binding</label><select id="oauth"><option value="true">Exact URI + Unique JTI</option><option value="false">Misbound URI / Replayed JTI</option></select></div>
+      <div><label>PQC Manifest Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateMcp()">Evaluate MCP Guard</button>
+    <pre id="out">Ready. Click "Evaluate MCP Guard" to simulate Lab 109 inspection.</pre>
+  </div>
+  <script>
+    function evaluateMcp() {
+      const pinOk = document.getElementById('pin').value === 'true';
+      const shadowOk = document.getElementById('shadow').value === 'true';
+      const oauthOk = document.getElementById('oauth').value === 'true';
+      const quorum = parseInt(document.getElementById('quorum').value, 10);
+      const allowed = pinOk && shadowOk && oauthOk && quorum >= 4;
+      document.getElementById('out').textContent = JSON.stringify({
+        status: allowed ? 'MCP_MANIFEST_VERIFIED_AND_SEALED' : 'BLOCKED_403_RUG_PULL_OR_MISBIND',
+        schema_pinning_ok: pinOk,
+        namespace_isolation_ok: shadowOk,
+        oauth_resource_binding_ok: oauthOk,
+        pqc_quorum_ok: quorum >= 4,
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

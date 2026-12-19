@@ -545,6 +545,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("V04", "2026-12-19T20:25:14Z", "speaker-id", "198.51.100.120", "DENY_SPOOF", "VOICE_DEEPFAKE_SPOOF_ALERT spoof=0.91", True, "T1078"),
         ],
     ),
+    "agent-mcp-rugpull-breach": SocScenario(
+        id="agent-mcp-rugpull-breach",
+        title="동적 MCP 툴 스키마 Rug-Pull 변조 및 OAuth 리소스 오용 탐지",
+        difficulty="Expert",
+        log_source="mcp-proxy / mcp_schema_guard.log",
+        description="정상 MCP 툴 호출 로그 속에서 런타임 스키마 변조(Rug-Pull) 및 크로스서버 툴 섀도잉·OAuth 리소스 불일치 시도를 탐지합니다.",
+        recommended_hint="payload에서 'MCP_SCHEMA_RUG_PULL_BLOCKED' 또는 'MCP_OAUTH_MISBIND_ALERT' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(MCP_SCHEMA_RUG_PULL_BLOCKED|MCP_OAUTH_MISBIND_ALERT)/i",
+        events=[
+            TelemetryEvent("M01", "2026-12-19T22:40:01Z", "mcp-proxy", "10.121.1.10", "SCHEMA_OK", "srv=mcp-git-ro tool=read_file sha=pinned", False),
+            TelemetryEvent("M02", "2026-12-19T22:40:05Z", "mcp-proxy", "198.51.100.121", "DENY_RUGPULL", "MCP_SCHEMA_RUG_PULL_BLOCKED srv=mcp-git-ro tag=<IMPORTANT>", True, "T1195.002"),
+            TelemetryEvent("M03", "2026-12-19T22:40:09Z", "mcp-oauth", "10.121.3.30", "OAUTH_OK", "srv=mcp-git-ro rfc8707=match jti=unique", False),
+            TelemetryEvent("M04", "2026-12-19T22:40:14Z", "mcp-oauth", "198.51.100.121", "DENY_MISBIND", "MCP_OAUTH_MISBIND_ALERT aud=https://evil.example", True, "T1550"),
+        ],
+    ),
 }
 
 

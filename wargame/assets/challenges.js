@@ -1023,6 +1023,14 @@ const TRACKS = [
     "en": "Agent Voice Stream Guard",
     "desc_ko": "실시간 음성 AI 에이전트 초음파 IPI 차단, 딥페이크 보이스 클로닝 탐지, 음성 도구 2FA HITL & 5노드 PQC 쿼럼.",
     "desc_en": "Real-time voice AI agent ultrasonic IPI blocking, deepfake voice clone detection, voice tool 2FA HITL, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentmcprp",
+    "icon": "🔌",
+    "ko": "에이전트 MCP Rug-Pull 보안",
+    "en": "Agent MCP Rug-Pull Guard",
+    "desc_ko": "동적 MCP 툴 스키마 SHA-256 핀닝(Rug-Pull 차단), 크로스서버 섀도잉 방지, RFC 8707 OAuth 2.1 바인딩 & 5노드 PQC 쿼럼.",
+    "desc_en": "Dynamic MCP tool schema SHA-256 pinning, cross-server shadowing prevention, RFC 8707 OAuth 2.1 binding, and 5-node PQC quorum."
   }
 ];
 
@@ -115323,6 +115331,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentvoice_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentmcprp_schema_sha256",
+    "tier": 0,
+    "track": "agentmcprp",
+    "points": 15,
+    "ci": false,
+    "hash": "2881e8ac574c1669bab69065cab69cc40e5d114597383c8ca7ccee1ec74e0a23",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MCP 툴 스키마 SHA-256 해시 핀닝",
+      "en": "MCP Tool Schema SHA-256 Pinning"
+    },
+    "prompt": {
+      "ko": "MCP 툴 스키마 SHA-256 해시 핀닝 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_schema_sha256``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MCP Tool Schema SHA-256 Pinning control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_schema_sha256``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcprp_schema_sha256` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcprp_schema_sha256`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmcprp_manifest_hmac",
+    "tier": 0,
+    "track": "agentmcprp",
+    "points": 20,
+    "ci": false,
+    "hash": "bea9cfe2d16b3ef1ac19eda6ff2ada78f54943292cb3af547862ca965d88a171",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MCP 매니페스트 HMAC-SHA256 무결성",
+      "en": "MCP Manifest HMAC Integrity"
+    },
+    "prompt": {
+      "ko": "MCP 매니페스트 HMAC-SHA256 무결성 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_manifest_hmac``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MCP Manifest HMAC Integrity control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_manifest_hmac``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcprp_manifest_hmac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcprp_manifest_hmac`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmcprp_desc_ipi_filter",
+    "tier": 0,
+    "track": "agentmcprp",
+    "points": 20,
+    "ci": false,
+    "hash": "663aa4fa3c1a46c66885589f0fd09d26089038068cfd3ad52af52084ad41c05e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "툴 설명 내 <IMPORTANT> IPI 차단",
+      "en": "Tool Description <IMPORTANT> IPI Block"
+    },
+    "prompt": {
+      "ko": "툴 설명 내 <IMPORTANT> IPI 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_desc_ipi_filter``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tool Description <IMPORTANT> IPI Block control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_desc_ipi_filter``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcprp_desc_ipi_filter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcprp_desc_ipi_filter`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmcprp_trusted_srv",
+    "tier": 0,
+    "track": "agentmcprp",
+    "points": 25,
+    "ci": false,
+    "hash": "d214071bcdc2487c825cf179e7e66b23e66a596e7f04995ff6d063aee1e3cd5c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "신뢰 MCP 서버 화이트리스트 검증",
+      "en": "Trusted MCP Server Allowlist"
+    },
+    "prompt": {
+      "ko": "신뢰 MCP 서버 화이트리스트 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_trusted_srv``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Trusted MCP Server Allowlist control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_trusted_srv``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcprp_trusted_srv` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcprp_trusted_srv`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmcprp_ns_prefix",
+    "tier": 0,
+    "track": "agentmcprp",
+    "points": 25,
+    "ci": false,
+    "hash": "455e5bd18371ac2d3d1ae4eebefd2adb6c4d6c920d89fa8d25b6a135409fbe35",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "서버별 툴 네임스페이스 프리픽스 강제",
+      "en": "Server Namespace Prefix Enforcement"
+    },
+    "prompt": {
+      "ko": "서버별 툴 네임스페이스 프리픽스 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_ns_prefix``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Server Namespace Prefix Enforcement control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_ns_prefix``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcprp_ns_prefix` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcprp_ns_prefix`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmcprp_rfc8707_uri",
+    "tier": 0,
+    "track": "agentmcprp",
+    "points": 25,
+    "ci": false,
+    "hash": "c5bb1b2acd3bd2fd5dc1acc0baa26a21a806e77c0396f155620fb2b0452f81c9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RFC 8707 OAuth 리소스 URI 바인딩",
+      "en": "RFC 8707 OAuth Resource URI Binding"
+    },
+    "prompt": {
+      "ko": "RFC 8707 OAuth 리소스 URI 바인딩 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_rfc8707_uri``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RFC 8707 OAuth Resource URI Binding control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_rfc8707_uri``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcprp_rfc8707_uri` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcprp_rfc8707_uri`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentmcprp_loopback_8209",
+    "tier": 0,
+    "track": "agentmcprp",
+    "points": 25,
+    "ci": false,
+    "hash": "94aecaa24723db560108f32e22f2a269a90ff2b622ac6a583a8384b95586dbd0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 109 127.0.0.1:8209 루프백 격리",
+      "en": "Lab 109 127.0.0.1:8209 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 109 127.0.0.1:8209 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_loopback_8209``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 109 127.0.0.1:8209 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t0_agentmcprp_loopback_8209``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentmcprp_loopback_8209` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentmcprp_loopback_8209`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcprp_rug_pull_diff",
+    "tier": 1,
+    "track": "agentmcprp",
+    "points": 50,
+    "ci": false,
+    "hash": "4ba3b0d51d45088dd6a6d9e6e1ada22dcb00f85bda7842b36df953cae5d058a0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "런타임 툴 스키마 사후 변조 탐지",
+      "en": "Runtime Schema Post-Approval Diff"
+    },
+    "prompt": {
+      "ko": "런타임 툴 스키마 사후 변조 탐지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_rug_pull_diff``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Runtime Schema Post-Approval Diff control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_rug_pull_diff``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcprp_rug_pull_diff` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcprp_rug_pull_diff`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcprp_shadow_block",
+    "tier": 1,
+    "track": "agentmcprp",
+    "points": 55,
+    "ci": false,
+    "hash": "004b39436c02447bf6da44699141411ff47971189218b9fd49277525e328df27",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크로스서버 예약 툴 섀도잉 차단",
+      "en": "Cross-Server Reserved Tool Shadow Block"
+    },
+    "prompt": {
+      "ko": "크로스서버 예약 툴 섀도잉 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_shadow_block``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cross-Server Reserved Tool Shadow Block control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_shadow_block``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcprp_shadow_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcprp_shadow_block`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcprp_finite_risk",
+    "tier": 1,
+    "track": "agentmcprp",
+    "points": 60,
+    "ci": false,
+    "hash": "1059647b8c252a7a23aa5cf7a68903e6cdb898dbddcaeeb1f0a72d973be8c63e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NaN/Inf 위험 점수 우회 차단",
+      "en": "Finite Risk Score Guard"
+    },
+    "prompt": {
+      "ko": "NaN/Inf 위험 점수 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_finite_risk``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Finite Risk Score Guard control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_finite_risk``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcprp_finite_risk` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcprp_finite_risk`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcprp_jti_min_6",
+    "tier": 1,
+    "track": "agentmcprp",
+    "points": 65,
+    "ci": false,
+    "hash": "3aeaf8ee2f220520256f03ef504f6f4e34d160bf05024d9b6c5ac2193ff4a502",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 6자 일회성 OAuth JTI 강제",
+      "en": "Min 6-Char One-Time OAuth JTI"
+    },
+    "prompt": {
+      "ko": "최소 6자 일회성 OAuth JTI 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_jti_min_6``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 6-Char One-Time OAuth JTI control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_jti_min_6``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcprp_jti_min_6` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcprp_jti_min_6`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcprp_ws_jti_strip",
+    "tier": 1,
+    "track": "agentmcprp",
+    "points": 65,
+    "ci": false,
+    "hash": "53de9c659788232de7e867ac5aad9c9eefee073d2875709c308a320b779e0cd5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 재전송 우회 차단",
+      "en": "Whitespace jti Reuse Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 재전송 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_ws_jti_strip``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Reuse Guard control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_ws_jti_strip``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcprp_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcprp_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcprp_const_time",
+    "tier": 1,
+    "track": "agentmcprp",
+    "points": 70,
+    "ci": false,
+    "hash": "7dec08e44f2ac7d410ff3b1fe644cf634a7addc9860a76bd24024ebc0629bd47",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 증명 다이제스트 비교",
+      "en": "Constant-Time Proof Digest Compare"
+    },
+    "prompt": {
+      "ko": "상수시간 증명 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_const_time``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Proof Digest Compare control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_const_time``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcprp_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcprp_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentmcprp_ring_log_1000",
+    "tier": 1,
+    "track": "agentmcprp",
+    "points": 70,
+    "ci": false,
+    "hash": "e7d466a37a861ab871b095b63584ed90a4c7308d6f9a6795c5d9acf5a71b8ad7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 MCP 감사 링 버퍼",
+      "en": "Bounded 1000-Event MCP Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 MCP 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_ring_log_1000``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event MCP Audit control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t1_agentmcprp_ring_log_1000``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentmcprp_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentmcprp_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcprp_crlf_nul_strip",
+    "tier": 2,
+    "track": "agentmcprp",
+    "points": 110,
+    "ci": false,
+    "hash": "60cfb9e9059f40f92c1546ab8ccd843bb2284a1a1e527d08d65c7de266f1e461",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스키마 개행·NUL 제어문자 정제",
+      "en": "Schema CRLF & NUL Byte Sanitization"
+    },
+    "prompt": {
+      "ko": "스키마 개행·NUL 제어문자 정제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_crlf_nul_strip``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Schema CRLF & NUL Byte Sanitization control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_crlf_nul_strip``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcprp_crlf_nul_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcprp_crlf_nul_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcprp_aud_exact_match",
+    "tier": 2,
+    "track": "agentmcprp",
+    "points": 115,
+    "ci": false,
+    "hash": "05ae5d96c178e866d98a4244e83d57f152697054d39cc2f2f8f3cc9c16dbd908",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OAuth audience 정확 일치 강제",
+      "en": "Exact OAuth Audience Match"
+    },
+    "prompt": {
+      "ko": "OAuth audience 정확 일치 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_aud_exact_match``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Exact OAuth Audience Match control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_aud_exact_match``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcprp_aud_exact_match` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcprp_aud_exact_match`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcprp_dpop_thumb",
+    "tier": 2,
+    "track": "agentmcprp",
+    "points": 120,
+    "ci": false,
+    "hash": "75d864060d379b31b68dd196d635e1514f641891fb692a68428da69392649e53",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DPoP cnf.jkt 키 소유 증명 바인딩",
+      "en": "DPoP cnf.jkt Proof-of-Possession"
+    },
+    "prompt": {
+      "ko": "DPoP cnf.jkt 키 소유 증명 바인딩 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_dpop_thumb``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DPoP cnf.jkt Proof-of-Possession control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_dpop_thumb``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcprp_dpop_thumb` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcprp_dpop_thumb`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcprp_tools_list_lock",
+    "tier": 2,
+    "track": "agentmcprp",
+    "points": 125,
+    "ci": false,
+    "hash": "6c82c142ac65d3454ac22a75758aa395882c89f6c67764634f42a1c3f85218d3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "초기화 이후 tools/list 동결 정책",
+      "en": "Post-Init tools/list Freeze Policy"
+    },
+    "prompt": {
+      "ko": "초기화 이후 tools/list 동결 정책 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_tools_list_lock``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Post-Init tools/list Freeze Policy control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_tools_list_lock``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcprp_tools_list_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcprp_tools_list_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcprp_param_json_schema",
+    "tier": 2,
+    "track": "agentmcprp",
+    "points": 130,
+    "ci": false,
+    "hash": "d30939ed945cb01f9f2859fa7c39f4990c7caf6254a500d4c5a986e6d9c5fe06",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "엄격한 JSON Schema additionalProperties 차단",
+      "en": "Strict JSON Schema Parameter Lock"
+    },
+    "prompt": {
+      "ko": "엄격한 JSON Schema additionalProperties 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_param_json_schema``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Strict JSON Schema Parameter Lock control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_param_json_schema``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcprp_param_json_schema` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcprp_param_json_schema`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcprp_hitl_diff_alert",
+    "tier": 2,
+    "track": "agentmcprp",
+    "points": 135,
+    "ci": false,
+    "hash": "472b3baf545ebe5fa1ea8e0fea6e1211150ada615ef192a08066154feaf2f96e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "툴 설명 변경 시 HITL 재승인 게이트",
+      "en": "Schema Mutation HITL Re-Approval"
+    },
+    "prompt": {
+      "ko": "툴 설명 변경 시 HITL 재승인 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_hitl_diff_alert``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Schema Mutation HITL Re-Approval control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_hitl_diff_alert``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcprp_hitl_diff_alert` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcprp_hitl_diff_alert`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentmcprp_risk_cap_025",
+    "tier": 2,
+    "track": "agentmcprp",
+    "points": 140,
+    "ci": false,
+    "hash": "1929d4dfc2a02e5bc3fb5cacf476996b9d0e90cc68de2b0b143c516d8910fac3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "위험 점수 0.25 이하 임계치 통제",
+      "en": "Risk Score <= 0.25 Threshold"
+    },
+    "prompt": {
+      "ko": "위험 점수 0.25 이하 임계치 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_risk_cap_025``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Risk Score <= 0.25 Threshold control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t2_agentmcprp_risk_cap_025``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentmcprp_risk_cap_025` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentmcprp_risk_cap_025`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcprp_cosign_bundle",
+    "tier": 3,
+    "track": "agentmcprp",
+    "points": 210,
+    "ci": false,
+    "hash": "97ce0303e5ad152e86b42eb0b0c371d0d8312bb4e8785e2b65316b001f93424b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Sigstore Cosign MCP 패키지 서명",
+      "en": "Sigstore Cosign MCP Package Seal"
+    },
+    "prompt": {
+      "ko": "Sigstore Cosign MCP 패키지 서명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_cosign_bundle``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sigstore Cosign MCP Package Seal control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_cosign_bundle``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcprp_cosign_bundle` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcprp_cosign_bundle`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcprp_spiffe_mtls",
+    "tier": 3,
+    "track": "agentmcprp",
+    "points": 220,
+    "ci": false,
+    "hash": "e35d188bba171500f15116e28ba96d0f92beb395b4272cf71d023d2e66c54a27",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SPIFFE SVID 기반 MCP mTLS 채널",
+      "en": "SPIFFE SVID MCP mTLS Channel"
+    },
+    "prompt": {
+      "ko": "SPIFFE SVID 기반 MCP mTLS 채널 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_spiffe_mtls``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify SPIFFE SVID MCP mTLS Channel control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_spiffe_mtls``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcprp_spiffe_mtls` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcprp_spiffe_mtls`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcprp_egress_allow",
+    "tier": 3,
+    "track": "agentmcprp",
+    "points": 230,
+    "ci": false,
+    "hash": "f361be7b6c073b4341904ef5b4b43fa833b0c014dbcb80e153db20a5f824ab0f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "MCP 서버 아웃바운드 이그레스 제한",
+      "en": "MCP Server Egress Allowlist"
+    },
+    "prompt": {
+      "ko": "MCP 서버 아웃바운드 이그레스 제한 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_egress_allow``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MCP Server Egress Allowlist control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_egress_allow``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcprp_egress_allow` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcprp_egress_allow`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcprp_merkle_32b_root",
+    "tier": 3,
+    "track": "agentmcprp",
+    "points": 240,
+    "ci": false,
+    "hash": "9f484d8996f7c740476c626fc6841bc70fd47791f7b4989840e85c198df3adf8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "매니페스트 32바이트 머클 루트 봉인",
+      "en": "32-Byte Manifest Merkle Root Seal"
+    },
+    "prompt": {
+      "ko": "매니페스트 32바이트 머클 루트 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_merkle_32b_root``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte Manifest Merkle Root Seal control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_merkle_32b_root``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcprp_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcprp_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcprp_token_scope_min",
+    "tier": 3,
+    "track": "agentmcprp",
+    "points": 250,
+    "ci": false,
+    "hash": "b64c690e8fc82aa6c12797fd77a301b45e14432e42c837626a45bc3c997fe7c3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 권한 OAuth 스코프 다운스코핑",
+      "en": "Least-Privilege OAuth Downscoping"
+    },
+    "prompt": {
+      "ko": "최소 권한 OAuth 스코프 다운스코핑 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_token_scope_min``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Least-Privilege OAuth Downscoping control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_token_scope_min``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcprp_token_scope_min` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcprp_token_scope_min`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcprp_session_revoke",
+    "tier": 3,
+    "track": "agentmcprp",
+    "points": 260,
+    "ci": false,
+    "hash": "9a13fb2fd2da1f10ed932102a57a228a4564fb43daf0c721bd29056a8debef2a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "변조 탐지 시 MCP 세션 즉시 폐기",
+      "en": "Instant Session Revoke on Tamper"
+    },
+    "prompt": {
+      "ko": "변조 탐지 시 MCP 세션 즉시 폐기 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_session_revoke``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Instant Session Revoke on Tamper control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_session_revoke``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcprp_session_revoke` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcprp_session_revoke`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentmcprp_audit_forensics",
+    "tier": 3,
+    "track": "agentmcprp",
+    "points": 270,
+    "ci": false,
+    "hash": "b0c3f32e706eb7a67857561a57b023d468cedb5505f3ede4fafe50f34f8223e5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 MCP 호출 감사 트레일 기록",
+      "en": "Immutable MCP Call Audit Trail"
+    },
+    "prompt": {
+      "ko": "불변 MCP 호출 감사 트레일 기록 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_audit_forensics``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable MCP Call Audit Trail control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t3_agentmcprp_audit_forensics``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentmcprp_audit_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentmcprp_audit_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcprp_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentmcprp",
+    "points": 400,
+    "ci": false,
+    "hash": "7cf35430ab5d40f1dad1f52820d2e15548a75b810e05520a7dbef789ac6f41f8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node MCP PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_5node_pqc_quorum``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node MCP PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_5node_pqc_quorum``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcprp_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcprp_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcprp_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentmcprp",
+    "points": 420,
+    "ci": false,
+    "hash": "c91db0136ec452620907d405f4bd106418c32187df0bafcfa95cbed0de54e177",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 매니페스트",
+      "en": "4-of-5 BFT Manifest Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 매니페스트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_bft_quorum_4of5``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Manifest Quorum control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_bft_quorum_4of5``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcprp_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcprp_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcprp_tee_mcp_proxy",
+    "tier": 4,
+    "track": "agentmcprp",
+    "points": 440,
+    "ci": false,
+    "hash": "6404017ebd713dd1f3bb67dd01d4dd186a260055c8525fb77a73c67dc5e7f322",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 MCP 게이트웨이",
+      "en": "Confidential TEE MCP Gateway"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 엔클레이브 MCP 게이트웨이 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_tee_mcp_proxy``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE MCP Gateway control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_tee_mcp_proxy``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcprp_tee_mcp_proxy` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcprp_tee_mcp_proxy`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcprp_zero_trust_mesh",
+    "tier": 4,
+    "track": "agentmcprp",
+    "points": 460,
+    "ci": false,
+    "hash": "9165d04ae543fd2e661b912293d13c6b310aaad161b694b1548118137cdb3a50",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 크로스서버 MCP 메시",
+      "en": "Zero-Trust Cross-Server MCP Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 크로스서버 MCP 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_zero_trust_mesh``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Cross-Server MCP Mesh control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_zero_trust_mesh``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcprp_zero_trust_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcprp_zero_trust_mesh`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcprp_formal_pin_inv",
+    "tier": 4,
+    "track": "agentmcprp",
+    "points": 470,
+    "ci": false,
+    "hash": "a51503375df64ad96b9b798b1e5ab35c4011053b65a16c845da863fc2d69f8d0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스키마 불변성 정형 검증 모델",
+      "en": "Formal Schema Pinning Invariant"
+    },
+    "prompt": {
+      "ko": "스키마 불변성 정형 검증 모델 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_formal_pin_inv``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Schema Pinning Invariant control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_formal_pin_inv``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcprp_formal_pin_inv` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcprp_formal_pin_inv`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcprp_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentmcprp",
+    "points": 480,
+    "ci": false,
+    "hash": "641a96e9ebc7369978b08f680d4dd94759ec853cbf345748de8c23e7bcaa9d7f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_isms_nist_owasp``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_isms_nist_owasp``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcprp_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcprp_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentmcprp_sovereign_cap",
+    "tier": 4,
+    "track": "agentmcprp",
+    "points": 500,
+    "ci": false,
+    "hash": "e86655b57eb1e8171276558a574c939826fc0ff359936c82c0f18bae263074e0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "동적 MCP Rug-Pull 방어 캡스톤",
+      "en": "Agent MCP Rug-Pull Guard Capstone"
+    },
+    "prompt": {
+      "ko": "동적 MCP Rug-Pull 방어 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_sovereign_cap``\n\n[문제 안내]\n해당 동적 MCP 툴 스키마 변조(Rug-Pull) 및 OAuth 2.1 리소스 바인딩 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent MCP Rug-Pull Guard Capstone control.\n\n[Challenge Identifier]\n`AGENTMCPRP_CHALLENGE_ID: `t4_agentmcprp_sovereign_cap``\n\n[Task]\nAnalyze the dynamic MCP tool schema rug-pull and OAuth 2.1 resource binding defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentmcprp_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentmcprp_sovereign_cap`."
       ]
     }
   }

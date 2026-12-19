@@ -1,32 +1,27 @@
-# Product Hunt Launch Package: VibeHacking v2.28.0
+# Product Hunt Launch Package: VibeHacking v2.57.0
 
 ## 1. Product Metadata
 
-- **Product Name**: VibeHacking
-- **Tagline**: Open-source cybersecurity bible & 3,150-challenge browser wargame + AI Security Agent Bench
+- **Product Name**: VibeHacking v2.57.0
+- **Tagline**: Open-source cybersecurity bible & 4,235-challenge browser wargame + AI Security Agent Bench
 - **Target URL**: [https://lsszz2100.github.io/VibeHacking/](https://lsszz2100.github.io/VibeHacking/)
 - **Repository URL**: [https://github.com/lsszz2100/VibeHacking](https://github.com/lsszz2100/VibeHacking)
 - **License**: MIT License (100% Free & Open Source) / Enterprise Commercial Available
-- **Topics**: `Developer Tools`, `Open Source`, `Education`, `Security Software`, `Artificial Intelligence`
+- **Topics**: `Developer Tools, Open Source, Education, Security, Artificial Intelligence`
 - **Pricing**: Free / Open Source (Community) & B2B Enterprise / Air-Gapped License
 
 ---
 
 ## 2. Product Description
 
-VibeHacking is an all-in-one open-source offensive & defensive cybersecurity mastery platform engineered to remove the friction from cybersecurity education.
+VibeHacking is an all-in-one open-source offensive & defensive cybersecurity mastery platform.
 
-### Key Pillars:
-1. **75 In-Depth Textbook Sections**:
-   Comprehensive coverage spanning binary exploitation, reverse engineering, kernel exploitation, EDR telemetry bypass, cloud/Kubernetes security, quantum-resistant cryptography (PQC), confidential computing (TEE), and autonomous AI agent red teaming (492 complete chapters across KO, EN, JA, ZH).
-2. **78 Reproducible Docker Labs**:
-   Self-contained, production-grade vulnerable lab environments with automated regression tests, exploit solvers, and defensive remediations—including **Lab 73: Silicon Photonics Optical Interconnect & QKD Quantum Mesh Defense Lab** (`127.0.0.1:8073`), **Lab 74: Quantum Neural Network Inversion & Adversarial QPU Defense Lab** (`127.0.0.1:8074`), **Lab 75: Photonic IC Optical Speckle PUF & MRR Dynamic Phase Scrambler Defense Lab** (`127.0.0.1:8075`), **Lab 76: Neuromorphic Spiking Neural Network (SNN) Hardware Security & Memristor Glitch Defense Lab** (`127.0.0.1:8076`), **Lab 77: Satellite Optical Laser Interconnect & Space QKD Defense Lab** (`127.0.0.1:8077`), and **Lab 78: Federated Learning Byzantine Model Poisoning & DP-SGD Defense Lab** (`127.0.0.1:8078`).
-3. **In-Browser Terminal Wargame (90 Tracks, 3,150 Challenges)**:
-   A lightweight, zero-installation terminal simulation environment with authentic UNIX tooling (`connect`, `cat`, `submit`, privilege escalation) and 44 interactive visual architecture simulators.
-4. **AI Security Agent Benchmark Leaderboard (Agent-Eval 2.0)**:
-   An automated evaluation engine measuring autonomous AI cybersecurity agents on Pass@1 exploit generation, tool safety, and zero-defect remediation across OWASP Top 10, KISA ISMS-P, and NIST CSF 2.0 standards.
-5. **Enterprise B2B & Air-Gapped Cyber Range**:
-   Commercial-grade off-grid deployment bundles, multi-tenant CTF range orchestration, automated compliance generation (`COMMERCIAL.md`).
+Features:
+• 75 In-Depth Sections: Binary exploitation, reverse engineering, kernel internals, EDR telemetry evasion, cloud/Kubernetes security, AI red teaming, and Zero Trust API architectures.
+• 109 Reproducible Docker Labs: Ready-to-deploy hands-on testing environments with automated validation and red/blue solvers (127.0.0.1 loopback-isolated).
+• In-Browser Terminal Wargame: 121 tracks with 4,235 progressive challenges and 75 interactive security architecture simulators (AI Agent OIDC/RAG/MCP Zero-Trust, Multimodal RASP, Century 100 Capstone, Swarm OPA/eBPF Policy, Hardware TEE, ZTNA API, BGP, OAuth2, DBShield, TLS, K8s, EDRShield, PQCMigrate, eBPFShield).
+• AI Security Agent Benchmark: Interactive web leaderboard evaluating LLM security models on Pass@1 accuracy, exploit synthesis, and zero-defect remediation.
+• 100% Free & Open Source under MIT License. No installation required to play.
 
 ---
 
@@ -35,18 +30,11 @@ VibeHacking is an all-in-one open-source offensive & defensive cybersecurity mas
 ```markdown
 Hey Product Hunt community! 👋
 
-We built VibeHacking to solve a major pain point in cybersecurity training: the high friction of massive virtual machines, broken dependencies, paywalled platforms, and disconnected theoretical guides.
+We built VibeHacking to solve a major pain point in learning cybersecurity: the friction of heavy virtual machines, outdated tutorials, and disconnected theory.
 
-With VibeHacking, anyone can open a web browser and immediately interact with:
-• 3,150 progressive hacking challenges across 90 specialized tracks
-• 44 interactive simulators (Federated AI Poisoning & DP-SGD Defense, LEO Satellite Laser ISL & Space QKD, Neuromorphic SNN & Memristor Glitch Shield, Photonic IC Optical Speckle PUF, Quantum Neural Network QFI Inversion, Silicon Photonics QKD Mesh, AI Agent Memory Poisoning Firewall, Hardware GPU Sidechannel & VRAM Isolation, KernelZero eBPF LSM Hotpatch, Autonomous Multi-Agent Swarm, Confidential AI Inference, SafeTensors Neural Weight Steganography, ZTNA API, BGP Hijacking, PQC Lattice, EDR Shield, AI Agent MCP Sandbox, Autonomous Cyber Defense, and Supply Chain Isolation)
-• 78 ready-to-deploy Docker labs with automated verification and exploit solvers
-• Our newly unveiled AI Agent Benchmark Leaderboard evaluating LLM security capabilities
-• Enterprise e-Book / PDF publishing engine (`vhack book`) and B2B cyber range support
+With VibeHacking, you can open your browser, enter an authentic simulated Linux terminal, and immediately start solving progressive penetration testing challenges across 121 specialized tracks. Coupled with 75 complete textbook sections (521 chapters), 109 Docker labs, 75 interactive architecture visualizers, and our AI security agent benchmark leaderboard, it bridges the gap from zero knowledge to industry-grade offensive & defensive security.
 
-Everything is 100% free, MIT-licensed, and runs entirely in your browser or locally on your machine with no tracking.
-
-We would love to hear your feedback, thoughts on new challenge tracks, and benchmark results! Let us know what you think below! 🚀
+We'd love to hear your feedback, bug reports, and challenge suggestions! Let us know what you think! 🚀
 ```
 
 ---
@@ -54,9 +42,6 @@ We would love to hear your feedback, thoughts on new challenge tracks, and bench
 ## 4. Asset Specifications
 
 - **Thumbnail / Avatar**: SVG/PNG 240x240px ([og-preview.svg](../../wargame/assets/og-preview.svg)).
-- **Gallery Screenshots**:
-  1. *Wargame Terminal Interface*: Showing challenge selection, terminal emulation, and score submission.
-  2. *Interactive Architecture Simulator*: Satellite Laser ISL Space QKD & AI Agent Memory Firewall in action.
-  3. *AI Benchmark Leaderboard*: Portal UI displaying Pass@1 radar metrics, model rankings, and remediation reports.
-  4. *Docker Lab Scaffolding*: Terminal execution of `vhack lab start 77` and automated solver testing.
-- **Promo Video / GIF**: 30-second walkthrough demonstrating one-click lab launch and terminal challenge solving.
+- **Share Intents**:
+  - X / Twitter: `https://twitter.com/intent/tweet?text=%F0%9F%94%A5%20%EC%8B%A4%EC%A0%84%20%EC%82%AC%EC%9D%B4%EB%B2%84%EB%B3%B4%EC%95%88%20%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4%20%EB%B0%94%EC%9D%B4%EB%B8%94%20%26%20%EC%9B%8C%EA%B2%8C%EC%9E%84%20%5BVibeHacking%20v2.57.0%5D%0A%F0%9F%92%BB%2075%EA%B0%9C%20%EC%84%B9%EC%85%98%20%EB%B3%B4%EC%95%88%20%EA%B5%90%EC%9E%AC%20%28521%EA%B0%9C%20%EC%B1%95%ED%84%B0%29%0A%F0%9F%94%AC%20109%EA%B0%9C%20%ED%95%B8%EC%A6%88%EC%98%A8%20%EC%8B%A4%EC%8A%B5%20%EB%9E%A9%0A%F0%9F%8E%AE%20121%EA%B0%9C%20%ED%8A%B8%EB%9E%99%204%2C235%EC%A0%9C%20%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%20%ED%84%B0%EB%AF%B8%EB%84%90%20%EC%9B%8C%EA%B2%8C%EC%9E%84%20%2B%2075%EB%8C%80%20EDR/%EB%B3%B4%EC%95%88%20%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%ED%84%B0%0A%F0%9F%A4%96%20AI%20%EB%B3%B4%EC%95%88%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC%20%EB%A6%AC%EB%8D%94%EB%B3%B4%EB%93%9C%20%ED%83%91%EC%9E%AC%0A%0A%EC%A7%80%EA%B8%88%20%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%97%90%EC%84%9C%20%EB%B0%94%EB%A1%9C%20%EC%B9%A8%ED%88%AC%20%EC%8B%A4%EC%8A%B5%EC%9D%84%20%EC%8B%9C%EC%9E%91%ED%95%B4%EB%B3%B4%EC%84%B8%EC%9A%94%21%20%F0%9F%9A%80%0A%F0%9F%91%89%20https%3A//lsszz2100.github.io/VibeHacking/%0A%0A%23%EB%B3%B4%EC%95%88%20%23%ED%95%B4%ED%82%B9%20%23CTF%20%23Wargame%20%23Cybersecurity%20%23EDR%20%23ZeroTrust%20%23Infosec%20%23DevSecOps%20%23AIAgent`
+  - LinkedIn: `https://www.linkedin.com/sharing/share-offsite/?url=https%3A//lsszz2100.github.io/VibeHacking/`

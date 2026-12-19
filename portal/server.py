@@ -128,7 +128,7 @@ LAB_CATEGORIES: Dict[str, str] = {
     "80": "confidential", "81": "ai", "82": "ai", "83": "zerotrust", "84": "ai", "85": "crypto",
     "86": "confidential", "87": "supplychain", "88": "zerotrust", "89": "endpoint", "90": "ai", "91": "ai", "92": "supplychain", "93": "dfir",
     "94": "ai", "95": "confidential", "96": "zerotrust", "97": "ai",
-    "98": "confidential", "99": "zerotrust", "100": "zerotrust", "101": "ai", "102": "zerotrust", "103": "ai", "104": "zerotrust", "105": "ai", "106": "confidential", "107": "ai", "108": "ai",
+    "98": "confidential", "99": "zerotrust", "100": "zerotrust", "101": "ai", "102": "zerotrust", "103": "ai", "104": "zerotrust", "105": "ai", "106": "confidential", "107": "ai", "108": "ai", "109": "ai",
 }
 
 

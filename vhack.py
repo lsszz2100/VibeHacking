@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.56.0"
+VERSION = "2.57.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -1018,6 +1018,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 음성 스트림 가드: http://localhost:8208",
         "difficulty": "★★★★★",
         "related": [8, 25, 47, 62, 101, 105],
+    },
+    "109": {
+        "name": "AI 에이전트 동적 MCP Rug-Pull & OAuth 2.1 리소스 바인딩 방어 랩",
+        "dir":  "109_agent_mcp_rug_pull_guard_lab",
+        "desc": "AgentMcpRugPullGuardLab: MCP 툴 스키마 SHA-256 핀닝(Rug-Pull 차단) · 크로스서버 섀도잉 방지 · RFC 8707 OAuth 2.1 리소스 바인딩 · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & MCP Rug-Pull 가드: http://localhost:8209",
+        "difficulty": "★★★★★",
+        "related": [22, 31, 91, 92, 102, 104],
     },
 }
 
@@ -2106,6 +2114,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8206, "Lab 106 (AgentKvCacheSidechannelLab Agent KV-Cache Isolation & Side-Channel Lab)"),
         (8207, "Lab 107 (AgentLoraAdapterSupplyChainLab Agent LoRA Adapter Supply Chain Lab)"),
         (8208, "Lab 108 (AgentVoiceStreamGuardLab Agent Voice Stream & Audio IPI Guard Lab)"),
+        (8209, "Lab 109 (AgentMcpRugPullGuardLab Agent MCP Rug-Pull & OAuth 2.1 Token Binding Guard Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

@@ -1,0 +1,7 @@
+services:
+  agent-mcp-rug-pull-guard-lab:
+    build: .
+    container_name: vhack_lab_109_agent_mcp_rug_pull_guard
+    ports:
+      - "127.0.0.1:8209:8209"
+    restart: unless-stopped

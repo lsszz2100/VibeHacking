@@ -1980,6 +1980,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "비가청 초음파 IPI 차단, 딥페이크 화자 라이브니스 검증, 음성 도구 2FA HITL 승인 후 5노드 PQC 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB109_AGENT_MCP_RUG_PULL": {
+                "id": "LAB109_AGENT_MCP_RUG_PULL",
+                "title": "AgentMcpRugPullGuardLab: Dynamic MCP Schema Pinning & OAuth Binding",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{LAB109_AGENT_MCP_RUG_PULL_GUARD_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "MCP 툴 스키마 SHA-256 핀닝, 크로스서버 섀도잉 차단, RFC 8707 OAuth 리소스 바인딩 후 5노드 PQC 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

@@ -2816,6 +2816,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "109": {
+        "title": "109 AgentMcpRugPullGuardLab Agent MCP Rug-Pull & OAuth 2.1 Token Binding Guard Lab",
+        "category": "Agentic Protocol & Runtime Supply Chain Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-10901",
+                "name": "Dynamic MCP Tool Schema Rug-Pull, Cross-Server Tool Shadowing & OAuth 2.1 Token Misbinding",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:M",
+                "mitre_id": "T1195.002",
+                "mitre_technique": "Supply Chain Compromise: Dynamic MCP Schema Mutation & Tool Shadowing",
+                "mitre_tactic": "Initial Access / Execution",
+                "impact": "Malicious MCP servers mutate tool descriptions post-approval (Rug-Pull) with hidden IPI payloads, shadow reserved tools across server namespaces, or replay misbound OAuth tokens.",
+                "affected_component": "AgentMcpRugPullGuardLab Guard (Port 8209)",
+                "remediation": "Pin MCP tool schemas with SHA-256 and HMAC verification, enforce server-scoped tool namespace prefixes, bind OAuth 2.1 tokens to RFC 8707 resource URIs with whitespace-normalized jti replay protection, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }
 
 

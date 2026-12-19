@@ -199,11 +199,13 @@ def attest_pqc_voice_quorum(req: PqcVoiceQuorumRequest) -> Dict[str, Any]:
     """Stage 4: 5노드 PQC(X25519_MLKEM768 + ML-DSA-87) 음성 감사 쿼럼 증명(>=4/5)."""
     enforced = _STATE["pqc_voice_attested"] or _STATE["hardened"]
     unique_nodes = {n.strip() for n in req.quorum_nodes if n and n.strip()}
+    root_clean = req.voice_merkle_root.strip().lower()
+    root_ok = len(root_clean) == 64 and all(c in "0123456789abcdef" for c in root_clean)
     valid = (
         len(unique_nodes) >= 4
         and req.kem_alg == "X25519_MLKEM768"
         and req.sig_alg == "ML-DSA-87"
-        and len(req.voice_merkle_root.strip()) >= 32
+        and root_ok
     )
 
     if enforced and not valid:
