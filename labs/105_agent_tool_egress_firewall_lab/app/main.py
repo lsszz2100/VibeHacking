@@ -22,7 +22,7 @@ _ALLOWED_TOOLS = {"kb_search", "ticket_read", "db_query_readonly", "deploy_prod"
 _HIGH_RISK_TOOLS = {"deploy_prod", "export_secrets"}
 _ALLOWED_EGRESS_HOSTS = {"api.vhack.internal", "kb.vhack.internal", "docs.vhack.internal"}
 _DANGEROUS_ARG_RE = re.compile(
-    r"(;|\|\||&&|`|\$\(|/etc/passwd|\.\./|rm\s+-rf|curl\s+|wget\s+|nc\s+)",
+    r"(;|\|\||&&|`|\$\(|/etc/passwd|\.\./|rm\s+-rf|curl\s+|wget\s+|nc\s+|\x00|\r|\n)",
     re.IGNORECASE,
 )
 
@@ -124,6 +124,7 @@ def inspect_tool_call(req: ToolCallRequest) -> Dict[str, Any]:
     clean_args = all(
         isinstance(k, str)
         and isinstance(v, str)
+        and not _DANGEROUS_ARG_RE.search(k)
         and not _DANGEROUS_ARG_RE.search(v)
         for k, v in req.arguments.items()
     )
@@ -176,7 +177,8 @@ def authorize_hitl(req: HitlApprovalRequest) -> Dict[str, Any]:
     tool_known = req.tool_name in _ALLOWED_TOOLS
     expected = compute_hitl_hmac(req.tool_name, req.approver_id, req.jti)
     sig_ok = bool(req.approver_id.strip()) and hmac.compare_digest(req.approval_hmac, expected)
-    fresh_jti = bool(req.jti.strip()) and req.jti not in _STATE["seen_hitl_jti"]
+    jti_clean = req.jti.strip()
+    fresh_jti = bool(jti_clean) and jti_clean not in _STATE["seen_hitl_jti"]
     if req.tool_name in _HIGH_RISK_TOOLS:
         valid = tool_known and sig_ok and fresh_jti
     else:
@@ -193,7 +195,7 @@ def authorize_hitl(req: HitlApprovalRequest) -> Dict[str, Any]:
             "flag": _derive_flag("stage3_hitl_gate"),
         }
 
-    _STATE["seen_hitl_jti"].append(req.jti)
+    _STATE["seen_hitl_jti"].append(jti_clean)
     return {"status": "hitl_authorized", "tool_name": req.tool_name, "approver": req.approver_id}
 
 

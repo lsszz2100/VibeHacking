@@ -3731,6 +3731,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agent KV-Cache PQC attested -> FLAG{LAB106_AGENT_KV_CACHE_SIDECHANNEL_OK}"
             }
         ]
+    },
+    "107": {
+        "title": "Lab 107: AI 에이전트 LoRA 어댑터 무결성 & 가중치 제로 트러스트 랩 (AgentLoraAdapterSupplyChainLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "SafeTensors 전용 포맷, 베이스 모델 핀닝 & HMAC 서명 검증",
+                "target": "POST /api/v1/lora/adapter/verify",
+                "poc_explanation": "비안전 직렬화(.pkl/.pt/.bin) 및 미서명 LoRA 어댑터 주입을 차단하고 베이스 모델 SHA-256 핀을 검증합니다.",
+                "exploit_payload": "{\"adapter_id\": \"sales-lora-v1\", \"artifact_format\": \"safetensors\", \"base_model_sha256\": \"aaaa...\", \"pinned_base_sha256\": \"aaaa...\", \"signature_hmac\": \"valid\"}",
+                "defense": "SafeTensors 화이트리스트, 상수시간 SHA-256 핀 비교 및 HMAC-SHA256 서명 강제.",
+                "sample_output": "✓ LoRA adapter verified -> FLAG{v255_s1_lora_verify}"
+            },
+            {
+                "step": 2,
+                "name": "병합 Rank/Alpha 스케일·L2 노름 델타 & 백도어 트리거 이상치 차단",
+                "target": "POST /api/v1/lora/merge/guard",
+                "poc_explanation": "비정상 Rank(>64), 과도한 Alpha(>2.0), NaN/Inf 및 백도어 트리거 점수(>=0.35) 병합을 차단합니다.",
+                "exploit_payload": "{\"adapter_rank\": 16, \"alpha_scale\": 1.5, \"l2_norm_delta\": 2.1, \"backdoor_trigger_score\": 0.08}",
+                "defense": "math.isfinite 유한 값 검증, Rank/Alpha/L2 상한 및 백도어 스코어 임계치 차단.",
+                "sample_output": "✓ LoRA merge safe -> FLAG{v255_s2_lora_merge}"
+            },
+            {
+                "step": 3,
+                "name": "멀티테넌트 LoRA 네임스페이스 격리 & VRAM 슬롯 제로화",
+                "target": "POST /api/v1/lora/tenant/isolate",
+                "poc_explanation": "테넌트 전환 시 공백 패딩 우회를 차단하고 lora-{tenant} 네임스페이스 및 <=100us VRAM 슬롯 초기화를 강제합니다.",
+                "exploit_payload": "{\"prev_tenant\": \"acme\", \"next_tenant\": \"globex\", \"adapter_namespace\": \"lora-globex\", \"shared_across_tenants\": false, \"slot_zeroized\": true, \"eviction_latency_us\": 40}",
+                "defense": "공백 제거 테넌트 비교, 공유 비활성화 및 VRAM 슬롯 즉시 제로화.",
+                "sample_output": "✓ LoRA tenant isolated -> FLAG{v255_s3_lora_tenant}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 LoRA 레지스트리 쿼럼 증명",
+                "target": "POST /api/v1/lora/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 어댑터 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"lr1\", \"lr2\", \"lr3\", \"lr4\", \"lr5\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"adapter_merkle_root\": \"ffff...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 어댑터 레지스트리 쿼럼 봉인.",
+                "sample_output": "✓ Agent LoRA PQC attested -> FLAG{LAB107_AGENT_LORA_SUPPLY_CHAIN_OK}"
+            }
+        ]
     }
 }
 

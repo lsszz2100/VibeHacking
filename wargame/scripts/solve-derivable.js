@@ -5105,6 +5105,59 @@ for (const id of AGENTKV_IDS) {
   });
 }
 
+
+const AGENTLORA_IDS = [
+  "t0_agentlora_safetensors_only",
+  "t0_agentlora_block_pickle_bin",
+  "t0_agentlora_base_sha256_pin",
+  "t0_agentlora_adapter_hmac_sig",
+  "t0_agentlora_rank_cap_64",
+  "t0_agentlora_alpha_scale_cap",
+  "t0_agentlora_loopback_8207_ok",
+  "t1_agentlora_l2_delta_cap_5",
+  "t1_agentlora_trigger_score_ok",
+  "t1_agentlora_finite_alpha_chk",
+  "t1_agentlora_const_time_pin",
+  "t1_agentlora_tenant_ns_split",
+  "t1_agentlora_no_global_share",
+  "t1_agentlora_slot_evict_100us",
+  "t2_agentlora_slot_zeroize_chk",
+  "t2_agentlora_ws_tenant_guard",
+  "t2_agentlora_cosign_rekor_log",
+  "t2_agentlora_slsa_v1_builder",
+  "t2_agentlora_cyclonedx_ml_bom",
+  "t2_agentlora_svd_anomaly_scan",
+  "t2_agentlora_canary_eval_gate",
+  "t3_agentlora_layer_hash_tree",
+  "t3_agentlora_sgx_tdx_load_tee",
+  "t3_agentlora_mig_vram_slice",
+  "t3_agentlora_revocation_crl",
+  "t3_agentlora_weight_norm_clip",
+  "t3_agentlora_ring_audit_trail",
+  "t3_agentlora_auto_quarantine",
+  "t4_agentlora_5node_pqc_quorum",
+  "t4_agentlora_bft_quorum_4of5",
+  "t4_agentlora_merkle_32b_root",
+  "t4_agentlora_zero_trust_mesh",
+  "t4_agentlora_formal_iso_proof",
+  "t4_agentlora_isms_nist_owasp",
+  "t4_agentlora_sovereign_capstn"
+];
+
+for (const id of AGENTLORA_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTLORA_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentlora_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

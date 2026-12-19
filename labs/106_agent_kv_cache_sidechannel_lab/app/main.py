@@ -143,7 +143,9 @@ def guard_kv_timing(req: KvTimingRequest) -> Dict[str, Any]:
 def zeroize_hbm_pages(req: HbmZeroizeRequest) -> Dict[str, Any]:
     """Stage 3: 테넌트 전환 시 HBM 페이지 제로화 및 투기적 디코딩 드래프트 플러시 검증."""
     enforced = _STATE["hbm_zeroize_enforced"] or _STATE["hardened"]
-    switched = bool(req.prev_tenant.strip()) and bool(req.next_tenant.strip()) and req.prev_tenant != req.next_tenant
+    prev_clean = req.prev_tenant.strip()
+    next_clean = req.next_tenant.strip()
+    switched = bool(prev_clean) and bool(next_clean) and prev_clean != next_clean
     valid = (
         switched
         and req.hbm_pages_zeroized is True

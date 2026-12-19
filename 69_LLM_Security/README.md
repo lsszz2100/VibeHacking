@@ -34,6 +34,7 @@
 | [25_agent_identity_oidc_delegation_and_spiffe_deepdive.md](./25_agent_identity_oidc_delegation_and_spiffe_deepdive.md) | **AI 에이전트 OIDC-A 신원 위임, DPoP/SPIFFE 바인딩 및 양자내성 신원 쿼럼 심층 해부 (Deepdive #73)** — 엔터프라이즈 AI 에이전트가 사용자 대신 하위 에이전트·MCP 도구·클라우드 API를 연쇄 호출할 때, 정적 Bearer 토큰이나 무제한 위임(Delegation)을... |
 | [26_agent_tool_egress_firewall_and_hitl_deepdive.md](./26_agent_tool_egress_firewall_and_hitl_deepdive.md) | **AI 에이전트 실시간 도구·이그레스 방화벽 및 HITL 승인 게이트 (Agent Tool & Egress Firewall)** — 자율 AI 에이전트가 외부 API, 데이터베이스, 배포 파이프라인을 직접 호출할 수 있게 되면서 간접 프롬프트 주입(IPI) 한 번으로 다음 3대 치명적 사고가 연쇄... |
 | [27_agent_kv_cache_isolation_and_sidechannel_deepdive.md](./27_agent_kv_cache_isolation_and_sidechannel_deepdive.md) | **AI 에이전트 KV-Cache 테넌트 격리 & 추론 측채널 방어 (KV-Cache Isolation & Side-Channel Defense)** — 대규모 AI 에이전트 서빙 환경(vLLM, SGLang, TensorRT-LLM)에서는 추론 지연 시간을 줄이기 위해 Prefix KV-Cache 공유와 투기적 디코... |
+| [28_agent_lora_adapter_supply_chain_deepdive.md](./28_agent_lora_adapter_supply_chain_deepdive.md) | **28 AI 에이전트 LoRA 어댑터 무결성 & 가중치 제로 트러스트 공급망 방어 (Deepdive #76)** — 멀티테넌트 AI 에이전트 서빙 인프라에서는 단일 베이스 모델 위에 고객·업무별 LoRA(Low-Rank Adaptation) 어댑터를 동적으로 적재·병합(Hot-Sw... |
 
 ## 🎯 학습 목표
 

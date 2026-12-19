@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.54.0"
+VERSION = "2.55.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -1002,6 +1002,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & KV-Cache 격리 가드: http://localhost:8206",
         "difficulty": "★★★★★",
         "related": [67, 71, 86, 98, 101, 103],
+    },
+    "107": {
+        "name": "AI 에이전트 LoRA 어댑터 무결성 & 가중치 제로 트러스트 랩",
+        "dir":  "107_agent_lora_supply_chain_lab",
+        "desc": "AgentLoraAdapterSupplyChainLab: SafeTensors 전용 서명·베이스 모델 SHA-256 핀닝 · Rank/Alpha/L2 병합 백도어 이상치 차단 · 멀티테넌트 VRAM 슬롯 제로화 · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & LoRA 공급망 가드: http://localhost:8207",
+        "difficulty": "★★★★★",
+        "related": [41, 69, 87, 92, 103, 106],
     },
 }
 
@@ -2088,6 +2096,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8204, "Lab 104 (AgentIdentityOidcDelegationLab Agent OIDC-A Identity & SPIFFE Lab)"),
         (8205, "Lab 105 (AgentToolEgressFirewallLab Agent Tool & Egress Firewall Lab)"),
         (8206, "Lab 106 (AgentKvCacheSidechannelLab Agent KV-Cache Isolation & Side-Channel Lab)"),
+        (8207, "Lab 107 (AgentLoraAdapterSupplyChainLab Agent LoRA Adapter Supply Chain Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

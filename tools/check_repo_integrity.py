@@ -14,10 +14,14 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 print("[1/3] Running AST parse check on all Python files...")
-py_files = [
-    f for f in glob.glob(f"{ROOT}/**/*.py", recursive=True)
-    if not any(skip in f for skip in ["venv", ".venv", ".git", "node_modules"])
-]
+SKIP_DIRS = {"venv", ".venv", ".git", "node_modules", "release", "build", "__pycache__"}
+py_files = []
+for root_dir, dirs, files in os.walk(ROOT):
+    dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+    for fname in files:
+        if fname.endswith(".py"):
+            py_files.append(os.path.join(root_dir, fname))
+py_files.sort()
 errs = []
 for f in py_files:
     try:

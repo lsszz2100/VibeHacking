@@ -1007,6 +1007,14 @@ const TRACKS = [
     "en": "Agent KV-Cache Isolation",
     "desc_ko": "멀티테넌트 KV-Cache 프리픽스 키 테넌트 태그 격리, 상수시간 타이밍 측채널 방어, HBM 제로화 & 5노드 PQC 원격 증명.",
     "desc_en": "Multi-tenant KV-Cache prefix tenant-tag isolation, constant-time timing side-channel defense, HBM wipe, and 5-node PQC attestation."
+  },
+  {
+    "id": "agentlora",
+    "icon": "🧩",
+    "ko": "AI 에이전트 LoRA 공급망",
+    "en": "Agent LoRA Supply Chain",
+    "desc_ko": "LoRA 어댑터 SafeTensors 서명·베이스 모델 핀닝, 병합 백도어 이상치 차단, 멀티테넌트 VRAM 격리 & 5노드 PQC 레지스트리 증명.",
+    "desc_en": "LoRA adapter SafeTensors signing, base model pinning, merge backdoor delta guard, multi-tenant VRAM wipe, and 5-node PQC attestation."
   }
 ];
 
@@ -113555,6 +113563,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentkv_sovereign_capstn`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentlora_safetensors_only",
+    "tier": 0,
+    "track": "agentlora",
+    "points": 15,
+    "ci": false,
+    "hash": "2805f08439c21d555ebac6d8a526f90ac01ce3cbf410b9c7a3f0636de3390d05",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SafeTensors 전용 어댑터 포맷 강제",
+      "en": "SafeTensors-Only Adapter Format"
+    },
+    "prompt": {
+      "ko": "SafeTensors 전용 어댑터 포맷 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_safetensors_only``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify SafeTensors-Only Adapter Format control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_safetensors_only``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlora_safetensors_only` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlora_safetensors_only`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentlora_block_pickle_bin",
+    "tier": 0,
+    "track": "agentlora",
+    "points": 20,
+    "ci": false,
+    "hash": "91f4a985a980a5f48e987bc2a17fad513201dc3c795ffabf01deabde13764e35",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Pickle/PT/BIN 비안전 직렬화 차단",
+      "en": "Block Unsafe Pickle/PT/BIN Files"
+    },
+    "prompt": {
+      "ko": "Pickle/PT/BIN 비안전 직렬화 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_block_pickle_bin``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Block Unsafe Pickle/PT/BIN Files control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_block_pickle_bin``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlora_block_pickle_bin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlora_block_pickle_bin`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentlora_base_sha256_pin",
+    "tier": 0,
+    "track": "agentlora",
+    "points": 20,
+    "ci": false,
+    "hash": "b79fd227f600ef1c615b2d186c11ac6f349e580c1b960f5720f44fcea3d049d4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "베이스 모델 SHA-256 해시 핀닝",
+      "en": "Base Model SHA-256 Hash Pinning"
+    },
+    "prompt": {
+      "ko": "베이스 모델 SHA-256 해시 핀닝 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_base_sha256_pin``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Base Model SHA-256 Hash Pinning control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_base_sha256_pin``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlora_base_sha256_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlora_base_sha256_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentlora_adapter_hmac_sig",
+    "tier": 0,
+    "track": "agentlora",
+    "points": 25,
+    "ci": false,
+    "hash": "152306a1258ab358532f7a856f700185b17a8b7549612fbaf461551deb49bca8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "어댑터 HMAC-SHA256 서명 무결성",
+      "en": "Adapter HMAC-SHA256 Verification"
+    },
+    "prompt": {
+      "ko": "어댑터 HMAC-SHA256 서명 무결성 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_adapter_hmac_sig``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Adapter HMAC-SHA256 Verification control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_adapter_hmac_sig``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlora_adapter_hmac_sig` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlora_adapter_hmac_sig`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentlora_rank_cap_64",
+    "tier": 0,
+    "track": "agentlora",
+    "points": 25,
+    "ci": false,
+    "hash": "703779633038917fc0b79bbe171c1d5465a297c79a6bcf45f96fff6b3f29ab09",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "LoRA 병합 Rank 64 이하 상한 통제",
+      "en": "LoRA Merge Rank <= 64 Cap"
+    },
+    "prompt": {
+      "ko": "LoRA 병합 Rank 64 이하 상한 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_rank_cap_64``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify LoRA Merge Rank <= 64 Cap control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_rank_cap_64``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlora_rank_cap_64` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlora_rank_cap_64`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentlora_alpha_scale_cap",
+    "tier": 0,
+    "track": "agentlora",
+    "points": 25,
+    "ci": false,
+    "hash": "7df07b06ed8d0129415c90c9ca62a4fe593c18cb58726491869983a3fb18323f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "LoRA Alpha 스케일 2.0 이하 제한",
+      "en": "LoRA Alpha Scale <= 2.0 Limit"
+    },
+    "prompt": {
+      "ko": "LoRA Alpha 스케일 2.0 이하 제한 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_alpha_scale_cap``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify LoRA Alpha Scale <= 2.0 Limit control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_alpha_scale_cap``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlora_alpha_scale_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlora_alpha_scale_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentlora_loopback_8207_ok",
+    "tier": 0,
+    "track": "agentlora",
+    "points": 25,
+    "ci": false,
+    "hash": "01fde6ed4b8ca790dc203e6edf28c5de5044e5a5650fba2677ac82b923c690fa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 107 127.0.0.1:8207 루프백 격리",
+      "en": "Lab 107 127.0.0.1:8207 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 107 127.0.0.1:8207 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_loopback_8207_ok``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 107 127.0.0.1:8207 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t0_agentlora_loopback_8207_ok``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlora_loopback_8207_ok` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlora_loopback_8207_ok`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlora_l2_delta_cap_5",
+    "tier": 1,
+    "track": "agentlora",
+    "points": 50,
+    "ci": false,
+    "hash": "5c75b602414055e351379eaa09cca6a445cddb977c8c0e90773470fd3e45b05c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "병합 가중치 L2 노름 델타 5.0 이하",
+      "en": "Merge L2 Norm Delta <= 5.0 Guard"
+    },
+    "prompt": {
+      "ko": "병합 가중치 L2 노름 델타 5.0 이하 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_l2_delta_cap_5``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Merge L2 Norm Delta <= 5.0 Guard control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_l2_delta_cap_5``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlora_l2_delta_cap_5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlora_l2_delta_cap_5`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlora_trigger_score_ok",
+    "tier": 1,
+    "track": "agentlora",
+    "points": 55,
+    "ci": false,
+    "hash": "541b2e5da2ab1a71dcf02da7ea7d91bbc20824c993de89b5e51a4195895a2629",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "백도어 트리거 점수 0.35 미만 검증",
+      "en": "Backdoor Trigger Score < 0.35 Check"
+    },
+    "prompt": {
+      "ko": "백도어 트리거 점수 0.35 미만 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_trigger_score_ok``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Backdoor Trigger Score < 0.35 Check control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_trigger_score_ok``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlora_trigger_score_ok` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlora_trigger_score_ok`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlora_finite_alpha_chk",
+    "tier": 1,
+    "track": "agentlora",
+    "points": 60,
+    "ci": false,
+    "hash": "a1910f1971cb406f8ef22cee20960602d0ca371ea234d2c7518842bda971bd02",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NaN/Inf Alpha 스케일 우회 차단",
+      "en": "Finite Alpha Scale Input Guard"
+    },
+    "prompt": {
+      "ko": "NaN/Inf Alpha 스케일 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_finite_alpha_chk``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Finite Alpha Scale Input Guard control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_finite_alpha_chk``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlora_finite_alpha_chk` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlora_finite_alpha_chk`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlora_const_time_pin",
+    "tier": 1,
+    "track": "agentlora",
+    "points": 65,
+    "ci": false,
+    "hash": "5f20e2437397e094a8dc635febc9f3fabb1e46912d4c53631d81a16a4356edf6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "베이스 해시 상수시간 비교 적용",
+      "en": "Constant-Time Base Hash Compare"
+    },
+    "prompt": {
+      "ko": "베이스 해시 상수시간 비교 적용 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_const_time_pin``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Base Hash Compare control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_const_time_pin``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlora_const_time_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlora_const_time_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlora_tenant_ns_split",
+    "tier": 1,
+    "track": "agentlora",
+    "points": 65,
+    "ci": false,
+    "hash": "d7ea42d8e02e6b5938d39518f1bdf64cb97ce01de50ee04157a748be28369a0b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 lora- 네임스페이스 분리",
+      "en": "Per-Tenant LoRA Namespace Split"
+    },
+    "prompt": {
+      "ko": "테넌트별 lora- 네임스페이스 분리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_tenant_ns_split``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Tenant LoRA Namespace Split control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_tenant_ns_split``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlora_tenant_ns_split` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlora_tenant_ns_split`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlora_no_global_share",
+    "tier": 1,
+    "track": "agentlora",
+    "points": 70,
+    "ci": false,
+    "hash": "47a987c2050fbc8ce62059a94ebf53d51aff8d446c449406efa3743ba15108e7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크로스-테넌트 어댑터 공유 금지",
+      "en": "Cross-Tenant Adapter Sharing Off"
+    },
+    "prompt": {
+      "ko": "크로스-테넌트 어댑터 공유 금지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_no_global_share``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cross-Tenant Adapter Sharing Off control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_no_global_share``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlora_no_global_share` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlora_no_global_share`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlora_slot_evict_100us",
+    "tier": 1,
+    "track": "agentlora",
+    "points": 70,
+    "ci": false,
+    "hash": "77b11c2592714305c99faa484d4497d3d726e6438435493a92761e1519b24c60",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "100마이크로초 이하 VRAM 슬롯 퇴거",
+      "en": "Sub-100us VRAM Slot Purge SLA"
+    },
+    "prompt": {
+      "ko": "100마이크로초 이하 VRAM 슬롯 퇴거 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_slot_evict_100us``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sub-100us VRAM Slot Purge SLA control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t1_agentlora_slot_evict_100us``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlora_slot_evict_100us` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlora_slot_evict_100us`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlora_slot_zeroize_chk",
+    "tier": 2,
+    "track": "agentlora",
+    "points": 110,
+    "ci": false,
+    "hash": "0d9931b119189e058583f57a654ddca0e9fd5da7242365b9dfb48606b7df2967",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트 전환 시 어댑터 VRAM 제로화",
+      "en": "VRAM Adapter Slot Wipe on Swap"
+    },
+    "prompt": {
+      "ko": "테넌트 전환 시 어댑터 VRAM 제로화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_slot_zeroize_chk``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify VRAM Adapter Slot Wipe on Swap control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_slot_zeroize_chk``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlora_slot_zeroize_chk` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlora_slot_zeroize_chk`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlora_ws_tenant_guard",
+    "tier": 2,
+    "track": "agentlora",
+    "points": 115,
+    "ci": false,
+    "hash": "b169cd27ef7d4e4aec5bdb5f8c017c1eed126059e37d80eecfe8c0558310568c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 동일 테넌트 우회 차단",
+      "en": "Whitespace Tenant Swap Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 동일 테넌트 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_ws_tenant_guard``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace Tenant Swap Guard control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_ws_tenant_guard``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlora_ws_tenant_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlora_ws_tenant_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlora_cosign_rekor_log",
+    "tier": 2,
+    "track": "agentlora",
+    "points": 120,
+    "ci": false,
+    "hash": "4b5f6a9a9de73db97216baae170efd190df5e47b914203140dd9dc57482a4f5e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Sigstore Cosign/Rekor 서명 투명성",
+      "en": "Sigstore Cosign/Rekor Transparency"
+    },
+    "prompt": {
+      "ko": "Sigstore Cosign/Rekor 서명 투명성 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_cosign_rekor_log``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sigstore Cosign/Rekor Transparency control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_cosign_rekor_log``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlora_cosign_rekor_log` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlora_cosign_rekor_log`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlora_slsa_v1_builder",
+    "tier": 2,
+    "track": "agentlora",
+    "points": 125,
+    "ci": false,
+    "hash": "867b8379c3d3048c9756dc91aec59c8743bdd20d97d853ec893bc51281fe6bd9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SLSA v1.0 격리 학습 빌드 증명",
+      "en": "SLSA v1.0 Hermetic Build Provenance"
+    },
+    "prompt": {
+      "ko": "SLSA v1.0 격리 학습 빌드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_slsa_v1_builder``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify SLSA v1.0 Hermetic Build Provenance control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_slsa_v1_builder``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlora_slsa_v1_builder` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlora_slsa_v1_builder`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlora_cyclonedx_ml_bom",
+    "tier": 2,
+    "track": "agentlora",
+    "points": 130,
+    "ci": false,
+    "hash": "60f466b3bbe88144e7e73c9954004b773682c7a40d3bf456447cd4bb20a97e1b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CycloneDX 1.6 ML-BOM 출처 목록",
+      "en": "CycloneDX 1.6 ML-BOM Inventory"
+    },
+    "prompt": {
+      "ko": "CycloneDX 1.6 ML-BOM 출처 목록 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_cyclonedx_ml_bom``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify CycloneDX 1.6 ML-BOM Inventory control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_cyclonedx_ml_bom``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlora_cyclonedx_ml_bom` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlora_cyclonedx_ml_bom`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlora_svd_anomaly_scan",
+    "tier": 2,
+    "track": "agentlora",
+    "points": 135,
+    "ci": false,
+    "hash": "cd44aeef5995d40cf18d7e9179d0bcf98d6c7dc9b4ae25de889021a139cc1271",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "특이값(SVD) 스펙트럼 백도어 스캔",
+      "en": "SVD Spectrum Backdoor Anomaly Scan"
+    },
+    "prompt": {
+      "ko": "특이값(SVD) 스펙트럼 백도어 스캔 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_svd_anomaly_scan``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify SVD Spectrum Backdoor Anomaly Scan control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_svd_anomaly_scan``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlora_svd_anomaly_scan` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlora_svd_anomaly_scan`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlora_canary_eval_gate",
+    "tier": 2,
+    "track": "agentlora",
+    "points": 140,
+    "ci": false,
+    "hash": "c905b86eb6286c59865711eaf5a493ecc398c8a50b2ce33140ee76ae8797e5b7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "어댑터 배포 전 카나리 회귀 게이트",
+      "en": "Pre-Deploy Canary Eval Gate"
+    },
+    "prompt": {
+      "ko": "어댑터 배포 전 카나리 회귀 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_canary_eval_gate``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Pre-Deploy Canary Eval Gate control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t2_agentlora_canary_eval_gate``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlora_canary_eval_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlora_canary_eval_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlora_layer_hash_tree",
+    "tier": 3,
+    "track": "agentlora",
+    "points": 210,
+    "ci": false,
+    "hash": "0495d75f437fb8057b4a60128d1f367ff98d874989682bb3854687ad393e926a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "레이어별 가중치 머클 해시 검증",
+      "en": "Per-Layer Weight Merkle Verification"
+    },
+    "prompt": {
+      "ko": "레이어별 가중치 머클 해시 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_layer_hash_tree``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Layer Weight Merkle Verification control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_layer_hash_tree``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlora_layer_hash_tree` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlora_layer_hash_tree`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlora_sgx_tdx_load_tee",
+    "tier": 3,
+    "track": "agentlora",
+    "points": 220,
+    "ci": false,
+    "hash": "9f7b17fecbc7df4aecc89a0ada0201ba1fa491545099e1b3409dc8be07292517",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 내 어댑터 로딩",
+      "en": "Confidential TEE Adapter Loading"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 엔클레이브 내 어댑터 로딩 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_sgx_tdx_load_tee``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Adapter Loading control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_sgx_tdx_load_tee``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlora_sgx_tdx_load_tee` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlora_sgx_tdx_load_tee`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlora_mig_vram_slice",
+    "tier": 3,
+    "track": "agentlora",
+    "points": 230,
+    "ci": false,
+    "hash": "37c48204d8c6e88cb07eb9cc22bbb090b72038807f036bcf72b4a6983342043b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "GPU MIG 기반 어댑터 메모리 격리",
+      "en": "GPU MIG Adapter Memory Isolation"
+    },
+    "prompt": {
+      "ko": "GPU MIG 기반 어댑터 메모리 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_mig_vram_slice``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify GPU MIG Adapter Memory Isolation control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_mig_vram_slice``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlora_mig_vram_slice` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlora_mig_vram_slice`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlora_revocation_crl",
+    "tier": 3,
+    "track": "agentlora",
+    "points": 240,
+    "ci": false,
+    "hash": "d8286abceb2baf2eb7afaf14125f7afbe23be37c2a2d3bc9b9c14f26bc839ea7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "오염 어댑터 실시간 폐기 목록(CRL)",
+      "en": "Compromised Adapter Live CRL"
+    },
+    "prompt": {
+      "ko": "오염 어댑터 실시간 폐기 목록(CRL) 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_revocation_crl``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Compromised Adapter Live CRL control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_revocation_crl``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlora_revocation_crl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlora_revocation_crl`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlora_weight_norm_clip",
+    "tier": 3,
+    "track": "agentlora",
+    "points": 250,
+    "ci": false,
+    "hash": "adc671141c8d151a4bcf9b69324ebeabfceaef237478d6476230759689559361",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "동적 가중치 노름 클리핑 방어",
+      "en": "Dynamic Weight Norm Clipping"
+    },
+    "prompt": {
+      "ko": "동적 가중치 노름 클리핑 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_weight_norm_clip``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Dynamic Weight Norm Clipping control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_weight_norm_clip``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlora_weight_norm_clip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlora_weight_norm_clip`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlora_ring_audit_trail",
+    "tier": 3,
+    "track": "agentlora",
+    "points": 260,
+    "ci": false,
+    "hash": "30385f6289ecf5a7325ef8f2a32a1aa16c6510134e1def47c4586b5f41b493da",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 링 버퍼 핫스왑 감사 추적",
+      "en": "Bounded Ring-Buffer Hot-Swap Audit"
+    },
+    "prompt": {
+      "ko": "상한 링 버퍼 핫스왑 감사 추적 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_ring_audit_trail``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded Ring-Buffer Hot-Swap Audit control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_ring_audit_trail``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlora_ring_audit_trail` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlora_ring_audit_trail`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlora_auto_quarantine",
+    "tier": 3,
+    "track": "agentlora",
+    "points": 270,
+    "ci": false,
+    "hash": "aad409be3a23cd3e33c835d6a2decfb5fdb286f3dfb80129a965b1cbd92cfd28",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "서명 불일치 어댑터 즉시 격리",
+      "en": "Invalid Adapter Instant Quarantine"
+    },
+    "prompt": {
+      "ko": "서명 불일치 어댑터 즉시 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_auto_quarantine``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Invalid Adapter Instant Quarantine control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t3_agentlora_auto_quarantine``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlora_auto_quarantine` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlora_auto_quarantine`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlora_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentlora",
+    "points": 400,
+    "ci": false,
+    "hash": "243b63ba04e22001853b338ed2a68ad30eb6096bf6336804996980e55c582fa4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node LoRA PQC Quorum Attestation"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_5node_pqc_quorum``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node LoRA PQC Quorum Attestation control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_5node_pqc_quorum``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlora_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlora_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlora_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentlora",
+    "points": 420,
+    "ci": false,
+    "hash": "73bb242a93d8d3493a683cd91f10cb4cddf21fb55bf50b30755f4e038fb2c5b7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT Registry Ledger Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_bft_quorum_4of5``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Registry Ledger Quorum control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_bft_quorum_4of5``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlora_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlora_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlora_merkle_32b_root",
+    "tier": 4,
+    "track": "agentlora",
+    "points": 440,
+    "ci": false,
+    "hash": "3473198f05ba91915cb35849e79186a7f2314238b17bc180945c3772ee575c8f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "어댑터 원장 32바이트 머클 루트",
+      "en": "32-Byte Adapter Merkle Root Seal"
+    },
+    "prompt": {
+      "ko": "어댑터 원장 32바이트 머클 루트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_merkle_32b_root``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte Adapter Merkle Root Seal control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_merkle_32b_root``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlora_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlora_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlora_zero_trust_mesh",
+    "tier": 4,
+    "track": "agentlora",
+    "points": 460,
+    "ci": false,
+    "hash": "5bdc1d2e5a5734a047e626d2db03eca804cced7bb9e1464491b97d083083f416",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 멀티테넌트 어댑터 메시",
+      "en": "Zero-Trust Multi-Tenant LoRA Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 멀티테넌트 어댑터 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_zero_trust_mesh``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Multi-Tenant LoRA Mesh control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_zero_trust_mesh``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlora_zero_trust_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlora_zero_trust_mesh`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlora_formal_iso_proof",
+    "tier": 4,
+    "track": "agentlora",
+    "points": 470,
+    "ci": false,
+    "hash": "7b3ca51f721c35b9656557da426199d831bbf93fcb48f6ae855359eb4bc999f1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "어댑터 전환 비간섭성 정형 검증",
+      "en": "Formal Adapter Non-Interference"
+    },
+    "prompt": {
+      "ko": "어댑터 전환 비간섭성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_formal_iso_proof``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Adapter Non-Interference control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_formal_iso_proof``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlora_formal_iso_proof` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlora_formal_iso_proof`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlora_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentlora",
+    "points": 480,
+    "ci": false,
+    "hash": "2e02295f76f3abe0025fed0ee3b5af5fea8fc851f8fb401555fb18d894a5456b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM03·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM03 & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM03·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_isms_nist_owasp``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM03 & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_isms_nist_owasp``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlora_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlora_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlora_sovereign_capstn",
+    "tier": 4,
+    "track": "agentlora",
+    "points": 500,
+    "ci": false,
+    "hash": "73026641ec882d09f1cecd31cf96e9787b0cfdd588c8dde91195f878c5480f54",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "AI 에이전트 LoRA 공급망 방어 캡스톤",
+      "en": "Agent LoRA Supply Chain Capstone"
+    },
+    "prompt": {
+      "ko": "AI 에이전트 LoRA 공급망 방어 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_sovereign_capstn``\n\n[문제 안내]\n해당 AI 에이전트 LoRA 어댑터 무결성 및 가중치 제로 트러스트 공급망 방어 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent LoRA Supply Chain Capstone control.\n\n[Challenge Identifier]\n`AGENTLORA_CHALLENGE_ID: `t4_agentlora_sovereign_capstn``\n\n[Task]\nAnalyze the AI agent LoRA adapter integrity and zero-trust weight supply chain defense specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlora_sovereign_capstn` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlora_sovereign_capstn`."
       ]
     }
   }

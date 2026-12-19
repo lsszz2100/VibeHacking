@@ -427,6 +427,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "KV-PQC-QUORUM", "106", "kv-5node-pqc", "10.118.4.0/24", "10.118.4.40", None, "5-Node KV Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 KV-Cache 쿼럼 봉인"),
         ],
     ),
+    "agent-lora-supply-chain": RangeScenario(
+        id="agent-lora-supply-chain",
+        title="AI 에이전트 LoRA 어댑터 무결성 & 가중치 제로 트러스트 킬체인",
+        difficulty="Expert",
+        description="SafeTensors 전용 어댑터 서명·베이스 핀닝부터 병합 Rank/Alpha/L2 백도어 가드, 멀티테넌트 VRAM 슬롯 제로화, 5노드 PQC 레지스트리 쿼럼까지 검증합니다.",
+        jumpbox_port=18030,
+        hops=[
+            RangeHop(1, "LORA-SIG-PIN", "107", "lora-sig-gateway", "10.119.1.0/24", "10.119.1.10", 18030, "SafeTensors+Base Pin", "T1195", "safetensors 포맷, 베이스 모델 SHA-256 핀닝 및 HMAC-SHA256 서명 검증"),
+            RangeHop(2, "LORA-MERGE-GUARD", "107", "lora-merge-inspector", "10.119.2.0/24", "10.119.2.20", None, "Rank/Alpha/L2 Cap", "T1195", "Rank<=64, 유한 Alpha<=2.0, L2 델타<=5.0 및 백도어 트리거 점수 차단"),
+            RangeHop(3, "LORA-VRAM-WIPE", "107", "lora-slot-scrubber", "10.119.3.0/24", "10.119.3.30", None, "Tenant Slot Zeroize", "T1005", "lora-{tenant} 네임스페이스 격리 및 100us 내 어댑터 VRAM 슬롯 제로화"),
+            RangeHop(4, "LORA-PQC-QUORUM", "107", "lora-5node-pqc", "10.119.4.0/24", "10.119.4.40", None, "5-Node LoRA Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 어댑터 레지스트리 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

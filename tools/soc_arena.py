@@ -515,6 +515,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("K04", "2026-12-19T00:10:14Z", "hbm-wipe", "198.51.100.118", "DENY_SWAP", "KVCACHE_HBM_RESIDUE_ALERT zeroized=false", True, "T1005"),
         ],
     ),
+    "agent-lora-breach": SocScenario(
+        id="agent-lora-breach",
+        title="에이전트 LoRA 어댑터 위변조 주입 및 VRAM 잔류 노출 탐지",
+        difficulty="Expert",
+        log_source="lora-registry / adapter_supply_chain.log",
+        description="정상 SafeTensors 어댑터 로딩 속에서 미서명 Pickle 어댑터 주입 및 테넌트 VRAM 슬롯 미제로화 시도를 탐지합니다.",
+        recommended_hint="payload에서 'LORA_UNSAFE_ADAPTER_BLOCKED' 또는 'LORA_VRAM_BLEED_ALERT' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(LORA_UNSAFE_ADAPTER_BLOCKED|LORA_VRAM_BLEED_ALERT)/i",
+        events=[
+            TelemetryEvent("L01", "2026-12-19T20:05:01Z", "lora-gw", "10.119.1.10", "LORA_OK", "fmt=safetensors pin=ok rank=16", False),
+            TelemetryEvent("L02", "2026-12-19T20:05:05Z", "lora-gw", "198.51.100.119", "DENY_LORA", "LORA_UNSAFE_ADAPTER_BLOCKED fmt=pkl sig=invalid", True, "T1195"),
+            TelemetryEvent("L03", "2026-12-19T20:05:09Z", "lora-slot", "10.119.3.30", "WIPE_OK", "ns=lora-globex zeroized=true us=42", False),
+            TelemetryEvent("L04", "2026-12-19T20:05:14Z", "lora-slot", "198.51.100.119", "DENY_SWAP", "LORA_VRAM_BLEED_ALERT zeroized=false", True, "T1005"),
+        ],
+    ),
 }
 
 

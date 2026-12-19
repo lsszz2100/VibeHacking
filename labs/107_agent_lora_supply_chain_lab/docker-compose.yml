@@ -1,0 +1,7 @@
+services:
+  agent-lora-supply-chain-lab:
+    build: .
+    container_name: vhack_lab_107_agent_lora_supply_chain
+    ports:
+      - "127.0.0.1:8207:8207"
+    restart: unless-stopped

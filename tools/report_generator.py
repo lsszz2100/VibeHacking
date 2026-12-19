@@ -2782,6 +2782,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "107": {
+        "title": "107 AgentLoraAdapterSupplyChainLab Agent LoRA Adapter Supply Chain Lab",
+        "category": "AI Model Supply Chain & Weight Integrity Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-10701",
+                "name": "Unsigned LoRA Adapter Injection, Backdoor Merge Delta & Cross-Tenant VRAM Bleed",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1195",
+                "mitre_technique": "Supply Chain Compromise: Compromised ML Adapter Weights",
+                "mitre_tactic": "Initial Access / Persistence",
+                "impact": "Attackers load malicious pickle-based or unpinned LoRA adapters, inject sleeper backdoors via anomalous merge deltas, or leak tenant-tuned weights across shared VRAM slots.",
+                "affected_component": "AgentLoraAdapterSupplyChainLab Guard (Port 8207)",
+                "remediation": "Restrict format to SafeTensors with base model SHA-256 pinning and HMAC verification, enforce finite rank/alpha/L2 merge caps, zeroize tenant VRAM slots within 100us, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }
 
 

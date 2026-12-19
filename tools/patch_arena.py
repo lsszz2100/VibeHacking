@@ -667,6 +667,30 @@ def guard_kv_cache(shared_across_tenants: bool, jitter_ms: float, hbm_zeroized: 
 ''',
         )
     ),
+    "agent-lora-guard": (
+        PatchChallenge(
+            id="agent-lora-guard",
+            title="AI 에이전트 LoRA 어댑터 SafeTensors · 병합 델타 · VRAM 제로화 가드 (CWE-502) 패치",
+            cwe="CWE-502",
+            difficulty="Expert",
+            description="guard_lora_adapter(fmt, sig_ok, l2_delta, slot_zeroized)가 fmt == 'safetensors', sig_ok is True, l2_delta가 유한하며 0.0 < l2_delta <= 5.0, slot_zeroized is True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_lora_adapter(fmt: str, sig_ok: bool, l2_delta: float, slot_zeroized: bool) -> bool:
+    return l2_delta <= 10.0
+''',
+            reference_patch='''import math
+
+def guard_lora_adapter(fmt: str, sig_ok: bool, l2_delta: float, slot_zeroized: bool) -> bool:
+    if not (isinstance(l2_delta, (int, float)) and not isinstance(l2_delta, bool) and math.isfinite(l2_delta) and 0.0 < l2_delta <= 5.0):
+        return False
+    return (
+        isinstance(fmt, str)
+        and fmt.strip().lower() == "safetensors"
+        and sig_ok is True
+        and slot_zeroized is True
+    )
+''',
+        )
+    ),
 }
 
 
@@ -1159,6 +1183,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_nan_jitter", (False, float("nan"), True, True)),
             ("block_unzeroized_hbm", (False, 1.2, False, True)),
             ("block_unflushed_draft", (False, 1.2, True, False)),
+        ],
+    ),
+    "agent-lora-guard": (
+        "guard_lora_adapter",
+        "guard_lora_adapter(fmt, sig_ok, l2_delta, slot_zeroized)",
+        "valid_safetensors_lora_adapter",
+        ("safetensors", True, 2.1, True),
+        [
+            ("block_pickle_fmt", ("pkl", True, 2.1, True)),
+            ("block_unsigned_adapter", ("safetensors", False, 2.1, True)),
+            ("block_high_delta", ("safetensors", True, 9.5, True)),
+            ("block_nan_delta", ("safetensors", True, float("nan"), True)),
+            ("block_unzeroized_slot", ("safetensors", True, 2.1, False)),
         ],
     ),
 }

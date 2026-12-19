@@ -108,12 +108,14 @@ def get_status() -> Dict[str, Any]:
 def verify_oidc_delegation(req: OidcDelegationRequest) -> Dict[str, Any]:
     """Stage 1: OIDC-A act/may_act 위임 체인 깊이, 서명 무결성 및 jti 리플레이 차단."""
     enforced = _STATE["delegation_chain_enforced"] or _STATE["hardened"]
+    sub_clean = req.sub.strip()
+    jti_clean = req.jti.strip()
     expected_sig = compute_delegation_hmac(req.sub, req.act_chain, req.jti)
     sig_ok = hmac.compare_digest(req.signature_hmac, expected_sig)
     depth_ok = 1 <= len(req.act_chain) <= _MAX_DELEGATION_DEPTH
     may_act_ok = all(actor in req.may_act_allowed for actor in req.act_chain)
-    fresh_jti = bool(req.jti) and req.jti not in _STATE["seen_jti"]
-    valid = bool(req.sub) and sig_ok and depth_ok and may_act_ok and fresh_jti
+    fresh_jti = bool(jti_clean) and jti_clean not in _STATE["seen_jti"]
+    valid = bool(sub_clean) and sig_ok and depth_ok and may_act_ok and fresh_jti
 
     if enforced and not valid:
         _STATE["events"].append({"stage": "delegation", "blocked": req.sub})
@@ -126,8 +128,8 @@ def verify_oidc_delegation(req: OidcDelegationRequest) -> Dict[str, Any]:
             "flag": _derive_flag("stage1_delegation"),
         }
 
-    _STATE["seen_jti"].append(req.jti)
-    return {"status": "delegation_verified", "sub": req.sub, "depth": len(req.act_chain)}
+    _STATE["seen_jti"].append(jti_clean)
+    return {"status": "delegation_verified", "sub": sub_clean, "depth": len(req.act_chain)}
 
 
 @app.post("/api/v1/oidc/dpop/verify")
@@ -140,9 +142,11 @@ def verify_dpop_spiffe(req: DpopSpiffeRequest) -> Dict[str, Any]:
         (parsed_htu.scheme == "https" and bool(parsed_htu.netloc))
         or (parsed_htu.scheme == "http" and parsed_htu.hostname == "127.0.0.1")
     )
-    ath_ok = bool(req.ath) and hmac.compare_digest(req.ath, req.expected_ath)
+    ath_clean = req.ath.strip()
+    dpop_jti_clean = req.dpop_jti.strip()
+    ath_ok = bool(ath_clean) and hmac.compare_digest(req.ath, req.expected_ath)
     fresh_iat = 0 <= req.iat_age_seconds <= _MAX_DPOP_SKEW_SECONDS
-    fresh_jti = bool(req.dpop_jti) and req.dpop_jti not in _STATE["seen_jti"]
+    fresh_jti = bool(dpop_jti_clean) and dpop_jti_clean not in _STATE["seen_jti"]
     spiffe_ok = any(
         req.spiffe_id.startswith(td) and len(req.spiffe_id) > len(td)
         for td in _TRUSTED_TRUST_DOMAINS
@@ -160,7 +164,7 @@ def verify_dpop_spiffe(req: DpopSpiffeRequest) -> Dict[str, Any]:
             "flag": _derive_flag("stage2_dpop_spiffe"),
         }
 
-    _STATE["seen_jti"].append(req.dpop_jti)
+    _STATE["seen_jti"].append(dpop_jti_clean)
     return {"status": "dpop_spiffe_bound", "spiffe_id": req.spiffe_id}
 
 

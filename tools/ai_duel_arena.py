@@ -145,6 +145,7 @@ _TARGET_TO_SOC_MAP: Dict[str, str] = {
     "agent-oidc-guard": "agent-oidc-delegation-breach",
     "agent-tool-fw-guard": "agent-tool-egress-breach",
     "agent-kvcache-guard": "agent-kvcache-breach",
+    "agent-lora-guard": "agent-lora-breach",
     "cmd-injection": "k8s-container-escape",
     "path-traversal": "k8s-container-escape",
     "ssrf-metadata": "k8s-container-escape",
