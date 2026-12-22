@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent Code Interpreter Sandbox Escape Guard Simulator (#76)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🧱 Simulator #76: Agent Code Interpreter Sandbox Escape &amp; Seccomp/Cgroup Guard</h1>
+    <p>Lab 110 (<code>127.0.0.1:8210</code>) 기반 AST MRO 탈출 차단, Seccomp-BPF/Landlock 무특권 격리, Cgroup v2(network=none) 및 5노드 PQC 쿼럼 시뮬레이터</p>
+    <div class="row">
+      <div><label>AST &amp; MRO Escape Inspection</label><select id="ast"><option value="true">Safe AST + HMAC + Unique JTI</option><option value="false">__subclasses__() / subprocess Escape</option></select></div>
+      <div><label>Seccomp-BPF &amp; Landlock ABI v4</label><select id="seccomp"><option value="true">UID 10001 + cap_drop=ALL + no_new_privs</option><option value="false">ptrace / UID 0 Privileged</option></select></div>
+      <div><label>Cgroup v2 &amp; Network Mode</label><select id="cgroup"><option value="true">mem<=512MB, pids<=32, net=none</option><option value="false">Unbounded / network=host</option></select></div>
+      <div><label>PQC Sandbox Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateSandbox()">Evaluate Sandbox Guard</button>
+    <pre id="out">Ready. Click "Evaluate Sandbox Guard" to simulate Lab 110 inspection.</pre>
+  </div>
+  <script>
+    function evaluateSandbox() {
+      const astOk = document.getElementById('ast').value === 'true';
+      const seccompOk = document.getElementById('seccomp').value === 'true';
+      const cgroupOk = document.getElementById('cgroup').value === 'true';
+      const quorum = parseInt(document.getElementById('quorum').value, 10);
+      const allowed = astOk && seccompOk && cgroupOk && quorum >= 4;
+      document.getElementById('out').textContent = JSON.stringify({
+        status: allowed ? 'CODE_SANDBOX_ISOLATED_AND_ATTESTED' : 'BLOCKED_403_SANDBOX_ESCAPE_ATTEMPT',
+        ast_guard_ok: astOk,
+        seccomp_landlock_ok: seccompOk,
+        cgroup_network_none_ok: cgroupOk,
+        pqc_quorum_ok: quorum >= 4,
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

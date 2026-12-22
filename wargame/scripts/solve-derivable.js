@@ -5264,6 +5264,59 @@ for (const id of AGENTMCPRP_IDS) {
   });
 }
 
+
+const AGENTSANDBOX_IDS = [
+  "t0_agentsandbox_ast_import",
+  "t0_agentsandbox_eval_exec",
+  "t0_agentsandbox_mro_guard",
+  "t0_agentsandbox_seccomp_ptrace",
+  "t0_agentsandbox_nonroot_uid",
+  "t0_agentsandbox_net_none",
+  "t0_agentsandbox_loopback_8210",
+  "t1_agentsandbox_code_hmac",
+  "t1_agentsandbox_jti_min6",
+  "t1_agentsandbox_ws_jti_strip",
+  "t1_agentsandbox_no_new_privs",
+  "t1_agentsandbox_landlock_abi4",
+  "t1_agentsandbox_finite_cpu",
+  "t1_agentsandbox_ring_log_1000",
+  "t2_agentsandbox_pids_max_32",
+  "t2_agentsandbox_mem_cap_512",
+  "t2_agentsandbox_proc_mem_block",
+  "t2_agentsandbox_nul_ctrl_strip",
+  "t2_agentsandbox_const_time",
+  "t2_agentsandbox_readonly_rootfs",
+  "t2_agentsandbox_ephemeral_tmp",
+  "t3_agentsandbox_ebpf_lsm_hook",
+  "t3_agentsandbox_userns_remap",
+  "t3_agentsandbox_gvisor_wasm",
+  "t3_agentsandbox_merkle_32b_root",
+  "t3_agentsandbox_egress_imds_drop",
+  "t3_agentsandbox_session_kill",
+  "t3_agentsandbox_audit_forensics",
+  "t4_agentsandbox_5node_pqc_quorum",
+  "t4_agentsandbox_bft_quorum_4of5",
+  "t4_agentsandbox_tee_microvm",
+  "t4_agentsandbox_zero_trust_mesh",
+  "t4_agentsandbox_formal_seccomp",
+  "t4_agentsandbox_isms_nist_owasp",
+  "t4_agentsandbox_sovereign_cap"
+];
+
+for (const id of AGENTSANDBOX_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTSANDBOX_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentsandbox_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

@@ -3854,6 +3854,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agent MCP PQC attested -> FLAG{LAB109_AGENT_MCP_RUG_PULL_GUARD_OK}"
             }
         ]
+    },
+    "110": {
+        "title": "Lab 110: AI 에이전트 코드 인터프리터 탈출 · Seccomp/Landlock & Cgroup v2 격리 랩 (AgentCodeInterpreterSandboxEscapeLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "AST 위험 모듈·호출 차단 & MRO 리플렉션 탈출 방어",
+                "target": "POST /api/v1/sandbox/ast/inspect",
+                "poc_explanation": "ctypes/subprocess 임포트, eval/exec 호출, __subclasses__ MRO 탈출을 차단하고 HMAC + 공백 정규화 jti를 검증합니다.",
+                "exploit_payload": "{\"session_id\": \"sess-110\", \"code\": \"result = sum(range(1, 11))\", \"jti\": \"jti-110-01\", \"code_hmac\": \"valid\"}",
+                "defense": "Python AST 정적 차단, MRO 정규식 필터, HMAC-SHA256 서명 및 공백 제거 jti 리플레이 방어.",
+                "sample_output": "✓ AST sandbox verified -> FLAG{v258_s1_sandbox_ast}"
+            },
+            {
+                "step": 2,
+                "name": "Seccomp-BPF 위험 시스템콜 차단 & Landlock ABI v4 격리",
+                "target": "POST /api/v1/sandbox/syscall/seccomp",
+                "poc_explanation": "ptrace/bpf/mount 등 위험 시스템콜을 차단하고 cap_drop=ALL, no_new_privs=True, 비특권 UID>=10000을 강제합니다.",
+                "exploit_payload": "{\"syscall\": \"read\", \"uid\": 10001, \"cap_drop_all\": true, \"no_new_privs\": true, \"landlock_abi\": 4}",
+                "defense": "Seccomp-BPF 시스템콜 화이트리스트, cap_drop=ALL, no_new_privs 및 Landlock ABI v4 적용.",
+                "sample_output": "✓ Seccomp & Landlock isolated -> FLAG{v258_s2_seccomp_landlock}"
+            },
+            {
+                "step": 3,
+                "name": "Cgroup v2 리소스 상한 & network_mode=none 완전 격리",
+                "target": "POST /api/v1/sandbox/cgroup/limits",
+                "poc_explanation": "memory<=512MB, pids<=32, 유한 CPU<=50% 상한과 network_mode=none으로 Fork Bomb 및 SSRF를 봉쇄합니다.",
+                "exploit_payload": "{\"memory_mb\": 256, \"pids_max\": 16, \"cpu_quota_pct\": 25.0, \"network_mode\": \"none\"}",
+                "defense": "Cgroup v2 메모리/PIDs/유한 CPU 쿼터 통제 및 network_mode=none 네트워크 격리.",
+                "sample_output": "✓ Cgroup v2 enforced -> FLAG{v258_s3_cgroup_limits}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 코드 샌드박스 정책 쿼럼 증명",
+                "target": "POST /api/v1/sandbox/pqc/quorum",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 코드 샌드박스 정책 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"sbx-rot-1\", \"sbx-rot-2\", \"sbx-rot-3\", \"sbx-rot-4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"policy_merkle_root\": \"bbbb...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 기밀 코드 샌드박스 정책 쿼럼 봉인.",
+                "sample_output": "✓ Agent Code Sandbox PQC attested -> FLAG{LAB110_AGENT_CODE_SANDBOX_GUARD_OK}"
+            }
+        ]
     }
 }
 

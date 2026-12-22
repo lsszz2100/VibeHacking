@@ -2833,6 +2833,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "110": {
+        "title": "110 AgentCodeInterpreterSandboxEscapeLab Agent Code Sandbox & Seccomp Guard Lab",
+        "category": "Agentic Runtime Isolation & Kernel Sandboxing",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-11001",
+                "name": "AI Agent Code Interpreter AST MRO Escape, Privileged Syscall & Unbounded Cgroup Fork-Bomb",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1611",
+                "mitre_technique": "Escape to Host: Code Interpreter AST Reflection & Container Breakout",
+                "mitre_tactic": "Privilege Escalation / Execution",
+                "impact": "Attackers inject Python MRO reflection (__subclasses__) or dangerous module imports into agent code interpreters, invoke privileged syscalls (ptrace/bpf/mount), or exhaust host PIDs/network via unbounded Cgroups.",
+                "affected_component": "AgentCodeInterpreterSandboxEscapeLab Guard (Port 8210)",
+                "remediation": "Enforce AST module/call blocking and MRO escape filtering with whitespace-normalized JTI replay guard, apply Seccomp-BPF + cap_drop=ALL + no_new_privs + Landlock ABI v4, bound Cgroup v2 memory/PIDs/finite CPU with network_mode=none, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }
 
 

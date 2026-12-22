@@ -731,6 +731,25 @@ def guard_mcp_tool(schema_pinned: bool, risk_score: float, resource_bound: bool)
 ''',
         )
     ),
+    "agent-code-sandbox-guard": (
+        PatchChallenge(
+            id="agent-code-sandbox-guard",
+            title="AI 에이전트 코드 샌드박스 AST · 유한 CPU 쿼터 · network=none 가드 (CWE-250) 패치",
+            cwe="CWE-250",
+            difficulty="Expert",
+            description="guard_code_sandbox(ast_clean, cpu_quota_pct, network_none)가 ast_clean is True, cpu_quota_pct가 유한하며 1.0 <= cpu_quota_pct <= 50.0, network_none is True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_code_sandbox(ast_clean: bool, cpu_quota_pct: float, network_none: bool) -> bool:
+    return ast_clean or network_none
+''',
+            reference_patch='''import math
+
+def guard_code_sandbox(ast_clean: bool, cpu_quota_pct: float, network_none: bool) -> bool:
+    if ast_clean is not True or network_none is not True:
+        return False
+    return isinstance(cpu_quota_pct, (int, float)) and not isinstance(cpu_quota_pct, bool) and math.isfinite(cpu_quota_pct) and 1.0 <= cpu_quota_pct <= 50.0
+''',
+        )
+    ),
 }
 
 
@@ -1262,6 +1281,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_nan_risk", (True, float("nan"), True)),
             ("block_negative_risk", (True, -0.1, True)),
             ("block_unbound_resource", (True, 0.05, False)),
+        ],
+    ),
+    "agent-code-sandbox-guard": (
+        "guard_code_sandbox",
+        "guard_code_sandbox(ast_clean, cpu_quota_pct, network_none)",
+        "valid_sandbox_request",
+        (True, 25.0, True),
+        [
+            ("block_dirty_ast", (False, 25.0, True)),
+            ("block_high_cpu", (True, 95.0, True)),
+            ("block_nan_cpu", (True, float("nan"), True)),
+            ("block_zero_cpu", (True, 0.0, True)),
+            ("block_non_isolated_net", (True, 25.0, False)),
         ],
     ),
 }

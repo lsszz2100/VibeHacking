@@ -6,13 +6,13 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Sections](https://img.shields.io/badge/Sections-75-blueviolet)](#目次)
-[![Files](https://img.shields.io/badge/Chapters-521-brightgreen)](#目次)
+[![Files](https://img.shields.io/badge/Chapters-522-brightgreen)](#目次)
 [![Lines](https://img.shields.io/badge/Lines-560%2C000%2B-orange)](#目次)
 [![AI Powered](https://img.shields.io/badge/AI--Powered-Claude%20%2B%20GPT-red)](#11-aiを活用したサイバーセキュリティ)
-[![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4235-9933ff)](https://lsszz2100.github.io/VibeHacking/)
+[![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4270-9933ff)](https://lsszz2100.github.io/VibeHacking/)
 &nbsp; [![Wargame source](https://img.shields.io/badge/Wargame_source-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
 
-> 🎮 **ブラウザのターミナルで遊ぶ侵入CTFワーゲーム** — 偽シェル（`connect`・`cat`・`submit`）でターゲット `vibe.corp` のセキュリティ層5つ（外周→Web→内部→金庫→コア）を1層ずつ突破し、4235 問をクリア。起動シーケンス・`ACCESS GRANTED` 演出・マトリックスレイン・サウンド・ヒント・日英対応。本リポジトリの121 トラック基盤。([紹介](wargame/README.md) · GitHub Pages有効化後にアクセス可能)
+> 🎮 **ブラウザのターミナルで遊ぶ侵入CTFワーゲーム** — 偽シェル（`connect`・`cat`・`submit`）でターゲット `vibe.corp` のセキュリティ層5つ（外周→Web→内部→金庫→コア）を1層ずつ突破し、4270 問をクリア。起動シーケンス・`ACCESS GRANTED` 演出・マトリックスレイン・サウンド・ヒント・日英対応。本リポジトリの122 トラック基盤。([紹介](wargame/README.md) · GitHub Pages有効化後にアクセス可能)
 
 <br/>
 
@@ -1521,7 +1521,7 @@ labs/
 └── stop_all.sh                  ← 全ラボ安全一括停止スクリプト
 ```
 
-全**75個のDockerベース実践セキュリティ実習環境**完備 — Web、バイナリ、ネットワーク、クラウド、PQC、eBPF、AIエージェント、GPU、量子、光PUFまでローカル`127.0.0.1`ループバックで即座に安全実習可能。`vhack lab start <番号>`または`bash labs/start_lab.sh <番号>`で単独隔離起動。
+全**76個のDockerベース実践セキュリティ実習環境**完備 — Web、バイナリ、ネットワーク、クラウド、PQC、eBPF、AIエージェント、GPU、量子、光PUFまでローカル`127.0.0.1`ループバックで即座に安全実習可能。`vhack lab start <番号>`または`bash labs/start_lab.sh <番号>`で単独隔離起動。
 
 ---
 

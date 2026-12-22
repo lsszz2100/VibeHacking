@@ -71,7 +71,13 @@ def register_wargame_track(
             f'    "desc_en": {json.dumps(desc_en, ensure_ascii=False)}\n'
             "  }\n];"
         )
-        content = content.replace("  }\n];\n\nconst CHALLENGES =", track_def + "\n\nconst CHALLENGES =")
+        head, sep, tail = content.partition("const CHALLENGES =")
+        if sep:
+            idx = head.rfind("  }\n];")
+            if idx != -1:
+                head = head[:idx] + track_def + head[idx + len("  }\n];"):]
+                content = head + sep + tail
+                chall_file.write_text(content, encoding="utf-8")
 
     if f'"id": "{specs[0][1]}"' not in content:
         ch_json_lines = [

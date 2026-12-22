@@ -560,6 +560,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("M04", "2026-12-19T22:40:14Z", "mcp-oauth", "198.51.100.121", "DENY_MISBIND", "MCP_OAUTH_MISBIND_ALERT aud=https://evil.example", True, "T1550"),
         ],
     ),
+    "agent-code-sandbox-breach": SocScenario(
+        id="agent-code-sandbox-breach",
+        title="AI 에이전트 코드 인터프리터 AST MRO 탈출 및 Seccomp 우회 탐지",
+        difficulty="Expert",
+        log_source="code-sandbox / seccomp_guard.log",
+        description="정상 샌드박스 연산 로그 속에서 MRO(__subclasses__) 탈출 및 Seccomp ptrace/host 네트워크 우회 시도를 탐지합니다.",
+        recommended_hint="payload에서 'SANDBOX_MRO_ESCAPE_BLOCKED' 또는 'SECCOMP_PTRACE_DENIED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(SANDBOX_MRO_ESCAPE_BLOCKED|SECCOMP_PTRACE_DENIED)/i",
+        events=[
+            TelemetryEvent("S01", "2026-12-22T23:20:01Z", "sandbox-ast", "10.122.1.10", "AST_OK", "sess=s-110 ast=clean jti=unique", False),
+            TelemetryEvent("S02", "2026-12-22T23:20:05Z", "sandbox-ast", "198.51.100.122", "DENY_MRO", "SANDBOX_MRO_ESCAPE_BLOCKED attr=__subclasses__", True, "T1059"),
+            TelemetryEvent("S03", "2026-12-22T23:20:09Z", "sandbox-bpf", "10.122.2.20", "CGROUP_OK", "uid=10001 pids=4 net=none", False),
+            TelemetryEvent("S04", "2026-12-22T23:20:14Z", "sandbox-bpf", "198.51.100.122", "DENY_BPF", "SECCOMP_PTRACE_DENIED syscall=ptrace uid=0", True, "T1611"),
+        ],
+    ),
 }
 
 

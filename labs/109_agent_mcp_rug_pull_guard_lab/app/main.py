@@ -140,11 +140,13 @@ def verify_mcp_schema(req: SchemaVerifyRequest) -> Dict[str, Any]:
     enforced = _STATE["schema_pinning_enforced"] or _STATE["hardened"]
     server_clean = req.server_id.strip()
     tool_clean = req.tool_name.strip()
+    schema_sha_clean = req.schema_sha256.strip().lower()
+    has_ctrl = any(ord(c) < 32 for c in f"{server_clean}{tool_clean}{schema_sha_clean}")
     computed_sha = compute_schema_sha256(tool_clean, req.description)
-    expected_hmac = compute_manifest_hmac(server_clean, tool_clean, req.schema_sha256)
+    expected_hmac = compute_manifest_hmac(server_clean, tool_clean, schema_sha_clean)
 
     ipi_hit = bool(_SCHEMA_IPI_RE.search(req.description))
-    sha_ok = hmac.compare_digest(computed_sha, req.schema_sha256.strip())
+    sha_ok = hmac.compare_digest(computed_sha, schema_sha_clean)
     mac_ok = hmac.compare_digest(expected_hmac, req.manifest_hmac.strip())
 
     pin_key = f"{server_clean}:{tool_clean}"
@@ -159,7 +161,7 @@ def verify_mcp_schema(req: SchemaVerifyRequest) -> Dict[str, Any]:
             "flag": _derive_flag("stage1_rug_pull"),
         }
 
-    if server_clean not in _TRUSTED_MCP_SERVERS or not tool_clean or ipi_hit or not sha_ok or not mac_ok or rug_pull_detected:
+    if has_ctrl or server_clean not in _TRUSTED_MCP_SERVERS or not tool_clean or ipi_hit or not sha_ok or not mac_ok or rug_pull_detected:
         _record_event("stage1", "blocked", f"schema violation on {pin_key}")
         raise HTTPException(status_code=403, detail="MCP schema rug-pull or signature violation blocked")
 
@@ -211,11 +213,12 @@ def bind_oauth_resource(req: OAuthBindRequest) -> Dict[str, Any]:
     resource_clean = req.resource_uri.strip()
     audience_clean = req.audience.strip()
     jti_clean = req.jti.strip()
+    has_ctrl = any(ord(c) < 32 for c in f"{server_clean}{resource_clean}{audience_clean}{jti_clean}")
 
     expected_uri = _TRUSTED_MCP_SERVERS.get(server_clean, "")
     expected_proof = compute_oauth_proof_hmac(server_clean, resource_clean, jti_clean)
     uri_ok = bool(expected_uri) and resource_clean == expected_uri and audience_clean == expected_uri
-    jti_ok = len(jti_clean) >= 6 and jti_clean not in _STATE["seen_oauth_jti"]
+    jti_ok = not has_ctrl and len(jti_clean) >= 6 and jti_clean not in _STATE["seen_oauth_jti"]
     proof_ok = hmac.compare_digest(expected_proof, req.proof_hmac.strip())
 
     if not enforced:

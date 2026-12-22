@@ -1992,6 +1992,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "MCP 툴 스키마 SHA-256 핀닝, 크로스서버 섀도잉 차단, RFC 8707 OAuth 리소스 바인딩 후 5노드 PQC 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB110_AGENT_CODE_SANDBOX": {
+                "id": "LAB110_AGENT_CODE_SANDBOX",
+                "title": "AgentCodeInterpreterSandboxEscapeLab: AST MRO, Seccomp & Cgroup v2 Isolation",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{LAB110_AGENT_CODE_SANDBOX_GUARD_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "AST 위험 모듈/MRO 탈출 차단, Seccomp-BPF/Landlock 비특권 격리, Cgroup v2(network=none) 적용 후 5노드 PQC 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

@@ -1,0 +1,7 @@
+services:
+  agent-code-interpreter-sandbox-escape-lab:
+    build: .
+    container_name: vhack_lab_110_agent_code_sandbox
+    ports:
+      - "127.0.0.1:8210:8210"
+    restart: unless-stopped

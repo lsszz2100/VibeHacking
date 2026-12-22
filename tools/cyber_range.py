@@ -466,6 +466,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "MCP-PQC-QUORUM", "109", "mcp-5node-pqc", "10.121.4.0/24", "10.121.4.40", None, "5-Node MCP Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 MCP 매니페스트 쿼럼 봉인"),
         ],
     ),
+    "agent-code-sandbox": RangeScenario(
+        id="agent-code-sandbox",
+        title="AI 에이전트 코드 인터프리터 탈출 · Seccomp/Landlock & Cgroup v2 킬체인",
+        difficulty="Expert",
+        description="AST MRO 리플렉션/모듈 임포트 차단부터 Seccomp-BPF/Landlock 비특권 격리, Cgroup v2(network=none) 봉인, 5노드 PQC 쿼럼까지 검증합니다.",
+        jumpbox_port=18033,
+        hops=[
+            RangeHop(1, "AST-MRO-GUARD", "110", "sandbox-ast-gate", "10.122.1.0/24", "10.122.1.10", 18033, "AST+HMAC+JTI", "T1059", "AST 위험 모듈/호출 차단, MRO 탈출 방어 및 공백 정규화 JTI 검증"),
+            RangeHop(2, "SECCOMP-LANDLOCK", "110", "sandbox-seccomp-bpf", "10.122.2.0/24", "10.122.2.20", None, "Seccomp+UID10001", "T1611", "ptrace/bpf/mount 차단, cap_drop=ALL, no_new_privs 및 Landlock ABI v4 강제"),
+            RangeHop(3, "CGROUP-NET-NONE", "110", "sandbox-cgroup-v2", "10.122.3.0/24", "10.122.3.30", None, "Cgroup+NetNone", "T1499", "memory<=512MB, pids<=32, 유한 CPU<=50% 및 network_mode=none 격리"),
+            RangeHop(4, "SANDBOX-PQC-QUORUM", "110", "sandbox-5node-pqc", "10.122.4.0/24", "10.122.4.40", None, "5-Node Sandbox Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 코드 샌드박스 정책 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

@@ -1031,6 +1031,14 @@ const TRACKS = [
     "en": "Agent MCP Rug-Pull Guard",
     "desc_ko": "동적 MCP 툴 스키마 SHA-256 핀닝(Rug-Pull 차단), 크로스서버 섀도잉 방지, RFC 8707 OAuth 2.1 바인딩 & 5노드 PQC 쿼럼.",
     "desc_en": "Dynamic MCP tool schema SHA-256 pinning, cross-server shadowing prevention, RFC 8707 OAuth 2.1 binding, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentcodesbx",
+    "icon": "🧱",
+    "ko": "에이전트 코드 샌드박스 보안",
+    "en": "Agent Code Sandbox Guard",
+    "desc_ko": "AI 에이전트 코드 인터프리터 AST MRO 탈출 차단, Seccomp-BPF/Landlock 무특권 격리, Cgroup v2 봉인 & 5노드 PQC 쿼럼.",
+    "desc_en": "AI agent code interpreter AST MRO escape block, Seccomp-BPF/Landlock isolation, Cgroup v2 limits, and 5-node PQC quorum."
   }
 ];
 
@@ -26478,7 +26486,7 @@ const CHALLENGES = [
     "points": 160,
     "ci": true,
     "hash": "3b2d40b395bad037ff8761c04dc4b16c3c502fd71137f92bccad236921aad57f",
-    "fmt": "한 단어 / one word",
+    "fmt": "한 단어 / one word (하이픈 없이 / no hyphen)",
     "title": {
       "ko": "전원 노이즈 저역 통과 필터",
       "en": "Power Rail Low-Pass RC Filter"
@@ -116207,6 +116215,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentmcprp_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentsandbox_ast_import",
+    "tier": 0,
+    "track": "agentcodesbx",
+    "points": 15,
+    "ci": false,
+    "hash": "df45aa5695cef179aa864e6a70e2b0c2c9cbf5477a458c1166f5686992f2d8e4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "위험 모듈(ctypes/subprocess) 임포트 차단",
+      "en": "Forbidden AST Module Import Block"
+    },
+    "prompt": {
+      "ko": "위험 모듈(ctypes/subprocess) 임포트 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_ast_import``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Forbidden AST Module Import Block control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_ast_import``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsandbox_ast_import` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsandbox_ast_import`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsandbox_eval_exec",
+    "tier": 0,
+    "track": "agentcodesbx",
+    "points": 20,
+    "ci": false,
+    "hash": "40049a9ecf084f544fa62f339bb6dd91fb948feffd2e264de15a95c627d308fa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "동적 eval/exec/__import__ 호출 차단",
+      "en": "Dynamic eval/exec/__import__ Block"
+    },
+    "prompt": {
+      "ko": "동적 eval/exec/__import__ 호출 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_eval_exec``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Dynamic eval/exec/__import__ Block control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_eval_exec``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsandbox_eval_exec` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsandbox_eval_exec`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsandbox_mro_guard",
+    "tier": 0,
+    "track": "agentcodesbx",
+    "points": 20,
+    "ci": false,
+    "hash": "9e39c367a37d81df88b7a8a801c77c94ce0d38ed579f4fa73f3051d68aaba666",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "__subclasses__/__globals__ MRO 탈출 차단",
+      "en": "MRO Reflection Escape Guard"
+    },
+    "prompt": {
+      "ko": "__subclasses__/__globals__ MRO 탈출 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_mro_guard``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify MRO Reflection Escape Guard control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_mro_guard``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsandbox_mro_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsandbox_mro_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsandbox_seccomp_ptrace",
+    "tier": 0,
+    "track": "agentcodesbx",
+    "points": 25,
+    "ci": false,
+    "hash": "c5fb405f8880fc89ca3880489c845d9cf4300c7e0ddc78d77bb44b429b30d713",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Seccomp-BPF ptrace/bpf/mount 차단",
+      "en": "Seccomp-BPF ptrace/bpf/mount Block"
+    },
+    "prompt": {
+      "ko": "Seccomp-BPF ptrace/bpf/mount 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_seccomp_ptrace``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Seccomp-BPF ptrace/bpf/mount Block control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_seccomp_ptrace``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsandbox_seccomp_ptrace` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsandbox_seccomp_ptrace`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsandbox_nonroot_uid",
+    "tier": 0,
+    "track": "agentcodesbx",
+    "points": 25,
+    "ci": false,
+    "hash": "658a201d9b3a05115a20a53055a7ace461c5b93481e5dce759386b52e94fe38b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비특권 UID(>=10000) & cap_drop=ALL",
+      "en": "Non-Root UID & cap_drop=ALL"
+    },
+    "prompt": {
+      "ko": "비특권 UID(>=10000) & cap_drop=ALL 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_nonroot_uid``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Non-Root UID & cap_drop=ALL control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_nonroot_uid``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsandbox_nonroot_uid` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsandbox_nonroot_uid`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsandbox_net_none",
+    "tier": 0,
+    "track": "agentcodesbx",
+    "points": 25,
+    "ci": false,
+    "hash": "34b5d8707c91dafe5fad892e0180fc0c8896c15291f7c855eb91b870acd300a3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "샌드박스 network_mode=none 완전 격리",
+      "en": "Sandbox network_mode=none Isolation"
+    },
+    "prompt": {
+      "ko": "샌드박스 network_mode=none 완전 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_net_none``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sandbox network_mode=none Isolation control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_net_none``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsandbox_net_none` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsandbox_net_none`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsandbox_loopback_8210",
+    "tier": 0,
+    "track": "agentcodesbx",
+    "points": 25,
+    "ci": false,
+    "hash": "923409d67f101d91cd972b5afae84735ac06cf1c6729d1b0b24c8c842e5e1d2b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 110 127.0.0.1:8210 루프백 격리",
+      "en": "Lab 110 127.0.0.1:8210 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 110 127.0.0.1:8210 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_loopback_8210``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 110 127.0.0.1:8210 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t0_agentsandbox_loopback_8210``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsandbox_loopback_8210` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsandbox_loopback_8210`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsandbox_code_hmac",
+    "tier": 1,
+    "track": "agentcodesbx",
+    "points": 50,
+    "ci": false,
+    "hash": "b497fa14e29afca5a7a46cf08ae47528a85a7d95257601319c42bc11e97b8f7e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "실행 코드 SHA-256 + HMAC-SHA256 서명",
+      "en": "Code SHA-256 + HMAC-SHA256 Seal"
+    },
+    "prompt": {
+      "ko": "실행 코드 SHA-256 + HMAC-SHA256 서명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_code_hmac``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Code SHA-256 + HMAC-SHA256 Seal control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_code_hmac``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsandbox_code_hmac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsandbox_code_hmac`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsandbox_jti_min6",
+    "tier": 1,
+    "track": "agentcodesbx",
+    "points": 55,
+    "ci": false,
+    "hash": "716d7e2ecb26cbca0f994009b13bd828c83a7b2057df844ebb1ba1056a8cea1e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 6자 일회성 실행 JTI 재전송 차단",
+      "en": "Min 6-Char One-Time Exec JTI"
+    },
+    "prompt": {
+      "ko": "최소 6자 일회성 실행 JTI 재전송 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_jti_min6``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 6-Char One-Time Exec JTI control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_jti_min6``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsandbox_jti_min6` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsandbox_jti_min6`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsandbox_ws_jti_strip",
+    "tier": 1,
+    "track": "agentcodesbx",
+    "points": 60,
+    "ci": false,
+    "hash": "651bf9e183dae2b7139b45243358f0bd08c2651afe4baffbfe05e3f3e9df2ec4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단",
+      "en": "Whitespace jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_ws_jti_strip``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_ws_jti_strip``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsandbox_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsandbox_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsandbox_no_new_privs",
+    "tier": 1,
+    "track": "agentcodesbx",
+    "points": 65,
+    "ci": false,
+    "hash": "fb47df15ee706b0b4960eaf010d3545805cddb8a7ac96bf1fbc83259c134bffc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "커널 no_new_privs=True 권한 상승 차단",
+      "en": "Kernel no_new_privs Enforcement"
+    },
+    "prompt": {
+      "ko": "커널 no_new_privs=True 권한 상승 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_no_new_privs``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Kernel no_new_privs Enforcement control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_no_new_privs``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsandbox_no_new_privs` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsandbox_no_new_privs`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsandbox_landlock_abi4",
+    "tier": 1,
+    "track": "agentcodesbx",
+    "points": 65,
+    "ci": false,
+    "hash": "d87cb94123c404e39d5278a11a0aa591bcc05289881e19b4b03ef8f0695f8240",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Landlock LSM ABI v4 파일시스템 격리",
+      "en": "Landlock LSM ABI v4 Isolation"
+    },
+    "prompt": {
+      "ko": "Landlock LSM ABI v4 파일시스템 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_landlock_abi4``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Landlock LSM ABI v4 Isolation control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_landlock_abi4``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsandbox_landlock_abi4` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsandbox_landlock_abi4`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsandbox_finite_cpu",
+    "tier": 1,
+    "track": "agentcodesbx",
+    "points": 70,
+    "ci": false,
+    "hash": "2753100ea16e5df12d3f999bcfcbfdddb3ba04ac194210dac6d3663f84561ee0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NaN/Inf CPU 쿼터 우회 차단",
+      "en": "Finite CPU Quota Guard"
+    },
+    "prompt": {
+      "ko": "NaN/Inf CPU 쿼터 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_finite_cpu``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Finite CPU Quota Guard control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_finite_cpu``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsandbox_finite_cpu` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsandbox_finite_cpu`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsandbox_ring_log_1000",
+    "tier": 1,
+    "track": "agentcodesbx",
+    "points": 70,
+    "ci": false,
+    "hash": "a3987ea999bfa9b758c85bb459ed13d5a39ce81f3c9486052271fae96cb5866f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 샌드박스 감사 링 버퍼",
+      "en": "Bounded 1000-Event Sandbox Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 샌드박스 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_ring_log_1000``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event Sandbox Audit control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t1_agentsandbox_ring_log_1000``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsandbox_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsandbox_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsandbox_pids_max_32",
+    "tier": 2,
+    "track": "agentcodesbx",
+    "points": 110,
+    "ci": false,
+    "hash": "a574666244ee9813374cc6b01470765c3c0ad6946c6289200813b5cf9fc75454",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Cgroup v2 pids.max<=32 Fork Bomb 방어",
+      "en": "Cgroup v2 pids.max<=32 Fork Guard"
+    },
+    "prompt": {
+      "ko": "Cgroup v2 pids.max<=32 Fork Bomb 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_pids_max_32``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cgroup v2 pids.max<=32 Fork Guard control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_pids_max_32``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsandbox_pids_max_32` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsandbox_pids_max_32`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsandbox_mem_cap_512",
+    "tier": 2,
+    "track": "agentcodesbx",
+    "points": 115,
+    "ci": false,
+    "hash": "e5abe4ff851a88383a0e6f7219c2bf3e2c7b679d18f38261c487d818b4539364",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Cgroup v2 memory.max 16~512MB 통제",
+      "en": "Cgroup v2 16-512MB Memory Cap"
+    },
+    "prompt": {
+      "ko": "Cgroup v2 memory.max 16~512MB 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_mem_cap_512``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cgroup v2 16-512MB Memory Cap control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_mem_cap_512``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsandbox_mem_cap_512` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsandbox_mem_cap_512`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsandbox_proc_mem_block",
+    "tier": 2,
+    "track": "agentcodesbx",
+    "points": 120,
+    "ci": false,
+    "hash": "12e65e09ce25ecff7ee34cbf8904b157b7ba13cada513367c9732e63acfb4891",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "/proc/self/mem 메모리 변조 경로 차단",
+      "en": "/proc/self/mem Write Path Block"
+    },
+    "prompt": {
+      "ko": "/proc/self/mem 메모리 변조 경로 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_proc_mem_block``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify /proc/self/mem Write Path Block control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_proc_mem_block``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsandbox_proc_mem_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsandbox_proc_mem_block`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsandbox_nul_ctrl_strip",
+    "tier": 2,
+    "track": "agentcodesbx",
+    "points": 125,
+    "ci": false,
+    "hash": "0d75e54ca0cb59344a706be30bc5d1eea92c186d7810c51b57cc83e55da4916d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "세션·시스템콜 NUL/제어문자 정제",
+      "en": "Session & Syscall Ctrl-Char Strip"
+    },
+    "prompt": {
+      "ko": "세션·시스템콜 NUL/제어문자 정제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_nul_ctrl_strip``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Session & Syscall Ctrl-Char Strip control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_nul_ctrl_strip``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsandbox_nul_ctrl_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsandbox_nul_ctrl_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsandbox_const_time",
+    "tier": 2,
+    "track": "agentcodesbx",
+    "points": 130,
+    "ci": false,
+    "hash": "67b1deb34a838c3a686ecc59d4a995e788ff62e0196423f67f075ec2539827a0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 HMAC 다이제스트 검증",
+      "en": "Constant-Time HMAC Verification"
+    },
+    "prompt": {
+      "ko": "상수시간 HMAC 다이제스트 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_const_time``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time HMAC Verification control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_const_time``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsandbox_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsandbox_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsandbox_readonly_rootfs",
+    "tier": 2,
+    "track": "agentcodesbx",
+    "points": 135,
+    "ci": false,
+    "hash": "ff28cc73441e23bc0896ad8747600ebcaa622e5f0e5a23f3643c60ae8d2dae93",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "읽기 전용 루트 파일시스템 마운트",
+      "en": "Read-Only Rootfs Mount Policy"
+    },
+    "prompt": {
+      "ko": "읽기 전용 루트 파일시스템 마운트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_readonly_rootfs``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Read-Only Rootfs Mount Policy control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_readonly_rootfs``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsandbox_readonly_rootfs` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsandbox_readonly_rootfs`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsandbox_ephemeral_tmp",
+    "tier": 2,
+    "track": "agentcodesbx",
+    "points": 140,
+    "ci": false,
+    "hash": "52b58fee3eea0c31b8d531bc853bd7e7437a990402fbbdc307db7699db2bd24d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "실행 종료 즉시 tmpfs 작업공간 파기",
+      "en": "Ephemeral tmpfs Auto-Wipe"
+    },
+    "prompt": {
+      "ko": "실행 종료 즉시 tmpfs 작업공간 파기 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_ephemeral_tmp``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Ephemeral tmpfs Auto-Wipe control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t2_agentsandbox_ephemeral_tmp``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsandbox_ephemeral_tmp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsandbox_ephemeral_tmp`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsandbox_ebpf_lsm_hook",
+    "tier": 3,
+    "track": "agentcodesbx",
+    "points": 210,
+    "ci": false,
+    "hash": "b656f368d87287a312a0a11206bd4e2c50d622e2ca5c7faba4fc61c321e3da5b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "eBPF LSM bprm_check_security 차단",
+      "en": "eBPF LSM bprm_check_security Hook"
+    },
+    "prompt": {
+      "ko": "eBPF LSM bprm_check_security 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_ebpf_lsm_hook``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify eBPF LSM bprm_check_security Hook control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_ebpf_lsm_hook``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsandbox_ebpf_lsm_hook` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsandbox_ebpf_lsm_hook`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsandbox_userns_remap",
+    "tier": 3,
+    "track": "agentcodesbx",
+    "points": 220,
+    "ci": false,
+    "hash": "c30979cf73d85dbc6fbc0b4c091b8980c116261b9c5da0eb8f5ffc0ad89fb8d9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "User Namespace UID/GID 매핑 격리",
+      "en": "UserNS UID/GID Remap Isolation"
+    },
+    "prompt": {
+      "ko": "User Namespace UID/GID 매핑 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_userns_remap``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify UserNS UID/GID Remap Isolation control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_userns_remap``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsandbox_userns_remap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsandbox_userns_remap`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsandbox_gvisor_wasm",
+    "tier": 3,
+    "track": "agentcodesbx",
+    "points": 230,
+    "ci": false,
+    "hash": "87bfbd53ccf6e0068e85754a37a5998900302fcda75eccc1ad29142f0c67c3a4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "gVisor/WASI 이중 사용자 공간 커널",
+      "en": "gVisor/WASI Dual Sandbox Kernel"
+    },
+    "prompt": {
+      "ko": "gVisor/WASI 이중 사용자 공간 커널 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_gvisor_wasm``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify gVisor/WASI Dual Sandbox Kernel control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_gvisor_wasm``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsandbox_gvisor_wasm` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsandbox_gvisor_wasm`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsandbox_merkle_32b_root",
+    "tier": 3,
+    "track": "agentcodesbx",
+    "points": 240,
+    "ci": false,
+    "hash": "852b839b52b1e3aec04b65e9071125d4c83d69b08d436e825916bf37b4bcbb77",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "정책 32바이트 머클 루트 무결성 봉인",
+      "en": "32-Byte Policy Merkle Root Seal"
+    },
+    "prompt": {
+      "ko": "정책 32바이트 머클 루트 무결성 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_merkle_32b_root``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte Policy Merkle Root Seal control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_merkle_32b_root``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsandbox_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsandbox_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsandbox_egress_imds_drop",
+    "tier": 3,
+    "track": "agentcodesbx",
+    "points": 250,
+    "ci": false,
+    "hash": "92c5a702efb2a7d9ee5c42f5b941e03aa3a50b197c581169ca403b808e140ab9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "호스트 IMDS 169.254.169.254 드롭",
+      "en": "Host IMDS Egress Packet Drop"
+    },
+    "prompt": {
+      "ko": "호스트 IMDS 169.254.169.254 드롭 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_egress_imds_drop``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Host IMDS Egress Packet Drop control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_egress_imds_drop``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsandbox_egress_imds_drop` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsandbox_egress_imds_drop`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsandbox_session_kill",
+    "tier": 3,
+    "track": "agentcodesbx",
+    "points": 260,
+    "ci": false,
+    "hash": "c598aec51eaf290f4b0a4dc5f6c75cd5ecc925ec22aaea10b5afd8a2e53ab32c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "탈출 시도 탐지 시 0ms SIGKILL 격리",
+      "en": "0ms SIGKILL on Escape Detection"
+    },
+    "prompt": {
+      "ko": "탈출 시도 탐지 시 0ms SIGKILL 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_session_kill``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 0ms SIGKILL on Escape Detection control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_session_kill``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsandbox_session_kill` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsandbox_session_kill`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsandbox_audit_forensics",
+    "tier": 3,
+    "track": "agentcodesbx",
+    "points": 270,
+    "ci": false,
+    "hash": "197af8ba71a8137c4bfafaf95734336465f9eb7fc9bb712256d03287ad6ecffc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 코드 실행 포렌식 감사 원장",
+      "en": "Immutable Code Exec Audit Ledger"
+    },
+    "prompt": {
+      "ko": "불변 코드 실행 포렌식 감사 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_audit_forensics``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable Code Exec Audit Ledger control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t3_agentsandbox_audit_forensics``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsandbox_audit_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsandbox_audit_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsandbox_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentcodesbx",
+    "points": 400,
+    "ci": false,
+    "hash": "80080a03683b43b26182ec372811718381d6634122f3f33a511d6fece5254e2e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node Sandbox PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_5node_pqc_quorum``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Sandbox PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_5node_pqc_quorum``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsandbox_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsandbox_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsandbox_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentcodesbx",
+    "points": 420,
+    "ci": false,
+    "hash": "f465235525c170d2fc67e58ec36395db829d1d36a25e1d37ff0dfa1eb2e71f7f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 정책 봉인",
+      "en": "4-of-5 BFT Policy Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 정책 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_bft_quorum_4of5``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Policy Quorum control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_bft_quorum_4of5``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsandbox_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsandbox_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsandbox_tee_microvm",
+    "tier": 4,
+    "track": "agentcodesbx",
+    "points": 440,
+    "ci": false,
+    "hash": "655b68b0f7a75e3383b7fda0d615bc51d9ece269784e8e5e92ca75376e6e9511",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 마이크로VM 코드 실행 격리",
+      "en": "Confidential TEE MicroVM Isolation"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 마이크로VM 코드 실행 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_tee_microvm``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE MicroVM Isolation control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_tee_microvm``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsandbox_tee_microvm` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsandbox_tee_microvm`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsandbox_zero_trust_mesh",
+    "tier": 4,
+    "track": "agentcodesbx",
+    "points": 460,
+    "ci": false,
+    "hash": "310af7f96b6eebddd16bc06f25d3a2ac97add4d33a0c9f3ccce041a619b36f32",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 분산 코드 실행 메시",
+      "en": "Zero-Trust Code Exec Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 분산 코드 실행 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_zero_trust_mesh``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Code Exec Mesh control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_zero_trust_mesh``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsandbox_zero_trust_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsandbox_zero_trust_mesh`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsandbox_formal_seccomp",
+    "tier": 4,
+    "track": "agentcodesbx",
+    "points": 470,
+    "ci": false,
+    "hash": "e5b69525b99ba989429084ae0303abcc57b0207edced2d10e08de65fd2ade8d1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Seccomp 필터 불변성 정형 검증",
+      "en": "Formal Seccomp Filter Invariant"
+    },
+    "prompt": {
+      "ko": "Seccomp 필터 불변성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_formal_seccomp``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Seccomp Filter Invariant control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_formal_seccomp``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsandbox_formal_seccomp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsandbox_formal_seccomp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsandbox_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentcodesbx",
+    "points": 480,
+    "ci": false,
+    "hash": "becdad14b685df0fe0ccbb8db3d0fdd9078663de403191a52512424af36549ee",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_isms_nist_owasp``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_isms_nist_owasp``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsandbox_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsandbox_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsandbox_sovereign_cap",
+    "tier": 4,
+    "track": "agentcodesbx",
+    "points": 500,
+    "ci": false,
+    "hash": "2b3eb9d08389628943aa1c5947db33e2cac2569df0de94ce8f1fce5184269735",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트 코드 샌드박스 탈출 방어 캡스톤",
+      "en": "Agent Code Sandbox Guard Capstone"
+    },
+    "prompt": {
+      "ko": "에이전트 코드 샌드박스 탈출 방어 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_sovereign_cap``\n\n[문제 안내]\n해당 AI 에이전트 코드 인터프리터 탈출 방어 및 Seccomp/Landlock·Cgroup v2 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent Code Sandbox Guard Capstone control.\n\n[Challenge Identifier]\n`AGENTSANDBOX_CHALLENGE_ID: `t4_agentsandbox_sovereign_cap``\n\n[Task]\nAnalyze the AI agent code interpreter sandbox escape defense and Seccomp/Landlock/Cgroup v2 isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsandbox_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsandbox_sovereign_cap`."
       ]
     }
   }
