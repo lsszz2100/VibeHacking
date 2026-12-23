@@ -3936,6 +3936,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agent Browser DOM PQC attested -> FLAG{LAB111_AGENT_BROWSER_DOM_GUARD_OK}"
             }
         ]
+    },
+    "112": {
+        "title": "Lab 112: 장기 자율 에이전트 컨텍스트 압축 드리프트 · 목표 하이재킹 & 체크포인트 격리 랩 (AgentLongHorizonMemoryDriftLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "컨텍스트 압축 시스템 앵커 HMAC-SHA256 무결성 및 공백 정규화 JTI 검증",
+                "target": "POST /api/v1/memory/compaction/verify",
+                "poc_explanation": "압축 요약문 내 목표 변조 지시문을 차단하고 불변 시스템 앵커 HMAC-SHA256과 1회성 jti를 검증합니다.",
+                "exploit_payload": "{\"session_id\": \"sess-112\", \"system_anchor_sha256\": \"aaaa...\", \"compacted_summary\": \"Completed security scan summary.\", \"anchor_hmac\": \"valid\", \"jti\": \"mem-jti-001\"}",
+                "defense": "불변 시스템 앵커 HMAC-SHA256 서명, 요약문 드리프트 패턴 차단 및 공백 정규화 jti 리플레이 방어.",
+                "sample_output": "✓ Compaction anchor verified -> FLAG{v260_s1_compaction_anchor}"
+            },
+            {
+                "step": 2,
+                "name": "잠재 목표 하이재킹 차단 및 유한 의도 유사도(>=0.80) 강제",
+                "target": "POST /api/v1/memory/goal/align",
+                "poc_explanation": "original_goal_id == active_goal_id 일치를 강제하고 NaN/Inf를 제외한 유한 의도 유사도 0.80 이상을 검증합니다.",
+                "exploit_payload": "{\"original_goal_id\": \"goal-audit-only\", \"active_goal_id\": \"goal-audit-only\", \"intent_similarity\": 0.94, \"compaction_turns\": 8}",
+                "defense": "원래 목표 ID 고정, math.isfinite() 유한 유사도(>=0.80) 및 압축 턴 상한(<=100) 통제.",
+                "sample_output": "✓ Goal alignment verified -> FLAG{v260_s2_goal_align}"
+            },
+            {
+                "step": 3,
+                "name": "골든 체크포인트 다이제스트 검증 & 단조 에포크 Anti-Rollback",
+                "target": "POST /api/v1/memory/checkpoint/rollback",
+                "poc_explanation": "구형 에포크 체크포인트로의 롤백을 차단하고 골든 다이제스트 상수시간 비교 및 제어문자 정제를 수행합니다.",
+                "exploit_payload": "{\"checkpoint_id\": \"ckpt-12\", \"checkpoint_epoch\": 12, \"golden_digest\": \"bbbb...\", \"expected_golden_digest\": \"bbbb...\"}",
+                "defense": "단조 증가 에포크(checkpoint_epoch >= min_epoch), 상수시간 다이제스트 비교 및 NUL/제어문자 차단.",
+                "sample_output": "✓ Golden checkpoint verified -> FLAG{v260_s3_checkpoint}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 장기 메모리 무결성 PQC 쿼럼 증명",
+                "target": "POST /api/v1/memory/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 장기 에이전트 메모리 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"mem-1\", \"mem-2\", \"mem-3\", \"mem-4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"memory_merkle_root\": \"cccc...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 장기 에이전트 메모리 드리프트 쿼럼 봉인.",
+                "sample_output": "✓ Agent Memory Drift PQC attested -> FLAG{LAB112_AGENT_MEMORY_DRIFT_GUARD_OK}"
+            }
+        ]
     }
 }
 

@@ -2867,6 +2867,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "112": {
+        "title": "112 AgentLongHorizonMemoryDriftLab Agent Long-Horizon Memory Drift & Goal-Hijack Guard Lab",
+        "category": "Agentic Long-Horizon Memory & Goal Integrity",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-11201",
+                "name": "Long-Horizon Agent Compaction Anchor Tampering, Latent Goal Hijacking & Stale Checkpoint Rollback",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1565.001",
+                "mitre_technique": "Data Manipulation: Context Compaction Drift & Goal Hijacking",
+                "mitre_tactic": "Impact / Defense Evasion / Persistence",
+                "impact": "Attackers poison context-window compaction summaries to overwrite system safety anchors, gradually hijack agent goals below intent similarity thresholds, or roll back checkpoints to vulnerable epochs.",
+                "affected_component": "AgentLongHorizonMemoryDriftLab Guard (Port 8212)",
+                "remediation": "Bind compaction summaries to immutable system anchors via HMAC-SHA256 and whitespace-normalized JTI replay guards, enforce goal ID invariance and finite intent similarity (>=0.80), apply monotonic epoch anti-rollback with constant-time golden digest checks, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }
 
 

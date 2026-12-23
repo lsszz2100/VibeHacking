@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.59.0"
+VERSION = "2.60.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -1042,6 +1042,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 브라우저 DOM 가드: http://localhost:8211",
         "difficulty": "★★★★★",
         "related": [1, 22, 51, 81, 105, 110],
+    },
+    "112": {
+        "name": "장기 자율 에이전트 컨텍스트 압축 드리프트 & 목표 하이재킹 방어 랩",
+        "dir":  "112_agent_long_horizon_memory_drift_lab",
+        "desc": "AgentLongHorizonMemoryDriftLab: 컨텍스트 압축 시스템 앵커 HMAC · 목표 하이재킹 의도 정합(>=0.80) · 골든 체크포인트 Anti-Rollback · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & 메모리 드리프트 가드: http://localhost:8212",
+        "difficulty": "★★★★★",
+        "related": [11, 69, 90, 97, 103, 111],
     },
 }
 
@@ -2133,6 +2141,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8209, "Lab 109 (AgentMcpRugPullGuardLab Agent MCP Rug-Pull & OAuth 2.1 Token Binding Guard Lab)"),
         (8210, "Lab 110 (AgentCodeInterpreterSandboxEscapeLab Agent Code Sandbox & Seccomp/Cgroup Guard Lab)"),
         (8211, "Lab 111 (AgentBrowserDomAutopilotGuardLab Agent Browser DOM/ARIA IPI & Cross-Origin Guard Lab)"),
+        (8212, "Lab 112 (AgentLongHorizonMemoryDriftLab Agent Long-Horizon Memory Drift & Goal-Hijack Guard Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

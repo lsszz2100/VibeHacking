@@ -2016,6 +2016,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "숨겨진 CSS/ARIA IPI 차단, HTTPS 허용 오리진·Clickjacking 방어, 민감 폼 HITL HMAC 검증 후 5노드 PQC 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB112_AGENT_MEMORY_DRIFT": {
+                "id": "LAB112_AGENT_MEMORY_DRIFT",
+                "title": "AgentLongHorizonMemoryDriftLab: Compaction Anchor, Goal Alignment & Checkpoint Guard",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{LAB112_AGENT_MEMORY_DRIFT_GUARD_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "압축 시스템 앵커 HMAC 검증, 목표 하이재킹 의도 유사도(>=0.80) 고정, 골든 체크포인트 Anti-Rollback 후 5노드 PQC 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

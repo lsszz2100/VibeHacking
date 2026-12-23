@@ -39,6 +39,7 @@
 | [30_agent_mcp_rug_pull_and_token_binding_deepdive.md](./30_agent_mcp_rug_pull_and_token_binding_deepdive.md) | **30 동적 MCP 툴 스키마 변조(Rug-Pull) · 크로스서버 섀도잉 & OAuth 2.1 리소스 바인딩 (Deepdive #78)** — AI 에이전트가 외부 MCP 서버에 동적으로 연결해 툴(tools/list)을 탐색·호출하는 환경에서는 초기화 이후 발생하는 동적 스키마 변조와 토큰 오용이 치명적인... |
 | [31_agent_code_interpreter_sandbox_escape_and_seccomp_deepdive.md](./31_agent_code_interpreter_sandbox_escape_and_seccomp_deepdive.md) | **31 AI 에이전트 코드 인터프리터 탈출 · Seccomp-BPF/Landlock & Cgroup v2 격리 (Deepdive #79)** — AI 에이전트가 Python/Shell 코드를 동적으로 생성·실행하는 코드 인터프리터 환경에서는 단일 탈출 체인이 곧바로 호스트 장악으로 이어집니다. |
 | [32_agent_browser_dom_ipi_and_action_firewall_deepdive.md](./32_agent_browser_dom_ipi_and_action_firewall_deepdive.md) | **32 AI 에이전트 브라우저 DOM/ARIA IPI · 크로스-오리진 격리 & HITL 액션 방화벽 (Deepdive #80)** — 웹 브라우저를 직접 조작하는 AI 에이전트(Computer-Use / DOM Autopilot)는 시각적 UI와 DOM/ARIA 트리를 동시에 신뢰하기 때문에 새로운... |
+| [33_agent_compaction_goal_hijack_and_memory_drift_deepdive.md](./33_agent_compaction_goal_hijack_and_memory_drift_deepdive.md) | **33 장기 자율 에이전트 컨텍스트 압축 드리프트 · 잠재 목표 하이재킹 & 체크포인트 격리 (Deepdive #81)** — 수십~수백 턴 이상 동작하는 장기 자율 AI 에이전트는 컨텍스트 윈도우 한계를 넘기지 않기 위해 이전 대화를 주기적으로 요약·압축(Compaction)합니다. 공격자... |
 
 ## 🎯 학습 목표
 

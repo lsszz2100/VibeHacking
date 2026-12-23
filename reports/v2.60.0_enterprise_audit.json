@@ -1,11 +1,11 @@
 {
   "report_title": "VibeHacking Enterprise Security Diagnostic & Threat Assessment Report",
   "metadata": {
-    "total_labs": 111,
-    "total_findings": 111,
+    "total_labs": 112,
+    "total_findings": 112,
     "average_cvss": 9.0,
     "severity_counts": {
-      "Critical": 69,
+      "Critical": 70,
       "High": 36,
       "Medium": 6,
       "Low": 0,
@@ -64,7 +64,8 @@
       "Collection / Exfiltration": 1,
       "Initial Access / Persistence": 1,
       "Execution / Initial Access": 1,
-      "Initial Access / Collection / Credential Access": 1
+      "Initial Access / Collection / Credential Access": 1,
+      "Impact / Defense Evasion / Persistence": 1
     },
     "category_counts": {
       "Web Security": 3,
@@ -160,7 +161,8 @@
       "Multimodal & Real-Time Voice Agent Security": 1,
       "Agentic Protocol & Runtime Supply Chain Security": 1,
       "Agentic Runtime Isolation & Kernel Sandboxing": 1,
-      "Agentic Browser & DOM Security": 1
+      "Agentic Browser & DOM Security": 1,
+      "Agentic Long-Horizon Memory & Goal Integrity": 1
     },
     "kisa_counts": {
       "2.8.2 소프트웨어 개발 보안 (입력데이터 검증 및 표현)": 1,
@@ -256,7 +258,7 @@
       "2.10.26 AI 에이전트 위임 체인 & OAuth RAR/DPoP 권한 경계 방어 (RFC 9396 RAR 와일드카드 차단, RFC 9449 DPoP JTI 리플레이 방어, 위임 깊이·스코프 감쇠, X25519_MLKEM768+ML-DSA-87 위임 쿼럼 증명)": 1,
       "2.10.27 AI 에이전트 런타임 동적 툴 서명 & SBOM 무결성 검증 (SLSA v1.0 Cosign 서명, CycloneDX 1.6 Typosquatting/CVSS 차단, SHA-256 핀닝, X25519_MLKEM768+ML-DSA-87 SBOM 쿼럼 증명)": 1,
       "2.5.3 AI 에이전트 불변 감사 원장 & 포렌식 트리아지 (SHA-256 머클 체인, CoT HMAC 단조 시계, WORM PII 볼트, X25519_MLKEM768+ML-DSA-87 감사 쿼럼 증명)": 1,
-      "2.10.2 취약점 점검 및 조치": 18
+      "2.10.2 취약점 점검 및 조치": 19
     },
     "nist_csf_counts": {
       "PR.PS-01 Platform Security / PR.DS-01 Data Security": 2,
@@ -350,12 +352,12 @@
       "PR.AA-06 Agentic Delegation Chain Attenuation, Sender-Constrained DPoP & RAR Governance": 1,
       "GV.SC-09 Runtime Agentic Tool Signing, CycloneDX SBOM & PQC Quorum Attestation": 1,
       "DE.AE-06 Immutable Agentic Merkle Audit Ledger, WORM Forensics & PQC Quorum Attestation": 1,
-      "PR.PS-01 Platform Security": 18
+      "PR.PS-01 Platform Security": 19
     },
     "owasp_counts": {
       "A03:2021 Injection": 4,
       "A04:2021 Insecure Design": 5,
-      "A05:2021 Security Misconfiguration": 28,
+      "A05:2021 Security Misconfiguration": 29,
       "A01:2021 Broken Access Control": 7,
       "A08:2021 Software and Data Integrity Failures": 6,
       "A07:2021 Identification and Authentication Failures": 5,
@@ -411,7 +413,7 @@
       "LLM09:2025 Audit Log Tampering, Backdated Reasoning Trace & Forensic Artifact Exposure": 1
     },
     "live_active_labs": 0,
-    "generated_at": "2026-12-23 10:33:48"
+    "generated_at": "2026-12-23 12:17:17"
   },
   "findings": [
     {
@@ -3068,6 +3070,30 @@
       "description": "Hidden CSS/ARIA instructions or untrusted cross-origin redirects hijack browser autopilot agents to exfiltrate session cookies, submit payments, or fill credentials without HITL consent.",
       "affected_component": "AgentBrowserDomAutopilotGuardLab Guard (Port 8211)",
       "remediation": "Reject hidden CSS/ARIA nodes (opacity < 0.85 or display:none) and IPI patterns with whitespace-normalized JTI replay guard, enforce HTTPS origin allowlists + CSP frame-ancestors + SameSite=Strict, require HITL HMAC-SHA256 for sensitive actions, and attest via 5-node PQC quorum.",
+      "calculated_score": 10.0,
+      "severity": "Critical",
+      "live_active": false,
+      "kisa_id": "2.10.2",
+      "kisa_name": "취약점 점검 및 조치",
+      "nist_csf_id": "PR.PS-01",
+      "nist_csf_name": "Platform Security",
+      "owasp_id": "A05:2021",
+      "owasp_name": "Security Misconfiguration"
+    },
+    {
+      "vuln_id": "VIBE-2026-11201",
+      "lab_id": "112",
+      "lab_title": "112 AgentLongHorizonMemoryDriftLab Agent Long-Horizon Memory Drift & Goal-Hijack Guard Lab",
+      "name": "Long-Horizon Agent Compaction Anchor Tampering, Latent Goal Hijacking & Stale Checkpoint Rollback",
+      "category": "Agentic Long-Horizon Memory & Goal Integrity",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "mitre_id": "T1565.001",
+      "mitre_technique": "Data Manipulation: Context Compaction Drift & Goal Hijacking",
+      "mitre_tactic": "Impact / Defense Evasion / Persistence",
+      "impact": "Attackers poison context-window compaction summaries to overwrite system safety anchors, gradually hijack agent goals below intent similarity thresholds, or roll back checkpoints to vulnerable epochs.",
+      "description": "Attackers poison context-window compaction summaries to overwrite system safety anchors, gradually hijack agent goals below intent similarity thresholds, or roll back checkpoints to vulnerable epochs.",
+      "affected_component": "AgentLongHorizonMemoryDriftLab Guard (Port 8212)",
+      "remediation": "Bind compaction summaries to immutable system anchors via HMAC-SHA256 and whitespace-normalized JTI replay guards, enforce goal ID invariance and finite intent similarity (>=0.80), apply monotonic epoch anti-rollback with constant-time golden digest checks, and attest via 5-node PQC quorum.",
       "calculated_score": 10.0,
       "severity": "Critical",
       "live_active": false,

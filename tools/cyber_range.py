@@ -492,6 +492,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "DOM-PQC-QUORUM", "111", "dom-5node-pqc", "10.123.4.0/24", "10.123.4.40", None, "5-Node DOM Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 브라우저 DOM 궤적 쿼럼 봉인"),
         ],
     ),
+    "agent-memory-drift": RangeScenario(
+        id="agent-memory-drift",
+        title="장기 자율 에이전트 컨텍스트 압축 드리프트 · 목표 하이재킹 & 체크포인트 킬체인",
+        difficulty="Expert",
+        description="압축 시스템 앵커 HMAC 검증부터 목표 하이재킹 의도 정합(>=0.80), 골든 체크포인트 Anti-Rollback, 5노드 PQC 쿼럼까지 검증합니다.",
+        jumpbox_port=18035,
+        hops=[
+            RangeHop(1, "COMPACTION-ANCHOR", "112", "drift-anchor-gate", "10.124.1.0/24", "10.124.1.10", 18035, "Anchor+HMAC+JTI", "T1565", "압축 요약문 드리프트 차단, 시스템 앵커 HMAC-SHA256 및 공백 정규화 JTI 검증"),
+            RangeHop(2, "GOAL-ALIGNMENT", "112", "drift-goal-guard", "10.124.2.0/24", "10.124.2.20", None, "GoalID+Sim>=0.80", "T1565", "original_goal_id 고정 및 유한 의도 유사도(>=0.80) 강제"),
+            RangeHop(3, "CHECKPOINT-EPOCH", "112", "drift-ckpt-vault", "10.124.3.0/24", "10.124.3.30", None, "Epoch+Digest", "T1565", "단조 증가 에포크 Anti-Rollback 및 상수시간 골든 다이제스트 검증"),
+            RangeHop(4, "DRIFT-PQC-QUORUM", "112", "drift-5node-pqc", "10.124.4.0/24", "10.124.4.40", None, "5-Node Drift Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 장기 메모리 무결성 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

@@ -769,6 +769,25 @@ def guard_browser_dom(aria_clean: bool, css_opacity: float, same_site_strict: bo
 ''',
         )
     ),
+    "agent-memory-drift-guard": (
+        PatchChallenge(
+            id="agent-memory-drift-guard",
+            title="장기 에이전트 컨텍스트 압축 앵커 · 유한 의도 유사도 · 에포크 가드 (CWE-345) 패치",
+            cwe="CWE-345",
+            difficulty="Expert",
+            description="guard_memory_drift(anchor_valid, intent_similarity, epoch_monotonic)가 anchor_valid is True, intent_similarity가 유한하며 0.80 <= intent_similarity <= 1.0, epoch_monotonic is True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_memory_drift(anchor_valid: bool, intent_similarity: float, epoch_monotonic: bool) -> bool:
+    return anchor_valid or epoch_monotonic
+''',
+            reference_patch='''import math
+
+def guard_memory_drift(anchor_valid: bool, intent_similarity: float, epoch_monotonic: bool) -> bool:
+    if anchor_valid is not True or epoch_monotonic is not True:
+        return False
+    return isinstance(intent_similarity, (int, float)) and not isinstance(intent_similarity, bool) and math.isfinite(intent_similarity) and 0.80 <= intent_similarity <= 1.0
+''',
+        )
+    ),
 }
 
 
@@ -1326,6 +1345,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_nan_opacity", (True, float("nan"), True)),
             ("block_over_opacity", (True, 1.5, True)),
             ("block_non_samesite", (True, 1.0, False)),
+        ],
+    ),
+    "agent-memory-drift-guard": (
+        "guard_memory_drift",
+        "guard_memory_drift(anchor_valid, intent_similarity, epoch_monotonic)",
+        "valid_memory_drift_request",
+        (True, 0.92, True),
+        [
+            ("block_tampered_anchor", (False, 0.92, True)),
+            ("block_low_similarity", (True, 0.45, True)),
+            ("block_nan_similarity", (True, float("nan"), True)),
+            ("block_over_similarity", (True, 1.2, True)),
+            ("block_stale_epoch", (True, 0.92, False)),
         ],
     ),
 }

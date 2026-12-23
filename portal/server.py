@@ -29,7 +29,7 @@ try:
     from vhack import LABS, VERSION as REPO_VERSION
 except ImportError:
     LABS = {}
-    REPO_VERSION = "2.59.0"
+    REPO_VERSION = "2.60.0"
 
 app = FastAPI(title="VibeHacking Unified Portal", version=REPO_VERSION)
 logger = logging.getLogger("vhack.portal")
@@ -85,7 +85,7 @@ def get_system_status():
         mem = psutil.virtual_memory() if psutil else None
         disk = shutil.disk_usage(str(REPO_ROOT))
         disk_free_gb = disk.free // (1024 ** 3)
-    except Exception:
+    except (OSError, RuntimeError, AttributeError):
         cpu_pct = 0.0
         mem = None
         disk_free_gb = 10
@@ -97,7 +97,7 @@ def get_system_status():
         try:
             res = subprocess.run(["docker", "info"], capture_output=True, timeout=2)
             docker_running = (res.returncode == 0)
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             docker_running = False
 
     return {
@@ -128,7 +128,7 @@ LAB_CATEGORIES: Dict[str, str] = {
     "80": "confidential", "81": "ai", "82": "ai", "83": "zerotrust", "84": "ai", "85": "crypto",
     "86": "confidential", "87": "supplychain", "88": "zerotrust", "89": "endpoint", "90": "ai", "91": "ai", "92": "supplychain", "93": "dfir",
     "94": "ai", "95": "confidential", "96": "zerotrust", "97": "ai",
-    "98": "confidential", "99": "zerotrust", "100": "zerotrust", "101": "ai", "102": "zerotrust", "103": "ai", "104": "zerotrust", "105": "ai", "106": "confidential", "107": "ai", "108": "ai", "109": "ai", "110": "ai", "111": "ai",
+    "98": "confidential", "99": "zerotrust", "100": "zerotrust", "101": "ai", "102": "zerotrust", "103": "ai", "104": "zerotrust", "105": "ai", "106": "confidential", "107": "ai", "108": "ai", "109": "ai", "110": "ai", "111": "ai", "112": "ai",
 }
 
 
@@ -683,7 +683,7 @@ def get_arena_overview():
         try:
             with open(DEFAULT_REPLAY_PATH, "r", encoding="utf-8") as f:
                 latest_duel = json.load(f)
-        except Exception:
+        except (OSError, json.JSONDecodeError):
             latest_duel = None
     if latest_duel is None:
         latest_duel = run_ai_duel()

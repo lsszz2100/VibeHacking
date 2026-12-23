@@ -150,6 +150,7 @@ _TARGET_TO_SOC_MAP: Dict[str, str] = {
     "agent-mcp-rugpull-guard": "agent-mcp-rugpull-breach",
     "agent-code-sandbox-guard": "agent-code-sandbox-breach",
     "agent-browser-dom-guard": "agent-browser-dom-breach",
+    "agent-memory-drift-guard": "agent-memory-drift-breach",
     "cmd-injection": "k8s-container-escape",
     "path-traversal": "k8s-container-escape",
     "ssrf-metadata": "k8s-container-escape",

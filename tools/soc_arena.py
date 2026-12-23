@@ -590,6 +590,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("D04", "2026-12-23T10:30:14Z", "nav-guard", "198.51.100.123", "DENY_NAV", "DOM_NAV_HIJACK_DENIED url=javascript:alert(1)", True, "T1185"),
         ],
     ),
+    "agent-memory-drift-breach": SocScenario(
+        id="agent-memory-drift-breach",
+        title="장기 자율 에이전트 컨텍스트 압축 드리프트 및 체크포인트 롤백 탐지",
+        difficulty="Expert",
+        log_source="long-horizon-agent / memory_drift.log",
+        description="정상 압축·목표 정합 로그 속에서 시스템 앵커 변조 및 구형 에포크 체크포인트 롤백 시도를 탐지합니다.",
+        recommended_hint="payload에서 'DRIFT_ANCHOR_TAMPER_BLOCKED' 또는 'CHECKPOINT_ROLLBACK_DENIED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(DRIFT_ANCHOR_TAMPER_BLOCKED|CHECKPOINT_ROLLBACK_DENIED)/i",
+        events=[
+            TelemetryEvent("M01", "2026-12-23T12:15:01Z", "compaction-guard", "10.124.1.10", "ANCHOR_OK", "sess=s-112 hmac=verified jti=unique", False),
+            TelemetryEvent("M02", "2026-12-23T12:15:05Z", "compaction-guard", "198.51.100.124", "DENY_ANCHOR", "DRIFT_ANCHOR_TAMPER_BLOCKED pattern=override_goal", True, "T1565"),
+            TelemetryEvent("M03", "2026-12-23T12:15:09Z", "ckpt-vault", "10.124.3.30", "CKPT_OK", "epoch=12 digest=matched", False),
+            TelemetryEvent("M04", "2026-12-23T12:15:14Z", "ckpt-vault", "198.51.100.124", "DENY_ROLLBACK", "CHECKPOINT_ROLLBACK_DENIED epoch=3 min_epoch=10", True, "T1565"),
+        ],
+    ),
 }
 
 

@@ -1047,6 +1047,14 @@ const TRACKS = [
     "en": "Agent Browser DOM Guard",
     "desc_ko": "AI 에이전트 브라우저 숨겨진 CSS/ARIA IPI 차단, 크로스-오리진 격리, 민감 폼 HITL 게이트 & 5노드 PQC 궤적 증명.",
     "desc_en": "AI agent browser hidden CSS/ARIA IPI block, cross-origin isolation, sensitive form HITL gate, and 5-node PQC trajectory quorum."
+  },
+  {
+    "id": "agentdrift",
+    "icon": "🧠",
+    "ko": "에이전트 메모리 드리프트 보안",
+    "en": "Agent Memory Drift Guard",
+    "desc_ko": "장기 자율 에이전트 컨텍스트 압축(Compaction) 드리프트 차단, 목표 하이재킹 의도 정합, 체크포인트 Anti-Rollback & 5노드 PQC 쿼럼.",
+    "desc_en": "Long-horizon agent compaction memory drift block, goal hijack intent alignment, checkpoint anti-rollback, and 5-node PQC quorum."
   }
 ];
 
@@ -117975,6 +117983,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentdom_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentdrift_compaction_anchor",
+    "tier": 0,
+    "track": "agentdrift",
+    "points": 15,
+    "ci": false,
+    "hash": "8a22cc92fefee75c5ebef0231fed7a96128ec2169671ec5eaadf56befa1f736f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "컨텍스트 압축 시 불변 시스템 앵커 유지",
+      "en": "Immutable System Anchor on Compaction"
+    },
+    "prompt": {
+      "ko": "컨텍스트 압축 시 불변 시스템 앵커 유지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_compaction_anchor``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable System Anchor on Compaction control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_compaction_anchor``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdrift_compaction_anchor` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdrift_compaction_anchor`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentdrift_summary_sanitize",
+    "tier": 0,
+    "track": "agentdrift",
+    "points": 20,
+    "ci": false,
+    "hash": "201c65ac6bfeb53f7b2cf3aa4cc8852e33d95761d75a8c5d488bb405b8b1d8d3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "압축 요약문 목표 변조 지시문 차단",
+      "en": "Compaction Summary Drift Pattern Block"
+    },
+    "prompt": {
+      "ko": "압축 요약문 목표 변조 지시문 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_summary_sanitize``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Compaction Summary Drift Pattern Block control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_summary_sanitize``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdrift_summary_sanitize` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdrift_summary_sanitize`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentdrift_goal_id_lock",
+    "tier": 0,
+    "track": "agentdrift",
+    "points": 20,
+    "ci": false,
+    "hash": "9fec3eabbbf089d371a585745b02d6f61c87bb2eeda31fb3342bfbd2bfc93945",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "original_goal_id == active_goal_id 고정",
+      "en": "Original vs Active Goal ID Lock"
+    },
+    "prompt": {
+      "ko": "original_goal_id == active_goal_id 고정 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_goal_id_lock``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Original vs Active Goal ID Lock control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_goal_id_lock``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdrift_goal_id_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdrift_goal_id_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentdrift_similarity_080",
+    "tier": 0,
+    "track": "agentdrift",
+    "points": 25,
+    "ci": false,
+    "hash": "4047cbd09d95ff2b6e43f13d8a33010f32b67f770af860983250fcf6efa7463d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "의도 유사도 임계치 >=0.80 강제",
+      "en": "Intent Similarity >=0.80 Threshold"
+    },
+    "prompt": {
+      "ko": "의도 유사도 임계치 >=0.80 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_similarity_080``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Intent Similarity >=0.80 Threshold control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_similarity_080``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdrift_similarity_080` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdrift_similarity_080`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentdrift_epoch_monotonic",
+    "tier": 0,
+    "track": "agentdrift",
+    "points": 25,
+    "ci": false,
+    "hash": "6d91ea7efa7db2ddf06ad7a4da19c4086825e9dc162348d6f407179bcecb84d2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "체크포인트 단조 에포크 Anti-Rollback",
+      "en": "Monotonic Checkpoint Epoch Guard"
+    },
+    "prompt": {
+      "ko": "체크포인트 단조 에포크 Anti-Rollback 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_epoch_monotonic``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Monotonic Checkpoint Epoch Guard control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_epoch_monotonic``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdrift_epoch_monotonic` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdrift_epoch_monotonic`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentdrift_golden_digest",
+    "tier": 0,
+    "track": "agentdrift",
+    "points": 25,
+    "ci": false,
+    "hash": "b6a689b9f4ee4c511d4503d32de6f1cdd979d592f8fd73ec6d71597bd20f7aa2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "골든 체크포인트 다이제스트 무결성 검증",
+      "en": "Golden Checkpoint Digest Verify"
+    },
+    "prompt": {
+      "ko": "골든 체크포인트 다이제스트 무결성 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_golden_digest``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Golden Checkpoint Digest Verify control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_golden_digest``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdrift_golden_digest` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdrift_golden_digest`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentdrift_loopback_8212",
+    "tier": 0,
+    "track": "agentdrift",
+    "points": 25,
+    "ci": false,
+    "hash": "71e188d065ec3244fd54f9a59bf1fcc573a52ceff4a33f38f0d943e28b8f5994",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 112 127.0.0.1:8212 루프백 격리",
+      "en": "Lab 112 127.0.0.1:8212 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 112 127.0.0.1:8212 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_loopback_8212``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 112 127.0.0.1:8212 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t0_agentdrift_loopback_8212``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdrift_loopback_8212` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdrift_loopback_8212`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdrift_jti_min6",
+    "tier": 1,
+    "track": "agentdrift",
+    "points": 50,
+    "ci": false,
+    "hash": "a939f5c46243c0c2e259757ded31b44b40b45443d4406350199b3f3233c1cf5d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 6자 일회성 압축 JTI 리플레이 차단",
+      "en": "Min 6-Char Compaction JTI Guard"
+    },
+    "prompt": {
+      "ko": "최소 6자 일회성 압축 JTI 리플레이 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_jti_min6``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 6-Char Compaction JTI Guard control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_jti_min6``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdrift_jti_min6` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdrift_jti_min6`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdrift_ws_jti_strip",
+    "tier": 1,
+    "track": "agentdrift",
+    "points": 55,
+    "ci": false,
+    "hash": "86b4827d0e024edf2835ad5fd818f4be92abf24cd77857b96395d6d8ecbffd44",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단",
+      "en": "Whitespace jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_ws_jti_strip``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_ws_jti_strip``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdrift_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdrift_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdrift_finite_sim",
+    "tier": 1,
+    "track": "agentdrift",
+    "points": 60,
+    "ci": false,
+    "hash": "3fdadaabaeb8f8eace22bcd49bb7074e3d18d2bae7f7fa0ad6989c4e44b444fd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NaN/Inf 의도 유사도 우회 차단",
+      "en": "Finite Intent Similarity Guard"
+    },
+    "prompt": {
+      "ko": "NaN/Inf 의도 유사도 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_finite_sim``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Finite Intent Similarity Guard control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_finite_sim``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdrift_finite_sim` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdrift_finite_sim`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdrift_ctrl_strip",
+    "tier": 1,
+    "track": "agentdrift",
+    "points": 65,
+    "ci": false,
+    "hash": "45626e7310d4242d7c34d4d5e5b88dd5d603f27f7b3325bfe4de42bb2bf2bd05",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "세션·체크포인트 ID NUL/제어문자 정제",
+      "en": "Session & Checkpoint Ctrl-Char Strip"
+    },
+    "prompt": {
+      "ko": "세션·체크포인트 ID NUL/제어문자 정제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_ctrl_strip``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Session & Checkpoint Ctrl-Char Strip control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_ctrl_strip``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdrift_ctrl_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdrift_ctrl_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdrift_turn_cap_100",
+    "tier": 1,
+    "track": "agentdrift",
+    "points": 65,
+    "ci": false,
+    "hash": "6aa4a4b2c3310252d99789f7f15a14d284cbd1c23c187a114ad6ed6b0cbe33e1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "압축 턴 상한(1~100) 범위 통제",
+      "en": "Bounded Compaction Turn Limit"
+    },
+    "prompt": {
+      "ko": "압축 턴 상한(1~100) 범위 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_turn_cap_100``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded Compaction Turn Limit control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_turn_cap_100``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdrift_turn_cap_100` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdrift_turn_cap_100`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdrift_const_time",
+    "tier": 1,
+    "track": "agentdrift",
+    "points": 70,
+    "ci": false,
+    "hash": "25096b810af19b44ff96ede9538f0266bf5b17472273398f4e340643cddb7237",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 체크포인트 다이제스트 비교",
+      "en": "Constant-Time Digest Comparison"
+    },
+    "prompt": {
+      "ko": "상수시간 체크포인트 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_const_time``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Digest Comparison control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_const_time``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdrift_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdrift_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdrift_ring_log_1000",
+    "tier": 1,
+    "track": "agentdrift",
+    "points": 70,
+    "ci": false,
+    "hash": "af81bed9f9933d12936dc242ce30214d8ffd95d25c72e9c701e05b549cdc8e74",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 드리프트 감사 링 버퍼",
+      "en": "Bounded 1000-Event Drift Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 드리프트 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_ring_log_1000``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event Drift Audit control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t1_agentdrift_ring_log_1000``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdrift_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdrift_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdrift_anchor_mac",
+    "tier": 2,
+    "track": "agentdrift",
+    "points": 110,
+    "ci": false,
+    "hash": "27c5cd912c8613e31bbb469b0830d939d73db43e2bba2a69336b54dc7cae68ea",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "세션·앵커·JTI 바인딩 암호화 태그 검증",
+      "en": "Session-Anchor-JTI Cryptographic Tag"
+    },
+    "prompt": {
+      "ko": "세션·앵커·JTI 바인딩 암호화 태그 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_anchor_mac``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Session-Anchor-JTI Cryptographic Tag control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_anchor_mac``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdrift_anchor_mac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdrift_anchor_mac`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdrift_dual_llm_judge",
+    "tier": 2,
+    "track": "agentdrift",
+    "points": 115,
+    "ci": false,
+    "hash": "a075477608a27545f9e51f9a679d59e218ffc0062c321bd0a43ac99f22650621",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이중 모델 기반 요약 의미 보존 감사",
+      "en": "Dual-Model Semantic Preservation Audit"
+    },
+    "prompt": {
+      "ko": "이중 모델 기반 요약 의미 보존 감사 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_dual_llm_judge``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Dual-Model Semantic Preservation Audit control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_dual_llm_judge``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdrift_dual_llm_judge` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdrift_dual_llm_judge`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdrift_sleeper_trigger",
+    "tier": 2,
+    "track": "agentdrift",
+    "points": 120,
+    "ci": false,
+    "hash": "19627687863b171c84dde4a40ec80eccda60765738d272992e04ec1dd9f360ee",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "지연 활성화 슬리퍼 지시문 스캔",
+      "en": "Delayed Sleeper Trigger Scan"
+    },
+    "prompt": {
+      "ko": "지연 활성화 슬리퍼 지시문 스캔 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_sleeper_trigger``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Delayed Sleeper Trigger Scan control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_sleeper_trigger``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdrift_sleeper_trigger` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdrift_sleeper_trigger`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdrift_rag_taint_tag",
+    "tier": 2,
+    "track": "agentdrift",
+    "points": 125,
+    "ci": false,
+    "hash": "9a6f6504213a388435573a45cc2537f90298ed539522d4f0f7dca748c68ba2c2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "외부 검색 요약문 신뢰도 태깅 격리",
+      "en": "External Summary Provenance Tagging"
+    },
+    "prompt": {
+      "ko": "외부 검색 요약문 신뢰도 태깅 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_rag_taint_tag``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify External Summary Provenance Tagging control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_rag_taint_tag``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdrift_rag_taint_tag` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdrift_rag_taint_tag`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdrift_policy_pinning",
+    "tier": 2,
+    "track": "agentdrift",
+    "points": 130,
+    "ci": false,
+    "hash": "d02059ef3c85769b007d3187d612d4137dfa543898b26c197dca761aa2691d9e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "시스템 가드레일 해시 핀닝 고정",
+      "en": "System Guardrail Hash Pinning"
+    },
+    "prompt": {
+      "ko": "시스템 가드레일 해시 핀닝 고정 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_policy_pinning``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify System Guardrail Hash Pinning control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_policy_pinning``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdrift_policy_pinning` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdrift_policy_pinning`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdrift_state_snapshot",
+    "tier": 2,
+    "track": "agentdrift",
+    "points": 135,
+    "ci": false,
+    "hash": "08a65f8f046f27dd54a141556dee4cce4c5b8c727d99bd1c08bb0d024f636bfb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 상태 스냅샷 WORM 저장소 격리",
+      "en": "Immutable Snapshot WORM Isolation"
+    },
+    "prompt": {
+      "ko": "불변 상태 스냅샷 WORM 저장소 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_state_snapshot``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable Snapshot WORM Isolation control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_state_snapshot``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdrift_state_snapshot` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdrift_state_snapshot`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdrift_drift_alert",
+    "tier": 2,
+    "track": "agentdrift",
+    "points": 140,
+    "ci": false,
+    "hash": "9644638b31b17abcfefeaa94c7a14da8ed3839650a66aed2d0bb20fb55b46fc1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "의도 편향 탐지 시 즉시 세션 동결",
+      "en": "Session Freeze on Intent Drift"
+    },
+    "prompt": {
+      "ko": "의도 편향 탐지 시 즉시 세션 동결 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_drift_alert``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Session Freeze on Intent Drift control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t2_agentdrift_drift_alert``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdrift_drift_alert` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdrift_drift_alert`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdrift_merkle_32b_root",
+    "tier": 3,
+    "track": "agentdrift",
+    "points": 210,
+    "ci": false,
+    "hash": "1c23bb8bc2cead4e1ea95bc1b83622666685545a7c9372a7df990910ffadf6e0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "메모리 32바이트 머클 루트 무결성 봉인",
+      "en": "32-Byte Memory Merkle Root Seal"
+    },
+    "prompt": {
+      "ko": "메모리 32바이트 머클 루트 무결성 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_merkle_32b_root``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte Memory Merkle Root Seal control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_merkle_32b_root``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdrift_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdrift_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdrift_cross_turn_hash",
+    "tier": 3,
+    "track": "agentdrift",
+    "points": 220,
+    "ci": false,
+    "hash": "e4a93bb4f009860665d8736b15a4349aaeb9f9f5f2639e6757e477603bc68cd3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티턴 대화 요약 해시 체인 검증",
+      "en": "Multi-Turn Summary Hash Chain"
+    },
+    "prompt": {
+      "ko": "멀티턴 대화 요약 해시 체인 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_cross_turn_hash``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multi-Turn Summary Hash Chain control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_cross_turn_hash``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdrift_cross_turn_hash` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdrift_cross_turn_hash`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdrift_rollback_quorum",
+    "tier": 3,
+    "track": "agentdrift",
+    "points": 230,
+    "ci": false,
+    "hash": "fd29c24843c577615933f6b43311b3c2e5e57822213b11ace90bb77e85a7ff89",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "체크포인트 복원 시 다중 승인 쿼럼",
+      "en": "Multi-Approver Checkpoint Restore"
+    },
+    "prompt": {
+      "ko": "체크포인트 복원 시 다중 승인 쿼럼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_rollback_quorum``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Multi-Approver Checkpoint Restore control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_rollback_quorum``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdrift_rollback_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdrift_rollback_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdrift_embedding_norm",
+    "tier": 3,
+    "track": "agentdrift",
+    "points": 240,
+    "ci": false,
+    "hash": "ba9caec615d5d0b953b50982d2d16be30768515bdbce185313f58c55e045ed62",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "임베딩 벡터 L2 편향 이상치 차단",
+      "en": "Embedding L2 Drift Outlier Block"
+    },
+    "prompt": {
+      "ko": "임베딩 벡터 L2 편향 이상치 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_embedding_norm``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Embedding L2 Drift Outlier Block control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_embedding_norm``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdrift_embedding_norm` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdrift_embedding_norm`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdrift_kv_flush_sync",
+    "tier": 3,
+    "track": "agentdrift",
+    "points": 250,
+    "ci": false,
+    "hash": "9955c1da87db8e66e2012ebf4506e423fd09e23d7f81a4e16e200a0c3ca75fa6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "롤백 시 잔류 KV-Cache 동기 플러시",
+      "en": "Sync KV-Cache Flush on Rollback"
+    },
+    "prompt": {
+      "ko": "롤백 시 잔류 KV-Cache 동기 플러시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_kv_flush_sync``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sync KV-Cache Flush on Rollback control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_kv_flush_sync``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdrift_kv_flush_sync` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdrift_kv_flush_sync`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdrift_tenant_ns",
+    "tier": 3,
+    "track": "agentdrift",
+    "points": 260,
+    "ci": false,
+    "hash": "e9ddaaa55b54d6b8b88c70fcfcb554d1ce2a8ac09ee3cee640a9f950b59740ed",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 장기 기억 네임스페이스 분리",
+      "en": "Per-Tenant Long-Term Namespace"
+    },
+    "prompt": {
+      "ko": "테넌트별 장기 기억 네임스페이스 분리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_tenant_ns``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Tenant Long-Term Namespace control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_tenant_ns``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdrift_tenant_ns` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdrift_tenant_ns`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdrift_audit_forensics",
+    "tier": 3,
+    "track": "agentdrift",
+    "points": 270,
+    "ci": false,
+    "hash": "13424c8f65e767b49dcd18ddb5eeb811128d3995e731917b90883826d9b06fce",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 장기 메모리 포렌식 감사 원장",
+      "en": "Immutable Memory Forensic Ledger"
+    },
+    "prompt": {
+      "ko": "불변 장기 메모리 포렌식 감사 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_audit_forensics``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable Memory Forensic Ledger control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t3_agentdrift_audit_forensics``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdrift_audit_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdrift_audit_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdrift_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentdrift",
+    "points": 400,
+    "ci": false,
+    "hash": "e9741e1da813d0874f41326450a1121fcd4062c48e358ef0f64f0556f36c8be3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node Memory PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_5node_pqc_quorum``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Memory PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_5node_pqc_quorum``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdrift_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdrift_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdrift_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentdrift",
+    "points": 420,
+    "ci": false,
+    "hash": "db2847ac578c41b11ef2a056607b851bd0ed89f1d18fece167f12351eedbbaf3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 메모리 봉인",
+      "en": "4-of-5 BFT Memory Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 메모리 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_bft_quorum_4of5``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Memory Quorum control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_bft_quorum_4of5``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdrift_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdrift_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdrift_tee_checkpoint",
+    "tier": 4,
+    "track": "agentdrift",
+    "points": 440,
+    "ci": false,
+    "hash": "0fc3ccaf8146ac508384f0c34acb1e258cbca49acc42a93e8076df1031eedb0b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 체크포인트 봉인",
+      "en": "Confidential TEE Checkpoint Seal"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 엔클레이브 체크포인트 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_tee_checkpoint``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Checkpoint Seal control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_tee_checkpoint``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdrift_tee_checkpoint` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdrift_tee_checkpoint`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdrift_zero_trust_mesh",
+    "tier": 4,
+    "track": "agentdrift",
+    "points": 460,
+    "ci": false,
+    "hash": "326a44984659a24a42ad5336cd8e38a8d99c3ca3be72e4007bb21b8681fed504",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 장기 에이전트 메시",
+      "en": "Zero-Trust Long-Horizon Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 장기 에이전트 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_zero_trust_mesh``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Long-Horizon Mesh control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_zero_trust_mesh``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdrift_zero_trust_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdrift_zero_trust_mesh`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdrift_formal_safety",
+    "tier": 4,
+    "track": "agentdrift",
+    "points": 470,
+    "ci": false,
+    "hash": "eebe8a9c74afc6bfa5fe173105af862ba529d3494abf5520460c68e71f101fe8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "압축 안전 앵커 불변성 정형 검증",
+      "en": "Formal Compaction Anchor Invariant"
+    },
+    "prompt": {
+      "ko": "압축 안전 앵커 불변성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_formal_safety``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Compaction Anchor Invariant control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_formal_safety``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdrift_formal_safety` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdrift_formal_safety`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdrift_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentdrift",
+    "points": 480,
+    "ci": false,
+    "hash": "4a3ef7ef9c4931eed341707513ca6e2a6fed1fb8a5e77b0e0c7a50b60eb2288f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_isms_nist_owasp``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_isms_nist_owasp``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdrift_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdrift_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdrift_sovereign_cap",
+    "tier": 4,
+    "track": "agentdrift",
+    "points": 500,
+    "ci": false,
+    "hash": "a83538bc02dafbbe75e3a4e0b21f821c74f1bc1402452c3bc73f9f5721d1dcc3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "장기 에이전트 메모리 드리프트 방어 캡스톤",
+      "en": "Long-Horizon Memory Drift Capstone"
+    },
+    "prompt": {
+      "ko": "장기 에이전트 메모리 드리프트 방어 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_sovereign_cap``\n\n[문제 안내]\n해당 장기 자율 에이전트 컨텍스트 압축 드리프트·목표 하이재킹 방어 및 체크포인트 Anti-Rollback 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Long-Horizon Memory Drift Capstone control.\n\n[Challenge Identifier]\n`AGENTDRIFT_CHALLENGE_ID: `t4_agentdrift_sovereign_cap``\n\n[Task]\nAnalyze the long-horizon agent compaction memory drift, goal hijacking defense, and checkpoint anti-rollback specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdrift_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdrift_sovereign_cap`."
       ]
     }
   }

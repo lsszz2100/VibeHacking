@@ -5370,6 +5370,59 @@ for (const id of AGENTDOM_IDS) {
   });
 }
 
+
+const AGENTDRIFT_IDS = [
+  "t0_agentdrift_compaction_anchor",
+  "t0_agentdrift_summary_sanitize",
+  "t0_agentdrift_goal_id_lock",
+  "t0_agentdrift_similarity_080",
+  "t0_agentdrift_epoch_monotonic",
+  "t0_agentdrift_golden_digest",
+  "t0_agentdrift_loopback_8212",
+  "t1_agentdrift_jti_min6",
+  "t1_agentdrift_ws_jti_strip",
+  "t1_agentdrift_finite_sim",
+  "t1_agentdrift_ctrl_strip",
+  "t1_agentdrift_turn_cap_100",
+  "t1_agentdrift_const_time",
+  "t1_agentdrift_ring_log_1000",
+  "t2_agentdrift_anchor_mac",
+  "t2_agentdrift_dual_llm_judge",
+  "t2_agentdrift_sleeper_trigger",
+  "t2_agentdrift_rag_taint_tag",
+  "t2_agentdrift_policy_pinning",
+  "t2_agentdrift_state_snapshot",
+  "t2_agentdrift_drift_alert",
+  "t3_agentdrift_merkle_32b_root",
+  "t3_agentdrift_cross_turn_hash",
+  "t3_agentdrift_rollback_quorum",
+  "t3_agentdrift_embedding_norm",
+  "t3_agentdrift_kv_flush_sync",
+  "t3_agentdrift_tenant_ns",
+  "t3_agentdrift_audit_forensics",
+  "t4_agentdrift_5node_pqc_quorum",
+  "t4_agentdrift_bft_quorum_4of5",
+  "t4_agentdrift_tee_checkpoint",
+  "t4_agentdrift_zero_trust_mesh",
+  "t4_agentdrift_formal_safety",
+  "t4_agentdrift_isms_nist_owasp",
+  "t4_agentdrift_sovereign_cap"
+];
+
+for (const id of AGENTDRIFT_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTDRIFT_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentdrift_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

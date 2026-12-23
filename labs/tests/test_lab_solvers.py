@@ -4,8 +4,8 @@ import pytest
 from labs.solvers import SOLVERS, get_lab_solver, run_lab_solve_step
 
 def test_all_labs_have_solvers():
-    """Check that all 111 labs have defined solvers."""
-    assert len(SOLVERS) == 111
+    """Check that all 112 labs have defined solvers."""
+    assert len(SOLVERS) == 112
     for i in range(1, 111):
         key = str(i).zfill(2)
         assert key in SOLVERS, f"Lab {key} is missing a solver definition"
@@ -372,6 +372,11 @@ def test_run_lab_solve_step():
     assert res111["success"] is True
     assert "DOM" in res111["name"] or "ARIA" in res111["name"]
     assert "FLAG{" in res111["output"]
+
+    res112 = run_lab_solve_step("112", 1)
+    assert res112["success"] is True
+    assert "앵커" in res112["name"] or "컨텍스트" in res112["name"]
+    assert "FLAG{" in res112["output"]
 
 def test_invalid_lab_solver():
     """Test invalid lab handling."""

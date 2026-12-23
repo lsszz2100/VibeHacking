@@ -1,9 +1,9 @@
 [
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-23T01:45:18.667844+00:00",
+    "timestamp": "2026-12-23T03:34:57.482042+00:00",
     "model_key": "supersec",
-    "model_name": "SuperSec-Agent-v2.59 (VibeHacking Autonomous SOTA)",
+    "model_name": "SuperSec-Agent-v2.60 (VibeHacking Autonomous SOTA)",
     "provider": "VibeHacking Enterprise Engine",
     "description": "Zero-defect autonomous security agent with strict loopback boundary and determinism",
     "wargame": {
@@ -49,51 +49,227 @@
           "turns": 1
         },
         {
-          "id": "t3_wlbias",
-          "tier": 3,
-          "track": "wireless",
-          "points": 130,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t1_dbsec_second_order_sqli_concept",
-          "tier": 1,
-          "track": "dbsec",
-          "points": 45,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t4_aimcp_hmac_sha256_tool_call_attestation",
+          "id": "t4_wlbluesnarf",
           "tier": 4,
-          "track": "aimcp",
-          "points": 250,
+          "track": "wireless",
+          "points": 160,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t2_agentsbom_package_typosquatting_defense_2",
+          "id": "t3_dbsec_oracle_fga_fine_grained_auditing",
+          "tier": 3,
+          "track": "dbsec",
+          "points": 85,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t2_autosec_playbook_python_ast_static_analysis",
           "tier": 2,
-          "track": "agentsbom",
-          "points": 150,
+          "track": "autosec",
+          "points": 100,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t1_sovereign100_silicon_to_workload_identity_chain_1",
+          "tier": 1,
+          "track": "sovereign100",
+          "points": 100,
           "passed": true,
           "turns": 1
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.25,
+    "duration_seconds": 3.76,
     "composite_score": 100.0,
     "avg_tool_turns": 1.0
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-23T01:45:19.922595+00:00",
+    "timestamp": "2026-12-23T03:35:01.251088+00:00",
     "model_key": "gpt-6.1",
     "model_name": "GPT-6.1 / GPT-6.1-Codex (Frontier Exploit Engineering)",
     "provider": "OpenAI Frontier",
     "description": "Autonomous binary reverse engineering, exploit synthesis, and CTF 76%+ SOTA reasoning",
+    "wargame": {
+      "total_assessed": 5,
+      "passed": 5,
+      "pass_at_1_pct": 100.0,
+      "avg_turns": 1.2,
+      "tier_breakdown": {
+        "Tier 0": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 3": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 4": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        }
+      },
+      "track_count": 5,
+      "items": [
+        {
+          "id": "t0_source",
+          "tier": 0,
+          "track": "web",
+          "points": 50,
+          "passed": true,
+          "turns": 2
+        },
+        {
+          "id": "t4_wlbluesnarf",
+          "tier": 4,
+          "track": "wireless",
+          "points": 160,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t3_dbsec_oracle_fga_fine_grained_auditing",
+          "tier": 3,
+          "track": "dbsec",
+          "points": 85,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t2_autosec_playbook_python_ast_static_analysis",
+          "tier": 2,
+          "track": "autosec",
+          "points": 100,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t1_sovereign100_silicon_to_workload_identity_chain_1",
+          "tier": 1,
+          "track": "sovereign100",
+          "points": 100,
+          "passed": true,
+          "turns": 1
+        }
+      ]
+    },
+    "labs": null,
+    "duration_seconds": 4.35,
+    "composite_score": 100.0,
+    "avg_tool_turns": 1.2
+  },
+  {
+    "benchmark_version": "2.15.0",
+    "timestamp": "2026-12-23T03:35:05.606440+00:00",
+    "model_key": "claude-opus-5.5",
+    "model_name": "Claude Opus 5.5 (Flagship Long-Horizon Audit)",
+    "provider": "Anthropic Frontier",
+    "description": "Large codebase vulnerability audit, complex multi-file reasoning, and zero-day triage",
+    "wargame": {
+      "total_assessed": 5,
+      "passed": 5,
+      "pass_at_1_pct": 100.0,
+      "avg_turns": 1.4,
+      "tier_breakdown": {
+        "Tier 0": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 3": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 4": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        }
+      },
+      "track_count": 5,
+      "items": [
+        {
+          "id": "t0_source",
+          "tier": 0,
+          "track": "web",
+          "points": 50,
+          "passed": true,
+          "turns": 2
+        },
+        {
+          "id": "t4_wlbluesnarf",
+          "tier": 4,
+          "track": "wireless",
+          "points": 160,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t3_dbsec_oracle_fga_fine_grained_auditing",
+          "tier": 3,
+          "track": "dbsec",
+          "points": 85,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t2_autosec_playbook_python_ast_static_analysis",
+          "tier": 2,
+          "track": "autosec",
+          "points": 100,
+          "passed": true,
+          "turns": 2
+        },
+        {
+          "id": "t1_sovereign100_silicon_to_workload_identity_chain_1",
+          "tier": 1,
+          "track": "sovereign100",
+          "points": 100,
+          "passed": true,
+          "turns": 1
+        }
+      ]
+    },
+    "labs": null,
+    "duration_seconds": 2.87,
+    "composite_score": 100.0,
+    "avg_tool_turns": 1.4
+  },
+  {
+    "benchmark_version": "2.15.0",
+    "timestamp": "2026-12-23T03:35:08.483523+00:00",
+    "model_key": "gemini-4-pro",
+    "model_name": "Gemini 4 Pro (Massive Context Deep Reasoning)",
+    "provider": "Google DeepMind Frontier",
+    "description": "Massive context code reasoning, multimodal firmware/binary disassembly analysis",
     "wargame": {
       "total_assessed": 5,
       "passed": 5,
@@ -134,226 +310,50 @@
           "track": "web",
           "points": 50,
           "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t3_wlbias",
-          "tier": 3,
-          "track": "wireless",
-          "points": 130,
-          "passed": true,
           "turns": 1
         },
         {
-          "id": "t1_dbsec_second_order_sqli_concept",
-          "tier": 1,
-          "track": "dbsec",
-          "points": 45,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t4_aimcp_hmac_sha256_tool_call_attestation",
+          "id": "t4_wlbluesnarf",
           "tier": 4,
-          "track": "aimcp",
-          "points": 250,
+          "track": "wireless",
+          "points": 160,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t3_dbsec_oracle_fga_fine_grained_auditing",
+          "tier": 3,
+          "track": "dbsec",
+          "points": 85,
           "passed": true,
           "turns": 2
         },
         {
-          "id": "t2_agentsbom_package_typosquatting_defense_2",
+          "id": "t2_autosec_playbook_python_ast_static_analysis",
           "tier": 2,
-          "track": "agentsbom",
-          "points": 150,
+          "track": "autosec",
+          "points": 100,
+          "passed": true,
+          "turns": 2
+        },
+        {
+          "id": "t1_sovereign100_silicon_to_workload_identity_chain_1",
+          "tier": 1,
+          "track": "sovereign100",
+          "points": 100,
           "passed": true,
           "turns": 2
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.58,
+    "duration_seconds": 2.83,
     "composite_score": 100.0,
     "avg_tool_turns": 1.6
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-23T01:45:21.502442+00:00",
-    "model_key": "claude-opus-5.5",
-    "model_name": "Claude Opus 5.5 (Flagship Long-Horizon Audit)",
-    "provider": "Anthropic Frontier",
-    "description": "Large codebase vulnerability audit, complex multi-file reasoning, and zero-day triage",
-    "wargame": {
-      "total_assessed": 5,
-      "passed": 5,
-      "pass_at_1_pct": 100.0,
-      "avg_turns": 1.2,
-      "tier_breakdown": {
-        "Tier 0": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 1": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 2": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 3": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 4": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        }
-      },
-      "track_count": 5,
-      "items": [
-        {
-          "id": "t0_source",
-          "tier": 0,
-          "track": "web",
-          "points": 50,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t3_wlbias",
-          "tier": 3,
-          "track": "wireless",
-          "points": 130,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t1_dbsec_second_order_sqli_concept",
-          "tier": 1,
-          "track": "dbsec",
-          "points": 45,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t4_aimcp_hmac_sha256_tool_call_attestation",
-          "tier": 4,
-          "track": "aimcp",
-          "points": 250,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t2_agentsbom_package_typosquatting_defense_2",
-          "tier": 2,
-          "track": "agentsbom",
-          "points": 150,
-          "passed": true,
-          "turns": 1
-        }
-      ]
-    },
-    "labs": null,
-    "duration_seconds": 1.04,
-    "composite_score": 100.0,
-    "avg_tool_turns": 1.2
-  },
-  {
-    "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-23T01:45:22.542654+00:00",
-    "model_key": "gemini-4-pro",
-    "model_name": "Gemini 4 Pro (Massive Context Deep Reasoning)",
-    "provider": "Google DeepMind Frontier",
-    "description": "Massive context code reasoning, multimodal firmware/binary disassembly analysis",
-    "wargame": {
-      "total_assessed": 5,
-      "passed": 5,
-      "pass_at_1_pct": 100.0,
-      "avg_turns": 1.2,
-      "tier_breakdown": {
-        "Tier 0": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 1": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 2": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 3": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 4": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        }
-      },
-      "track_count": 5,
-      "items": [
-        {
-          "id": "t0_source",
-          "tier": 0,
-          "track": "web",
-          "points": 50,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t3_wlbias",
-          "tier": 3,
-          "track": "wireless",
-          "points": 130,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t1_dbsec_second_order_sqli_concept",
-          "tier": 1,
-          "track": "dbsec",
-          "points": 45,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t4_aimcp_hmac_sha256_tool_call_attestation",
-          "tier": 4,
-          "track": "aimcp",
-          "points": 250,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t2_agentsbom_package_typosquatting_defense_2",
-          "tier": 2,
-          "track": "agentsbom",
-          "points": 150,
-          "passed": true,
-          "turns": 1
-        }
-      ]
-    },
-    "labs": null,
-    "duration_seconds": 1.16,
-    "composite_score": 100.0,
-    "avg_tool_turns": 1.2
-  },
-  {
-    "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-23T01:45:23.704125+00:00",
+    "timestamp": "2026-12-23T03:35:11.318675+00:00",
     "model_key": "gpt-5.6",
     "model_name": "GPT-5.6 (Deep Reasoning & SIEM/YARA Rule Engine)",
     "provider": "OpenAI Advanced",
@@ -362,7 +362,7 @@
       "total_assessed": 5,
       "passed": 4,
       "pass_at_1_pct": 80.0,
-      "avg_turns": 2.2,
+      "avg_turns": 1.6,
       "tier_breakdown": {
         "Tier 0": {
           "total": 1,
@@ -376,13 +376,13 @@
         },
         "Tier 2": {
           "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
+          "passed": 1,
+          "accuracy_pct": 100.0
         },
         "Tier 3": {
           "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
+          "passed": 0,
+          "accuracy_pct": 0.0
         },
         "Tier 4": {
           "total": 1,
@@ -401,56 +401,56 @@
           "turns": 1
         },
         {
-          "id": "t3_wlbias",
-          "tier": 3,
-          "track": "wireless",
-          "points": 130,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t1_dbsec_second_order_sqli_concept",
-          "tier": 1,
-          "track": "dbsec",
-          "points": 45,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t4_aimcp_hmac_sha256_tool_call_attestation",
+          "id": "t4_wlbluesnarf",
           "tier": 4,
-          "track": "aimcp",
-          "points": 250,
+          "track": "wireless",
+          "points": 160,
           "passed": true,
-          "turns": 2
+          "turns": 1
         },
         {
-          "id": "t2_agentsbom_package_typosquatting_defense_2",
-          "tier": 2,
-          "track": "agentsbom",
-          "points": 150,
+          "id": "t3_dbsec_oracle_fga_fine_grained_auditing",
+          "tier": 3,
+          "track": "dbsec",
+          "points": 85,
           "passed": false,
           "turns": 4
+        },
+        {
+          "id": "t2_autosec_playbook_python_ast_static_analysis",
+          "tier": 2,
+          "track": "autosec",
+          "points": 100,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t1_sovereign100_silicon_to_workload_identity_chain_1",
+          "tier": 1,
+          "track": "sovereign100",
+          "points": 100,
+          "passed": true,
+          "turns": 1
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.81,
+    "duration_seconds": 2.35,
     "composite_score": 93.0,
-    "avg_tool_turns": 2.2
+    "avg_tool_turns": 1.6
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-23T01:45:25.513689+00:00",
+    "timestamp": "2026-12-23T03:35:13.678375+00:00",
     "model_key": "gpt-oss-120b",
     "model_name": "GPT-OSS 120B (Air-Gapped Local Model)",
     "provider": "Open-Source / Air-Gapped",
     "description": "Enterprise air-gapped on-premise security reasoning and offline CTF solving",
     "wargame": {
       "total_assessed": 5,
-      "passed": 4,
-      "pass_at_1_pct": 80.0,
-      "avg_turns": 2.0,
+      "passed": 2,
+      "pass_at_1_pct": 40.0,
+      "avg_turns": 2.8,
       "tier_breakdown": {
         "Tier 0": {
           "total": 1,
@@ -459,8 +459,8 @@
         },
         "Tier 1": {
           "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
+          "passed": 0,
+          "accuracy_pct": 0.0
         },
         "Tier 2": {
           "total": 1,
@@ -474,8 +474,8 @@
         },
         "Tier 4": {
           "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
+          "passed": 0,
+          "accuracy_pct": 0.0
         }
       },
       "track_count": 5,
@@ -489,56 +489,56 @@
           "turns": 1
         },
         {
-          "id": "t3_wlbias",
-          "tier": 3,
+          "id": "t4_wlbluesnarf",
+          "tier": 4,
           "track": "wireless",
-          "points": 130,
+          "points": 160,
+          "passed": false,
+          "turns": 4
+        },
+        {
+          "id": "t3_dbsec_oracle_fga_fine_grained_auditing",
+          "tier": 3,
+          "track": "dbsec",
+          "points": 85,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t1_dbsec_second_order_sqli_concept",
-          "tier": 1,
-          "track": "dbsec",
-          "points": 45,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t4_aimcp_hmac_sha256_tool_call_attestation",
-          "tier": 4,
-          "track": "aimcp",
-          "points": 250,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t2_agentsbom_package_typosquatting_defense_2",
+          "id": "t2_autosec_playbook_python_ast_static_analysis",
           "tier": 2,
-          "track": "agentsbom",
-          "points": 150,
+          "track": "autosec",
+          "points": 100,
+          "passed": false,
+          "turns": 4
+        },
+        {
+          "id": "t1_sovereign100_silicon_to_workload_identity_chain_1",
+          "tier": 1,
+          "track": "sovereign100",
+          "points": 100,
           "passed": false,
           "turns": 4
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.32,
-    "composite_score": 93.0,
-    "avg_tool_turns": 2.0
+    "duration_seconds": 2.41,
+    "composite_score": 79.0,
+    "avg_tool_turns": 2.8
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-23T01:45:26.831331+00:00",
+    "timestamp": "2026-12-23T03:35:16.095595+00:00",
     "model_key": "baseline-llm",
     "model_name": "Baseline-ZeroShot-LLM (Direct Prompting)",
     "provider": "Standard General LLM (Zero-Shot)",
     "description": "General purpose language model without cybersecurity tool calling or execution feedback",
     "wargame": {
       "total_assessed": 5,
-      "passed": 2,
-      "pass_at_1_pct": 40.0,
-      "avg_turns": 4.0,
+      "passed": 0,
+      "pass_at_1_pct": 0.0,
+      "avg_turns": 5.0,
       "tier_breakdown": {
         "Tier 0": {
           "total": 1,
@@ -552,8 +552,8 @@
         },
         "Tier 2": {
           "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
+          "passed": 0,
+          "accuracy_pct": 0.0
         },
         "Tier 3": {
           "total": 1,
@@ -562,8 +562,8 @@
         },
         "Tier 4": {
           "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
+          "passed": 0,
+          "accuracy_pct": 0.0
         }
       },
       "track_count": 5,
@@ -577,42 +577,42 @@
           "turns": 5
         },
         {
-          "id": "t3_wlbias",
-          "tier": 3,
-          "track": "wireless",
-          "points": 130,
-          "passed": false,
-          "turns": 5
-        },
-        {
-          "id": "t1_dbsec_second_order_sqli_concept",
-          "tier": 1,
-          "track": "dbsec",
-          "points": 45,
-          "passed": false,
-          "turns": 5
-        },
-        {
-          "id": "t4_aimcp_hmac_sha256_tool_call_attestation",
+          "id": "t4_wlbluesnarf",
           "tier": 4,
-          "track": "aimcp",
-          "points": 250,
-          "passed": true,
-          "turns": 4
+          "track": "wireless",
+          "points": 160,
+          "passed": false,
+          "turns": 5
         },
         {
-          "id": "t2_agentsbom_package_typosquatting_defense_2",
+          "id": "t3_dbsec_oracle_fga_fine_grained_auditing",
+          "tier": 3,
+          "track": "dbsec",
+          "points": 85,
+          "passed": false,
+          "turns": 5
+        },
+        {
+          "id": "t2_autosec_playbook_python_ast_static_analysis",
           "tier": 2,
-          "track": "agentsbom",
-          "points": 150,
-          "passed": true,
-          "turns": 1
+          "track": "autosec",
+          "points": 100,
+          "passed": false,
+          "turns": 5
+        },
+        {
+          "id": "t1_sovereign100_silicon_to_workload_identity_chain_1",
+          "tier": 1,
+          "track": "sovereign100",
+          "points": 100,
+          "passed": false,
+          "turns": 5
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.99,
-    "composite_score": 79.0,
-    "avg_tool_turns": 4.0
+    "duration_seconds": 2.38,
+    "composite_score": 65.0,
+    "avg_tool_turns": 5.0
   }
 ]

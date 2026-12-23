@@ -1,0 +1,7 @@
+services:
+  agent-long-horizon-memory-drift-lab:
+    build: .
+    container_name: vhack_lab_112_agent_memory_drift
+    ports:
+      - "127.0.0.1:8212:8212"
+    restart: unless-stopped
