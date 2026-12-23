@@ -1,0 +1,7 @@
+services:
+  agent-browser-dom-autopilot-guard-lab:
+    build: .
+    container_name: vhack_lab_111_agent_browser_dom
+    ports:
+      - "127.0.0.1:8211:8211"
+    restart: unless-stopped

@@ -66,6 +66,10 @@ class PqcIdentityQuorumRequest(BaseModel):
     svid_merkle_root: str
 
 
+def _has_ctrl(value: str) -> bool:
+    return any(ord(c) < 32 or ord(c) == 127 for c in value)
+
+
 def _derive_flag(stage: str) -> str:
     digest = hashlib.sha256(f"lab104_oidc_zt_{stage}".encode()).hexdigest()[:20]
     return f"FLAG{{{digest}}}"
@@ -110,12 +114,13 @@ def verify_oidc_delegation(req: OidcDelegationRequest) -> Dict[str, Any]:
     enforced = _STATE["delegation_chain_enforced"] or _STATE["hardened"]
     sub_clean = req.sub.strip()
     jti_clean = req.jti.strip()
-    expected_sig = compute_delegation_hmac(req.sub, req.act_chain, req.jti)
+    ctrl_ok = not (_has_ctrl(req.sub) or _has_ctrl(req.jti) or any(_has_ctrl(a) for a in req.act_chain))
+    expected_sig = compute_delegation_hmac(sub_clean, req.act_chain, jti_clean)
     sig_ok = hmac.compare_digest(req.signature_hmac, expected_sig)
     depth_ok = 1 <= len(req.act_chain) <= _MAX_DELEGATION_DEPTH
     may_act_ok = all(actor in req.may_act_allowed for actor in req.act_chain)
     fresh_jti = bool(jti_clean) and jti_clean not in _STATE["seen_jti"]
-    valid = bool(sub_clean) and sig_ok and depth_ok and may_act_ok and fresh_jti
+    valid = ctrl_ok and bool(sub_clean) and sig_ok and depth_ok and may_act_ok and fresh_jti
 
     if enforced and not valid:
         _STATE["events"].append({"stage": "delegation", "blocked": req.sub})
@@ -144,14 +149,15 @@ def verify_dpop_spiffe(req: DpopSpiffeRequest) -> Dict[str, Any]:
     )
     ath_clean = req.ath.strip()
     dpop_jti_clean = req.dpop_jti.strip()
-    ath_ok = bool(ath_clean) and hmac.compare_digest(req.ath, req.expected_ath)
+    ctrl_ok = not (_has_ctrl(req.ath) or _has_ctrl(req.dpop_jti) or _has_ctrl(req.spiffe_id))
+    ath_ok = bool(ath_clean) and hmac.compare_digest(ath_clean, req.expected_ath.strip())
     fresh_iat = 0 <= req.iat_age_seconds <= _MAX_DPOP_SKEW_SECONDS
     fresh_jti = bool(dpop_jti_clean) and dpop_jti_clean not in _STATE["seen_jti"]
     spiffe_ok = any(
         req.spiffe_id.startswith(td) and len(req.spiffe_id) > len(td)
         for td in _TRUSTED_TRUST_DOMAINS
     )
-    valid = method_ok and uri_ok and ath_ok and fresh_iat and fresh_jti and spiffe_ok
+    valid = ctrl_ok and method_ok and uri_ok and ath_ok and fresh_iat and fresh_jti and spiffe_ok
 
     if enforced and not valid:
         _STATE["events"].append({"stage": "dpop_spiffe", "blocked": req.spiffe_id})

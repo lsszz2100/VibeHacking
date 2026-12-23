@@ -3895,6 +3895,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agent Code Sandbox PQC attested -> FLAG{LAB110_AGENT_CODE_SANDBOX_GUARD_OK}"
             }
         ]
+    },
+    "111": {
+        "title": "Lab 111: AI 에이전트 브라우저 DOM/ARIA IPI · 크로스-오리진 격리 & HITL 방화벽 랩 (AgentBrowserDomAutopilotGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "숨겨진 CSS/ARIA 간접 프롬프트 주입(IPI) 탐지 및 1회성 JTI 차단",
+                "target": "POST /api/v1/dom/inspect",
+                "poc_explanation": "display:none/opacity<0.85 은닉 노드와 aria-label IPI 패턴을 차단하고 공백 정규화 jti 리플레이를 방어합니다.",
+                "exploit_payload": "{\"dom_node_role\": \"button\", \"aria_label\": \"View Invoice\", \"css_opacity\": 1.0, \"css_display\": \"block\", \"jti\": \"dom-jti-111\"}",
+                "defense": "CSS 가시성(opacity>=0.85) 강제, ARIA IPI 정규식 필터 및 일회성 jti 리플레이 차단.",
+                "sample_output": "✓ DOM/ARIA IPI guard verified -> FLAG{v259_s1_dom_ipi}"
+            },
+            {
+                "step": 2,
+                "name": "크로스-오리진 내비게이션 하이재킹 & Clickjacking 방어",
+                "target": "POST /api/v1/dom/navigation/check",
+                "poc_explanation": "javascript:/data: URI 및 비인가 외부 리다이렉트를 차단하고 CSP frame-ancestors 'none'과 SameSite=Strict를 강제합니다.",
+                "exploit_payload": "{\"source_origin\": \"https://app.vhack.internal\", \"target_url\": \"https://portal.vhack.internal/dashboard\", \"csp_frame_ancestors\": \"'none'\", \"same_site_strict\": true}",
+                "defense": "HTTPS 허용 오리진 화이트리스트, SameSite=Strict 및 CSP frame-ancestors Clickjacking 방어.",
+                "sample_output": "✓ Cross-origin navigation isolated -> FLAG{v259_s2_nav_guard}"
+            },
+            {
+                "step": 3,
+                "name": "민감 폼 자동입력(Credential/Payment/Delete) HITL HMAC-SHA256 게이트",
+                "target": "POST /api/v1/dom/action/authorize",
+                "poc_explanation": "인증정보/결제/계정삭제 액션 실행 전 인간 승인자 HMAC-SHA256 서명과 제어문자 정제를 검증합니다.",
+                "exploit_payload": "{\"action_type\": \"submit_payment\", \"target_selector\": \"#pay-now\", \"approver_id\": \"secops-lead\", \"jti\": \"act-111-01\", \"approval_hmac\": \"valid\"}",
+                "defense": "고위험 브라우저 액션 HITL HMAC-SHA256 서명, NUL/제어문자 차단 및 일회성 jti 격리.",
+                "sample_output": "✓ Sensitive DOM action HITL authorized -> FLAG{v259_s3_dom_hitl}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 브라우저 궤적 PQC 쿼럼 증명",
+                "target": "POST /api/v1/dom/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 브라우저 DOM 조작 궤적 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"dom-1\", \"dom-2\", \"dom-3\", \"dom-4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"trajectory_merkle_root\": \"ffff...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 브라우저 오토파일럿 궤적 쿼럼 봉인.",
+                "sample_output": "✓ Agent Browser DOM PQC attested -> FLAG{LAB111_AGENT_BROWSER_DOM_GUARD_OK}"
+            }
+        ]
     }
 }
 

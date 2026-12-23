@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent Browser DOM Autopilot Guard Simulator (#77)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🌐 Simulator #77: Agent Browser DOM Autopilot IPI &amp; Cross-Origin Guard</h1>
+    <p>Lab 111 (<code>127.0.0.1:8211</code>) 기반 숨겨진 CSS/ARIA IPI 차단, 크로스-오리진/Clickjacking 격리, 민감 폼 HITL 게이트 및 5노드 PQC 궤적 증명 시뮬레이터</p>
+    <div class="row">
+      <div><label>CSS/ARIA Visibility &amp; IPI Check</label><select id="dom"><option value="true">Visible (opacity&gt;=0.85) + Clean ARIA + Unique JTI</option><option value="false">display:none / Hidden ARIA IPI</option></select></div>
+      <div><label>Origin &amp; Clickjacking Guard</label><select id="nav"><option value="true">HTTPS Allowlist + CSP frame-ancestors 'none'</option><option value="false">javascript: URI / Evil Redirect</option></select></div>
+      <div><label>Sensitive Action HITL Gate</label><select id="hitl"><option value="true">HMAC-SHA256 Approved + Ctrl-Char Free</option><option value="false">Forged HITL / Unapproved Payment</option></select></div>
+      <div><label>PQC Trajectory Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateDomGuard()">Evaluate Browser DOM Guard</button>
+    <pre id="out">Ready. Click "Evaluate Browser DOM Guard" to simulate Lab 111 inspection.</pre>
+  </div>
+  <script>
+    function evaluateDomGuard() {
+      const dom = document.getElementById("dom").value === "true";
+      const nav = document.getElementById("nav").value === "true";
+      const hitl = document.getElementById("hitl").value === "true";
+      const quorum = parseInt(document.getElementById("quorum").value || "0", 10);
+      const passed = dom && nav && hitl && quorum >= 4;
+      const out = document.getElementById("out");
+      out.style.color = passed ? "#4ade80" : "#f87171";
+      out.textContent = JSON.stringify({
+        lab: "111_agent_browser_dom_autopilot_guard_lab",
+        status: passed ? "PQC_BROWSER_TRAJECTORY_SEALED" : "BLOCKED_BY_DOM_GUARD",
+        dom_ipi_clean: dom,
+        nav_origin_isolated: nav,
+        hitl_action_verified: hitl,
+        pqc_quorum_nodes: quorum,
+        flag: passed ? "FLAG{LAB111_AGENT_BROWSER_DOM_GUARD_OK}" : null
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

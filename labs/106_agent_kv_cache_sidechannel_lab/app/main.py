@@ -56,6 +56,10 @@ class PqcKvQuorumRequest(BaseModel):
     kv_merkle_root: str
 
 
+def _has_ctrl(value: str) -> bool:
+    return any(ord(c) < 32 or ord(c) == 127 for c in value)
+
+
 def _derive_flag(stage: str) -> str:
     digest = hashlib.sha256(f"lab106_kvcache_{stage}".encode()).hexdigest()[:20]
     return f"FLAG{{{digest}}}"
@@ -98,10 +102,11 @@ def isolate_kv_prefix(req: KvPrefixRequest) -> Dict[str, Any]:
     """Stage 1: 테넌트 솔트 HMAC 바인딩 및 크로스-테넌트 KV 프리픽스 공유 차단."""
     enforced = _STATE["prefix_isolation_enforced"] or _STATE["hardened"]
     tenant_clean = req.tenant_id.strip()
+    ctrl_ok = not (_has_ctrl(req.tenant_id) or _has_ctrl(req.cache_namespace) or _has_ctrl(req.prefix_hash))
     ns_ok = bool(tenant_clean) and req.cache_namespace == f"kv-{tenant_clean}"
     expected_mac = compute_kv_hmac(tenant_clean, req.prefix_hash)
     mac_ok = bool(req.prefix_hash.strip()) and hmac.compare_digest(req.prefix_salted_hmac, expected_mac)
-    valid = ns_ok and mac_ok and (req.shared_across_tenants is False)
+    valid = ctrl_ok and ns_ok and mac_ok and (req.shared_across_tenants is False)
 
     if enforced and not valid:
         _STATE["events"].append({"stage": "kv_prefix", "blocked": req.tenant_id})
@@ -145,7 +150,8 @@ def zeroize_hbm_pages(req: HbmZeroizeRequest) -> Dict[str, Any]:
     enforced = _STATE["hbm_zeroize_enforced"] or _STATE["hardened"]
     prev_clean = req.prev_tenant.strip()
     next_clean = req.next_tenant.strip()
-    switched = bool(prev_clean) and bool(next_clean) and prev_clean != next_clean
+    ctrl_ok = not (_has_ctrl(req.prev_tenant) or _has_ctrl(req.next_tenant))
+    switched = ctrl_ok and bool(prev_clean) and bool(next_clean) and prev_clean != next_clean
     valid = (
         switched
         and req.hbm_pages_zeroized is True

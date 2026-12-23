@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.58.0"
+VERSION = "2.59.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -1034,6 +1034,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 코드 샌드박스 가드: http://localhost:8210",
         "difficulty": "★★★★★",
         "related": [17, 18, 26, 66, 84, 89],
+    },
+    "111": {
+        "name": "AI 에이전트 브라우저 DOM/ARIA IPI & 크로스-오리진 격리 랩",
+        "dir":  "111_agent_browser_dom_autopilot_guard_lab",
+        "desc": "AgentBrowserDomAutopilotGuardLab: 숨겨진 CSS/ARIA IPI 탐지 · 크로스-오리진/Clickjacking 방어 · 민감 폼 HITL 게이트 · X25519_MLKEM768 + ML-DSA-87 5노드 궤적 쿼럼",
+        "url":  "웹 콘솔 & 브라우저 DOM 가드: http://localhost:8211",
+        "difficulty": "★★★★★",
+        "related": [1, 22, 51, 81, 105, 110],
     },
 }
 
@@ -2124,6 +2132,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8208, "Lab 108 (AgentVoiceStreamGuardLab Agent Voice Stream & Audio IPI Guard Lab)"),
         (8209, "Lab 109 (AgentMcpRugPullGuardLab Agent MCP Rug-Pull & OAuth 2.1 Token Binding Guard Lab)"),
         (8210, "Lab 110 (AgentCodeInterpreterSandboxEscapeLab Agent Code Sandbox & Seccomp/Cgroup Guard Lab)"),
+        (8211, "Lab 111 (AgentBrowserDomAutopilotGuardLab Agent Browser DOM/ARIA IPI & Cross-Origin Guard Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

@@ -63,6 +63,10 @@ class PqcFirewallQuorumRequest(BaseModel):
     policy_merkle_root: str
 
 
+def _has_ctrl(value: str) -> bool:
+    return any(ord(c) < 32 or ord(c) == 127 for c in value)
+
+
 def _derive_flag(stage: str) -> str:
     digest = hashlib.sha256(f"lab105_agent_fw_{stage}".encode()).hexdigest()[:20]
     return f"FLAG{{{digest}}}"
@@ -175,14 +179,16 @@ def authorize_hitl(req: HitlApprovalRequest) -> Dict[str, Any]:
     """Stage 3: 고위험 도구 실행 전 HITL HMAC-SHA256 서명 및 jti 일회성 검증."""
     enforced = _STATE["hitl_gate_enforced"] or _STATE["hardened"]
     tool_known = req.tool_name in _ALLOWED_TOOLS
-    expected = compute_hitl_hmac(req.tool_name, req.approver_id, req.jti)
-    sig_ok = bool(req.approver_id.strip()) and hmac.compare_digest(req.approval_hmac, expected)
+    approver_clean = req.approver_id.strip()
     jti_clean = req.jti.strip()
+    ctrl_ok = not (_has_ctrl(req.approver_id) or _has_ctrl(req.jti))
+    expected = compute_hitl_hmac(req.tool_name, approver_clean, jti_clean)
+    sig_ok = bool(approver_clean) and hmac.compare_digest(req.approval_hmac, expected)
     fresh_jti = bool(jti_clean) and jti_clean not in _STATE["seen_hitl_jti"]
     if req.tool_name in _HIGH_RISK_TOOLS:
-        valid = tool_known and sig_ok and fresh_jti
+        valid = ctrl_ok and tool_known and sig_ok and fresh_jti
     else:
-        valid = tool_known and fresh_jti
+        valid = ctrl_ok and tool_known and fresh_jti
 
     if enforced and not valid:
         _STATE["events"].append({"stage": "hitl", "blocked": req.tool_name})

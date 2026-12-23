@@ -38,6 +38,7 @@
 | [29_agent_voice_stream_and_audio_ipi_guard_deepdive.md](./29_agent_voice_stream_and_audio_ipi_guard_deepdive.md) | **29 실시간 음성 AI 에이전트 오디오 IPI · 딥페이크 화자 인증 & 음성 도구 인가 (Deepdive #77)** — WebRTC 및 실시간 음성 모델(Speech-to-Speech) 기반 AI 에이전트는 텍스트 가드레일을 우회하는 새로운 오디오 공격 벡터에 노출됩니다. |
 | [30_agent_mcp_rug_pull_and_token_binding_deepdive.md](./30_agent_mcp_rug_pull_and_token_binding_deepdive.md) | **30 동적 MCP 툴 스키마 변조(Rug-Pull) · 크로스서버 섀도잉 & OAuth 2.1 리소스 바인딩 (Deepdive #78)** — AI 에이전트가 외부 MCP 서버에 동적으로 연결해 툴(tools/list)을 탐색·호출하는 환경에서는 초기화 이후 발생하는 동적 스키마 변조와 토큰 오용이 치명적인... |
 | [31_agent_code_interpreter_sandbox_escape_and_seccomp_deepdive.md](./31_agent_code_interpreter_sandbox_escape_and_seccomp_deepdive.md) | **31 AI 에이전트 코드 인터프리터 탈출 · Seccomp-BPF/Landlock & Cgroup v2 격리 (Deepdive #79)** — AI 에이전트가 Python/Shell 코드를 동적으로 생성·실행하는 코드 인터프리터 환경에서는 단일 탈출 체인이 곧바로 호스트 장악으로 이어집니다. |
+| [32_agent_browser_dom_ipi_and_action_firewall_deepdive.md](./32_agent_browser_dom_ipi_and_action_firewall_deepdive.md) | **32 AI 에이전트 브라우저 DOM/ARIA IPI · 크로스-오리진 격리 & HITL 액션 방화벽 (Deepdive #80)** — 웹 브라우저를 직접 조작하는 AI 에이전트(Computer-Use / DOM Autopilot)는 시각적 UI와 DOM/ARIA 트리를 동시에 신뢰하기 때문에 새로운... |
 
 ## 🎯 학습 목표
 

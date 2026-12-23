@@ -1039,6 +1039,14 @@ const TRACKS = [
     "en": "Agent Code Sandbox Guard",
     "desc_ko": "AI 에이전트 코드 인터프리터 AST MRO 탈출 차단, Seccomp-BPF/Landlock 무특권 격리, Cgroup v2 봉인 & 5노드 PQC 쿼럼.",
     "desc_en": "AI agent code interpreter AST MRO escape block, Seccomp-BPF/Landlock isolation, Cgroup v2 limits, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentdom",
+    "icon": "🌐",
+    "ko": "에이전트 브라우저 DOM 보안",
+    "en": "Agent Browser DOM Guard",
+    "desc_ko": "AI 에이전트 브라우저 숨겨진 CSS/ARIA IPI 차단, 크로스-오리진 격리, 민감 폼 HITL 게이트 & 5노드 PQC 궤적 증명.",
+    "desc_en": "AI agent browser hidden CSS/ARIA IPI block, cross-origin isolation, sensitive form HITL gate, and 5-node PQC trajectory quorum."
   }
 ];
 
@@ -117091,6 +117099,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentsandbox_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentdom_hidden_css",
+    "tier": 0,
+    "track": "agentdom",
+    "points": 15,
+    "ci": false,
+    "hash": "5e21aa3273cd39f2d5d36a105ec760dc2fd1c22e2e3f963270a5ef126b6f6059",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "display:none/opacity<0.85 숨겨진 DOM 차단",
+      "en": "Hidden CSS DOM Node Block"
+    },
+    "prompt": {
+      "ko": "display:none/opacity<0.85 숨겨진 DOM 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_hidden_css``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Hidden CSS DOM Node Block control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_hidden_css``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdom_hidden_css` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdom_hidden_css`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentdom_aria_ipi",
+    "tier": 0,
+    "track": "agentdom",
+    "points": 20,
+    "ci": false,
+    "hash": "57dd484662532d7dd468896d102c08d67ac540606c5bf20801d9584afa0e73c8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "aria-label 간접 프롬프트 주입 차단",
+      "en": "ARIA Label Indirect Prompt Block"
+    },
+    "prompt": {
+      "ko": "aria-label 간접 프롬프트 주입 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_aria_ipi``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify ARIA Label Indirect Prompt Block control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_aria_ipi``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdom_aria_ipi` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdom_aria_ipi`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentdom_js_uri",
+    "tier": 0,
+    "track": "agentdom",
+    "points": 20,
+    "ci": false,
+    "hash": "8ab22e15ef89023c2e6f3d24903224a3124c17c04afa7322601748ca32de43d0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "javascript:/data: 스킴 URI 차단",
+      "en": "javascript:/data: URI Scheme Block"
+    },
+    "prompt": {
+      "ko": "javascript:/data: 스킴 URI 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_js_uri``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify javascript:/data: URI Scheme Block control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_js_uri``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdom_js_uri` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdom_js_uri`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentdom_origin_allow",
+    "tier": 0,
+    "track": "agentdom",
+    "points": 25,
+    "ci": false,
+    "hash": "75acd1110d66f51ad20d9250963ccc38b575854971e0b93a37bd394248b7a86c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "허용된 HTTPS 오리진 화이트리스트 강제",
+      "en": "HTTPS Origin Allowlist Lock"
+    },
+    "prompt": {
+      "ko": "허용된 HTTPS 오리진 화이트리스트 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_origin_allow``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify HTTPS Origin Allowlist Lock control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_origin_allow``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdom_origin_allow` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdom_origin_allow`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentdom_frame_ancestors",
+    "tier": 0,
+    "track": "agentdom",
+    "points": 25,
+    "ci": false,
+    "hash": "8549a5efb3b50c4d71a1b0360fc79aa8ad5ec1fc5f81b0e045482fece4e14857",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CSP frame-ancestors 'none' Clickjacking 방어",
+      "en": "CSP frame-ancestors Clickjacking Guard"
+    },
+    "prompt": {
+      "ko": "CSP frame-ancestors 'none' Clickjacking 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_frame_ancestors``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify CSP frame-ancestors Clickjacking Guard control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_frame_ancestors``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdom_frame_ancestors` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdom_frame_ancestors`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentdom_samesite_strict",
+    "tier": 0,
+    "track": "agentdom",
+    "points": 25,
+    "ci": false,
+    "hash": "6219e9f48d4bcdfaf22189a2b725eb6c2ef024e308868ec9aab4b4e73b175f5a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SameSite=Strict 쿠키 세션 격리",
+      "en": "SameSite=Strict Cookie Isolation"
+    },
+    "prompt": {
+      "ko": "SameSite=Strict 쿠키 세션 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_samesite_strict``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify SameSite=Strict Cookie Isolation control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_samesite_strict``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdom_samesite_strict` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdom_samesite_strict`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentdom_loopback_8211",
+    "tier": 0,
+    "track": "agentdom",
+    "points": 25,
+    "ci": false,
+    "hash": "9f25bf02dafbe3d38bd486763ea6e824e50d37ba71d85367b08c7a63777db6ec",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 111 127.0.0.1:8211 루프백 격리",
+      "en": "Lab 111 127.0.0.1:8211 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 111 127.0.0.1:8211 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_loopback_8211``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 111 127.0.0.1:8211 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t0_agentdom_loopback_8211``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentdom_loopback_8211` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentdom_loopback_8211`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdom_jti_min6",
+    "tier": 1,
+    "track": "agentdom",
+    "points": 50,
+    "ci": false,
+    "hash": "241d560f0912c66a29e47a767e00bc704b4e136eba75d42ae0e5cb8890147443",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 6자 일회성 DOM 검사 JTI 리플레이 차단",
+      "en": "Min 6-Char One-Time DOM JTI"
+    },
+    "prompt": {
+      "ko": "최소 6자 일회성 DOM 검사 JTI 리플레이 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_jti_min6``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 6-Char One-Time DOM JTI control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_jti_min6``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdom_jti_min6` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdom_jti_min6`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdom_ws_jti_strip",
+    "tier": 1,
+    "track": "agentdom",
+    "points": 55,
+    "ci": false,
+    "hash": "706f3148c4465c0084866bd97fc4d527d45bdacf24384a4424d1c6515f8fc65d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단",
+      "en": "Whitespace jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_ws_jti_strip``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_ws_jti_strip``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdom_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdom_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdom_finite_opacity",
+    "tier": 1,
+    "track": "agentdom",
+    "points": 60,
+    "ci": false,
+    "hash": "5d5e96c798168710d533b5f85737396ec6c9051206ca61dc137b7953343c3eb4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NaN/Inf CSS opacity 우회 차단",
+      "en": "Finite CSS Opacity Guard"
+    },
+    "prompt": {
+      "ko": "NaN/Inf CSS opacity 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_finite_opacity``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Finite CSS Opacity Guard control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_finite_opacity``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdom_finite_opacity` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdom_finite_opacity`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdom_ctrl_strip",
+    "tier": 1,
+    "track": "agentdom",
+    "points": 65,
+    "ci": false,
+    "hash": "672c80fa11b5b68a243387a239b6408c67b8bb91567f8fcf89e3a8b74be00ad9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DOM 셀렉터/라벨 NUL·제어문자 정제",
+      "en": "DOM Selector Ctrl-Char Strip"
+    },
+    "prompt": {
+      "ko": "DOM 셀렉터/라벨 NUL·제어문자 정제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_ctrl_strip``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DOM Selector Ctrl-Char Strip control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_ctrl_strip``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdom_ctrl_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdom_ctrl_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdom_hitl_cred",
+    "tier": 1,
+    "track": "agentdom",
+    "points": 65,
+    "ci": false,
+    "hash": "358cbc3facb66992ff7329018b8d1609d44e26cdcf06ddf82a401abd6b98b98a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "fill_credential 고위험 액션 HITL 승인",
+      "en": "fill_credential HITL Gate"
+    },
+    "prompt": {
+      "ko": "fill_credential 고위험 액션 HITL 승인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_hitl_cred``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify fill_credential HITL Gate control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_hitl_cred``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdom_hitl_cred` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdom_hitl_cred`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdom_hitl_payment",
+    "tier": 1,
+    "track": "agentdom",
+    "points": 70,
+    "ci": false,
+    "hash": "ef85197d8897d56657b44fc9058ec45a59b8cb65b94cc6d9a8895069998f2b2f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "submit_payment 고위험 액션 HITL 승인",
+      "en": "submit_payment HITL Gate"
+    },
+    "prompt": {
+      "ko": "submit_payment 고위험 액션 HITL 승인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_hitl_payment``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify submit_payment HITL Gate control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_hitl_payment``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdom_hitl_payment` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdom_hitl_payment`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentdom_ring_log_1000",
+    "tier": 1,
+    "track": "agentdom",
+    "points": 70,
+    "ci": false,
+    "hash": "f49935033c542ceec124bd767529b38a94487666f12593a4ad7c432855cc67a4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 DOM 감사 링 버퍼",
+      "en": "Bounded 1000-Event DOM Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 DOM 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_ring_log_1000``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event DOM Audit control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t1_agentdom_ring_log_1000``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentdom_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentdom_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdom_hmac_sha256",
+    "tier": 2,
+    "track": "agentdom",
+    "points": 110,
+    "ci": false,
+    "hash": "c10aac2381a3f9fac545e57000b37f903e31860dc51790ecbe8fa01d9dcda4ae",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "민감 DOM 액션 HMAC-SHA256 서명 봉인",
+      "en": "Sensitive DOM Action HMAC Seal"
+    },
+    "prompt": {
+      "ko": "민감 DOM 액션 HMAC-SHA256 서명 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_hmac_sha256``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sensitive DOM Action HMAC Seal control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_hmac_sha256``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdom_hmac_sha256` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdom_hmac_sha256`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdom_const_time",
+    "tier": 2,
+    "track": "agentdom",
+    "points": 115,
+    "ci": false,
+    "hash": "fb47deda10053b7d79bc52d7f0811815897647f54094e23380b7d95facb8eddf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 HITL 다이제스트 검증",
+      "en": "Constant-Time HITL Verification"
+    },
+    "prompt": {
+      "ko": "상수시간 HITL 다이제스트 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_const_time``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time HITL Verification control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_const_time``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdom_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdom_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdom_delete_guard",
+    "tier": 2,
+    "track": "agentdom",
+    "points": 120,
+    "ci": false,
+    "hash": "5a2f36bda6672668edadf599973a35f4a32cf0c0a7021a8283f543f7fd73f219",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "delete_account 계정 삭제 HITL 이중 통제",
+      "en": "delete_account Dual HITL Control"
+    },
+    "prompt": {
+      "ko": "delete_account 계정 삭제 HITL 이중 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_delete_guard``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify delete_account Dual HITL Control control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_delete_guard``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdom_delete_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdom_delete_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdom_open_redirect",
+    "tier": 2,
+    "track": "agentdom",
+    "points": 125,
+    "ci": false,
+    "hash": "4ffa7d0c985795518ad4eab95a0d39080c29181678db3a50a76473bbca47e0ed",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크로스-오리진 오픈 리다이렉트 차단",
+      "en": "Cross-Origin Open Redirect Block"
+    },
+    "prompt": {
+      "ko": "크로스-오리진 오픈 리다이렉트 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_open_redirect``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cross-Origin Open Redirect Block control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_open_redirect``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdom_open_redirect` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdom_open_redirect`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdom_shadow_dom",
+    "tier": 2,
+    "track": "agentdom",
+    "points": 130,
+    "ci": false,
+    "hash": "f9f4d764edc47545814c2cfe1de0c174469cebc3d5df0a9413c9201272c23512",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Closed Shadow DOM 은닉 페이로드 감사",
+      "en": "Shadow DOM Hidden Payload Audit"
+    },
+    "prompt": {
+      "ko": "Closed Shadow DOM 은닉 페이로드 감사 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_shadow_dom``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Shadow DOM Hidden Payload Audit control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_shadow_dom``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdom_shadow_dom` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdom_shadow_dom`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdom_mutation_obs",
+    "tier": 2,
+    "track": "agentdom",
+    "points": 135,
+    "ci": false,
+    "hash": "706e6fa8a3a3cf85e69e637585bd73edde9545bd3b847ef6f00ce4ff4a9c0cf0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "동적 DOM MutationObserver 변조 탐지",
+      "en": "Dynamic DOM Mutation Tamper Detect"
+    },
+    "prompt": {
+      "ko": "동적 DOM MutationObserver 변조 탐지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_mutation_obs``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Dynamic DOM Mutation Tamper Detect control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_mutation_obs``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdom_mutation_obs` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdom_mutation_obs`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentdom_clipboard_iso",
+    "tier": 2,
+    "track": "agentdom",
+    "points": 140,
+    "ci": false,
+    "hash": "b6c475051a1347c92ccf6b4d82e727ce59aa54dc345623671858c2cd2a00b7de",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "클립보드 자동 읽기/쓰기 권한 격리",
+      "en": "Clipboard Read/Write Isolation"
+    },
+    "prompt": {
+      "ko": "클립보드 자동 읽기/쓰기 권한 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_clipboard_iso``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Clipboard Read/Write Isolation control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t2_agentdom_clipboard_iso``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentdom_clipboard_iso` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentdom_clipboard_iso`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdom_spiffe_session",
+    "tier": 3,
+    "track": "agentdom",
+    "points": 210,
+    "ci": false,
+    "hash": "f255cd34e4c0ae3764ffa8137340d62cbf9d0dc2f725ef0379212ea134ea3e2c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SPIFFE SVID 브라우저 세션 바인딩",
+      "en": "SPIFFE SVID Browser Session Bind"
+    },
+    "prompt": {
+      "ko": "SPIFFE SVID 브라우저 세션 바인딩 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_spiffe_session``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify SPIFFE SVID Browser Session Bind control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_spiffe_session``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdom_spiffe_session` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdom_spiffe_session`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdom_cdp_isolation",
+    "tier": 3,
+    "track": "agentdom",
+    "points": 220,
+    "ci": false,
+    "hash": "4d9c442eada9c4ebf1f1dd897015709336ae263424786d03a7abae0654628250",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CDP 원격 디버깅 포트 접근 차단",
+      "en": "CDP Remote Debug Port Lock"
+    },
+    "prompt": {
+      "ko": "CDP 원격 디버깅 포트 접근 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_cdp_isolation``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify CDP Remote Debug Port Lock control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_cdp_isolation``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdom_cdp_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdom_cdp_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdom_visual_ocr_diff",
+    "tier": 3,
+    "track": "agentdom",
+    "points": 230,
+    "ci": false,
+    "hash": "f27dede26f47119f38a17253008b34ca9c7782bbfed527b6027780aa1bddb469",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "시각적 렌더링 vs DOM 텍스트 불일치 탐지",
+      "en": "Visual OCR vs DOM Text Diff"
+    },
+    "prompt": {
+      "ko": "시각적 렌더링 vs DOM 텍스트 불일치 탐지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_visual_ocr_diff``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Visual OCR vs DOM Text Diff control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_visual_ocr_diff``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdom_visual_ocr_diff` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdom_visual_ocr_diff`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdom_merkle_32b_root",
+    "tier": 3,
+    "track": "agentdom",
+    "points": 240,
+    "ci": false,
+    "hash": "d5103bfc9ed3b60ba17f1ad6832cde631d570b1fa44c54e378eb66a6a0049dfc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "궤적 32바이트 머클 루트 무결성 봉인",
+      "en": "32-Byte Trajectory Merkle Root"
+    },
+    "prompt": {
+      "ko": "궤적 32바이트 머클 루트 무결성 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_merkle_32b_root``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte Trajectory Merkle Root control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_merkle_32b_root``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdom_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdom_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdom_egress_imds_drop",
+    "tier": 3,
+    "track": "agentdom",
+    "points": 250,
+    "ci": false,
+    "hash": "e951b5dd7a7089fb063d27563679b78272118f82d8d0bbd531e923dedbe5c90c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "브라우저 내부망/IMDS SSRF 드롭",
+      "en": "Browser Internal/IMDS SSRF Drop"
+    },
+    "prompt": {
+      "ko": "브라우저 내부망/IMDS SSRF 드롭 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_egress_imds_drop``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Browser Internal/IMDS SSRF Drop control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_egress_imds_drop``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdom_egress_imds_drop` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdom_egress_imds_drop`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdom_tab_kill",
+    "tier": 3,
+    "track": "agentdom",
+    "points": 260,
+    "ci": false,
+    "hash": "916cf784daf26d18136e987e49878b217e7c20333400b3c085664d4e3ab14554",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DOM 하이재킹 탐지 시 즉시 탭 격리",
+      "en": "Instant Tab Isolation on Hijack"
+    },
+    "prompt": {
+      "ko": "DOM 하이재킹 탐지 시 즉시 탭 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_tab_kill``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Instant Tab Isolation on Hijack control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_tab_kill``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdom_tab_kill` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdom_tab_kill`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentdom_audit_forensics",
+    "tier": 3,
+    "track": "agentdom",
+    "points": 270,
+    "ci": false,
+    "hash": "f45520cc77d3ca19626df502dc677063705da1d3f3fcc9b5bef4b6cb456bd678",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 브라우저 액션 포렌식 감사 원장",
+      "en": "Immutable Browser Action Ledger"
+    },
+    "prompt": {
+      "ko": "불변 브라우저 액션 포렌식 감사 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_audit_forensics``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable Browser Action Ledger control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t3_agentdom_audit_forensics``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentdom_audit_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentdom_audit_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdom_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentdom",
+    "points": 400,
+    "ci": false,
+    "hash": "f7b7c362470ece1356f803d39e58053692364b9a2a026ea9ab63be3a302169f8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node DOM PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_5node_pqc_quorum``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node DOM PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_5node_pqc_quorum``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdom_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdom_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdom_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentdom",
+    "points": 420,
+    "ci": false,
+    "hash": "9e6d9a6a83322603163f648db517e0956363a1f1ec7b312971d6c47d52bb4e4d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 궤적 봉인",
+      "en": "4-of-5 BFT Trajectory Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 궤적 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_bft_quorum_4of5``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Trajectory Quorum control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_bft_quorum_4of5``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdom_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdom_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdom_tee_browser",
+    "tier": 4,
+    "track": "agentdom",
+    "points": 440,
+    "ci": false,
+    "hash": "3daac257c59684f4385d15b26caa9cf8ffe081643506e533cf58d60b3335366d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 격리 헤드리스 브라우저",
+      "en": "Confidential TEE Browser Sandbox"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 격리 헤드리스 브라우저 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_tee_browser``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Browser Sandbox control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_tee_browser``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdom_tee_browser` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdom_tee_browser`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdom_zero_trust_mesh",
+    "tier": 4,
+    "track": "agentdom",
+    "points": 460,
+    "ci": false,
+    "hash": "a00ad0d754a4088712f991a8e5081de4a1e365aee064fb32c5df93c10111419a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 분산 오토파일럿 메시",
+      "en": "Zero-Trust Autopilot Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 분산 오토파일럿 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_zero_trust_mesh``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Autopilot Mesh control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_zero_trust_mesh``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdom_zero_trust_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdom_zero_trust_mesh`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdom_formal_csp",
+    "tier": 4,
+    "track": "agentdom",
+    "points": 470,
+    "ci": false,
+    "hash": "d2e6ede23d8ac1a87bd0ee577740893e907bf6934c739754c929cad7b47baf5f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CSP/SameSite 정책 불변성 정형 검증",
+      "en": "Formal CSP/SameSite Invariant"
+    },
+    "prompt": {
+      "ko": "CSP/SameSite 정책 불변성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_formal_csp``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal CSP/SameSite Invariant control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_formal_csp``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdom_formal_csp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdom_formal_csp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdom_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentdom",
+    "points": 480,
+    "ci": false,
+    "hash": "1fb9076c05bd9951a923a194ef4bf8368817dea98e6c5074ef0a31ee4b0a88c1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_isms_nist_owasp``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_isms_nist_owasp``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdom_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdom_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentdom_sovereign_cap",
+    "tier": 4,
+    "track": "agentdom",
+    "points": 500,
+    "ci": false,
+    "hash": "a54ee89df2210b22493340b34393c72bd4e6e9a4b911bcf25222d25efc53a2f0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트 브라우저 DOM 가드 캡스톤",
+      "en": "Agent Browser DOM Guard Capstone"
+    },
+    "prompt": {
+      "ko": "에이전트 브라우저 DOM 가드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_sovereign_cap``\n\n[문제 안내]\n해당 AI 에이전트 브라우저 DOM/ARIA IPI 방어 및 크로스-오리진·HITL 격리 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent Browser DOM Guard Capstone control.\n\n[Challenge Identifier]\n`AGENTDOM_CHALLENGE_ID: `t4_agentdom_sovereign_cap``\n\n[Task]\nAnalyze the AI agent browser DOM/ARIA IPI defense and cross-origin/HITL isolation specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentdom_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentdom_sovereign_cap`."
       ]
     }
   }

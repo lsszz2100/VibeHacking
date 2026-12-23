@@ -2850,6 +2850,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "111": {
+        "title": "111 AgentBrowserDomAutopilotGuardLab Agent Browser DOM/ARIA IPI & Cross-Origin Guard Lab",
+        "category": "Agentic Browser & DOM Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-11101",
+                "name": "AI Agent Browser Hidden CSS/ARIA IPI, Cross-Origin Hijack & Unapproved Sensitive Form Autopilot",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1185",
+                "mitre_technique": "Browser Session Hijacking: Hidden DOM/ARIA IPI & Cross-Origin Autopilot",
+                "mitre_tactic": "Initial Access / Collection / Credential Access",
+                "impact": "Hidden CSS/ARIA instructions or untrusted cross-origin redirects hijack browser autopilot agents to exfiltrate session cookies, submit payments, or fill credentials without HITL consent.",
+                "affected_component": "AgentBrowserDomAutopilotGuardLab Guard (Port 8211)",
+                "remediation": "Reject hidden CSS/ARIA nodes (opacity < 0.85 or display:none) and IPI patterns with whitespace-normalized JTI replay guard, enforce HTTPS origin allowlists + CSP frame-ancestors + SameSite=Strict, require HITL HMAC-SHA256 for sensitive actions, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }
 
 

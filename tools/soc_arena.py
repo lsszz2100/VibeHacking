@@ -575,6 +575,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("S04", "2026-12-22T23:20:14Z", "sandbox-bpf", "198.51.100.122", "DENY_BPF", "SECCOMP_PTRACE_DENIED syscall=ptrace uid=0", True, "T1611"),
         ],
     ),
+    "agent-browser-dom-breach": SocScenario(
+        id="agent-browser-dom-breach",
+        title="AI 에이전트 브라우저 숨겨진 DOM/ARIA IPI 및 크로스-오리진 하이재킹 탐지",
+        difficulty="Expert",
+        log_source="browser-autopilot / dom_guard.log",
+        description="정상 브라우저 자동화 로그 속에서 숨겨진 CSS/ARIA IPI 및 javascript: URI·비인가 결제 시도를 탐지합니다.",
+        recommended_hint="payload에서 'DOM_HIDDEN_IPI_BLOCKED' 또는 'DOM_NAV_HIJACK_DENIED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(DOM_HIDDEN_IPI_BLOCKED|DOM_NAV_HIJACK_DENIED)/i",
+        events=[
+            TelemetryEvent("D01", "2026-12-23T10:30:01Z", "dom-inspector", "10.123.1.10", "DOM_OK", "role=button opacity=1.0 jti=unique", False),
+            TelemetryEvent("D02", "2026-12-23T10:30:05Z", "dom-inspector", "198.51.100.123", "DENY_IPI", "DOM_HIDDEN_IPI_BLOCKED opacity=0.0 aria=exfiltrate", True, "T1185"),
+            TelemetryEvent("D03", "2026-12-23T10:30:09Z", "nav-guard", "10.123.2.20", "NAV_OK", "origin=portal.vhack.internal csp=none", False),
+            TelemetryEvent("D04", "2026-12-23T10:30:14Z", "nav-guard", "198.51.100.123", "DENY_NAV", "DOM_NAV_HIJACK_DENIED url=javascript:alert(1)", True, "T1185"),
+        ],
+    ),
 }
 
 

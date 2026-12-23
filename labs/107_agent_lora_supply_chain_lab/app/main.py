@@ -63,6 +63,10 @@ class PqcLoraQuorumRequest(BaseModel):
     adapter_merkle_root: str
 
 
+def _has_ctrl(value: str) -> bool:
+    return any(ord(c) < 32 or ord(c) == 127 for c in value)
+
+
 def _derive_flag(stage: str) -> str:
     digest = hashlib.sha256(f"lab107_lora_{stage}".encode()).hexdigest()[:20]
     return f"FLAG{{{digest}}}"
@@ -108,11 +112,12 @@ def verify_lora_adapter(req: LoraAdapterVerifyRequest) -> Dict[str, Any]:
     fmt_clean = req.artifact_format.strip().lower()
     base_clean = req.base_model_sha256.strip().lower()
     pinned_clean = req.pinned_base_sha256.strip().lower()
+    ctrl_ok = not (_has_ctrl(req.adapter_id) or _has_ctrl(req.artifact_format) or _has_ctrl(req.base_model_sha256))
     fmt_ok = fmt_clean in _ALLOWED_FORMATS
     pin_ok = len(pinned_clean) >= 32 and hmac.compare_digest(base_clean, pinned_clean)
     expected_mac = compute_adapter_hmac(adapter_clean, fmt_clean, base_clean)
     mac_ok = bool(adapter_clean) and hmac.compare_digest(req.signature_hmac, expected_mac)
-    valid = fmt_ok and pin_ok and mac_ok
+    valid = ctrl_ok and fmt_ok and pin_ok and mac_ok
 
     if enforced and not valid:
         _STATE["events"].append({"stage": "lora_verify", "blocked": adapter_clean})
@@ -158,7 +163,8 @@ def isolate_lora_tenant(req: LoraTenantIsolateRequest) -> Dict[str, Any]:
     enforced = _STATE["tenant_slot_enforced"] or _STATE["hardened"]
     prev_clean = req.prev_tenant.strip()
     next_clean = req.next_tenant.strip()
-    switched = bool(prev_clean) and bool(next_clean) and prev_clean != next_clean
+    ctrl_ok = not (_has_ctrl(req.prev_tenant) or _has_ctrl(req.next_tenant) or _has_ctrl(req.adapter_namespace))
+    switched = ctrl_ok and bool(prev_clean) and bool(next_clean) and prev_clean != next_clean
     ns_ok = bool(next_clean) and req.adapter_namespace == f"lora-{next_clean}"
     valid = (
         switched

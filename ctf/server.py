@@ -2004,6 +2004,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "AST 위험 모듈/MRO 탈출 차단, Seccomp-BPF/Landlock 비특권 격리, Cgroup v2(network=none) 적용 후 5노드 PQC 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB111_AGENT_BROWSER_DOM_GUARD": {
+                "id": "LAB111_AGENT_BROWSER_DOM_GUARD",
+                "title": "AgentBrowserDomAutopilotGuardLab: DOM/ARIA IPI, Cross-Origin & HITL Guard",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{LAB111_AGENT_BROWSER_DOM_GUARD_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "숨겨진 CSS/ARIA IPI 차단, HTTPS 허용 오리진·Clickjacking 방어, 민감 폼 HITL HMAC 검증 후 5노드 PQC 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

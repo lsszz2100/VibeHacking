@@ -479,6 +479,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "SANDBOX-PQC-QUORUM", "110", "sandbox-5node-pqc", "10.122.4.0/24", "10.122.4.40", None, "5-Node Sandbox Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 코드 샌드박스 정책 쿼럼 봉인"),
         ],
     ),
+    "agent-browser-dom-ipi": RangeScenario(
+        id="agent-browser-dom-ipi",
+        title="AI 에이전트 브라우저 DOM/ARIA IPI · 크로스-오리진 격리 & HITL 킬체인",
+        difficulty="Expert",
+        description="숨겨진 CSS/ARIA IPI 차단부터 HTTPS 허용 오리진·Clickjacking 방어, 민감 폼 HITL 게이트, 5노드 PQC 궤적 증명까지 검증합니다.",
+        jumpbox_port=18034,
+        hops=[
+            RangeHop(1, "DOM-ARIA-IPI-GUARD", "111", "dom-ipi-gate", "10.123.1.0/24", "10.123.1.10", 18034, "CSS+ARIA+JTI", "T1185", "opacity>=0.85·display!=none 강제, ARIA IPI 차단 및 공백 정규화 JTI 검증"),
+            RangeHop(2, "ORIGIN-CSP-ISOLATION", "111", "dom-nav-guard", "10.123.2.0/24", "10.123.2.20", None, "HTTPS+CSP+SameSite", "T1185", "javascript:/data: URI 차단, HTTPS 허용 오리진 및 CSP frame-ancestors 'none' 강제"),
+            RangeHop(3, "FORM-HITL-GATE", "111", "dom-hitl-broker", "10.123.3.0/24", "10.123.3.30", None, "HITL+HMAC+Ctrl", "T1056", "인증정보·결제·계정삭제 액션 HITL HMAC-SHA256 서명 및 제어문자 정제"),
+            RangeHop(4, "DOM-PQC-QUORUM", "111", "dom-5node-pqc", "10.123.4.0/24", "10.123.4.40", None, "5-Node DOM Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 브라우저 DOM 궤적 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

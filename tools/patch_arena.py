@@ -750,6 +750,25 @@ def guard_code_sandbox(ast_clean: bool, cpu_quota_pct: float, network_none: bool
 ''',
         )
     ),
+    "agent-browser-dom-guard": (
+        PatchChallenge(
+            id="agent-browser-dom-guard",
+            title="AI 에이전트 브라우저 DOM 가시성 · 유한 투명도 · CSP 격리 가드 (CWE-79) 패치",
+            cwe="CWE-79",
+            difficulty="Expert",
+            description="guard_browser_dom(aria_clean, css_opacity, same_site_strict)가 aria_clean is True, css_opacity가 유한하며 0.85 <= css_opacity <= 1.0, same_site_strict is True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_browser_dom(aria_clean: bool, css_opacity: float, same_site_strict: bool) -> bool:
+    return aria_clean or same_site_strict
+''',
+            reference_patch='''import math
+
+def guard_browser_dom(aria_clean: bool, css_opacity: float, same_site_strict: bool) -> bool:
+    if aria_clean is not True or same_site_strict is not True:
+        return False
+    return isinstance(css_opacity, (int, float)) and not isinstance(css_opacity, bool) and math.isfinite(css_opacity) and 0.85 <= css_opacity <= 1.0
+''',
+        )
+    ),
 }
 
 
@@ -1294,6 +1313,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_nan_cpu", (True, float("nan"), True)),
             ("block_zero_cpu", (True, 0.0, True)),
             ("block_non_isolated_net", (True, 25.0, False)),
+        ],
+    ),
+    "agent-browser-dom-guard": (
+        "guard_browser_dom",
+        "guard_browser_dom(aria_clean, css_opacity, same_site_strict)",
+        "valid_dom_request",
+        (True, 1.0, True),
+        [
+            ("block_ipi_aria", (False, 1.0, True)),
+            ("block_hidden_opacity", (True, 0.1, True)),
+            ("block_nan_opacity", (True, float("nan"), True)),
+            ("block_over_opacity", (True, 1.5, True)),
+            ("block_non_samesite", (True, 1.0, False)),
         ],
     ),
 }
