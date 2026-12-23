@@ -1742,6 +1742,7 @@ python3 vhack.py arena duel --red GPT-6.1-Codex --blue Claude-Opus-5.5 --scenari
 * **상세 규정 확인**:
   * ⚖️ **상세 면책 조항 및 국내외 처벌 법령**: [DISCLAIMER.md](./DISCLAIMER.md)
   * 🛡️ **보안 정책 및 취약점 제보 지침**: [SECURITY.md](./SECURITY.md)
+  * 📜 **라이선스**: MIT — 전 과정을 무료·오픈소스로 제공하며, 유료 에디션·상용 라이선스 판매는 없습니다.
 
 ---
 

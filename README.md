@@ -1563,6 +1563,7 @@ Complete catalog of **75 Docker-based Hands-on Security Practice Labs** — cove
 * **Policies & Guidelines**:
   * ⚖️ **Full Legal Disclaimer & Statutory Framework**: [DISCLAIMER.md](./DISCLAIMER.md)
   * 🛡️ **Coordinated Vulnerability Disclosure & Security Policy**: [SECURITY.md](./SECURITY.md)
+  * 📜 **License**: MIT — everything is free and open source; there is no paid or commercial edition.
 
 ---
 
