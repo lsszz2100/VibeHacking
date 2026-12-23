@@ -3,8 +3,8 @@
   * [🌐 English README](README.md)
   * [⚖️ 법적 고지 및 면책조항](DISCLAIMER.md)
   * [🛡️ 보안 정책 및 윤리 지침](SECURITY.md)
-  * [🔬 실습 랩 가이드 (1~89)](labs/README.md)
-  * [🎮 브라우저 워게임 (PWA)](wargame/index.html)
+  * [🔬 실습 랩 가이드 (1~110)](labs/README.md)
+  * [🎮 브라우저 워게임 (PWA)](https://lsszz2100.github.io/VibeHacking/wargame/)
 
 * **1. 시스템 & 저수준 보안**
   * [01. 리눅스 기초](01_Linux_Basics/README.md)

@@ -1,6 +1,6 @@
 * 🏠 [홈](README.md)
-* 🔬 [실습 랩 (1~89)](labs/README.md)
-* 🎮 [워게임 (3,640제)](wargame/index.html)
+* 🔬 [실습 랩 (1~110)](labs/README.md)
+* 🎮 [워게임 (4,270제)](https://lsszz2100.github.io/VibeHacking/wargame/)
 * 📖 [CLI 가이드](USAGE.md)
 * ⚖️ [면책조항](DISCLAIMER.md)
 * 🛡️ [보안 정책](SECURITY.md)

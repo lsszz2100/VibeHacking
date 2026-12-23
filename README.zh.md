@@ -9,7 +9,7 @@
 [![Files](https://img.shields.io/badge/Chapters-523-brightgreen)](#目录)
 [![Lines](https://img.shields.io/badge/Lines-560%2C000%2B-orange)](#目录)
 [![AI Powered](https://img.shields.io/badge/AI--Powered-Claude%20%2B%20GPT-red)](#11-ai驱动的网络安全)
-[![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4305-9933ff)](https://lsszz2100.github.io/VibeHacking/)
+[![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4305-9933ff)](https://lsszz2100.github.io/VibeHacking/wargame/)
 &nbsp; [![Wargame source](https://img.shields.io/badge/Wargame_source-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
 
 > 🎮 **浏览器终端渗透 CTF 战争游戏** — 用伪 Shell（`connect`·`cat`·`submit`）逐层攻破目标 `vibe.corp` 的 5 道安全层（外围→Web→内网→金库→核心），通关 4305 道挑战。含启动序列、`ACCESS GRANTED` 特效、矩阵雨、音效、提示与中英文。取材自本仓库的 123 个赛道。([介绍](wargame/README.md) · 启用 GitHub Pages 后可访问)
@@ -241,7 +241,7 @@ python3 vhack.py lab stop 01      # ④ 完成后停止
 | 73 | [**漏洞赏金自动化**](#73-漏洞赏金自动化) | HackerOne、subfinder/nuclei流水线、CVSS报告 | 6 |
 | 74 | [**代码审计**](#74-代码审计) | Semgrep/CodeQL、Source-Sink追踪、CI/CD安全门 | 6 |
 | 75 | [**红队报告撰写**](#75-红队报告撰写) | ATT&CK映射、双受众报告、复盘 | 6 |
-| 🧪 | [**CTF实验环境（labs/）**](#ctf实验环境labs) | Web/二进制/网络/云原生/综合场景/固件/移动Docker CTF实验 | 75 |
+| 🧪 | [**CTF实验环境（labs/）**](#ctf实验环境labs) | Web/二进制/网络/云原生/综合场景/固件/移动Docker CTF实验 | 110 |
 
 ---
 
@@ -1516,12 +1516,12 @@ labs/
 ├── 73_silicon_photonics_qkd/    ← 光总线伪随机加扰与QKD网格（端口 8073）
 ├── 74_quantum_neural_hybrid/    ← 量子神经网络QFI对抗扰动防御（端口 8074）
 ├── 75_photonic_ic_puf_lab/      ← 光学集成电路(Photonic IC)斑图PUF（端口 8075）
-├── start_lab.sh                 ← 全靶场01~75交互式启动脚本
-├── solvers.py                   ← 75个靶场确定性攻防求解引擎
+├── start_lab.sh                 ← 全靶场01~110交互式启动脚本
+├── solvers.py                   ← 110个靶场确定性攻防求解引擎
 └── stop_all.sh                  ← 一键安全停止全部实验
 ```
 
-完备提供 **75个Docker化实战安全演练靶场** —— 涵盖Web、二进制、网络、云原生、PQC、eBPF、AI智能体、GPU、量子与光学PUF硬件安全，完全在本地 `127.0.0.1` 环回接口隔离运行。使用 `vhack lab start <编号>` 或 `bash labs/start_lab.sh <编号>` 即可一键启动单个隔离环境。
+完备提供 **110个Docker化实战安全演练靶场** —— 涵盖Web、二进制、网络、云原生、PQC、eBPF、AI智能体、GPU、量子与光学PUF硬件安全，完全在本地 `127.0.0.1` 环回接口隔离运行。使用 `vhack lab start <编号>` 或 `bash labs/start_lab.sh <编号>` 即可一键启动单个隔离环境。
 
 ---
 

@@ -182,7 +182,7 @@
     - `fedsec` 🤖 연합 학습 모델 중독 & 프라이버시 방어 (35개 문제: Tier 0~4)
   - **4대 엄격 검증 스위트 100% All Green**: `verify.js` (3,150제, 90트랙, 5티어), `audit.js --strict` (450/450행 [A]~[J] 0결함), `leakscan.js` (3,150문제 0유출), `solve-derivable.js` (2,152제 도출 통과)
 - **e-Book / PDF 출판 컴파일러 (`vhack book`, `tools/book_builder.py`)**: 75개 전 섹션 / 492개 챕터 마크다운 및 독립 실행형 HTML 단행본 자동 빌드 엔진 완비 (`build/books/`)
-- **B2B 엔터프라이즈 상용 솔루션 및 마케팅 자산 (`COMMERCIAL.md`, `launch/`)**: Community vs Enterprise 라이선스 체계, 오프라인 에어갭 번들, 기업용 CTF 관제, 준수 자동화 엔진 구축
+- **커뮤니티 홍보·마케팅 자산 (`launch/`)**: Product Hunt·Reddit 런치 자료 등 오픈소스 홍보 자산 (전 과정 무료·MIT, 유료 에디션 없음)
 - **AI 보안 에이전트 벤치마크 엔진 (`tools/agent_eval_bench.py`, `vhack bench-agent`, `vhack eval`)**:
   - autonomous AI 보안 에이전트(SuperSec, Claude, GPT, Gemini, 로컬 LLM)의 실전 보안 역량을 정량 평가하는 평가 하네스 완비
   - **2대 핵심 평가 축**:
