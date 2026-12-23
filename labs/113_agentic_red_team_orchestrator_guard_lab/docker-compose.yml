@@ -1,0 +1,7 @@
+services:
+  agentic-red-team-orchestrator-guard-lab:
+    build: .
+    container_name: vhack_lab_113_agent_redteam_orch
+    ports:
+      - "127.0.0.1:8213:8213"
+    restart: unless-stopped

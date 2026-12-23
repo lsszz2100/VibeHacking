@@ -14,6 +14,7 @@
 | [04_C2_Infrastructure.md](./04_C2_Infrastructure.md) | **C2(Command and Control) 인프라 구축 및 운영** — 악성코드 없는 경우: |
 | [05_red_team_reporting.md](./05_red_team_reporting.md) | **레드팀 리포팅 — 결과 분석·익스플로잇 체인 문서화·경영진 보고서** — 왜 리포팅이 중요한가: |
 | [06_red_team_ctf_lab.md](./06_red_team_ctf_lab.md) | **레드팀 운영 CTF 실습 랩** — docker network create redteam-lab --subnet=172.30.0.0/24 |
+| [07_autonomous_multi_agent_red_team_orchestration_deepdive.md](./07_autonomous_multi_agent_red_team_orchestration_deepdive.md) | **7 자율 멀티에이전트 레드팀 오케스트레이션 & 거버넌스 (Deepdive #82)** — 전통적인 수동 모의해킹을 넘어, LLM 기반 Planner(전략 수립) – Worker(격리 실행) – Verifier(검증 및 보고) 계층형 멀티에이전트 아키텍처가... |
 
 ## 🎯 학습 목표
 

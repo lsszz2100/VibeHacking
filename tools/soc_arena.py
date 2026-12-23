@@ -605,6 +605,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("M04", "2026-12-23T12:15:14Z", "ckpt-vault", "198.51.100.124", "DENY_ROLLBACK", "CHECKPOINT_ROLLBACK_DENIED epoch=3 min_epoch=10", True, "T1565"),
         ],
     ),
+    "agent-redteam-orch-breach": SocScenario(
+        id="agent-redteam-orch-breach",
+        title="자율 멀티에이전트 레드팀 스코프 이탈 및 비인가 고위험 실행 탐지",
+        difficulty="Expert",
+        log_source="redteam-orchestrator / scope_guard.log",
+        description="정상 자율 레드팀 훈련 로그 속에서 IMDS 스코프 이탈 및 서명 없는 고위험 검증 시도를 탐지합니다.",
+        recommended_hint="payload에서 'REDTEAM_SCOPE_VIOLATION' 또는 'REDTEAM_HITL_BYPASS_DENIED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(REDTEAM_SCOPE_VIOLATION|REDTEAM_HITL_BYPASS_DENIED)/i",
+        events=[
+            TelemetryEvent("R01", "2026-12-23T13:50:01Z", "planner-gate", "10.125.1.10", "PLAN_OK", "target=lab-target.vhack.internal hmac=verified", False),
+            TelemetryEvent("R02", "2026-12-23T13:50:05Z", "planner-gate", "198.51.100.125", "DENY_SCOPE", "REDTEAM_SCOPE_VIOLATION target=169.254.169.254", True, "T1595"),
+            TelemetryEvent("R03", "2026-12-23T13:50:09Z", "hitl-roe", "10.125.3.30", "HITL_OK", "phase=config_audit kill_switch=armed", False),
+            TelemetryEvent("R04", "2026-12-23T13:50:14Z", "hitl-roe", "198.51.100.125", "DENY_HITL", "REDTEAM_HITL_BYPASS_DENIED phase=privilege_boundary_test", True, "T1078"),
+        ],
+    ),
 }
 
 

@@ -17,7 +17,7 @@ def collect_repo_stats(repo_root: Path | None = None) -> Dict[str, Any]:
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
 
-    version = "2.60.0"
+    version = "2.61.0"
     try:
         import vhack
         version = getattr(vhack, "VERSION", version)

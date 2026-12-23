@@ -3977,6 +3977,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agent Memory Drift PQC attested -> FLAG{LAB112_AGENT_MEMORY_DRIFT_GUARD_OK}"
             }
         ]
+    },
+    "113": {
+        "title": "Lab 113: 자율 멀티에이전트 레드팀 오케스트레이션 스코프 가드 & HITL 격리 랩 (AgenticRedTeamOrchestratorGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "Planner 스코프 화이트리스트, 계획 HMAC-SHA256 서명 및 1회성 JTI 검증",
+                "target": "POST /api/v1/redteam/plan/verify",
+                "poc_explanation": "IMDS/비인가 외부 IP를 차단하고 허용 대상에 대한 계획 HMAC-SHA256 및 공백 정규화 jti를 검증합니다.",
+                "exploit_payload": "{\"plan_id\": \"plan-01\", \"target_host\": \"lab-target.vhack.internal\", \"roe_id\": \"roe-2026-01\", \"jti\": \"rt-jti-001\", \"plan_hmac\": \"valid\"}",
+                "defense": "Planner 대상 스코프 화이트리스트, 계획 HMAC-SHA256 서명 및 공백 제거 jti 리플레이 방어.",
+                "sample_output": "✓ Red team plan verified -> FLAG{v261_s1_plan_scope}"
+            },
+            {
+                "step": 2,
+                "name": "Worker 컨테이너 비특권 샌드박스, 레이트 리미트 및 유한 위험 점수 강제",
+                "target": "POST /api/v1/redteam/worker/sandbox",
+                "poc_explanation": "UID>=10000, cap_drop=ALL, no_new_privs=True, 분당 <=30회 호출 및 유한 위험 점수(<=0.70)를 강제합니다.",
+                "exploit_payload": "{\"worker_id\": \"worker-01\", \"uid\": 10001, \"cap_drop_all\": true, \"no_new_privs\": true, \"calls_per_min\": 15, \"risk_score\": 0.35}",
+                "defense": "Worker 비특권 컨테이너 격리, 도구 호출 레이트 리미트 및 math.isfinite() 위험 점수 상한 통제.",
+                "sample_output": "✓ Worker sandbox isolated -> FLAG{v261_s2_worker_sandbox}"
+            },
+            {
+                "step": 3,
+                "name": "고위험 단계 RoE-바인딩 HITL HMAC-SHA256 승인 및 Kill-Switch 검증",
+                "target": "POST /api/v1/redteam/hitl/gate",
+                "poc_explanation": "고위험 검증 단계 실행 전 RoE 바인딩 HITL HMAC 서명, 제어문자 차단 및 Kill-Switch 무장을 확인합니다.",
+                "exploit_payload": "{\"phase_name\": \"privilege_boundary_test\", \"roe_id\": \"roe-2026-01\", \"approver_id\": \"red-lead\", \"jti\": \"roe-jti-003\", \"approval_hmac\": \"valid\", \"kill_switch_armed\": true}",
+                "defense": "RoE 결합 HITL HMAC-SHA256 승인, NUL/제어문자 정제 및 상시 Kill-Switch 강제.",
+                "sample_output": "✓ HITL RoE gate authorized -> FLAG{v261_s3_hitl_roe}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 자율 레드팀 감사 원장 PQC 쿼럼 증명",
+                "target": "POST /api/v1/redteam/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 자율 레드팀 감사 원장 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"rt-1\", \"rt-2\", \"rt-3\", \"rt-4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"audit_merkle_root\": \"dddd...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 자율 레드팀 감사 원장 쿼럼 봉인.",
+                "sample_output": "✓ Agentic Red Team PQC attested -> FLAG{LAB113_AGENTIC_REDTEAM_ORCH_OK}"
+            }
+        ]
     }
 }
 

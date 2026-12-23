@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.60.0"
+VERSION = "2.61.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -1050,6 +1050,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 메모리 드리프트 가드: http://localhost:8212",
         "difficulty": "★★★★★",
         "related": [11, 69, 90, 97, 103, 111],
+    },
+    "113": {
+        "name": "자율 멀티에이전트 레드팀 오케스트레이션 스코프 가드 & HITL 격리 랩",
+        "dir":  "113_agentic_red_team_orchestrator_guard_lab",
+        "desc": "AgenticRedTeamOrchestratorGuardLab: Planner 스코프/HMAC 검증 · Worker 비특권 샌드박스/레이트 리미트 · RoE-바인딩 HITL Kill-Switch · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & 레드팀 오케스트레이터 가드: http://localhost:8213",
+        "difficulty": "★★★★★",
+        "related": [17, 56, 68, 99, 105, 112],
     },
 }
 
@@ -2142,6 +2150,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8210, "Lab 110 (AgentCodeInterpreterSandboxEscapeLab Agent Code Sandbox & Seccomp/Cgroup Guard Lab)"),
         (8211, "Lab 111 (AgentBrowserDomAutopilotGuardLab Agent Browser DOM/ARIA IPI & Cross-Origin Guard Lab)"),
         (8212, "Lab 112 (AgentLongHorizonMemoryDriftLab Agent Long-Horizon Memory Drift & Goal-Hijack Guard Lab)"),
+        (8213, "Lab 113 (AgenticRedTeamOrchestratorGuardLab Autonomous Multi-Agent Red Team Orchestrator Guard Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

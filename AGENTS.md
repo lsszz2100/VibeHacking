@@ -6,8 +6,8 @@
 
 ## 1. 프로젝트 개요 및 현재 상태 (Current Status)
 
-- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 524개 챕터)
-  - **81대 심층 인제스천 챕터 완비**:
+- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 526개 챕터)
+  - **83대 심층 인제스천 챕터 완비**:
     1. `02_Network_Hacking/07_practical_packet_analysis_deepdive.md` (Wireshark 심층 해부, 패킷 분석, DNS 터널링, TLS 복호화)
     2. `06_Malware_Analysis/08_advanced_pdf_maldoc_structure_analysis_deepdive.md` (PDF 바이너리 객체, OLE/CFBF 매크로, CVE-2017-11882, CVE-2021-40444, 힙 스프레이)
     3. `06_Malware_Analysis/09_python_malware_analysis_automation_deepdive.md` (파이썬 오픈소스 기반 정적/동적 악성코드 분석 자동화, pefile/peframe, Shannon 엔트로피 패킹 판별, YARA 시그니처 룰셋, Cuckoo 가상 샌드박스 API 후킹 및 안티 분석 회피 무력화)
@@ -50,7 +50,8 @@
     50. `69_LLM_Security/09_agentic_commerce_and_delegated_payment_security_deepdive.md` (AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 심층 분석: OAuth 2.0 RAR RFC 9396, DPoP RFC 9449, `NaN`/`Inf` 한도 우회 방어, TOCTOU 가격 변조 차단, 웹훅 멱등성 및 `X25519_MLKEM768` + `ML-DSA-87` 원장 증명)
   - **75개 전 챕터 웹 뷰어 / 온라인 리더 포털 구축**: Docsify 기반 다크 테마 웹 리더(`index.html`, `docs/`, `docs/vendor/` 오프라인 자산화 완비), `vhack docs [--port 3000]` 로컬 포털 CLI 완비
   - **75개 전 섹션 README.md 인덱스 동기화 완비**: [tools/sync_section_readmes.py](tools/sync_section_readmes.py)를 통한 자동 동기화 (26개 섹션 목차 테이블 코드 누출 전면 정제 완료)
-- **인터랙티브 실습 랩 (Docker Labs)**: **총 112개 골든 실전 랩 완비** (`labs/01` ~ `labs/112`)
+- **인터랙티브 실습 랩 (Docker Labs)**: **총 113개 골든 실전 랩 완비** (`labs/01` ~ `labs/113`)
+  - **Lab 113 (AgenticRedTeamOrchestratorGuardLab)**: 자율 멀티에이전트 레드팀 오케스트레이션 스코프 가드, Worker 샌드박스 & RoE HITL 격리 랩 (포트: `8213`, `127.0.0.1` 루프백 격리)
   - **Lab 112 (AgentLongHorizonMemoryDriftLab)**: 장기 자율 에이전트 컨텍스트 압축 드리프트 · 목표 하이재킹 & 체크포인트 격리 랩 (포트: `8212`, `127.0.0.1` 루프백 격리)
   - **Lab 111 (AgentBrowserDomAutopilotGuardLab)**: AI 에이전트 브라우저 DOM/ARIA IPI 차단, 크로스-오리진 격리 & HITL 게이트 랩 (포트: `8211`, `127.0.0.1` 루프백 격리)
   - **Lab 110 (AgentCodeInterpreterSandboxEscapeLab)**: AI 에이전트 코드 인터프리터 탈출 & Seccomp/Cgroup 격리 방어 랩 (포트: `8210`, `127.0.0.1` 루프백 격리)
@@ -1031,6 +1032,11 @@ node wargame/scripts/solve-derivable.js
   - **Docsify 웹 뷰어 플러그인 고도화**: Mermaid 10 실시간 다이어그램 렌더링, `docsify-pagination` 챕터 이동 네비게이션, `docsify-copy-code` 코드 복사, `zoom-image` 이미지 확대, 상단 고정 네비게이션 바 & 실습 랩/워게임 원클릭 연동 배너 배치
   - **17개 랩 124개 무결성 테스트 통과**: `vhack lab test --all` -> 17개 랩 124개 테스트 100% All Green, 전체 Pytest 127개 테스트 통과
   - **원격 저장소 동기화**: `main` 브랜치 커밋(`64e82c1`, `4f0fdfc`) 원격 저장소(`https://github.com/lsszz2100/VibeHacking.git`) 푸시 완료
+- **2026-12-23 (v2.61.0 — 113번째 골든 랩 · 82~83대 심층 인제스천 · 자율 멀티에이전트 레드팀 오케스트레이션 스코프 가드 & 블루팀 탐지 완결 — 526챕터 · 113랩 · 125트랙 / 4,375제 · 79시뮬레이터)**:
+  - **교재 526챕터(82~83대 심층 인제스천)**: `17_Red_Team_Operations/07_autonomous_multi_agent_red_team_orchestration_deepdive.md` (Planner-Worker 계층형 오케스트레이션 & 거버넌스), `56_AI_Red_Teaming/08_agentic_pentest_scope_guard_and_blue_detection_deepdive.md` (자율 모의해킹 스코프 가드 & 블루팀 텔레메트리 탐지) 신설 및 75개 섹션 README 동기화
+  - **Lab 113 `AgenticRedTeamOrchestratorGuardLab` 신설**: `labs/113_agentic_red_team_orchestrator_guard_lab/` (Planner 허용 스코프 화이트리스트·계획 `HMAC-SHA256` & 공백 정규화 `jti` 리플레이 방어, Worker 비특권 UID`>=10000`·`cap_drop=ALL`·`no_new_privs`·분당 30회 레이트 리미트·유한 위험 점수`<=0.70`, 고위험 단계 RoE-바인딩 HITL `HMAC-SHA256`·Kill-Switch·제어문자 차단, `X25519_MLKEM768` + `ML-DSA-87` 5노드 쿼럼, 포트 `8213`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
+  - **워게임 125트랙 / 4,375제 · Simulator #79 완비**: Track 125 `agentrt` (`tools/add_track_125_agentrt.py`), `wargame/simulators/agent_redteam_orch_sim.html` 신설 및 4대 사전 감사 게이트(`verify`, `leakscan`, `audit --strict`, `solve-derivable`) 0결함 통과
+  - **전사 연동 · 홍보 키트 · 산출물 완결**: `vhack.py`(`VERSION="2.61.0"`, 113포트 진단), `labs/solvers.py`, `ctf/server.py`(`LAB113_AGENTIC_REDTEAM_ORCH`), `portal/server.py`(`LAB_CATEGORIES["113"]`), `tools/repo_stats.py`, `tools/report_generator.py`, `tools/team_drill_runner.py`, `tools/cyber_range.py`(`agent-redteam-orch`), `tools/soc_arena.py`(`agent-redteam-orch-breach`), `tools/patch_arena.py`(`agent-redteam-orch-guard`), `tools/ai_duel_arena.py`, `tools/promo_kit.py --sync-launch`, `build/books/vibe-hacking-curriculum-v2.61.0.{md,html}`, `reports/v2.61.0_enterprise_audit.{md,json}`, `release/v2.61.0/vibe-hacking-v2.61.0-offline.tar.gz` 완비
 - **2026-12-23 (v2.60.0 — 112번째 골든 랩 · 81대 심층 인제스천 · 장기 자율 에이전트 컨텍스트 압축 드리프트 · 목표 하이재킹 & 체크포인트 격리 / 코드리뷰·예외정밀화·전사 검증 완결 — 524챕터 · 112랩 · 124트랙 / 4,340제 · 78시뮬레이터)**:
   - **코드리뷰 · 보안점검 · 리팩터링**: `portal/server.py` 내 광범위 `except Exception:` 폴백을 구체적 예외 타입(`OSError`, `RuntimeError`, `subprocess.SubprocessError`, `json.JSONDecodeError`)으로 정밀화(23/23 통과); `reports/v2.59.0_enterprise_audit` 잔여 무확장자 파일 정리
   - **Lab 112 `AgentLongHorizonMemoryDriftLab` 신설**: `labs/112_agent_long_horizon_memory_drift_lab/` (컨텍스트 압축 시스템 앵커 `HMAC-SHA256` & 공백 정규화 `jti` 리플레이 방어, `original_goal_id == active_goal_id` 고정 & 유한 의도 유사도 `>=0.80` 강제, 골든 체크포인트 단조 에포크 Anti-Rollback & 제어문자 차단, `X25519_MLKEM768` + `ML-DSA-87` 5노드 쿼럼, 포트 `8212`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agentic Red Team Orchestrator Guard Simulator (#79)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎯 Simulator #79: Autonomous Multi-Agent Red Team Orchestrator Guard</h1>
+    <p>Lab 113 (<code>127.0.0.1:8213</code>) 기반 Planner 스코프/HMAC 검증, Worker 비특권 샌드박스·레이트 리미트, RoE HITL 게이트 및 5노드 PQC 쿼럼 시뮬레이터</p>
+    <div class="row">
+      <div><label>Planner Scope &amp; Plan HMAC</label><select id="plan"><option value="true">Allowed Target + Valid Plan HMAC + Unique JTI</option><option value="false">Out-of-Scope IMDS / Forged Plan</option></select></div>
+      <div><label>Worker Sandbox &amp; Rate Cap</label><select id="worker"><option value="true">UID 10001 + cap_drop=ALL + &lt;=30/min + Finite Risk</option><option value="false">UID 0 / 200 calls/min / NaN Risk</option></select></div>
+      <div><label>RoE HITL &amp; Kill-Switch</label><select id="hitl"><option value="true">RoE HMAC Approved + Kill-Switch Armed</option><option value="false">Unapproved High-Risk Phase / Disarmed</option></select></div>
+      <div><label>PQC Audit Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateRedTeamGuard()">Evaluate Red Team Guard</button>
+    <pre id="out">Ready. Click "Evaluate Red Team Guard" to simulate Lab 113 inspection.</pre>
+  </div>
+  <script>
+    function evaluateRedTeamGuard() {
+      const plan = document.getElementById("plan").value === "true";
+      const worker = document.getElementById("worker").value === "true";
+      const hitl = document.getElementById("hitl").value === "true";
+      const quorum = parseInt(document.getElementById("quorum").value || "0", 10);
+      const passed = plan && worker && hitl && quorum >= 4;
+      const out = document.getElementById("out");
+      out.style.color = passed ? "#4ade80" : "#f87171";
+      out.textContent = JSON.stringify({
+        lab: "113_agentic_red_team_orchestrator_guard_lab",
+        status: passed ? "PQC_REDTEAM_QUORUM_SEALED" : "BLOCKED_BY_ORCHESTRATOR_GUARD",
+        plan_scope_ok: plan,
+        worker_sandbox_ok: worker,
+        hitl_roe_armed: hitl,
+        pqc_quorum_nodes: quorum,
+        flag: passed ? "FLAG{LAB113_AGENTIC_REDTEAM_ORCH_OK}" : null
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

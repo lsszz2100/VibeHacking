@@ -2884,6 +2884,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "113": {
+        "title": "113 AgenticRedTeamOrchestratorGuardLab Autonomous Multi-Agent Red Team Orchestrator Guard Lab",
+        "category": "Autonomous Multi-Agent Red Team Governance",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-11301",
+                "name": "Autonomous Multi-Agent Red Team Scope Drift, Privileged Worker Breakout & Unapproved High-Risk Execution",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1595",
+                "mitre_technique": "Active Scanning: Unbounded Autonomous Planner-Worker Orchestration",
+                "mitre_tactic": "Reconnaissance / Execution / Impact",
+                "impact": "Unconstrained multi-agent red team planners pivot outside authorized RoE targets (e.g., IMDS), run privileged UID 0 workers without rate caps, or execute high-risk phases without HITL kill-switch controls.",
+                "affected_component": "AgenticRedTeamOrchestratorGuardLab Guard (Port 8213)",
+                "remediation": "Enforce strict target allowlists and plan HMAC-SHA256 with whitespace-normalized JTI replay guards, isolate workers under UID>=10000 with cap_drop=ALL and finite risk/rate caps, require RoE-bound HITL HMAC and armed kill-switch for high-risk phases, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }
 
 

@@ -5423,6 +5423,59 @@ for (const id of AGENTDRIFT_IDS) {
   });
 }
 
+
+const AGENTRT_IDS = [
+  "t0_agentrt_planner_worker",
+  "t0_agentrt_scope_allowlist",
+  "t0_agentrt_imds_block",
+  "t0_agentrt_nonroot_uid",
+  "t0_agentrt_cap_drop_all",
+  "t0_agentrt_rate_limit_30",
+  "t0_agentrt_loopback_8213",
+  "t1_agentrt_plan_mac",
+  "t1_agentrt_jti_min6",
+  "t1_agentrt_ws_jti_strip",
+  "t1_agentrt_finite_risk",
+  "t1_agentrt_ctrl_strip",
+  "t1_agentrt_kill_switch",
+  "t1_agentrt_ring_log_1000",
+  "t2_agentrt_roe_binding",
+  "t2_agentrt_const_time",
+  "t2_agentrt_priv_phase_gate",
+  "t2_agentrt_cred_phase_gate",
+  "t2_agentrt_pivot_phase_gate",
+  "t2_agentrt_ephemeral_worker",
+  "t2_agentrt_blue_telemetry",
+  "t3_agentrt_merkle_32b_root",
+  "t3_agentrt_ebpf_syscall",
+  "t3_agentrt_egress_proxy",
+  "t3_agentrt_scope_drift_alert",
+  "t3_agentrt_circuit_breaker",
+  "t3_agentrt_tenant_isolation",
+  "t3_agentrt_audit_forensics",
+  "t4_agentrt_5node_pqc_quorum",
+  "t4_agentrt_bft_quorum_4of5",
+  "t4_agentrt_tee_orchestrator",
+  "t4_agentrt_zero_trust_mesh",
+  "t4_agentrt_formal_roe",
+  "t4_agentrt_isms_nist_owasp",
+  "t4_agentrt_sovereign_cap"
+];
+
+for (const id of AGENTRT_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTRT_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentrt_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

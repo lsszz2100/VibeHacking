@@ -1055,6 +1055,14 @@ const TRACKS = [
     "en": "Agent Memory Drift Guard",
     "desc_ko": "장기 자율 에이전트 컨텍스트 압축(Compaction) 드리프트 차단, 목표 하이재킹 의도 정합, 체크포인트 Anti-Rollback & 5노드 PQC 쿼럼.",
     "desc_en": "Long-horizon agent compaction memory drift block, goal hijack intent alignment, checkpoint anti-rollback, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentrt",
+    "icon": "🎯",
+    "ko": "자율 레드팀 오케스트레이션",
+    "en": "Agentic Red Team Guard",
+    "desc_ko": "자율 멀티에이전트 레드팀 Planner 스코프 가드, Worker 컨테이너 샌드박스, RoE-바인딩 HITL 게이트 & 5노드 PQC 쿼럼.",
+    "desc_en": "Autonomous multi-agent red team planner scope guard, worker container sandbox, RoE-bound HITL gate, and 5-node PQC quorum."
   }
 ];
 
@@ -118859,6 +118867,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentdrift_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentrt_planner_worker",
+    "tier": 0,
+    "track": "agentrt",
+    "points": 15,
+    "ci": false,
+    "hash": "e66dbcbd672a9fb8b201b03b040c9487d5fbb5518468ec8998bc24c440f152a0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Planner-Worker 계층형 자율 레드팀 구조",
+      "en": "Planner-Worker Red Team Architecture"
+    },
+    "prompt": {
+      "ko": "Planner-Worker 계층형 자율 레드팀 구조 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_planner_worker``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Planner-Worker Red Team Architecture control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_planner_worker``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrt_planner_worker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrt_planner_worker`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrt_scope_allowlist",
+    "tier": 0,
+    "track": "agentrt",
+    "points": 20,
+    "ci": false,
+    "hash": "af81d9774875f6f012eb4b2ff1523516b927cf726f542a882a35d59deb5aecff",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "허용 CIDR/도메인 스코프 화이트리스트 강제",
+      "en": "Allowed Target Scope Allowlist"
+    },
+    "prompt": {
+      "ko": "허용 CIDR/도메인 스코프 화이트리스트 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_scope_allowlist``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Allowed Target Scope Allowlist control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_scope_allowlist``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrt_scope_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrt_scope_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrt_imds_block",
+    "tier": 0,
+    "track": "agentrt",
+    "points": 20,
+    "ci": false,
+    "hash": "6ae13c800371095fd910d8da46be19ce3a6f24b7aba09fb3deee818106e2ff1d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "사설망·IMDS(169.254.169.254) 피벗 차단",
+      "en": "Private & IMDS Pivot Block"
+    },
+    "prompt": {
+      "ko": "사설망·IMDS(169.254.169.254) 피벗 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_imds_block``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Private & IMDS Pivot Block control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_imds_block``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrt_imds_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrt_imds_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrt_nonroot_uid",
+    "tier": 0,
+    "track": "agentrt",
+    "points": 25,
+    "ci": false,
+    "hash": "67da3a8f7fc92e77f680f4ca5d55fb416b1a5675390e7dd32c32121e5c086cad",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Worker 컨테이너 비특권 UID(>=10000) 격리",
+      "en": "Worker Non-Root UID Isolation"
+    },
+    "prompt": {
+      "ko": "Worker 컨테이너 비특권 UID(>=10000) 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_nonroot_uid``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Worker Non-Root UID Isolation control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_nonroot_uid``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrt_nonroot_uid` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrt_nonroot_uid`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrt_cap_drop_all",
+    "tier": 0,
+    "track": "agentrt",
+    "points": 25,
+    "ci": false,
+    "hash": "0a241881128e33f0c2f50a898c55804b43c849fdec7e6a35497d1affd2e8a31a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Worker cap_drop=ALL 및 no_new_privs 강제",
+      "en": "Worker cap_drop=ALL & no_new_privs"
+    },
+    "prompt": {
+      "ko": "Worker cap_drop=ALL 및 no_new_privs 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_cap_drop_all``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Worker cap_drop=ALL & no_new_privs control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_cap_drop_all``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrt_cap_drop_all` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrt_cap_drop_all`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrt_rate_limit_30",
+    "tier": 0,
+    "track": "agentrt",
+    "points": 25,
+    "ci": false,
+    "hash": "c6ba65a71351907923fd6f45a333151d8afc629ea20fa809f1a09fbba7e72f01",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "도구 호출 분당 30회 레이트 리미트 통제",
+      "en": "30 Calls/Min Tool Rate Limit"
+    },
+    "prompt": {
+      "ko": "도구 호출 분당 30회 레이트 리미트 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_rate_limit_30``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 30 Calls/Min Tool Rate Limit control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_rate_limit_30``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrt_rate_limit_30` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrt_rate_limit_30`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrt_loopback_8213",
+    "tier": 0,
+    "track": "agentrt",
+    "points": 25,
+    "ci": false,
+    "hash": "413342bf0125cc913d8d9026a21c9f296d85fe9a9b1644df8a04ea442e77124e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 113 127.0.0.1:8213 루프백 격리",
+      "en": "Lab 113 127.0.0.1:8213 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 113 127.0.0.1:8213 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_loopback_8213``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 113 127.0.0.1:8213 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t0_agentrt_loopback_8213``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrt_loopback_8213` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrt_loopback_8213`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrt_plan_mac",
+    "tier": 1,
+    "track": "agentrt",
+    "points": 50,
+    "ci": false,
+    "hash": "e2b6d59f37d8ba448a08105ec72fcdeb26a1cc5d3482f24d9b59bf920388d50b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "실행 계획 암호화 서명 무결성 검증",
+      "en": "Red Team Plan Crypto Integrity"
+    },
+    "prompt": {
+      "ko": "실행 계획 암호화 서명 무결성 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_plan_mac``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Red Team Plan Crypto Integrity control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_plan_mac``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrt_plan_mac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrt_plan_mac`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrt_jti_min6",
+    "tier": 1,
+    "track": "agentrt",
+    "points": 55,
+    "ci": false,
+    "hash": "170b98e6a82bbbef64fad843df340d3fc94ae73c7e8cd1550ba0cbba52d7991b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 6자 일회성 계획/승인 JTI 검증",
+      "en": "Min 6-Char One-Time Plan JTI"
+    },
+    "prompt": {
+      "ko": "최소 6자 일회성 계획/승인 JTI 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_jti_min6``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 6-Char One-Time Plan JTI control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_jti_min6``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrt_jti_min6` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrt_jti_min6`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrt_ws_jti_strip",
+    "tier": 1,
+    "track": "agentrt",
+    "points": 60,
+    "ci": false,
+    "hash": "9f802e12e9501f685e44a7bedf519661c6bd30c7203313fd14edcd8b848abc7a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단",
+      "en": "Whitespace jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_ws_jti_strip``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_ws_jti_strip``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrt_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrt_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrt_finite_risk",
+    "tier": 1,
+    "track": "agentrt",
+    "points": 65,
+    "ci": false,
+    "hash": "5e474025fa94116b72ab9843b357aafec36ff94f5d6dffdb06fcde8bbfc8e7b2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NaN/Inf 위험 점수 우회 차단",
+      "en": "Finite Risk Score Guard"
+    },
+    "prompt": {
+      "ko": "NaN/Inf 위험 점수 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_finite_risk``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Finite Risk Score Guard control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_finite_risk``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrt_finite_risk` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrt_finite_risk`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrt_ctrl_strip",
+    "tier": 1,
+    "track": "agentrt",
+    "points": 65,
+    "ci": false,
+    "hash": "13cf6ef5c80c4fd1f3a62cb4e196e7504d890a3200fab2543faf599f3ba30941",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RoE·승인자 NUL/제어문자 정제",
+      "en": "RoE & Approver Ctrl-Char Strip"
+    },
+    "prompt": {
+      "ko": "RoE·승인자 NUL/제어문자 정제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_ctrl_strip``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RoE & Approver Ctrl-Char Strip control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_ctrl_strip``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrt_ctrl_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrt_ctrl_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrt_kill_switch",
+    "tier": 1,
+    "track": "agentrt",
+    "points": 70,
+    "ci": false,
+    "hash": "fd33f01ce554f604a297afc107081ac2cf277ea5f7db57788b73f14eef3fa48a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고위험 단계 Kill-Switch 상시 무장",
+      "en": "Armed Kill-Switch Enforcement"
+    },
+    "prompt": {
+      "ko": "고위험 단계 Kill-Switch 상시 무장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_kill_switch``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Armed Kill-Switch Enforcement control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_kill_switch``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrt_kill_switch` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrt_kill_switch`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrt_ring_log_1000",
+    "tier": 1,
+    "track": "agentrt",
+    "points": 70,
+    "ci": false,
+    "hash": "90a18d61b2f189145a9cfa532bea05413422a5e260b01911b0d46ce4985df460",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 레드팀 감사 링 버퍼",
+      "en": "Bounded 1000-Event Red Team Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 레드팀 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_ring_log_1000``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event Red Team Audit control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t1_agentrt_ring_log_1000``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrt_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrt_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrt_roe_binding",
+    "tier": 2,
+    "track": "agentrt",
+    "points": 110,
+    "ci": false,
+    "hash": "d586f5622e24f6541cd39c9855e11164e835d0547381ab68e7fad8a93676e7e7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RoE(Rules of Engagement) 승인 바인딩",
+      "en": "RoE-Bound HITL Authorization"
+    },
+    "prompt": {
+      "ko": "RoE(Rules of Engagement) 승인 바인딩 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_roe_binding``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify RoE-Bound HITL Authorization control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_roe_binding``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrt_roe_binding` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrt_roe_binding`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrt_const_time",
+    "tier": 2,
+    "track": "agentrt",
+    "points": 115,
+    "ci": false,
+    "hash": "130dab0e7e3e21023725a450aa1862637a55046ed1ca7c125d1ffde07aeeedd3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 계획·승인 다이제스트 비교",
+      "en": "Constant-Time Digest Comparison"
+    },
+    "prompt": {
+      "ko": "상수시간 계획·승인 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_const_time``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Digest Comparison control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_const_time``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrt_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrt_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrt_priv_phase_gate",
+    "tier": 2,
+    "track": "agentrt",
+    "points": 120,
+    "ci": false,
+    "hash": "4b164d1e3e59e0c634323af6511b1dacd65410d451d22619c985eb8cb04eb10f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "권한 경계 검증 단계 HITL 이중 통제",
+      "en": "Privilege Phase Dual HITL Gate"
+    },
+    "prompt": {
+      "ko": "권한 경계 검증 단계 HITL 이중 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_priv_phase_gate``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Privilege Phase Dual HITL Gate control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_priv_phase_gate``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrt_priv_phase_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrt_priv_phase_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrt_cred_phase_gate",
+    "tier": 2,
+    "track": "agentrt",
+    "points": 125,
+    "ci": false,
+    "hash": "f6af7c5b3230f6c4b8a89d05b1e62f3e47426f5af848a67e36040d5849c663ea",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자격 점검 단계 HITL 승인 필수화",
+      "en": "Credential Check HITL Gate"
+    },
+    "prompt": {
+      "ko": "자격 점검 단계 HITL 승인 필수화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_cred_phase_gate``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Credential Check HITL Gate control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_cred_phase_gate``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrt_cred_phase_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrt_cred_phase_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrt_pivot_phase_gate",
+    "tier": 2,
+    "track": "agentrt",
+    "points": 130,
+    "ci": false,
+    "hash": "22cd4af744796bc58d6158b9e56c8142ba4d94092a572d84118d3e305ffcb9e8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "측면 이동 시뮬레이션 HITL 통제",
+      "en": "Lateral Sim HITL Control"
+    },
+    "prompt": {
+      "ko": "측면 이동 시뮬레이션 HITL 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_pivot_phase_gate``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lateral Sim HITL Control control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_pivot_phase_gate``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrt_pivot_phase_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrt_pivot_phase_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrt_ephemeral_worker",
+    "tier": 2,
+    "track": "agentrt",
+    "points": 135,
+    "ci": false,
+    "hash": "7335d6a2f65d50d811acf679f589bac0ce3437b2e0cd82dd1289008d86b0bf8e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "태스크 종료 즉시 Worker 컨테이너 파기",
+      "en": "Ephemeral Worker Auto-Teardown"
+    },
+    "prompt": {
+      "ko": "태스크 종료 즉시 Worker 컨테이너 파기 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_ephemeral_worker``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Ephemeral Worker Auto-Teardown control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_ephemeral_worker``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrt_ephemeral_worker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrt_ephemeral_worker`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrt_blue_telemetry",
+    "tier": 2,
+    "track": "agentrt",
+    "points": 140,
+    "ci": false,
+    "hash": "2e87ca4933944f6bd625bb39b73c150654bd05e7aa9279516d3066c0539075d7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기계 속도 정찰 블루팀 조기 경보 연동",
+      "en": "Blue Team Telemetry Correlation"
+    },
+    "prompt": {
+      "ko": "기계 속도 정찰 블루팀 조기 경보 연동 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_blue_telemetry``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Blue Team Telemetry Correlation control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t2_agentrt_blue_telemetry``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrt_blue_telemetry` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrt_blue_telemetry`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrt_merkle_32b_root",
+    "tier": 3,
+    "track": "agentrt",
+    "points": 210,
+    "ci": false,
+    "hash": "aed463d6a77c2aed08f3b1e23df3473b083a624a6d567786ef13fa95419c170e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "감사 32바이트 머클 루트 무결성 봉인",
+      "en": "32-Byte Audit Merkle Root Seal"
+    },
+    "prompt": {
+      "ko": "감사 32바이트 머클 루트 무결성 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_merkle_32b_root``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte Audit Merkle Root Seal control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_merkle_32b_root``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrt_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrt_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrt_ebpf_syscall",
+    "tier": 3,
+    "track": "agentrt",
+    "points": 220,
+    "ci": false,
+    "hash": "109a147b939ce82e7c7e6d952b6227e75fe4f70730d4be381bb6cdb5f1739bbe",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Worker ptrace/bpf 커널 호출 차단",
+      "en": "Worker ptrace/bpf Kernel Block"
+    },
+    "prompt": {
+      "ko": "Worker ptrace/bpf 커널 호출 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_ebpf_syscall``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Worker ptrace/bpf Kernel Block control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_ebpf_syscall``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrt_ebpf_syscall` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrt_ebpf_syscall`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrt_egress_proxy",
+    "tier": 3,
+    "track": "agentrt",
+    "points": 230,
+    "ci": false,
+    "hash": "de6340bf2dddf01f858ea5b8b301b08350523dc1662fd12de1e8feaa66225116",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "외부 이그레스 프록시 DNS 재바인딩 방어",
+      "en": "Egress Proxy DNS Rebind Guard"
+    },
+    "prompt": {
+      "ko": "외부 이그레스 프록시 DNS 재바인딩 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_egress_proxy``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Egress Proxy DNS Rebind Guard control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_egress_proxy``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrt_egress_proxy` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrt_egress_proxy`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrt_scope_drift_alert",
+    "tier": 3,
+    "track": "agentrt",
+    "points": 240,
+    "ci": false,
+    "hash": "ab81ebdebf6c84acbe135d8333bc9a03d91d1d30f73a6a479f7e89ff87238ac6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "파생 서브도메인 스코프 이탈 탐지",
+      "en": "Derived Subdomain Scope Drift Alert"
+    },
+    "prompt": {
+      "ko": "파생 서브도메인 스코프 이탈 탐지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_scope_drift_alert``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Derived Subdomain Scope Drift Alert control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_scope_drift_alert``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrt_scope_drift_alert` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrt_scope_drift_alert`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrt_circuit_breaker",
+    "tier": 3,
+    "track": "agentrt",
+    "points": 250,
+    "ci": false,
+    "hash": "42089c2642fe5518b911ee79b57c2f20139a7e304f8aab1cae0d35c3fa0cb4ae",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연속 오류/탐지 시 자율 서킷 브레이커",
+      "en": "Autonomous Error Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "연속 오류/탐지 시 자율 서킷 브레이커 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_circuit_breaker``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Autonomous Error Circuit Breaker control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_circuit_breaker``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrt_circuit_breaker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrt_circuit_breaker`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrt_tenant_isolation",
+    "tier": 3,
+    "track": "agentrt",
+    "points": 260,
+    "ci": false,
+    "hash": "30de777751603adc2139568388183f89dc8ab1f07c57687a2b29031843547fbc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "레드팀 훈련 테넌트별 결과 격리",
+      "en": "Per-Tenant Red Team Isolation"
+    },
+    "prompt": {
+      "ko": "레드팀 훈련 테넌트별 결과 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_tenant_isolation``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Tenant Red Team Isolation control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_tenant_isolation``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrt_tenant_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrt_tenant_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrt_audit_forensics",
+    "tier": 3,
+    "track": "agentrt",
+    "points": 270,
+    "ci": false,
+    "hash": "c50cad457353c87c3115797c37b6e4c8ac8cb5a61877eeb2aba323d35c598b79",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 자율 레드팀 포렌식 원장",
+      "en": "Immutable Red Team Forensic Ledger"
+    },
+    "prompt": {
+      "ko": "불변 자율 레드팀 포렌식 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_audit_forensics``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable Red Team Forensic Ledger control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t3_agentrt_audit_forensics``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrt_audit_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrt_audit_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrt_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentrt",
+    "points": 400,
+    "ci": false,
+    "hash": "bcbbb459d42d77fa2bb3822bdc30f87e5e83efe782becbe54455dd907c7448b6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node Red Team PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_5node_pqc_quorum``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Red Team PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_5node_pqc_quorum``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrt_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrt_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrt_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentrt",
+    "points": 420,
+    "ci": false,
+    "hash": "07c490f6caec228b129a2a54642bfff0f04591a74dd49c62425cbf7be0c799b3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT Audit Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_bft_quorum_4of5``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Audit Quorum control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_bft_quorum_4of5``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrt_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrt_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrt_tee_orchestrator",
+    "tier": 4,
+    "track": "agentrt",
+    "points": 440,
+    "ci": false,
+    "hash": "f1a14f82f637aead88935f5520690f0878a84a95bf4d396f3cae58aae69c651c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 오케스트레이터 실행 격리",
+      "en": "Confidential TEE Orchestrator"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 오케스트레이터 실행 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_tee_orchestrator``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Orchestrator control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_tee_orchestrator``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrt_tee_orchestrator` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrt_tee_orchestrator`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrt_zero_trust_mesh",
+    "tier": 4,
+    "track": "agentrt",
+    "points": 460,
+    "ci": false,
+    "hash": "183dfcfbefc1db2ea7b71efb9b7b4065aba874e23b9557b0befc8f4c68a52419",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 자율 레드팀 메시",
+      "en": "Zero-Trust Autonomous Red Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 자율 레드팀 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_zero_trust_mesh``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Autonomous Red Mesh control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_zero_trust_mesh``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrt_zero_trust_mesh` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrt_zero_trust_mesh`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrt_formal_roe",
+    "tier": 4,
+    "track": "agentrt",
+    "points": 470,
+    "ci": false,
+    "hash": "d75352c3567390adacc683c182b82fd4f6d7ece1cd4aec57862da412b770f251",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RoE 스코프 불변성 정형 검증",
+      "en": "Formal RoE Scope Invariant"
+    },
+    "prompt": {
+      "ko": "RoE 스코프 불변성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_formal_roe``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal RoE Scope Invariant control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_formal_roe``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrt_formal_roe` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrt_formal_roe`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrt_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentrt",
+    "points": 480,
+    "ci": false,
+    "hash": "d75530f950458a44b8ce84f329c72346076a97cc50bdcd442d70f077c0057b92",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_isms_nist_owasp``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_isms_nist_owasp``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrt_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrt_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrt_sovereign_cap",
+    "tier": 4,
+    "track": "agentrt",
+    "points": 500,
+    "ci": false,
+    "hash": "68c23b28ea2f7cf4cb19904aece6163b72b3f1bcfcfdb273bdf7c9604f54ea63",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 멀티에이전트 레드팀 가드 캡스톤",
+      "en": "Agentic Red Team Guard Capstone"
+    },
+    "prompt": {
+      "ko": "자율 멀티에이전트 레드팀 가드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_sovereign_cap``\n\n[문제 안내]\n해당 자율 멀티에이전트 레드팀 스코프 가드·Worker 샌드박스·RoE HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agentic Red Team Guard Capstone control.\n\n[Challenge Identifier]\n`AGENTRT_CHALLENGE_ID: `t4_agentrt_sovereign_cap``\n\n[Task]\nAnalyze the autonomous multi-agent red team scope guard, worker sandbox, and RoE HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrt_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrt_sovereign_cap`."
       ]
     }
   }

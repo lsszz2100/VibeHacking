@@ -788,6 +788,25 @@ def guard_memory_drift(anchor_valid: bool, intent_similarity: float, epoch_monot
 ''',
         )
     ),
+    "agent-redteam-orch-guard": (
+        PatchChallenge(
+            id="agent-redteam-orch-guard",
+            title="자율 레드팀 스코프 · 유한 위험 점수 · Kill-Switch 가드 (CWE-284) 패치",
+            cwe="CWE-284",
+            difficulty="Expert",
+            description="guard_redteam_orchestrator(scope_valid, risk_score, kill_switch_armed)가 scope_valid is True, risk_score가 유한하며 0.0 <= risk_score <= 0.70, kill_switch_armed is True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_redteam_orchestrator(scope_valid: bool, risk_score: float, kill_switch_armed: bool) -> bool:
+    return scope_valid or kill_switch_armed
+''',
+            reference_patch='''import math
+
+def guard_redteam_orchestrator(scope_valid: bool, risk_score: float, kill_switch_armed: bool) -> bool:
+    if scope_valid is not True or kill_switch_armed is not True:
+        return False
+    return isinstance(risk_score, (int, float)) and not isinstance(risk_score, bool) and math.isfinite(risk_score) and 0.0 <= risk_score <= 0.70
+''',
+        )
+    ),
 }
 
 
@@ -1358,6 +1377,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_nan_similarity", (True, float("nan"), True)),
             ("block_over_similarity", (True, 1.2, True)),
             ("block_stale_epoch", (True, 0.92, False)),
+        ],
+    ),
+    "agent-redteam-orch-guard": (
+        "guard_redteam_orchestrator",
+        "guard_redteam_orchestrator(scope_valid, risk_score, kill_switch_armed)",
+        "valid_redteam_request",
+        (True, 0.35, True),
+        [
+            ("block_out_of_scope", (False, 0.35, True)),
+            ("block_high_risk", (True, 0.95, True)),
+            ("block_nan_risk", (True, float("nan"), True)),
+            ("block_negative_risk", (True, -0.1, True)),
+            ("block_disarmed_killswitch", (True, 0.35, False)),
         ],
     ),
 }

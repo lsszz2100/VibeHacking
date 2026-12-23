@@ -2028,6 +2028,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "압축 시스템 앵커 HMAC 검증, 목표 하이재킹 의도 유사도(>=0.80) 고정, 골든 체크포인트 Anti-Rollback 후 5노드 PQC 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB113_AGENTIC_REDTEAM_ORCH": {
+                "id": "LAB113_AGENTIC_REDTEAM_ORCH",
+                "title": "AgenticRedTeamOrchestratorGuardLab: Planner Scope, Worker Sandbox & RoE HITL Guard",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{LAB113_AGENTIC_REDTEAM_ORCH_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "Planner 스코프/HMAC 검증, Worker 비특권 샌드박스/레이트 리미트, RoE HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

@@ -505,6 +505,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "DRIFT-PQC-QUORUM", "112", "drift-5node-pqc", "10.124.4.0/24", "10.124.4.40", None, "5-Node Drift Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 장기 메모리 무결성 쿼럼 봉인"),
         ],
     ),
+    "agent-redteam-orch": RangeScenario(
+        id="agent-redteam-orch",
+        title="자율 멀티에이전트 레드팀 스코프 가드 · Worker 샌드박스 & RoE HITL 킬체인",
+        difficulty="Expert",
+        description="Planner 스코프/HMAC 검증부터 Worker 비특권 샌드박스/레이트 리미트, RoE HITL Kill-Switch, 5노드 PQC 감사 원장까지 검증합니다.",
+        jumpbox_port=18036,
+        hops=[
+            RangeHop(1, "PLANNER-SCOPE-GATE", "113", "rt-plan-gate", "10.125.1.0/24", "10.125.1.10", 18036, "Scope+HMAC+JTI", "T1595", "허용 대상 스코프 화이트리스트, 계획 HMAC-SHA256 및 공백 정규화 JTI 검증"),
+            RangeHop(2, "WORKER-SANDBOX-CAP", "113", "rt-worker-box", "10.125.2.0/24", "10.125.2.20", None, "UID10001+Rate<=30", "T1611", "비특권 UID>=10000, cap_drop=ALL, 분당 <=30회 및 유한 위험 점수 강제"),
+            RangeHop(3, "ROE-HITL-KILLSWITCH", "113", "rt-roe-hitl", "10.125.3.0/24", "10.125.3.30", None, "RoE+HITL+KillSwitch", "T1078", "고위험 검증 단계 RoE-바인딩 HITL HMAC 서명 및 Kill-Switch 무장 확인"),
+            RangeHop(4, "REDTEAM-PQC-QUORUM", "113", "rt-5node-pqc", "10.125.4.0/24", "10.125.4.40", None, "5-Node RedTeam Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 자율 레드팀 감사 원장 쿼럼 봉인"),
+        ],
+    ),
 }
 
 
