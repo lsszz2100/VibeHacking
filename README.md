@@ -9,7 +9,7 @@
 [![Files](https://img.shields.io/badge/Chapters-522-brightgreen)](#table-of-contents)
 [![Lines](https://img.shields.io/badge/Lines-560%2C000%2B-orange)](#table-of-contents)
 [![AI Powered](https://img.shields.io/badge/AI--Powered-Claude%20%2B%20GPT-red)](#11-ai-powered-cybersecurity)
-[![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4270-9933ff)](https://lsszz2100.github.io/VibeHacking/)
+[![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4270-9933ff)](https://lsszz2100.github.io/VibeHacking/wargame/)
 &nbsp; [![Wargame source](https://img.shields.io/badge/Wargame_source-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
 
 > 🎮 **Browser terminal infiltration CTF** — drive a fake shell (`connect` · `cat` · `submit`) to breach 5 security layers of `vibe.corp` (perimeter→web→internal→vault→core) and clear 4270 challenges. Boot sequence, `ACCESS GRANTED` effects, matrix rain, sound, hints, KO/EN. Drawn from this repo's 122 tracks. ([about](wargame/README.md) · available once GitHub Pages enabled)
@@ -21,6 +21,13 @@
 
 **🌐 Language / 言語 / 语言:**
 [한국어](README.ko.md) · [English](README.md) · [日本語](README.ja.md) · [中文](README.zh.md)
+
+<br/>
+
+<a href="https://lsszz2100.github.io/VibeHacking/wargame/">
+  <img src="https://img.shields.io/badge/🎮_PLAY_THE_WARGAME-4,270_challenges·5_layers-9933FF?style=for-the-badge&labelColor=0d0d0d" alt="Play the Wargame" height="48">
+</a>
+
 
 </div>
 
@@ -262,7 +269,7 @@ python3 vhack.py lab stop 01      # ④ Stop when done
 | 73 | [**Bug Bounty Automation**](#73-bug-bounty-automation) | HackerOne, subfinder/nuclei pipeline, CVSS reports | 6 |
 | 74 | [**Code Auditing**](#74-code-auditing) | Semgrep/CodeQL, source-sink tracing, CI/CD gates | 6 |
 | 75 | [**Red Team Reporting**](#75-red-team-reporting) | ATT&CK mapping, dual-audience reports, debriefs | 6 |
-| 🧪 | [**CTF Practice Labs (labs/)**](#ctf-practice-labs-labs) | Web/binary/network/cloud/full-scenario/firmware/mobile Docker CTF labs | 75 |
+| 🧪 | [**CTF Practice Labs (labs/)**](#ctf-practice-labs-labs) | Web/binary/network/cloud/full-scenario/firmware/mobile Docker CTF labs | 110 |
 
 ---
 
@@ -1537,12 +1544,12 @@ labs/
 ├── 73_silicon_photonics_qkd/    ← Silicon photonics PRN scrambling & QKD mesh (Port 8073)
 ├── 74_quantum_neural_hybrid/    ← Quantum neural network QFI adversarial perturbation defense (Port 8074)
 ├── 75_photonic_ic_puf_lab/      ← Photonic IC speckle PUF & 15ns irreversible erasure (Port 8075)
-├── start_lab.sh                 ← Interactive runner for Labs 01-75
-├── solvers.py                   ← Deterministic attack-defense solver engine for all 75 labs
+├── start_lab.sh                 ← Interactive runner for Labs 01-110
+├── solvers.py                   ← Deterministic attack-defense solver engine for all 110 labs
 └── stop_all.sh                  ← Stop all running labs safely
 ```
 
-Complete catalog of **75 Docker-based Hands-on Security Practice Labs** — covering web, binary, network, cloud, PQC, eBPF, AI agents, GPU sidechannels, quantum, and optical PUF hardware security in an isolated `127.0.0.1` loopback sandbox. Launch individual labs with `vhack lab start <id>` or `bash labs/start_lab.sh <id>`.
+Complete catalog of **110 Docker-based Hands-on Security Practice Labs** — covering web, binary, network, cloud, PQC, eBPF, AI agents, GPU sidechannels, quantum, and optical PUF hardware security in an isolated `127.0.0.1` loopback sandbox. Launch individual labs with `vhack lab start <id>` or `bash labs/start_lab.sh <id>`.
 
 ---
 

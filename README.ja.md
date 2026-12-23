@@ -9,7 +9,7 @@
 [![Files](https://img.shields.io/badge/Chapters-522-brightgreen)](#目次)
 [![Lines](https://img.shields.io/badge/Lines-560%2C000%2B-orange)](#目次)
 [![AI Powered](https://img.shields.io/badge/AI--Powered-Claude%20%2B%20GPT-red)](#11-aiを活用したサイバーセキュリティ)
-[![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4270-9933ff)](https://lsszz2100.github.io/VibeHacking/)
+[![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4270-9933ff)](https://lsszz2100.github.io/VibeHacking/wargame/)
 &nbsp; [![Wargame source](https://img.shields.io/badge/Wargame_source-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
 
 > 🎮 **ブラウザのターミナルで遊ぶ侵入CTFワーゲーム** — 偽シェル（`connect`・`cat`・`submit`）でターゲット `vibe.corp` のセキュリティ層5つ（外周→Web→内部→金庫→コア）を1層ずつ突破し、4270 問をクリア。起動シーケンス・`ACCESS GRANTED` 演出・マトリックスレイン・サウンド・ヒント・日英対応。本リポジトリの122 トラック基盤。([紹介](wargame/README.md) · GitHub Pages有効化後にアクセス可能)
@@ -241,7 +241,7 @@ python3 vhack.py lab stop 01      # ④ 完了後に停止
 | 73 | [**バグバウンティ自動化**](#73-バグバウンティ自動化) | HackerOne、subfinder/nucleiパイプライン、CVSSレポート | 6 |
 | 74 | [**コード監査**](#74-コード監査) | Semgrep/CodeQL、Source-Sink追跡、CI/CDゲート | 6 |
 | 75 | [**レッドチームレポート作成**](#75-レッドチームレポート作成) | ATT&CKマッピング、二重読者レポート、デブリーフィング | 6 |
-| 🧪 | [**CTF実習環境（labs/）**](#ctf実習環境labs) | Web・バイナリ・ネットワーク・クラウド・統合・ファームウェア・モバイルDockerラボCTF | 75 |
+| 🧪 | [**CTF実習環境（labs/）**](#ctf実習環境labs) | Web・バイナリ・ネットワーク・クラウド・統合・ファームウェア・モバイルDockerラボCTF | 110 |
 
 ---
 
@@ -1516,8 +1516,8 @@ labs/
 ├── 73_silicon_photonics_qkd/    ← 光バス擬似乱数スクランブル&QKDメッシュ（ポート 8073）
 ├── 74_quantum_neural_hybrid/    ← 量子ニューラルネットQFI敵対的摂動防御（ポート 8074）
 ├── 75_photonic_ic_puf_lab/      ← 光集積回路(Photonic IC)スペックルPUF（ポート 8075）
-├── start_lab.sh                 ← 全ラボ01~75対話型起動スクリプト
-├── solvers.py                   ← 全75ラボ決定論的攻撃・防御ソルバーエンジン
+├── start_lab.sh                 ← 全ラボ01~110対話型起動スクリプト
+├── solvers.py                   ← 全110ラボ決定論的攻撃・防御ソルバーエンジン
 └── stop_all.sh                  ← 全ラボ安全一括停止スクリプト
 ```
 
