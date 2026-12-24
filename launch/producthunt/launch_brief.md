@@ -6,9 +6,9 @@
 - **Tagline**: Open-source cybersecurity bible & 4,375-challenge browser wargame + AI Security Agent Bench
 - **Target URL**: [https://lsszz2100.github.io/VibeHacking/](https://lsszz2100.github.io/VibeHacking/)
 - **Repository URL**: [https://github.com/lsszz2100/VibeHacking](https://github.com/lsszz2100/VibeHacking)
-- **License**: MIT License (100% Free & Open Source) / Enterprise Commercial Available
+- **License**: MIT License (100% Free & Open Source)
 - **Topics**: `Developer Tools, Open Source, Education, Security, Artificial Intelligence`
-- **Pricing**: Free / Open Source (Community) & B2B Enterprise / Air-Gapped License
+- **Pricing**: Free & Open Source (MIT License) — no paid or commercial edition
 
 ---
 
