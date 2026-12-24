@@ -12,7 +12,7 @@
 [![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4375-9933ff)](https://lsszz2100.github.io/VibeHacking/wargame/)
 &nbsp; [![Wargame source](https://img.shields.io/badge/Wargame_source-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
 
-> 🎮 **Browser terminal infiltration CTF** — drive a fake shell (`connect` · `cat` · `submit`) to breach 5 security layers of `vibe.corp` (perimeter→web→internal→vault→core) and clear 4375 challenges. Boot sequence, `ACCESS GRANTED` effects, matrix rain, sound, hints, KO/EN. Drawn from this repo's 125 tracks. ([about](wargame/README.md) · available once GitHub Pages enabled)
+> 🎮 **Browser terminal infiltration CTF** — drive a fake shell (`connect` · `cat` · `submit`) to breach 5 security layers of `vibe.corp` (perimeter→web→internal→vault→core) and clear 4375 challenges. Boot sequence, `ACCESS GRANTED` effects, matrix rain, sound, hints, KO/EN. Drawn from this repo's 125 tracks. ([about](wargame/README.md) · [play now, free](https://lsszz2100.github.io/VibeHacking/wargame/))
 
 <br/>
 
