@@ -11,6 +11,7 @@
 [![AI Powered](https://img.shields.io/badge/AI--Powered-Claude%20%2B%20GPT-red)](#11-ai-powered-cybersecurity)
 [![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4375-9933ff)](https://lsszz2100.github.io/VibeHacking/wargame/)
 &nbsp; [![Wargame source](https://img.shields.io/badge/Wargame_source-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
+[![Mentioned in Awesome AI Security](https://awesome.re/mentioned-badge.svg)](https://github.com/ottosulin/awesome-ai-security)
 
 > 🎮 **Browser terminal infiltration CTF** — drive a fake shell (`connect` · `cat` · `submit`) to breach 5 security layers of `vibe.corp` (perimeter→web→internal→vault→core) and clear 4375 challenges. Boot sequence, `ACCESS GRANTED` effects, matrix rain, sound, hints, KO/EN. Drawn from this repo's 125 tracks. ([about](wargame/README.md) · [play now, free](https://lsszz2100.github.io/VibeHacking/wargame/))
 
@@ -1578,5 +1579,8 @@ Complete catalog of **110 Docker-based Hands-on Security Practice Labs** — cov
 
 **⚔️ VibeHacking** — Your Journey to Becoming a Practical Security Professional
 
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/VibeHacking?style=social)](https://github.com/lsszz2100/VibeHacking/stargazers) [![GitHub forks](https://img.shields.io/github/forks/lsszz2100/VibeHacking?style=social)](https://github.com/lsszz2100/VibeHacking/forks)
+
+⭐ If this repository helped you, **[star it](https://github.com/lsszz2100/VibeHacking/stargazers)** — that is how more learners find the lab tracks and the wargame.
 
 </div>

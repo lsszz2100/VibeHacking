@@ -11,6 +11,7 @@
 [![AI Powered](https://img.shields.io/badge/AI--Powered-Claude%20%2B%20GPT-red)](#11-ai驱动的网络安全)
 [![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4375-9933ff)](https://lsszz2100.github.io/VibeHacking/wargame/)
 &nbsp; [![Wargame source](https://img.shields.io/badge/Wargame_source-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
+[![Mentioned in Awesome AI Security](https://awesome.re/mentioned-badge.svg)](https://github.com/ottosulin/awesome-ai-security)
 
 > 🎮 **浏览器终端渗透 CTF 战争游戏** — 用伪 Shell（`connect`·`cat`·`submit`）逐层攻破目标 `vibe.corp` 的 5 道安全层（外围→Web→内网→金库→核心），通关 4375 道挑战。含启动序列、`ACCESS GRANTED` 特效、矩阵雨、音效、提示与中英文。取材自本仓库的 125 个赛道。([介绍](wargame/README.md) · [立即免费试玩](https://lsszz2100.github.io/VibeHacking/wargame/))
 
@@ -1549,5 +1550,8 @@ labs/
 
 **⚔️ VibeHacking** — 成为实战安全专家的旅程
 
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/VibeHacking?style=social)](https://github.com/lsszz2100/VibeHacking/stargazers) [![GitHub forks](https://img.shields.io/github/forks/lsszz2100/VibeHacking?style=social)](https://github.com/lsszz2100/VibeHacking/forks)
+
+⭐ 如果这个仓库对你有帮助，请点一个 **[Star](https://github.com/lsszz2100/VibeHacking/stargazers)**。
 
 </div>

@@ -11,6 +11,7 @@
 [![AI Powered](https://img.shields.io/badge/AI--Powered-Claude%20%2B%20GPT-red)](#11-aiを活用したサイバーセキュリティ)
 [![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4375-9933ff)](https://lsszz2100.github.io/VibeHacking/wargame/)
 &nbsp; [![Wargame source](https://img.shields.io/badge/Wargame_source-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
+[![Mentioned in Awesome AI Security](https://awesome.re/mentioned-badge.svg)](https://github.com/ottosulin/awesome-ai-security)
 
 > 🎮 **ブラウザのターミナルで遊ぶ侵入CTFワーゲーム** — 偽シェル（`connect`・`cat`・`submit`）でターゲット `vibe.corp` のセキュリティ層5つ（外周→Web→内部→金庫→コア）を1層ずつ突破し、4375 問をクリア。起動シーケンス・`ACCESS GRANTED` 演出・マトリックスレイン・サウンド・ヒント・日英対応。本リポジトリの125 トラック基盤。([紹介](wargame/README.md) · [今すぐ無料でプレイ](https://lsszz2100.github.io/VibeHacking/wargame/))
 
@@ -1549,5 +1550,8 @@ labs/
 
 **⚔️ VibeHacking** — 実践セキュリティのプロへの旅
 
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/VibeHacking?style=social)](https://github.com/lsszz2100/VibeHacking/stargazers) [![GitHub forks](https://img.shields.io/github/forks/lsszz2100/VibeHacking?style=social)](https://github.com/lsszz2100/VibeHacking/forks)
+
+⭐ このリポジトリが役に立ったら、**[Star](https://github.com/lsszz2100/VibeHacking/stargazers)** をお願いします。
 
 </div>
