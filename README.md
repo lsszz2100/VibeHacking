@@ -1563,6 +1563,7 @@ The live VibeHacking site (documentation + browser wargame) is monitored every m
 
 - **Status page**: https://app.12hpy.com/status/vibehacking
 - **Monitored URL**: https://lsszz2100.github.io/VibeHacking/ (HTTP check every 60 seconds)
+- **Korean setup guide**: [Monitoring an open-source project with 12happy](docs/monitoring-12happy-ko.md)
 
 ---
 
