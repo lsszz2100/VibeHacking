@@ -6,6 +6,7 @@
   * [🔬 실습 랩 가이드 (1~110)](labs/README.md)
   * [🎮 브라우저 워게임 (PWA)](https://lsszz2100.github.io/VibeHacking/wargame/)
   * [📡 12happy 모니터링 가이드](docs/monitoring-12happy-ko.md)
+  * [📡 12happy Monitoring Guide (English)](docs/monitoring-12happy-en.md)
 
 * **1. 시스템 & 저수준 보안**
   * [01. 리눅스 기초](01_Linux_Basics/README.md)

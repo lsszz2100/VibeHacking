@@ -3,6 +3,7 @@
     { "pattern": "^#" },
     { "pattern": "^file:///mnt/" },
     { "pattern": "^file:///[A-Za-z]:" },
+    { "pattern": "^https://github\\.com/[^/]+/[^/]+/stargazers" },
     { "pattern": "^http://localhost" },
     { "pattern": "^http://172\\." },
     { "pattern": "^http://192\\.168\\." },

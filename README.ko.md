@@ -1742,6 +1742,7 @@ VibeHacking 문서·브라우저 워게임 사이트의 가동 상태는 오픈�
 - **상태 페이지**: https://app.12hpy.com/status/vibehacking
 - **모니터링 대상**: https://lsszz2100.github.io/VibeHacking/ (60초마다 HTTP 확인)
 - **한국어 설정 가이드**: [12happy로 오픈소스 프로젝트 모니터링하기](docs/monitoring-12happy-ko.md)
+- **English setup guide**: [Monitoring an open-source project with 12happy — A Practical Guide](docs/monitoring-12happy-en.md)
 
 ---
 
