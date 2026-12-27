@@ -5,6 +5,7 @@
 ### Master Practical Cybersecurity — The Hacking Bible for the AI Era
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Status](https://www.12hpy.com/badge/vibehacking.svg)](https://app.12hpy.com/status/vibehacking?utm_source=badge)
 [![Sections](https://img.shields.io/badge/Sections-75-blueviolet)](#table-of-contents)
 [![Files](https://img.shields.io/badge/Chapters-529-brightgreen)](#table-of-contents)
 [![Lines](https://img.shields.io/badge/Lines-560%2C000%2B-orange)](#table-of-contents)
@@ -1551,6 +1552,18 @@ labs/
 ```
 
 Complete catalog of **110 Docker-based Hands-on Security Practice Labs** — covering web, binary, network, cloud, PQC, eBPF, AI agents, GPU sidechannels, quantum, and optical PUF hardware security in an isolated `127.0.0.1` loopback sandbox. Launch individual labs with `vhack lab start <id>` or `bash labs/start_lab.sh <id>`.
+
+---
+
+## Status & Monitoring
+
+The live VibeHacking site (documentation + browser wargame) is monitored every minute by [12happy](https://www.12hpy.com/), whose open-source program gives the project its Pro plan free of charge.
+
+<a href="https://app.12hpy.com/status/vibehacking?utm_source=badge"><img src="https://www.12hpy.com/badge/vibehacking.svg" alt="Status"></a>
+
+- **Status page**: https://app.12hpy.com/status/vibehacking
+- **Monitored URL**: https://lsszz2100.github.io/VibeHacking/ (HTTP check every 60 seconds)
+- **Korean setup guide**: [Monitoring an open-source project with 12happy](docs/monitoring-12happy-ko.md)
 
 ---
 

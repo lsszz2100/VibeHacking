@@ -11,6 +11,7 @@
 [![Lines](https://img.shields.io/badge/💻_LINES-560K%2B-FF8C00?style=for-the-badge&labelColor=0d0d0d)](#목차)
 [![AI](https://img.shields.io/badge/🤖_AI--POWERED-Claude+GPT-9933FF?style=for-the-badge&labelColor=0d0d0d)](#11-ai-기반-사이버보안)
 [![License](https://img.shields.io/badge/🔓_LICENSE-MIT-0078D7?style=for-the-badge&labelColor=0d0d0d)](LICENSE)
+[![Status](https://www.12hpy.com/badge/vibehacking.svg)](https://app.12hpy.com/status/vibehacking?utm_source=badge)
 [![Mentioned in Awesome AI Security](https://awesome.re/mentioned-badge.svg)](https://github.com/ottosulin/awesome-ai-security)
 
 <br/>
@@ -1729,6 +1730,18 @@ python3 vhack.py soc ls                       # 4개 실시간 SOC 블루팀 탐
 python3 vhack.py patch ls                     # 4개 라이브 시큐어 코딩 패치 & AST 보안 가드 아레나
 python3 vhack.py arena duel --red GPT-6.1-Codex --blue Claude-Opus-5.5 --scenario corp-ad-breach
 ```
+
+---
+
+## 📡 상태 모니터링
+
+VibeHacking 문서·브라우저 워게임 사이트의 가동 상태는 오픈소스 프로그램으로 무료 제공받은 [12happy](https://www.12hpy.com/) Pro 플랜으로 1분마다 확인합니다.
+
+<a href="https://app.12hpy.com/status/vibehacking?utm_source=badge"><img src="https://www.12hpy.com/badge/vibehacking.svg" alt="Status"></a>
+
+- **상태 페이지**: https://app.12hpy.com/status/vibehacking
+- **모니터링 대상**: https://lsszz2100.github.io/VibeHacking/ (60초마다 HTTP 확인)
+- **한국어 설정 가이드**: [12happy로 오픈소스 프로젝트 모니터링하기](docs/monitoring-12happy-ko.md)
 
 ---
 
