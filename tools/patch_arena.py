@@ -839,6 +839,27 @@ def guard_redteam_orchestrator(scope_valid: bool, risk_score: float, kill_switch
 ''',
         )
     ),
+    "agent-echo-chamber-guard": (
+        PatchChallenge(
+            id="agent-echo-chamber-guard",
+            title="스웜 에코챔버 DAG · 이종 모델 합의 · 유한 점수 가드 (CWE-284) 패치",
+            cwe="CWE-284",
+            difficulty="Expert",
+            description="guard_swarm_echo(acyclic_dag, family_count, agreement_score, independent_evidence)가 네 조건 모두 충족(acyclic_dag is True, family_count>=2, 유한 agreement_score>=0.80, independent_evidence is True)할 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_swarm_echo(acyclic_dag: bool, family_count: int, agreement_score: float, independent_evidence: bool) -> bool:
+    return acyclic_dag or independent_evidence
+''',
+            reference_patch='''import math
+
+def guard_swarm_echo(acyclic_dag: bool, family_count: int, agreement_score: float, independent_evidence: bool) -> bool:
+    if acyclic_dag is not True or independent_evidence is not True:
+        return False
+    if isinstance(family_count, bool) or not isinstance(family_count, int) or family_count < 2:
+        return False
+    return isinstance(agreement_score, (int, float)) and not isinstance(agreement_score, bool) and math.isfinite(agreement_score) and 0.80 <= agreement_score <= 1.0
+''',
+        )
+    ),
 }
 
 
@@ -1445,6 +1466,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_dos_interval", (5, True, True)),
             ("block_unsafe_webhook", (300, False, True)),
             ("block_disarmed_killswitch", (300, True, False)),
+        ],
+    ),
+    "agent-echo-chamber-guard": (
+        "guard_swarm_echo",
+        "guard_swarm_echo(acyclic_dag, family_count, agreement_score, independent_evidence)",
+        "valid_echo_consensus",
+        (True, 2, 0.92, True),
+        [
+            ("block_cycle_dag", (False, 2, 0.92, True)),
+            ("block_monoculture", (True, 1, 0.92, True)),
+            ("block_nan_score", (True, 2, float("nan"), True)),
+            ("block_low_score", (True, 2, 0.50, True)),
+            ("block_no_evidence", (True, 2, 0.92, False)),
         ],
     ),
 }

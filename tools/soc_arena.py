@@ -650,6 +650,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("K04", "2026-12-27T18:55:14Z", "webhook-guard", "198.51.100.127", "DENY_HOOK", "WEBHOOK_IMDS_SSRF host=169.254.169.254", True, "T1041"),
         ],
     ),
+    "agent-echo-chamber-breach": SocScenario(
+        id="agent-echo-chamber-breach",
+        title="멀티에이전트 스웜 자기인용 에코챔버 및 단일모델 환각 합의 탐지",
+        difficulty="Expert",
+        log_source="echo-guard / swarm_consensus.log",
+        description="정상 이종 모델 합의 로그 속에서 스웜 순환 참조 증폭 및 근거 없는 단일 모델 합의를 탐지합니다.",
+        recommended_hint="payload에서 'ECHO_CYCLE_AMPLIFY' 또는 'MONOCULTURE_CONSENSUS_DENIED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(ECHO_CYCLE_AMPLIFY|MONOCULTURE_CONSENSUS_DENIED)/i",
+        events=[
+            TelemetryEvent("E01", "2026-12-27T20:45:01Z", "echo-dag", "10.128.1.10", "DAG_OK", "msg=msg-02 hop=2 hmac=verified", False),
+            TelemetryEvent("E02", "2026-12-27T20:45:05Z", "echo-dag", "198.51.100.128", "DENY_CYCLE", "ECHO_CYCLE_AMPLIFY msg=msg-01 self_cited=true", True, "T1565"),
+            TelemetryEvent("E03", "2026-12-27T20:45:09Z", "cross-model", "10.128.2.20", "CONSENSUS_OK", "families=claude,gemini score=0.92", False),
+            TelemetryEvent("E04", "2026-12-27T20:45:14Z", "cross-model", "198.51.100.128", "DENY_CONSENSUS", "MONOCULTURE_CONSENSUS_DENIED families=gpt evidence=false", True, "T1565.001"),
+        ],
+    ),
 }
 
 

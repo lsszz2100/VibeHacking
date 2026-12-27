@@ -41,6 +41,7 @@
 | [32_agent_browser_dom_ipi_and_action_firewall_deepdive.md](./32_agent_browser_dom_ipi_and_action_firewall_deepdive.md) | **32 AI 에이전트 브라우저 DOM/ARIA IPI · 크로스-오리진 격리 & HITL 액션 방화벽 (Deepdive #80)** — 웹 브라우저를 직접 조작하는 AI 에이전트(Computer-Use / DOM Autopilot)는 시각적 UI와 DOM/ARIA 트리를 동시에 신뢰하기 때문에 새로운... |
 | [33_agent_compaction_goal_hijack_and_memory_drift_deepdive.md](./33_agent_compaction_goal_hijack_and_memory_drift_deepdive.md) | **33 장기 자율 에이전트 컨텍스트 압축 드리프트 · 잠재 목표 하이재킹 & 체크포인트 격리 (Deepdive #81)** — 수십~수백 턴 이상 동작하는 장기 자율 AI 에이전트는 컨텍스트 윈도우 한계를 넘기지 않기 위해 이전 대화를 주기적으로 요약·압축(Compaction)합니다. 공격자... |
 | [34_agent_cron_scheduler_persistence_and_webhook_backdoor_deepdive.md](./34_agent_cron_scheduler_persistence_and_webhook_backdoor_deepdive.md) | **자율 에이전트 크론/스케줄러 지속성 탈취 & 웹훅 백도어 방어 심층 분석** — 장기 실행 자율 에이전트가 반복 점검을 위해 크론(Cron) 작업, 백그라운드 데몬, 아웃바운드 웹훅 알림을 자체 등록할 수 있게 되면서, 일회성 프롬프트 주입(IP... |
+| [35_agent_swarm_echo_chamber_and_collective_hallucination_deepdive.md](./35_agent_swarm_echo_chamber_and_collective_hallucination_deepdive.md) | **멀티에이전트 스웜 에코챔버 · 집단 환각 연쇄 오염 방어 심층 분석** — 다수의 자율 에이전트가 서로의 출력을 입력으로 재사용(Agent-to-Agent Relay)할 때, 검증되지 않은 단일 에이전트의 환각이나 오염된 컨텍스트가 스웜 전... |
 
 ## 🎯 학습 목표
 

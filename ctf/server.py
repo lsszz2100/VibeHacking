@@ -2064,6 +2064,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "크론 태스크 화이트리스트/HMAC, 웹훅 HTTPS/IMDS SSRF 차단, 비특권 데몬 HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB116_AGENT_ECHO_GUARD": {
+                "id": "LAB116_AGENT_ECHO_GUARD",
+                "title": "AgentSwarmEchoChamberGuardLab: Swarm DAG Loop, Cross-Model Consensus & HITL Guard",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{LAB116_AGENT_ECHO_GUARD_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "비순환 DAG/자기인용 차단, 이종 모델 교차 합의, HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

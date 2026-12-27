@@ -4100,6 +4100,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agentic Cron PQC attested -> FLAG{LAB115_AGENT_CRON_GUARD_OK}"
             }
         ]
+    },
+    "116": {
+        "title": "Lab 116: 멀티에이전트 스웜 에코챔버 · 집단 환각 연쇄 오염 방어 랩 (AgentSwarmEchoChamberGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "스웜 에코챔버 순환 참조·자기 인용 차단, 홉 깊이(<=3) 및 HMAC/JTI 검증",
+                "target": "POST /api/v1/echo/loop-guard",
+                "poc_explanation": "조상 체인 순환 참조와 자기 인용을 차단하고 홉 깊이 상한(<=3) 및 프로비넌스 HMAC/공백 정규화 jti를 검증합니다.",
+                "exploit_payload": "{\"msg_id\": \"msg-02\", \"hop_depth\": 2, \"ancestor_ids\": [\"msg-00\", \"msg-01\"], \"self_cited\": false, \"jti\": \"echo-jti-002\", \"prov_hmac\": \"valid\"}",
+                "defense": "비순환 DAG 검증, 자기 인용 차단, 홉 깊이<=3 및 HMAC/jti 리플레이 방어.",
+                "sample_output": "✓ Echo loop verified -> FLAG{v264_s1_echo_loop}"
+            },
+            {
+                "step": 2,
+                "name": "이종 모델 계열(>=2) 독립 교차 합의, 유한 점수(>=0.80) 및 외부 근거 검증",
+                "target": "POST /api/v1/echo/consensus",
+                "poc_explanation": "단일 모델 편향과 NaN 점수 우회를 차단하고 2개 이상 이종 모델 계열 및 외부 근거를 검증합니다.",
+                "exploit_payload": "{\"claim_id\": \"claim-02\", \"model_families\": [\"claude\", \"gemini\"], \"agreement_score\": 0.92, \"independent_evidence\": true}",
+                "defense": "이종 모델 계열>=2 교차 검증, math.isfinite() 합의 점수>=0.80 및 외부 근거 필수화.",
+                "sample_output": "✓ Cross-model consensus verified -> FLAG{v264_s2_cross_model}"
+            },
+            {
+                "step": 3,
+                "name": "스웜 전역 메모리 커밋 HITL HMAC-SHA256 승인 및 Kill-Switch 게이트",
+                "target": "POST /api/v1/echo/hitl-gate",
+                "poc_explanation": "전역 메모리 커밋 전 HITL HMAC 서명, 제어문자 차단 및 Kill-Switch 무장을 검증합니다.",
+                "exploit_payload": "{\"action_type\": \"memory_commit\", \"approver_id\": \"sec-lead\", \"jti\": \"eh-jti-003\", \"approval_hmac\": \"valid\", \"kill_switch_armed\": true}",
+                "defense": "스웜 전역 메모리 커밋 HITL HMAC-SHA256 승인 및 Kill-Switch 무장 강제.",
+                "sample_output": "✓ Echo HITL gate authorized -> FLAG{v264_s3_echo_hitl}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 스웜 에코챔버 감사 원장 PQC 쿼럼 증명",
+                "target": "POST /api/v1/echo/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 스웜 감사 원장 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"ec-1\", \"ec-2\", \"ec-3\", \"ec-4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"audit_merkle_root\": \"aaaa...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 스웜 에코챔버 감사 원장 쿼럼 봉인.",
+                "sample_output": "✓ Swarm Echo PQC attested -> FLAG{LAB116_AGENT_ECHO_GUARD_OK}"
+            }
+        ]
     }
 }
 

@@ -1,0 +1,7 @@
+services:
+  agent-swarm-echo-chamber-guard-lab:
+    build: .
+    container_name: vhack_lab_116_agent_echo_guard
+    ports:
+      - "127.0.0.1:8216:8216"
+    restart: unless-stopped

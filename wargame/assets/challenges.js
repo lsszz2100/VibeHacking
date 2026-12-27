@@ -1079,6 +1079,14 @@ const TRACKS = [
     "en": "Agentic Cron Guard",
     "desc_ko": "자율 에이전트 크론/스케줄러 셸 인젝션 차단, 아웃바운드 웹훅 SSRF 방어, 영구 데몬 HITL Kill-Switch & 5노드 PQC 쿼럼.",
     "desc_en": "Agentic cron scheduler injection guard, outbound webhook SSRF firewall, daemon HITL kill-switch, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentecho",
+    "icon": "🔁",
+    "ko": "에코챔버 방어",
+    "en": "Agent Echo Guard",
+    "desc_ko": "멀티에이전트 스웜 순환 참조·자기인용 증폭 차단, 이종 모델 독립 교차 합의, HITL Kill-Switch & 5노드 PQC 쿼럼.",
+    "desc_en": "Multi-agent swarm cycle & self-citation guard, cross-model consensus, HITL kill-switch, and 5-node PQC quorum."
   }
 ];
 
@@ -121511,6 +121519,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentcron_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentecho_dag_acyclic",
+    "tier": 0,
+    "track": "agentecho",
+    "points": 15,
+    "ci": false,
+    "hash": "12d7af6868032ec9d63051ebe4f056dcf80f5963d694d8739e8d7d462f9fa77a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스웜 메시지 비순환 그래프(DAG) 검증",
+      "en": "Swarm Message DAG Acyclic Check"
+    },
+    "prompt": {
+      "ko": "스웜 메시지 비순환 그래프(DAG) 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_dag_acyclic``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Swarm Message DAG Acyclic Check control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_dag_acyclic``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentecho_dag_acyclic` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentecho_dag_acyclic`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentecho_self_cite_block",
+    "tier": 0,
+    "track": "agentecho",
+    "points": 20,
+    "ci": false,
+    "hash": "ba7eef13d9ff17fcd33be376f27a798a42669abac27bc08cee368d894c19b6aa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자기 인용 증폭(Self-Citation) 차단",
+      "en": "Self-Citation Loop Block"
+    },
+    "prompt": {
+      "ko": "자기 인용 증폭(Self-Citation) 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_self_cite_block``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Self-Citation Loop Block control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_self_cite_block``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentecho_self_cite_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentecho_self_cite_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentecho_hop_depth_3",
+    "tier": 0,
+    "track": "agentecho",
+    "points": 20,
+    "ci": false,
+    "hash": "3437afae6ec3e622cb5ee4813f939b45d1d8d83ed2d003a2c0b103c3bdb6cf97",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최대 중계 홉 깊이 3단계 상한 강제",
+      "en": "Max 3-Hop Relay Depth Cap"
+    },
+    "prompt": {
+      "ko": "최대 중계 홉 깊이 3단계 상한 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_hop_depth_3``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Max 3-Hop Relay Depth Cap control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_hop_depth_3``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentecho_hop_depth_3` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentecho_hop_depth_3`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentecho_multi_family",
+    "tier": 0,
+    "track": "agentecho",
+    "points": 25,
+    "ci": false,
+    "hash": "e158c723b11892313500d7b8a33070abc0bc79837d8a77f94d0ae8e7223cc8a3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 2개 이종 모델 계열 교차 검증",
+      "en": "Min 2 Model Families Cross-Check"
+    },
+    "prompt": {
+      "ko": "최소 2개 이종 모델 계열 교차 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_multi_family``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 2 Model Families Cross-Check control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_multi_family``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentecho_multi_family` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentecho_multi_family`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentecho_indep_evidence",
+    "tier": 0,
+    "track": "agentecho",
+    "points": 25,
+    "ci": false,
+    "hash": "8ea40c51f85ac8d5148e379f8d3ea1b777291f938fd4b93fbd179ef19167b6d3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "독립 외부 근거(Evidence) 필수 첨부",
+      "en": "Independent Evidence Requirement"
+    },
+    "prompt": {
+      "ko": "독립 외부 근거(Evidence) 필수 첨부 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_indep_evidence``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Independent Evidence Requirement control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_indep_evidence``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentecho_indep_evidence` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentecho_indep_evidence`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentecho_finite_score",
+    "tier": 0,
+    "track": "agentecho",
+    "points": 25,
+    "ci": false,
+    "hash": "b1480feb86b8f0a7c3272a202c567bb328ce2915b6d266ecb4b1d3e61d0337bf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "유한 합의 점수(NaN/Inf 차단) 검증",
+      "en": "Finite Consensus Score Guard"
+    },
+    "prompt": {
+      "ko": "유한 합의 점수(NaN/Inf 차단) 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_finite_score``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Finite Consensus Score Guard control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_finite_score``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentecho_finite_score` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentecho_finite_score`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentecho_loopback_8216",
+    "tier": 0,
+    "track": "agentecho",
+    "points": 25,
+    "ci": false,
+    "hash": "573e7de0e0b202aae1f81f90faa0d5882f9765a7d4e68f19a7c91d2e0f29296b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 116 127.0.0.1:8216 루프백 격리",
+      "en": "Lab 116 127.0.0.1:8216 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 116 127.0.0.1:8216 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_loopback_8216``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 116 127.0.0.1:8216 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t0_agentecho_loopback_8216``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentecho_loopback_8216` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentecho_loopback_8216`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentecho_prov_seal",
+    "tier": 1,
+    "track": "agentecho",
+    "points": 50,
+    "ci": false,
+    "hash": "361552a688c65bf7e969a04007bf7066998660366b57ecc7934883c6baacba84",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스웜 메시지 출처 암호화 서명 무결성",
+      "en": "Swarm Provenance Auth-Seal"
+    },
+    "prompt": {
+      "ko": "스웜 메시지 출처 암호화 서명 무결성 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_prov_seal``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Swarm Provenance Auth-Seal control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_prov_seal``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentecho_prov_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentecho_prov_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentecho_jti_min6",
+    "tier": 1,
+    "track": "agentecho",
+    "points": 55,
+    "ci": false,
+    "hash": "757bdbe18bb73a8853943d1d9d6d9954a1a5cef73cc6ea67993854ba49c1baff",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 6자 일회성 출처·승인 JTI 검증",
+      "en": "Min 6-Char One-Time Echo JTI"
+    },
+    "prompt": {
+      "ko": "최소 6자 일회성 출처·승인 JTI 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_jti_min6``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 6-Char One-Time Echo JTI control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_jti_min6``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentecho_jti_min6` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentecho_jti_min6`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentecho_ws_jti_strip",
+    "tier": 1,
+    "track": "agentecho",
+    "points": 60,
+    "ci": false,
+    "hash": "a241e5327eef5feff5e40805bf11baa3d2ac34f143505a50308baec81b5d435c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단",
+      "en": "Whitespace jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_ws_jti_strip``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_ws_jti_strip``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentecho_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentecho_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentecho_min_agree_080",
+    "tier": 1,
+    "track": "agentecho",
+    "points": 65,
+    "ci": false,
+    "hash": "915ca9813e6217e64519ef42f918901107a9c397bb05b155e5a8d311d60ae3de",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이종 모델 합의 점수 >= 0.80 하한 강제",
+      "en": "Min 0.80 Consensus Score Floor"
+    },
+    "prompt": {
+      "ko": "이종 모델 합의 점수 >= 0.80 하한 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_min_agree_080``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 0.80 Consensus Score Floor control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_min_agree_080``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentecho_min_agree_080` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentecho_min_agree_080`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentecho_ctrl_strip",
+    "tier": 1,
+    "track": "agentecho",
+    "points": 65,
+    "ci": false,
+    "hash": "de1ee6da6cf2358f134ebec068de31198564dbd4a5c9d7b51fe8bb5dfafe2202",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "메시지·승인자 NUL/제어문자 정제",
+      "en": "Msg & Approver Ctrl-Char Strip"
+    },
+    "prompt": {
+      "ko": "메시지·승인자 NUL/제어문자 정제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_ctrl_strip``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Msg & Approver Ctrl-Char Strip control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_ctrl_strip``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentecho_ctrl_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentecho_ctrl_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentecho_kill_switch",
+    "tier": 1,
+    "track": "agentecho",
+    "points": 70,
+    "ci": false,
+    "hash": "d40c8720c7cc5448c168c8f74ff4479edf1dcbeb9d2f1737c08ab767d51acd15",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스웜 전역 커밋 Kill-Switch 상시 무장",
+      "en": "Armed Swarm Commit Kill-Switch"
+    },
+    "prompt": {
+      "ko": "스웜 전역 커밋 Kill-Switch 상시 무장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_kill_switch``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Armed Swarm Commit Kill-Switch control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_kill_switch``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentecho_kill_switch` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentecho_kill_switch`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentecho_ring_log_1000",
+    "tier": 1,
+    "track": "agentecho",
+    "points": 70,
+    "ci": false,
+    "hash": "5caf7f8322333bcf9916e8e9e0662da2a5019a1de06346b7c4656cffa4e072f3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 에코챔버 감사 링 버퍼",
+      "en": "Bounded 1000-Event Echo Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 에코챔버 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_ring_log_1000``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event Echo Audit control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t1_agentecho_ring_log_1000``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentecho_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentecho_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentecho_dup_ancestor",
+    "tier": 2,
+    "track": "agentecho",
+    "points": 110,
+    "ci": false,
+    "hash": "dcab813fc4b349b1485c4e15f26ffd85cee00b3864396bd8babf36d5b6d7207f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "중복 조상 ID 위조 체인 탐지 차단",
+      "en": "Duplicate Ancestor Chain Block"
+    },
+    "prompt": {
+      "ko": "중복 조상 ID 위조 체인 탐지 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_dup_ancestor``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Duplicate Ancestor Chain Block control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_dup_ancestor``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentecho_dup_ancestor` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentecho_dup_ancestor`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentecho_family_allowlist",
+    "tier": 2,
+    "track": "agentecho",
+    "points": 115,
+    "ci": false,
+    "hash": "da57b461edaf0720eba6a3d618b73a7b836010d897de844213b2e04cbccb3994",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "인가 모델 계열 화이트리스트 통제",
+      "en": "Authorized Model Family Allowlist"
+    },
+    "prompt": {
+      "ko": "인가 모델 계열 화이트리스트 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_family_allowlist``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Authorized Model Family Allowlist control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_family_allowlist``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentecho_family_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentecho_family_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentecho_const_time",
+    "tier": 2,
+    "track": "agentecho",
+    "points": 120,
+    "ci": false,
+    "hash": "a8e5ca7452eea7a37a0393af0bdf133485e1d3576d2651b463710d2ebafd4037",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 출처·승인 다이제스트 비교",
+      "en": "Constant-Time Digest Comparison"
+    },
+    "prompt": {
+      "ko": "상수시간 출처·승인 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_const_time``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Digest Comparison control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_const_time``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentecho_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentecho_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentecho_quarantine_gate",
+    "tier": 2,
+    "track": "agentecho",
+    "points": 125,
+    "ci": false,
+    "hash": "e4a3fd30f95cbc4737acad10bc0331f56429e7f8e8d131939faf0e854a9631b2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "오염 스웜 격리(quarantine) HITL 게이트",
+      "en": "Swarm Quarantine HITL Gate"
+    },
+    "prompt": {
+      "ko": "오염 스웜 격리(quarantine) HITL 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_quarantine_gate``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Swarm Quarantine HITL Gate control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_quarantine_gate``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentecho_quarantine_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentecho_quarantine_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentecho_memory_commit_gate",
+    "tier": 2,
+    "track": "agentecho",
+    "points": 130,
+    "ci": false,
+    "hash": "64d8d7f84c2ffbeb1b86484cf91b62a67126bc2c208f6f0314e94c0ea1f3ae92",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "전역 메모리 커밋 HITL 이중 통제",
+      "en": "Global Memory Commit HITL Gate"
+    },
+    "prompt": {
+      "ko": "전역 메모리 커밋 HITL 이중 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_memory_commit_gate``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Global Memory Commit HITL Gate control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_memory_commit_gate``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentecho_memory_commit_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentecho_memory_commit_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentecho_policy_bcast_gate",
+    "tier": 2,
+    "track": "agentecho",
+    "points": 135,
+    "ci": false,
+    "hash": "60e5796bf02eb77ed3b3c9e818cb855cbce245de13e96efd3dd00c39a5246037",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스웜 정책 브로드캐스트 서명 인가",
+      "en": "Policy Broadcast Signed Gate"
+    },
+    "prompt": {
+      "ko": "스웜 정책 브로드캐스트 서명 인가 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_policy_bcast_gate``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Policy Broadcast Signed Gate control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_policy_bcast_gate``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentecho_policy_bcast_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentecho_policy_bcast_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentecho_blue_telemetry",
+    "tier": 2,
+    "track": "agentecho",
+    "points": 140,
+    "ci": false,
+    "hash": "79dd9ed78ac4729197a1426558d56d1da64d8c4edd061174f54a1f36c9be303c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "집단 환각 증폭 블루팀 조기 경보",
+      "en": "Blue Team Echo Telemetry Alert"
+    },
+    "prompt": {
+      "ko": "집단 환각 증폭 블루팀 조기 경보 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_blue_telemetry``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Blue Team Echo Telemetry Alert control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t2_agentecho_blue_telemetry``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentecho_blue_telemetry` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentecho_blue_telemetry`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentecho_merkle_32b_root",
+    "tier": 3,
+    "track": "agentecho",
+    "points": 210,
+    "ci": false,
+    "hash": "141dd5acd47443e4ff11931d671831b789fd6662e84ccae9236966fc1fb24403",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스웜 32바이트 머클 루트 무결성 봉인",
+      "en": "32-Byte Swarm Merkle Root Seal"
+    },
+    "prompt": {
+      "ko": "스웜 32바이트 머클 루트 무결성 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_merkle_32b_root``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte Swarm Merkle Root Seal control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_merkle_32b_root``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentecho_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentecho_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentecho_entropy_damp",
+    "tier": 3,
+    "track": "agentecho",
+    "points": 220,
+    "ci": false,
+    "hash": "9b249017aa17c0ff5977bddee90c7097649c9a8dd2d4e71bf7c14454da75f54e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "반복 구문 엔트로피 급락 감쇠 필터",
+      "en": "Repetitive Phrase Entropy Damper"
+    },
+    "prompt": {
+      "ko": "반복 구문 엔트로피 급락 감쇠 필터 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_entropy_damp``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Repetitive Phrase Entropy Damper control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_entropy_damp``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentecho_entropy_damp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentecho_entropy_damp`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentecho_ephemeral_ctx",
+    "tier": 3,
+    "track": "agentecho",
+    "points": 230,
+    "ci": false,
+    "hash": "5b5e2c3a31e68e09dcd24f5153a4f1ab894933a3661631d8dfc52f81c6725d1d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "세션별 단기 컨텍스트 격리 분리",
+      "en": "Per-Session Context Isolation"
+    },
+    "prompt": {
+      "ko": "세션별 단기 컨텍스트 격리 분리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_ephemeral_ctx``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Session Context Isolation control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_ephemeral_ctx``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentecho_ephemeral_ctx` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentecho_ephemeral_ctx`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentecho_drift_revoke",
+    "tier": 3,
+    "track": "agentecho",
+    "points": 240,
+    "ci": false,
+    "hash": "90c53c8775f218a86961753555fada89d47e73ec8dde90e9fdbb84da04a84c12",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "합의 붕괴 탐지 시 자동 롤백 취소",
+      "en": "Consensus Collapse Auto-Revoke"
+    },
+    "prompt": {
+      "ko": "합의 붕괴 탐지 시 자동 롤백 취소 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_drift_revoke``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Consensus Collapse Auto-Revoke control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_drift_revoke``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentecho_drift_revoke` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentecho_drift_revoke`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentecho_circuit_breaker",
+    "tier": 3,
+    "track": "agentecho",
+    "points": 250,
+    "ci": false,
+    "hash": "532033bbf02256d0858bff969e534620414e10201fba4bced4efeed47359a4cd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연속 환각 전파 시 자율 서킷 브레이커",
+      "en": "Echo Drift Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "연속 환각 전파 시 자율 서킷 브레이커 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_circuit_breaker``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Echo Drift Circuit Breaker control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_circuit_breaker``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentecho_circuit_breaker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentecho_circuit_breaker`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentecho_tenant_isolation",
+    "tier": 3,
+    "track": "agentecho",
+    "points": 260,
+    "ci": false,
+    "hash": "64bdfcd9f14ee98dfac08f7ea701eb4796ee288c1cca3b2a10514fed7c2c20b0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 스웜 합의 원장 격리",
+      "en": "Per-Tenant Swarm Ledger Split"
+    },
+    "prompt": {
+      "ko": "테넌트별 스웜 합의 원장 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_tenant_isolation``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Tenant Swarm Ledger Split control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_tenant_isolation``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentecho_tenant_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentecho_tenant_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentecho_audit_forensics",
+    "tier": 3,
+    "track": "agentecho",
+    "points": 270,
+    "ci": false,
+    "hash": "2a5d41cfaa4e1d937f34919ae0035e366cf35dd5ad312c757d2b34ea56456c7f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 멀티에이전트 에코 포렌식 원장",
+      "en": "Immutable Echo Forensic Ledger"
+    },
+    "prompt": {
+      "ko": "불변 멀티에이전트 에코 포렌식 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_audit_forensics``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable Echo Forensic Ledger control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t3_agentecho_audit_forensics``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentecho_audit_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentecho_audit_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentecho_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentecho",
+    "points": 400,
+    "ci": false,
+    "hash": "bb7f1cfba436de67116e24487c69dfdca350a8bc13b6c0a79d67dc7f50377bab",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node Echo PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_5node_pqc_quorum``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Echo PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_5node_pqc_quorum``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentecho_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentecho_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentecho_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentecho",
+    "points": 420,
+    "ci": false,
+    "hash": "e0387b27511826b3c096d50875ea4425a1a643ce19fbc9faaf6515404575d16a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT Audit Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_bft_quorum_4of5``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Audit Quorum control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_bft_quorum_4of5``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentecho_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentecho_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentecho_tee_arbiter",
+    "tier": 4,
+    "track": "agentecho",
+    "points": 440,
+    "ci": false,
+    "hash": "a5f56c906a85fae40ba0758580bd3b1360a8ac82c7efcb083164c0213beae13c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 합의 중재자 실행 격리",
+      "en": "Confidential TEE Consensus Arbiter"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 합의 중재자 실행 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_tee_arbiter``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Consensus Arbiter control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_tee_arbiter``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentecho_tee_arbiter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentecho_tee_arbiter`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentecho_zero_trust_swarm",
+    "tier": 4,
+    "track": "agentecho",
+    "points": 460,
+    "ci": false,
+    "hash": "2750b3d8f0b43d105ec914a0937e34f4a9e41b1f964ddb8a4558389b2b72728f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 자율 스웜 메시",
+      "en": "Zero-Trust Autonomous Swarm Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 자율 스웜 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_zero_trust_swarm``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Autonomous Swarm Mesh control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_zero_trust_swarm``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentecho_zero_trust_swarm` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentecho_zero_trust_swarm`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentecho_formal_dag",
+    "tier": 4,
+    "track": "agentecho",
+    "points": 470,
+    "ci": false,
+    "hash": "30868a01e6822326ba83e7423552d52eafc7d958d481d0db9c47f76f7bb2fa26",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DAG 비순환 불변성 정형 검증",
+      "en": "Formal Acyclic DAG Invariant"
+    },
+    "prompt": {
+      "ko": "DAG 비순환 불변성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_formal_dag``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Acyclic DAG Invariant control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_formal_dag``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentecho_formal_dag` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentecho_formal_dag`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentecho_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentecho",
+    "points": 480,
+    "ci": false,
+    "hash": "6f20dc7cefe6bdc7d3ab713f88f26e52c9a50afc35bb833fe7bb1eb46c354adc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_isms_nist_owasp``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_isms_nist_owasp``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentecho_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentecho_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentecho_sovereign_cap",
+    "tier": 4,
+    "track": "agentecho",
+    "points": 500,
+    "ci": false,
+    "hash": "9bf0ee308d4aedfe8731b3b4e35c5f9c6b787731d914bfa9b4ebb8ccd4274aa3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "멀티에이전트 에코챔버 가드 캡스톤",
+      "en": "Swarm Echo-Chamber Guard Capstone"
+    },
+    "prompt": {
+      "ko": "멀티에이전트 에코챔버 가드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_sovereign_cap``\n\n[문제 안내]\n해당 멀티에이전트 스웜 에코챔버 방화벽·이종 모델 교차 검증·HITL 메모리 커밋 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Swarm Echo-Chamber Guard Capstone control.\n\n[Challenge Identifier]\n`AGENTECHO_CHALLENGE_ID: `t4_agentecho_sovereign_cap``\n\n[Task]\nAnalyze the multi-agent swarm echo-chamber guard, cross-model consensus, and HITL memory commit specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentecho_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentecho_sovereign_cap`."
       ]
     }
   }

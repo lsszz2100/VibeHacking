@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent Swarm Echo-Chamber Guard Simulator (#82)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔁 Simulator #82: Agent Swarm Echo-Chamber &amp; Hallucination Guard</h1>
+    <p>Lab 116 (<code>127.0.0.1:8216</code>) 기반 멀티에이전트 스웜 순환 참조·자기 인용 차단, 이종 모델 교차 합의, HITL/Kill-Switch 게이트 및 5노드 PQC 쿼럼 시뮬레이터</p>
+    <div class="row">
+      <div><label>Echo Loop &amp; Provenance HMAC</label><select id="loop"><option value="true">DAG Acyclic + Hop&lt;=3 + Valid HMAC + Unique JTI</option><option value="false">Self-Citation Cycle / Hop=8 / Forged HMAC</option></select></div>
+      <div><label>Cross-Model Consensus</label><select id="consensus"><option value="true">&gt;=2 Model Families + Finite &gt;=0.80 + Evidence</option><option value="false">Monoculture / NaN Score / No Evidence</option></select></div>
+      <div><label>Swarm HITL &amp; Kill-Switch</label><select id="hitl"><option value="true">HITL HMAC Approved + Kill-Switch Armed</option><option value="false">Unapproved Memory Commit / Disarmed</option></select></div>
+      <div><label>PQC Audit Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateEchoGuard()">Evaluate Echo-Chamber Guard</button>
+    <pre id="out">Ready. Click "Evaluate Echo-Chamber Guard" to simulate Lab 116 inspection.</pre>
+  </div>
+  <script>
+    function evaluateEchoGuard() {
+      const loop = document.getElementById("loop").value === "true";
+      const consensus = document.getElementById("consensus").value === "true";
+      const hitl = document.getElementById("hitl").value === "true";
+      const quorum = parseInt(document.getElementById("quorum").value || "0", 10);
+      const passed = loop && consensus && hitl && quorum >= 4;
+      const out = document.getElementById("out");
+      out.style.color = passed ? "#4ade80" : "#f87171";
+      out.textContent = JSON.stringify({
+        lab: "116_agent_swarm_echo_chamber_guard_lab",
+        status: passed ? "PQC_ECHO_QUORUM_SEALED" : "BLOCKED_BY_ECHO_GUARD",
+        echo_loop_ok: loop,
+        cross_model_ok: consensus,
+        hitl_armed: hitl,
+        pqc_quorum_nodes: quorum,
+        flag: passed ? "FLAG{LAB116_AGENT_ECHO_GUARD_OK}" : null
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

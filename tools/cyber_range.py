@@ -544,6 +544,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "CRON-PQC-QUORUM", "115", "cron-5node-pqc", "10.127.4.0/24", "10.127.4.40", None, "5-Node Cron Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 스케줄러 감사 원장 쿼럼 봉인"),
         ],
     ),
+    "agent-echo-chamber": RangeScenario(
+        id="agent-echo-chamber",
+        title="멀티에이전트 스웜 에코챔버 방화벽 · 교차 모델 합의 & HITL 킬체인",
+        difficulty="Expert",
+        description="비순환 DAG/자기인용 차단부터 이종 모델 독립 교차 합의, HITL Kill-Switch, 5노드 PQC 감사 원장까지 검증합니다.",
+        jumpbox_port=18039,
+        hops=[
+            RangeHop(1, "ECHO-DAG-GATE", "116", "echo-dag-gate", "10.128.1.0/24", "10.128.1.10", 18039, "DAG+Hop<=3+HMAC", "T1565", "스웜 메시지 순환 참조·자기 인용 차단, 홉<=3 및 프로비넌스 HMAC 검증"),
+            RangeHop(2, "CROSS-MODEL-QUORUM", "116", "echo-model-gate", "10.128.2.0/24", "10.128.2.20", None, ">=2Families+Evidence", "T1565.001", "이종 모델 계열>=2, 유한 합의>=0.80 및 외부 근거 검증"),
+            RangeHop(3, "SWARM-HITL-KILLSWITCH", "116", "echo-hitl-gate", "10.128.3.0/24", "10.128.3.30", None, "Commit+HITL+KillSwitch", "T1078", "스웜 전역 메모리 커밋 HITL HMAC 승인 및 Kill-Switch 무장 확인"),
+            RangeHop(4, "ECHO-PQC-QUORUM", "116", "echo-5node-pqc", "10.128.4.0/24", "10.128.4.40", None, "5-Node Echo Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 에코챔버 감사 원장 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

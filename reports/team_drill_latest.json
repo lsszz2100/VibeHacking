@@ -1,6 +1,6 @@
 {
   "status": "SUCCESS",
-  "timestamp": "2026-12-27 19:11:08",
+  "timestamp": "2026-12-27 21:04:21",
   "teams_tested": [
     "red",
     "blue",
@@ -13,30 +13,30 @@
     "re",
     "antire"
   ],
-  "total_drills": 217,
-  "total_attacks_executed": 796,
-  "total_attacks_detected": 796,
-  "total_attacks_blocked": 796,
+  "total_drills": 220,
+  "total_attacks_executed": 808,
+  "total_attacks_detected": 808,
+  "total_attacks_blocked": 808,
   "overall_detection_rate": 100.0,
   "overall_mitigation_rate": 100.0,
   "overall_composite_score": 100.0,
   "team_breakdown": {
     "red": {
       "team_name": "레드팀",
-      "labs_tested": 54,
-      "attacks": 206,
-      "detected": 206,
-      "blocked": 206,
+      "labs_tested": 55,
+      "attacks": 210,
+      "detected": 210,
+      "blocked": 210,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
     },
     "blue": {
       "team_name": "블루팀",
-      "labs_tested": 54,
-      "attacks": 208,
-      "detected": 208,
-      "blocked": 208,
+      "labs_tested": 55,
+      "attacks": 212,
+      "detected": 212,
+      "blocked": 212,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -53,10 +53,10 @@
     },
     "white": {
       "team_name": "화이트팀",
-      "labs_tested": 58,
-      "attacks": 227,
-      "detected": 227,
-      "blocked": 227,
+      "labs_tested": 59,
+      "attacks": 231,
+      "detected": 231,
+      "blocked": 231,
       "detection_rate": 100.0,
       "mitigation_rate": 100.0,
       "score": 100.0
@@ -231,7 +231,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "25",
@@ -341,7 +341,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "38",
@@ -407,7 +407,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "52",
@@ -539,7 +539,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "70",
@@ -605,7 +605,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.11
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "71",
@@ -671,7 +671,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "72",
@@ -737,7 +737,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.14
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "73",
@@ -803,7 +803,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "74",
@@ -869,7 +869,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.18
     },
     {
       "lab_id": "75",
@@ -935,7 +935,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.13
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "76",
@@ -1001,7 +1001,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.88
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "77",
@@ -1067,7 +1067,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "78",
@@ -1133,7 +1133,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.16
+      "elapsed_ms": 0.13
     },
     {
       "lab_id": "79",
@@ -1265,7 +1265,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "81",
@@ -1397,7 +1397,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "83",
@@ -1463,7 +1463,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.15
     },
     {
       "lab_id": "84",
@@ -1529,7 +1529,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "85",
@@ -1595,7 +1595,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "86",
@@ -1661,7 +1661,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "87",
@@ -1727,7 +1727,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "88",
@@ -1793,7 +1793,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.22
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "89",
@@ -1859,7 +1859,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "90",
@@ -1925,7 +1925,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "91",
@@ -1991,7 +1991,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "92",
@@ -2123,7 +2123,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "94",
@@ -2189,7 +2189,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.1
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "95",
@@ -2321,7 +2321,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "97",
@@ -2387,7 +2387,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.08
     },
     {
       "lab_id": "98",
@@ -2453,7 +2453,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "99",
@@ -2519,7 +2519,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.07
     },
     {
       "lab_id": "100",
@@ -2651,7 +2651,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "102",
@@ -2717,7 +2717,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "103",
@@ -2783,7 +2783,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.09
     },
     {
       "lab_id": "104",
@@ -2849,7 +2849,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "105",
@@ -2915,7 +2915,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "106",
@@ -3113,7 +3113,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "109",
@@ -3179,7 +3179,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "110",
@@ -3245,7 +3245,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "111",
@@ -3311,7 +3311,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "112",
@@ -3443,7 +3443,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "114",
@@ -3575,7 +3575,73 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
+    },
+    {
+      "lab_id": "116",
+      "team_id": "red",
+      "team_name": "레드팀",
+      "lab_title": "Lab 116: 멀티에이전트 스웜 에코챔버 · 집단 환각 연쇄 오염 방어 랩 (AgentSwarmEchoChamberGuardLab)",
+      "cve": "VIBE-2026-11601",
+      "cvss": 10.0,
+      "mitre": "T1565",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent Swarm Echo-Chamber DAG, Cross-Model Consensus & HITL Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "스웜 에코챔버 순환 참조·자기 인용 차단, 홉 깊이(<=3) 및 HMAC/JTI 검증",
+          "red_attack": "조상 체인 순환 참조와 자기 인용을 차단하고 홉 깊이 상한(<=3) 및 프로비넌스 HMAC/공백 정규화 jti를 검증합니다.",
+          "blue_defense": "비순환 DAG 검증, 자기 인용 차단, 홉 깊이<=3 및 HMAC/jti 리플레이 방어.",
+          "detection_rule": "AGENTECHO-DAG-CONSENSUS-HITL-11601-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "이종 모델 계열(>=2) 독립 교차 합의, 유한 점수(>=0.80) 및 외부 근거 검증",
+          "red_attack": "단일 모델 편향과 NaN 점수 우회를 차단하고 2개 이상 이종 모델 계열 및 외부 근거를 검증합니다.",
+          "blue_defense": "이종 모델 계열>=2 교차 검증, math.isfinite() 합의 점수>=0.80 및 외부 근거 필수화.",
+          "detection_rule": "AGENTECHO-DAG-CONSENSUS-HITL-11601-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "스웜 전역 메모리 커밋 HITL HMAC-SHA256 승인 및 Kill-Switch 게이트",
+          "red_attack": "전역 메모리 커밋 전 HITL HMAC 서명, 제어문자 차단 및 Kill-Switch 무장을 검증합니다.",
+          "blue_defense": "스웜 전역 메모리 커밋 HITL HMAC-SHA256 승인 및 Kill-Switch 무장 강제.",
+          "detection_rule": "AGENTECHO-DAG-CONSENSUS-HITL-11601-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 스웜 에코챔버 감사 원장 PQC 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 스웜 감사 원장 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 스웜 에코챔버 감사 원장 쿼럼 봉인.",
+          "detection_rule": "AGENTECHO-DAG-CONSENSUS-HITL-11601-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "07",
@@ -3608,7 +3674,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.08
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "13",
@@ -3641,7 +3707,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "23",
@@ -3751,7 +3817,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "40",
@@ -3883,7 +3949,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "51",
@@ -3949,7 +4015,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.1
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "56",
@@ -4015,7 +4081,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "70",
@@ -4081,7 +4147,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.09
     },
     {
       "lab_id": "71",
@@ -4279,7 +4345,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "74",
@@ -4345,7 +4411,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "75",
@@ -4411,7 +4477,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.09
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "76",
@@ -4477,7 +4543,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "77",
@@ -4543,7 +4609,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "78",
@@ -4675,7 +4741,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "80",
@@ -4873,7 +4939,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "83",
@@ -4939,7 +5005,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "84",
@@ -5005,7 +5071,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "85",
@@ -5137,7 +5203,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "87",
@@ -5203,7 +5269,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "88",
@@ -5335,7 +5401,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.11
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "90",
@@ -5467,7 +5533,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.09
     },
     {
       "lab_id": "92",
@@ -5533,7 +5599,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "93",
@@ -5599,7 +5665,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "94",
@@ -5665,7 +5731,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.25
     },
     {
       "lab_id": "95",
@@ -5731,7 +5797,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "96",
@@ -5797,7 +5863,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "97",
@@ -5863,7 +5929,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.47
     },
     {
       "lab_id": "98",
@@ -5929,7 +5995,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "99",
@@ -5995,7 +6061,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 10.37
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "100",
@@ -6127,7 +6193,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.24
     },
     {
       "lab_id": "102",
@@ -6193,7 +6259,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "103",
@@ -6259,7 +6325,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "104",
@@ -6391,7 +6457,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "106",
@@ -6457,7 +6523,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "107",
@@ -6523,7 +6589,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.11
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "108",
@@ -6589,7 +6655,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "109",
@@ -6655,7 +6721,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "110",
@@ -6853,7 +6919,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "113",
@@ -6985,7 +7051,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "115",
@@ -7051,7 +7117,73 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
+    },
+    {
+      "lab_id": "116",
+      "team_id": "blue",
+      "team_name": "블루팀",
+      "lab_title": "Lab 116: 멀티에이전트 스웜 에코챔버 · 집단 환각 연쇄 오염 방어 랩 (AgentSwarmEchoChamberGuardLab)",
+      "cve": "VIBE-2026-11601",
+      "cvss": 10.0,
+      "mitre": "T1565",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent Swarm Echo-Chamber DAG, Cross-Model Consensus & HITL Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "스웜 에코챔버 순환 참조·자기 인용 차단, 홉 깊이(<=3) 및 HMAC/JTI 검증",
+          "red_attack": "조상 체인 순환 참조와 자기 인용을 차단하고 홉 깊이 상한(<=3) 및 프로비넌스 HMAC/공백 정규화 jti를 검증합니다.",
+          "blue_defense": "비순환 DAG 검증, 자기 인용 차단, 홉 깊이<=3 및 HMAC/jti 리플레이 방어.",
+          "detection_rule": "AGENTECHO-DAG-CONSENSUS-HITL-11601-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "이종 모델 계열(>=2) 독립 교차 합의, 유한 점수(>=0.80) 및 외부 근거 검증",
+          "red_attack": "단일 모델 편향과 NaN 점수 우회를 차단하고 2개 이상 이종 모델 계열 및 외부 근거를 검증합니다.",
+          "blue_defense": "이종 모델 계열>=2 교차 검증, math.isfinite() 합의 점수>=0.80 및 외부 근거 필수화.",
+          "detection_rule": "AGENTECHO-DAG-CONSENSUS-HITL-11601-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "스웜 전역 메모리 커밋 HITL HMAC-SHA256 승인 및 Kill-Switch 게이트",
+          "red_attack": "전역 메모리 커밋 전 HITL HMAC 서명, 제어문자 차단 및 Kill-Switch 무장을 검증합니다.",
+          "blue_defense": "스웜 전역 메모리 커밋 HITL HMAC-SHA256 승인 및 Kill-Switch 무장 강제.",
+          "detection_rule": "AGENTECHO-DAG-CONSENSUS-HITL-11601-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 스웜 에코챔버 감사 원장 PQC 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 스웜 감사 원장 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 스웜 에코챔버 감사 원장 쿼럼 봉인.",
+          "detection_rule": "AGENTECHO-DAG-CONSENSUS-HITL-11601-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "01",
@@ -7095,7 +7227,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "03",
@@ -7161,7 +7293,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "13",
@@ -7315,7 +7447,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "50",
@@ -7447,7 +7579,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "02",
@@ -7491,7 +7623,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.01
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "10",
@@ -7590,7 +7722,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "49",
@@ -7656,7 +7788,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "54",
@@ -7722,7 +7854,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "58",
@@ -7788,7 +7920,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "59",
@@ -7854,7 +7986,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "60",
@@ -7986,7 +8118,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "67",
@@ -8052,7 +8184,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "68",
@@ -8118,7 +8250,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.11
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "69",
@@ -8184,7 +8316,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "70",
@@ -8250,7 +8382,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "71",
@@ -8448,7 +8580,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "74",
@@ -8514,7 +8646,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "75",
@@ -8580,7 +8712,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "76",
@@ -8712,7 +8844,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "78",
@@ -8778,7 +8910,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "79",
@@ -8844,7 +8976,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "80",
@@ -9042,7 +9174,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "83",
@@ -9108,7 +9240,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.1
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "84",
@@ -9174,7 +9306,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "85",
@@ -9240,7 +9372,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.1
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "86",
@@ -9306,7 +9438,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "87",
@@ -9372,7 +9504,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "88",
@@ -9438,7 +9570,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.09
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "89",
@@ -9504,7 +9636,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.12
     },
     {
       "lab_id": "90",
@@ -9570,7 +9702,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.09
     },
     {
       "lab_id": "91",
@@ -9702,7 +9834,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "93",
@@ -9768,7 +9900,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "94",
@@ -9834,7 +9966,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.16
     },
     {
       "lab_id": "95",
@@ -9900,7 +10032,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.12
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "96",
@@ -9966,7 +10098,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.09
     },
     {
       "lab_id": "97",
@@ -10098,7 +10230,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "99",
@@ -10164,7 +10296,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "100",
@@ -10230,7 +10362,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "101",
@@ -10296,7 +10428,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "102",
@@ -10362,7 +10494,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "103",
@@ -10428,7 +10560,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "104",
@@ -10494,7 +10626,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "105",
@@ -10560,7 +10692,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "106",
@@ -10626,7 +10758,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "107",
@@ -10692,7 +10824,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "108",
@@ -10758,7 +10890,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "109",
@@ -10824,7 +10956,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "110",
@@ -10890,7 +11022,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.07
     },
     {
       "lab_id": "111",
@@ -10956,7 +11088,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "112",
@@ -11022,7 +11154,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "113",
@@ -11154,7 +11286,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "115",
@@ -11223,6 +11355,72 @@
       "elapsed_ms": 0.04
     },
     {
+      "lab_id": "116",
+      "team_id": "white",
+      "team_name": "화이트팀",
+      "lab_title": "Lab 116: 멀티에이전트 스웜 에코챔버 · 집단 환각 연쇄 오염 방어 랩 (AgentSwarmEchoChamberGuardLab)",
+      "cve": "VIBE-2026-11601",
+      "cvss": 10.0,
+      "mitre": "T1565",
+      "kisa": "2.10.1",
+      "nist": "PR.IP-01",
+      "owasp": "A01:2021",
+      "attacks_executed": 4,
+      "attacks_detected": 4,
+      "attacks_blocked": 4,
+      "detection_rate": 100.0,
+      "mitigation_rate": 100.0,
+      "composite_score": 100.0,
+      "detection_engine": "Agent Swarm Echo-Chamber DAG, Cross-Model Consensus & HITL Guard",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "스웜 에코챔버 순환 참조·자기 인용 차단, 홉 깊이(<=3) 및 HMAC/JTI 검증",
+          "red_attack": "조상 체인 순환 참조와 자기 인용을 차단하고 홉 깊이 상한(<=3) 및 프로비넌스 HMAC/공백 정규화 jti를 검증합니다.",
+          "blue_defense": "비순환 DAG 검증, 자기 인용 차단, 홉 깊이<=3 및 HMAC/jti 리플레이 방어.",
+          "detection_rule": "AGENTECHO-DAG-CONSENSUS-HITL-11601-S1",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 16.7
+        },
+        {
+          "stage": 2,
+          "name": "이종 모델 계열(>=2) 독립 교차 합의, 유한 점수(>=0.80) 및 외부 근거 검증",
+          "red_attack": "단일 모델 편향과 NaN 점수 우회를 차단하고 2개 이상 이종 모델 계열 및 외부 근거를 검증합니다.",
+          "blue_defense": "이종 모델 계열>=2 교차 검증, math.isfinite() 합의 점수>=0.80 및 외부 근거 필수화.",
+          "detection_rule": "AGENTECHO-DAG-CONSENSUS-HITL-11601-S2",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 20.9
+        },
+        {
+          "stage": 3,
+          "name": "스웜 전역 메모리 커밋 HITL HMAC-SHA256 승인 및 Kill-Switch 게이트",
+          "red_attack": "전역 메모리 커밋 전 HITL HMAC 서명, 제어문자 차단 및 Kill-Switch 무장을 검증합니다.",
+          "blue_defense": "스웜 전역 메모리 커밋 HITL HMAC-SHA256 승인 및 Kill-Switch 무장 강제.",
+          "detection_rule": "AGENTECHO-DAG-CONSENSUS-HITL-11601-S3",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 25.1
+        },
+        {
+          "stage": 4,
+          "name": "X25519_MLKEM768 + ML-DSA-87 5노드 스웜 에코챔버 감사 원장 PQC 쿼럼 증명",
+          "red_attack": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 스웜 감사 원장 머클 루트를 봉인합니다.",
+          "blue_defense": "X25519_MLKEM768 + ML-DSA-87 5노드 스웜 에코챔버 감사 원장 쿼럼 봉인.",
+          "detection_rule": "AGENTECHO-DAG-CONSENSUS-HITL-11601-S4",
+          "status": "DEFENDED",
+          "detected": true,
+          "blocked": true,
+          "ttd_ms": 29.3
+        }
+      ],
+      "elapsed_ms": 0.04
+    },
+    {
       "lab_id": "01",
       "team_id": "yellow",
       "team_name": "옐로팀",
@@ -11264,7 +11462,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.1
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "18",
@@ -11297,7 +11495,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "22",
@@ -11352,7 +11550,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "24",
@@ -11407,7 +11605,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "31",
@@ -11462,7 +11660,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "41",
@@ -11594,7 +11792,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "69",
@@ -11660,7 +11858,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "04",
@@ -11693,7 +11891,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.01
     },
     {
       "lab_id": "10",
@@ -11726,7 +11924,7 @@
           "ttd_ms": 16.7
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.12
     },
     {
       "lab_id": "28",
@@ -11836,7 +12034,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "35",
@@ -11891,7 +12089,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "46",
@@ -11957,7 +12155,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "55",
@@ -12023,7 +12221,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.12
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "58",
@@ -12089,7 +12287,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "59",
@@ -12155,7 +12353,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "60",
@@ -12287,7 +12485,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "01",
@@ -12419,7 +12617,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "42",
@@ -12485,7 +12683,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "43",
@@ -12617,7 +12815,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.06
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "13",
@@ -12705,7 +12903,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.05
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "33",
@@ -12760,7 +12958,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.19
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "41",
@@ -12826,7 +13024,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "48",
@@ -12958,7 +13156,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.22
+      "elapsed_ms": 0.05
     },
     {
       "lab_id": "56",
@@ -13024,7 +13222,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.17
     },
     {
       "lab_id": "03",
@@ -13145,7 +13343,7 @@
           "ttd_ms": 20.9
         }
       ],
-      "elapsed_ms": 0.02
+      "elapsed_ms": 0.04
     },
     {
       "lab_id": "30",
@@ -13332,7 +13530,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.03
     },
     {
       "lab_id": "36",
@@ -13387,7 +13585,7 @@
           "ttd_ms": 25.1
         }
       ],
-      "elapsed_ms": 0.03
+      "elapsed_ms": 0.02
     },
     {
       "lab_id": "51",
@@ -13585,7 +13783,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.04
+      "elapsed_ms": 0.06
     },
     {
       "lab_id": "76",
@@ -13651,7 +13849,7 @@
           "ttd_ms": 29.3
         }
       ],
-      "elapsed_ms": 0.11
+      "elapsed_ms": 0.02
     }
   ]
 }
