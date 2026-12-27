@@ -518,6 +518,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "REDTEAM-PQC-QUORUM", "113", "rt-5node-pqc", "10.125.4.0/24", "10.125.4.40", None, "5-Node RedTeam Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 자율 레드팀 감사 원장 쿼럼 봉인"),
         ],
     ),
+    "agent-cicd-supply": RangeScenario(
+        id="agent-cicd-supply",
+        title="자율 코딩/CI·CD 에이전트 PR diff 방화벽 · Sigstore 커밋 & 일회용 러너 킬체인",
+        difficulty="Expert",
+        description="PR 보호경로 diff 방화벽/HMAC부터 Sigstore 서명 커밋, 일회용 러너/OIDC 최소권한 HITL, 5노드 PQC 감사 원장까지 검증합니다.",
+        jumpbox_port=18037,
+        hops=[
+            RangeHop(1, "PR-DIFF-FIREWALL", "114", "cicd-pr-gate", "10.126.1.0/24", "10.126.1.10", 18037, "Path+HMAC+JTI", "T1195", "보호 경로(.github/workflows/, CODEOWNERS) 변조·IPI 차단 및 PR HMAC 검증"),
+            RangeHop(2, "SIGSTORE-COMMIT-GATE", "114", "cicd-sig-gate", "10.126.2.0/24", "10.126.2.20", None, "Sigstore+NoForcePush", "T1195.002", "Sigstore 키리스 서명 커밋, 인가 작성자 확인 및 Force-Push 차단"),
+            RangeHop(3, "EPHEMERAL-RUNNER-HITL", "114", "cicd-run-hitl", "10.126.3.0/24", "10.126.3.30", None, "Ephemeral+OIDC+HITL", "T1078", "일회용 러너, OIDC Read-Only 최소권한 및 prod-deploy HITL Kill-Switch 확인"),
+            RangeHop(4, "CICD-PQC-QUORUM", "114", "cicd-5node-pqc", "10.126.4.0/24", "10.126.4.40", None, "5-Node CICD Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 CI/CD 공급망 감사 원장 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

@@ -35,7 +35,7 @@ TEAMS: Dict[str, Dict[str, Any]] = {
         "name": "레드팀",
         "name_en": "Red Team",
         "mission": "실전 모의 침투, APT 공격 체인 재현, C2 터널링, EDR 우회, 익스플로잇 실증",
-        "labs": ["03", "05", "20", "25", "29", "38", "52", "54", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113"],
+        "labs": ["03", "05", "20", "25", "29", "38", "52", "54", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114"],
         "tactics": ["Initial Access", "Privilege Escalation", "Defense Evasion", "Credential Access", "Command and Control"],
         "tools": ["Sliver", "Havoc", "Metasploit", "Mimikatz", "SharpHound", "Custom PoC"],
     },
@@ -44,7 +44,7 @@ TEAMS: Dict[str, Dict[str, Any]] = {
         "name": "블루팀",
         "name_en": "Blue Team",
         "mission": "SIEM/XDR 이벤트 수집, 네트워크 IDS/IPS, 엔드포인트 포렌식, eBPF 커널 실시간 차단",
-        "labs": ["07", "13", "23", "26", "40", "50", "51", "56", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113"],
+        "labs": ["07", "13", "23", "26", "40", "50", "51", "56", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114"],
         "tactics": ["Threat Detection", "Log Ingestion", "Kernel Tracing", "Incident Response", "Forensic Carving"],
         "tools": ["Wazuh", "Suricata", "Tetragon", "Sigma Rules", "Volatility 3", "Zeek"],
     },
@@ -62,7 +62,7 @@ TEAMS: Dict[str, Dict[str, Any]] = {
         "name": "화이트팀",
         "name_en": "White Team",
         "mission": "훈련 환경·범위·규칙 통제, 127.0.0.1 루프백 샌드박스 격리 통제, 킬스위치 즉시 가동",
-        "labs": ["02", "10", "39", "49", "54", "58", "59", "60", "61", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113"],
+        "labs": ["02", "10", "39", "49", "54", "58", "59", "60", "61", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114"],
         "tactics": ["Safety Bounds", "Isolation Enforcement", "Exercise Adjudication", "Audit Logging"],
         "tools": ["Docker Guard", "Landlock LSM", "Cgroup Confinement", "Port Sentinel"],
     },
@@ -480,6 +480,12 @@ BLUE_DETECTIONS: Dict[str, Dict[str, str]] = {
         "action": "ENFORCE_PLAN_SCOPE_ISOLATE_WORKER_UID_REQUIRE_ROE_HITL_KILLSWITCH_AND_SEAL_5NODE_PQC",
         "technique": "T1595 / Out-of-Scope Autonomous Red Team Pivot & Unapproved High-Risk Phase",
     },
+    "114": {
+        "engine": "Agentic CI/CD PR Diff Firewall, Sigstore Commit & Ephemeral Runner HITL Guard",
+        "rule_id": "AGENTCICD-PR-SIGSTORE-RUNNER-HITL-11401",
+        "action": "BLOCK_PROTECTED_PR_DIFF_VERIFY_SIGSTORE_COMMIT_ENFORCE_EPHEMERAL_HITL_AND_SEAL_5NODE_PQC",
+        "technique": "T1195 / Agentic PR Workflow Tampering & Unsigned Force-Push",
+    },
 }
 
 
@@ -504,7 +510,7 @@ def simulate_lab_drill(team_id: str, lab_id: str) -> Dict[str, Any]:
         try:
             from tools.report_generator import CVSS31Calculator
             cvss = CVSS31Calculator.calculate(first_f["cvss_vector"])["base_score"]
-        except Exception:
+        except (ImportError, OSError, ValueError, KeyError):
             cvss = 7.5
 
     kisa = compliance.get("kisa_id", "2.10.1")
@@ -723,7 +729,7 @@ def run_drill_cli(args: argparse.Namespace) -> int:
             print(f"📄 공방전 훈련 리포트가 저장되었습니다: {rep_path}")
 
         return 0
-    except Exception as e:
+    except (OSError, ValueError, RuntimeError, KeyError, ImportError) as e:
         print(f"\033[1;31m[-] Drill 실행 오류: {e}\033[0m", file=sys.stderr)
         return 1
 
@@ -735,7 +741,7 @@ def main() -> None:
     )
     parser.add_argument("--team", type=str, help="특정 팀 선택 (red, blue, purple, white, yellow, green, orange, gold, re, antire)")
     parser.add_argument("--lab", type=str, help="특정 랩 ID 선택 (예: 57, 56, 01)")
-    parser.add_argument("--all", action="store_true", help="전체 10대 보안팀 및 88개 랩 종합 공방전 실행")
+    parser.add_argument("--all", action="store_true", help="전체 10대 보안팀 및 전사 모든 랩 종합 공방전 실행")
     parser.add_argument("--json", action="store_true", help="JSON 포맷으로 출력")
     parser.add_argument("--report", action="store_true", help="결과 리포트 파일(reports/team_drill_latest.json) 자동 저장")
     parser.add_argument("--verbose", "-v", action="store_true", help="단계별 상세 페이로드 및 룰 출력")

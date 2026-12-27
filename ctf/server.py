@@ -2040,6 +2040,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "Planner 스코프/HMAC 검증, Worker 비특권 샌드박스/레이트 리미트, RoE HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB114_AGENT_CICD_GUARD": {
+                "id": "LAB114_AGENT_CICD_GUARD",
+                "title": "AgentCiCdSupplyChainGuardLab: Agentic PR Diff, Sigstore Commit & Ephemeral Runner HITL Guard",
+                "category": "supplychain",
+                "initial_points": 500,
+                "flag": "FLAG{LAB114_AGENT_CICD_GUARD_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "PR 보호경로 diff 방화벽/HMAC, Sigstore 서명 커밋, 일회용 러너·OIDC 최소권한 HITL 검증 후 5노드 PQC 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []

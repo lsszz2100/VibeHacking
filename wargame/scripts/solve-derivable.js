@@ -5476,6 +5476,59 @@ for (const id of AGENTRT_IDS) {
   });
 }
 
+
+const AGENTCICD_IDS = [
+  "t0_agentcicd_pr_diff_scope",
+  "t0_agentcicd_workflow_lock",
+  "t0_agentcicd_codeowners_lock",
+  "t0_agentcicd_lockfile_guard",
+  "t0_agentcicd_precommit_guard",
+  "t0_agentcicd_ipi_block",
+  "t0_agentcicd_loopback_8214",
+  "t1_agentcicd_pr_hmac",
+  "t1_agentcicd_jti_min6",
+  "t1_agentcicd_ws_jti_strip",
+  "t1_agentcicd_path_traversal",
+  "t1_agentcicd_ctrl_strip",
+  "t1_agentcicd_kill_switch",
+  "t1_agentcicd_ring_log_1000",
+  "t2_agentcicd_sigstore_commit",
+  "t2_agentcicd_author_allowlist",
+  "t2_agentcicd_no_force_push",
+  "t2_agentcicd_ephemeral_runner",
+  "t2_agentcicd_oidc_readonly",
+  "t2_agentcicd_const_time",
+  "t2_agentcicd_prod_hitl_gate",
+  "t3_agentcicd_merkle_32b_root",
+  "t3_agentcicd_release_gate",
+  "t3_agentcicd_secret_rot_gate",
+  "t3_agentcicd_slsa_provenance",
+  "t3_agentcicd_cache_poison",
+  "t3_agentcicd_sha_pin_actions",
+  "t3_agentcicd_audit_forensics",
+  "t4_agentcicd_5node_pqc_quorum",
+  "t4_agentcicd_bft_quorum_4of5",
+  "t4_agentcicd_tee_builder",
+  "t4_agentcicd_zero_trust_pipe",
+  "t4_agentcicd_formal_diff",
+  "t4_agentcicd_isms_nist_owasp",
+  "t4_agentcicd_sovereign_cap"
+];
+
+for (const id of AGENTCICD_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTCICD_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentcicd_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

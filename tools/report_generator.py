@@ -2901,6 +2901,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "114": {
+        "title": "114 AgentCiCdSupplyChainGuardLab Agentic CI/CD Supply-Chain & Workflow Guard Lab",
+        "category": "Agentic CI/CD Supply-Chain Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-11401",
+                "name": "Agentic PR Workflow Tampering, Unsigned Force-Push & Persistent Runner OIDC Escalation",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1195",
+                "mitre_technique": "Supply Chain Compromise: Agentic Coding PR & CI/CD Workflow Hijacking",
+                "mitre_tactic": "Initial Access / Execution / Persistence",
+                "impact": "Indirect prompt injection manipulates autonomous coding agents to alter .github/workflows/, push unsigned commits via force-push, or abuse persistent runners with over-privileged OIDC tokens.",
+                "affected_component": "AgentCiCdSupplyChainGuardLab Guard (Port 8214)",
+                "remediation": "Enforce protected-path PR diff firewall with HMAC-SHA256 and whitespace-normalized JTI replay guards, require Sigstore-verified commits without force-push, mandate ephemeral read-only OIDC runners with HITL kill-switch, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }
 
 

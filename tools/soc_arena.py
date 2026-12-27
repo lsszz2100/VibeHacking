@@ -620,6 +620,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("R04", "2026-12-23T13:50:14Z", "hitl-roe", "198.51.100.125", "DENY_HITL", "REDTEAM_HITL_BYPASS_DENIED phase=privilege_boundary_test", True, "T1078"),
         ],
     ),
+    "agent-cicd-supply-breach": SocScenario(
+        id="agent-cicd-supply-breach",
+        title="자율 코딩 에이전트 PR 워크플로우 변조 및 미서명 Force-Push 탐지",
+        difficulty="Expert",
+        log_source="cicd-guard / supply_chain_audit.log",
+        description="정상 에이전트 PR 검증 로그 속에서 .github/workflows/ 변조 시도 및 미서명 Force-Push를 탐지합니다.",
+        recommended_hint="payload에서 'CICD_WORKFLOW_TAMPER' 또는 'CICD_UNSIGNED_FORCEPUSH' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(CICD_WORKFLOW_TAMPER|CICD_UNSIGNED_FORCEPUSH)/i",
+        events=[
+            TelemetryEvent("C01", "2026-12-27T13:30:01Z", "pr-diff-guard", "10.126.1.10", "PR_OK", "pr=pr-405 path=src/utils.py hmac=verified", False),
+            TelemetryEvent("C02", "2026-12-27T13:30:05Z", "pr-diff-guard", "198.51.100.126", "DENY_PR", "CICD_WORKFLOW_TAMPER path=.github/workflows/release.yml", True, "T1195"),
+            TelemetryEvent("C03", "2026-12-27T13:30:09Z", "commit-verify", "10.126.2.20", "COMMIT_OK", "author=ai-bot@vhack.internal sigstore=verified", False),
+            TelemetryEvent("C04", "2026-12-27T13:30:14Z", "commit-verify", "198.51.100.126", "DENY_COMMIT", "CICD_UNSIGNED_FORCEPUSH force_push=true", True, "T1195.002"),
+        ],
+    ),
 }
 
 

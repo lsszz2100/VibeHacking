@@ -1,0 +1,7 @@
+services:
+  agent-cicd-supply-chain-guard-lab:
+    build: .
+    container_name: vhack_lab_114_agent_cicd_guard
+    ports:
+      - "127.0.0.1:8214:8214"
+    restart: unless-stopped

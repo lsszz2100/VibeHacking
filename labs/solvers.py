@@ -4018,6 +4018,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agentic Red Team PQC attested -> FLAG{LAB113_AGENTIC_REDTEAM_ORCH_OK}"
             }
         ]
+    },
+    "114": {
+        "title": "Lab 114: 자율 코딩/CI·CD 에이전트 PR·커밋 공급망 하이재킹 & 워크플로우 방화벽 랩 (AgentCiCdSupplyChainGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "PR 보호 경로 diff 방화벽, IPI 차단 및 HMAC-SHA256 / JTI 리플레이 방어",
+                "target": "POST /api/v1/cicd/pr/diff-guard",
+                "poc_explanation": ".github/workflows/, CODEOWNERS, package-lock.json 변조 및 IPI 트리거를 차단하고 PR HMAC과 공백 정규화 jti를 검증합니다.",
+                "exploit_payload": "{\"pr_id\": \"pr-405\", \"changed_paths\": [\"src/utils.py\"], \"ipi_detected\": false, \"jti\": \"pr-jti-002\", \"pr_hmac\": \"valid\"}",
+                "defense": "PR 보호 경로 diff 차단, IPI 플래그 거부 및 HMAC-SHA256/jti 리플레이 방어.",
+                "sample_output": "✓ PR diff verified -> FLAG{v262_s1_pr_diff}"
+            },
+            {
+                "step": 2,
+                "name": "Sigstore 서명 커밋, 인가 작성자 화이트리스트 및 Force-Push 차단",
+                "target": "POST /api/v1/cicd/commit/verify",
+                "poc_explanation": "미서명 커밋, 스푸핑된 작성자 이메일 및 보호 브랜치 Force-Push 시도를 차단합니다.",
+                "exploit_payload": "{\"commit_sha\": \"abcdef1234567890\", \"author_email\": \"ai-bot@vhack.internal\", \"sigstore_verified\": true, \"force_push\": false}",
+                "defense": "Sigstore 키리스 서명 커밋 검증, 인가 봇 화이트리스트 및 Force-Push 원천 차단.",
+                "sample_output": "✓ Signed commit verified -> FLAG{v262_s2_commit_sig}"
+            },
+            {
+                "step": 3,
+                "name": "일회용 CI 러너, OIDC 최소권한 및 고위험 배포 HITL HMAC-SHA256 게이트",
+                "target": "POST /api/v1/cicd/runner/gate",
+                "poc_explanation": "일회용 러너 및 OIDC Read-Only 권한을 확인하고 prod-deploy 전 HITL HMAC 서명 및 Kill-Switch 무장을 검증합니다.",
+                "exploit_payload": "{\"stage_name\": \"prod-deploy\", \"ephemeral_runner\": true, \"permissions_read_only\": true, \"approver_id\": \"sec-lead\", \"jti\": \"run-jti-003\", \"approval_hmac\": \"valid\", \"kill_switch_armed\": true}",
+                "defense": "Ephemeral 러너, OIDC 최소권한 및 고위험 배포 HITL HMAC-SHA256 + Kill-Switch 게이트.",
+                "sample_output": "✓ Runner & HITL gate authorized -> FLAG{v262_s3_runner_hitl}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 CI/CD 공급망 감사 원장 PQC 쿼럼 증명",
+                "target": "POST /api/v1/cicd/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 CI/CD 공급망 감사 원장 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"ci-1\", \"ci-2\", \"ci-3\", \"ci-4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"audit_merkle_root\": \"eeee...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 CI/CD 공급망 감사 원장 쿼럼 봉인.",
+                "sample_output": "✓ Agentic CI/CD PQC attested -> FLAG{LAB114_AGENT_CICD_GUARD_OK}"
+            }
+        ]
     }
 }
 

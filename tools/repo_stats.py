@@ -21,7 +21,7 @@ def collect_repo_stats(repo_root: Path | None = None) -> Dict[str, Any]:
     try:
         import vhack
         version = getattr(vhack, "VERSION", version)
-    except Exception:
+    except (ImportError, OSError, SyntaxError, AttributeError, ValueError):
         vhack_file = root / "vhack.py"
         if vhack_file.exists():
             m = re.search(
@@ -60,7 +60,7 @@ def collect_repo_stats(repo_root: Path | None = None) -> Dict[str, Any]:
         _, tracks, challenges = load_wargame_db()
         tracks_count = len(tracks)
         challenges_count = len(challenges)
-    except Exception:
+    except (ImportError, OSError, ValueError, RuntimeError):
         chall_js = root / "wargame" / "assets" / "challenges.js"
         if chall_js.exists():
             txt = chall_js.read_text(encoding="utf-8", errors="ignore")

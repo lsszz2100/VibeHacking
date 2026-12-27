@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -221,7 +222,7 @@ def broadcast_discord_webhook(webhook_url: str) -> bool:
         with urllib.request.urlopen(req, timeout=10) as resp:
             print(f"[+] Discord broadcast sent successfully (HTTP {resp.status})")
             return resp.status in (200, 204)
-    except Exception as e:
+    except (urllib.error.URLError, OSError, ValueError) as e:
         print(f"[-] Discord broadcast failed: {e}")
         return False
 

@@ -29,7 +29,7 @@ try:
     from vhack import LABS, VERSION as REPO_VERSION
 except ImportError:
     LABS = {}
-    REPO_VERSION = "2.61.0"
+    REPO_VERSION = "2.62.0"
 
 app = FastAPI(title="VibeHacking Unified Portal", version=REPO_VERSION)
 logger = logging.getLogger("vhack.portal")
@@ -128,7 +128,7 @@ LAB_CATEGORIES: Dict[str, str] = {
     "80": "confidential", "81": "ai", "82": "ai", "83": "zerotrust", "84": "ai", "85": "crypto",
     "86": "confidential", "87": "supplychain", "88": "zerotrust", "89": "endpoint", "90": "ai", "91": "ai", "92": "supplychain", "93": "dfir",
     "94": "ai", "95": "confidential", "96": "zerotrust", "97": "ai",
-    "98": "confidential", "99": "zerotrust", "100": "zerotrust", "101": "ai", "102": "zerotrust", "103": "ai", "104": "zerotrust", "105": "ai", "106": "confidential", "107": "ai", "108": "ai", "109": "ai", "110": "ai", "111": "ai", "112": "ai", "113": "ai",
+    "98": "confidential", "99": "zerotrust", "100": "zerotrust", "101": "ai", "102": "zerotrust", "103": "ai", "104": "zerotrust", "105": "ai", "106": "confidential", "107": "ai", "108": "ai", "109": "ai", "110": "ai", "111": "ai", "112": "ai", "113": "ai", "114": "supplychain",
 }
 
 
@@ -215,7 +215,7 @@ def _run_batch_compose(req: BatchLabRequest, compose_args: List[str], missing_ms
         try:
             proc = subprocess.run(["docker", "compose", *compose_args], cwd=str(target_dir), capture_output=True, text=True, timeout=30)
             results[lid] = {"status": "success" if proc.returncode == 0 else "error"}
-        except Exception:
+        except (OSError, ValueError, subprocess.SubprocessError):
             logger.exception("Batch docker compose failed for lab %s", lid)
             results[lid] = {"status": "error", "error": "Docker compose execution failed"}
     return {"status": "completed", "targeted_count": len(target_ids), "results": results}
@@ -244,7 +244,7 @@ def _run_single_compose(lab_id: str, compose_args: List[str], missing_msg: str) 
             "stdout": proc.stdout,
             "stderr": proc.stderr,
         }
-    except Exception:
+    except (OSError, ValueError, subprocess.SubprocessError):
         logger.exception("Single docker compose failed for lab %s", lab_id)
         return {"status": "error", "error": "Docker compose execution failed"}
 
@@ -289,7 +289,7 @@ def test_lab(lab_id: str):
             "output": proc.stdout or proc.stderr,
             "success": (proc.returncode == 0),
         }
-    except Exception:
+    except (OSError, ValueError, subprocess.SubprocessError):
         logger.exception("Lab test execution failed for lab %s", lab_id)
         return {"status": "error", "error": "Lab test execution failed", "success": False}
 
@@ -311,7 +311,7 @@ def get_lab_logs(lab_id: str, tail: int = 100):
         proc = subprocess.run(cmd, cwd=str(target_dir), capture_output=True, text=True, timeout=10)
         logs = proc.stdout or proc.stderr or "[No logs available yet]"
         return {"status": "success", "logs": logs}
-    except Exception:
+    except (OSError, ValueError, subprocess.SubprocessError):
         logger.exception("Failed to fetch docker logs for lab_id=%s", lab_id)
         return {"status": "error", "logs": "[ERROR] Failed to fetch docker logs"}
 
@@ -352,11 +352,16 @@ DANGEROUS_REGEXES = [
     re.compile(r"\b(perl|ruby|node)\s+-e\s+.*(system|exec|spawn|child_process|unlink|rmdir)", re.IGNORECASE),
     re.compile(r"\bphp\s+-r\s+.*(system|exec|shell_exec|passthru|proc_open)", re.IGNORECASE),
     re.compile(r"\bfind\s+/\s+.*-exec\s+(rm|sh|bash|chmod|chown)\b", re.IGNORECASE),
+    re.compile(r"\b(g?awk|mawk)\s+.*system\s*\(", re.IGNORECASE),
+    re.compile(r"\bxargs\s+.*(rm|sh|bash|python3?|perl|ruby|nc)\b", re.IGNORECASE),
+    re.compile(r"\benv\s+.*(sh|bash|python3?|perl)\b", re.IGNORECASE),
 ]
 
 
 def is_dangerous_command(cmd: str) -> Optional[str]:
     """잠재적으로 시스템을 파괴하거나 탈취할 수 있는 위험 명령어 패턴 검증"""
+    if "\x00" in cmd or "\r" in cmd:
+        return "control character in command"
     norm_cmd = cmd.strip()
     if len(norm_cmd) > 512:
         return "command exceeds 512-byte safety limit"
@@ -404,7 +409,7 @@ def exec_in_lab(lab_id: str, req: ExecRequest):
         }
     except subprocess.TimeoutExpired:
         return {"status": "timeout", "output": "Command timed out after 10s"}
-    except Exception:
+    except (OSError, ValueError, subprocess.SubprocessError):
         logger.exception("Lab command execution error for lab_id=%s", lab_id)
         return {"status": "error", "output": "Execution error occurred"}
 
@@ -421,7 +426,7 @@ def get_lab_solution(lab_id: str, step: int = 1):
         return res
     except HTTPException:
         raise
-    except Exception:
+    except (ImportError, OSError, ValueError, RuntimeError, KeyError, TypeError):
         logger.exception("Failed to solve lab_id=%s step=%s", lab_id, safe_step)
         raise HTTPException(status_code=500, detail="Failed to retrieve lab solution")
 
@@ -447,7 +452,7 @@ def get_teams_catalog():
             "total_teams": len(team_list),
             "teams": team_list,
         }
-    except Exception:
+    except (ImportError, OSError, ValueError, KeyError, TypeError):
         logger.exception("Failed to load teams catalog")
         raise HTTPException(status_code=500, detail="Failed to load teams catalog")
 
@@ -489,7 +494,7 @@ def get_team_labs_status(team_id: str):
         }
     except HTTPException:
         raise
-    except Exception:
+    except (ImportError, OSError, ValueError, KeyError, TypeError):
         logger.exception("Failed to get team labs status for team_id=%s", team_id)
         raise HTTPException(status_code=500, detail="Failed to load team labs status")
 
@@ -510,7 +515,7 @@ def get_compliance_summary():
             "kisa_mapped_count": len(stats.get("kisa_counts", {})),
             "nist_mapped_count": len(stats.get("nist_csf_counts", {})),
         }
-    except Exception:
+    except (ImportError, OSError, ValueError, KeyError, TypeError):
         logger.exception("Failed to compute compliance summary")
         raise HTTPException(status_code=500, detail="Failed to generate compliance summary")
 
@@ -543,7 +548,7 @@ def download_compliance_report(format: str = "html"):
             "Content-Disposition": f"attachment; filename=vibe_hacking_v{REPO_VERSION}_enterprise_audit.{ext}",
         }
         return Response(content=content, media_type=media_type, headers=sec_headers)
-    except Exception:
+    except (ImportError, OSError, ValueError, KeyError, TypeError, AttributeError):
         logger.exception("Failed to generate compliance report format=%s", fmt)
         raise HTTPException(status_code=500, detail="Failed to generate compliance report")
 
@@ -562,7 +567,7 @@ def run_team_drill_api(req: DrillRequest = DrillRequest()):
         return res
     except ValueError as ve:
         raise HTTPException(status_code=400, detail=str(ve))
-    except Exception:
+    except (ImportError, OSError, RuntimeError, KeyError, TypeError):
         logger.exception("Drill execution error")
         raise HTTPException(status_code=500, detail="Drill execution failed")
 
@@ -584,7 +589,7 @@ def get_agent_eval_benchmark():
             from tools.agent_eval_bench import run_comparator, export_reports
             data = run_comparator(target="all", wargame_samples=15, lab_samples=5)
             export_reports(data, report_json_path, report_md_path)
-        except Exception:
+        except (ImportError, OSError, ValueError, RuntimeError):
             logger.exception("Failed to generate agent-eval benchmark")
             raise HTTPException(status_code=500, detail="Failed to generate benchmark")
 
@@ -607,7 +612,7 @@ def get_agent_eval_benchmark():
             "benchmark": norm_benchmark,
             "markdown": md_text
         }
-    except Exception:
+    except (OSError, ValueError, json.JSONDecodeError, TypeError):
         logger.exception("Failed to read agent-eval benchmark report")
         raise HTTPException(status_code=500, detail="Failed to read benchmark report")
 
@@ -635,7 +640,7 @@ def run_agent_eval_benchmark(req: AgentBenchmarkRequest = AgentBenchmarkRequest(
             "message": f"Successfully evaluated {len(leaderboard)} models on target '{req.target}'",
             "leaderboard": leaderboard
         }
-    except Exception:
+    except (ImportError, OSError, ValueError, RuntimeError, TypeError):
         logger.exception("Benchmark execution failed for target=%s", req.target)
         raise HTTPException(status_code=500, detail="Benchmark execution failed")
 
@@ -710,53 +715,53 @@ def get_arena_overview():
     }
 
 
+def _execute_arena_action(action_label: str, fn):
+    """Execute a 4-arena action with unified ValueError -> 400 and CWE-209-safe 500 handling."""
+    try:
+        return fn()
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except (ImportError, OSError, RuntimeError, KeyError, TypeError, json.JSONDecodeError):
+        logger.exception("%s failed", action_label)
+        raise HTTPException(status_code=500, detail=f"{action_label} failed")
+
+
 @app.post("/api/arena/duel")
 def trigger_arena_duel(req: ArenaDuelRequest = ArenaDuelRequest()):
     """Red vs Blue 3라운드 AI 공방 대결 실행 및 타임라인 리플레이 반환"""
     from tools.ai_duel_arena import run_ai_duel
-    try:
-        duel = run_ai_duel(red_id=req.red_id, blue_id=req.blue_id, target_id=req.target_id)
-        return {"status": "success", "duel": duel}
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
-    except Exception:
-        logger.exception("Arena duel execution failed")
-        raise HTTPException(status_code=500, detail="Arena duel execution failed")
+    return _execute_arena_action(
+        "Arena duel execution",
+        lambda: {"status": "success", "duel": run_ai_duel(red_id=req.red_id, blue_id=req.blue_id, target_id=req.target_id)},
+    )
 
 
 @app.post("/api/arena/soc/eval")
 def evaluate_arena_soc(req: SocEvalRequest):
     """웹 포털에서 실시간 SOC 탐지 룰 TP/FP/FN/F1 채점 실행"""
     from tools.soc_arena import evaluate_soc_rule
-    try:
-        result = evaluate_soc_rule(req.scenario_id, req.rule)
-        return {"status": "success", "result": result}
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
-    except Exception:
-        logger.exception("SOC evaluation failed")
-        raise HTTPException(status_code=500, detail="SOC evaluation failed")
+    return _execute_arena_action(
+        "SOC evaluation",
+        lambda: {"status": "success", "result": evaluate_soc_rule(req.scenario_id, req.rule)},
+    )
 
 
 @app.post("/api/arena/patch/verify")
 def verify_arena_patch(req: PatchVerifyRequest):
     """웹 포털에서 라이브 시큐어 코딩 패치 기능/익스플로잇 차단 검증"""
     from tools.patch_arena import verify_patch
-    try:
-        result = verify_patch(req.chall_id, req.code)
-        return {"status": "success", "result": result}
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
-    except Exception:
-        logger.exception("Patch verification failed")
-        raise HTTPException(status_code=500, detail="Patch verification failed")
+    return _execute_arena_action(
+        "Patch verification",
+        lambda: {"status": "success", "result": verify_patch(req.chall_id, req.code)},
+    )
 
 
 @app.get("/api/arena/range/{range_id}")
 def get_arena_range_topology(range_id: str):
     """다중 홉 Cyber Range 토폴로지 및 홉 상세 반환 (플래그 미노출)"""
     from tools.cyber_range import validate_range_id, render_topology_ascii
-    try:
+
+    def _build_topology():
         sc = validate_range_id(range_id)
         return {
             "status": "success",
@@ -778,25 +783,18 @@ def get_arena_range_topology(range_id: str):
                 for h in sc.hops
             ],
         }
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
-    except Exception:
-        logger.exception("Failed to get arena range topology for range_id=%s", range_id)
-        raise HTTPException(status_code=500, detail="Failed to retrieve arena range topology")
+
+    return _execute_arena_action("Failed to retrieve arena range topology", _build_topology)
 
 
 @app.post("/api/arena/range/submit")
 def submit_arena_range_flag(req: RangeSubmitRequest):
     """Cyber Range 홉별 피벗 플래그 검증 및 진행도 갱신"""
     from tools.cyber_range import submit_hop_flag
-    try:
-        result = submit_hop_flag(req.range_id, req.hop, req.flag)
-        return {"status": "success", "result": result}
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
-    except Exception:
-        logger.exception("Failed to submit arena range flag for range_id=%s", req.range_id)
-        raise HTTPException(status_code=500, detail="Failed to submit arena range flag")
+    return _execute_arena_action(
+        "Failed to submit arena range flag",
+        lambda: {"status": "success", "result": submit_hop_flag(req.range_id, req.hop, req.flag)},
+    )
 
 
 @app.get("/api/simulators")

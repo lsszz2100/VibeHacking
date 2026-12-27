@@ -1063,6 +1063,14 @@ const TRACKS = [
     "en": "Agentic Red Team Guard",
     "desc_ko": "자율 멀티에이전트 레드팀 Planner 스코프 가드, Worker 컨테이너 샌드박스, RoE-바인딩 HITL 게이트 & 5노드 PQC 쿼럼.",
     "desc_en": "Autonomous multi-agent red team planner scope guard, worker container sandbox, RoE-bound HITL gate, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentcicd",
+    "icon": "🛡️",
+    "ko": "자율 CI/CD 공급망 보안",
+    "en": "Agentic CI/CD Guard",
+    "desc_ko": "자율 코딩 에이전트 PR 보호경로 diff 방화벽, Sigstore 커밋 서명, 일회용 러너·OIDC 최소권한 HITL 게이트 & 5노드 PQC 쿼럼.",
+    "desc_en": "Agentic coding PR protected-path diff firewall, Sigstore commit verification, ephemeral runner OIDC HITL gate, and 5-node PQC quorum."
   }
 ];
 
@@ -119743,6 +119751,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentrt_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentcicd_pr_diff_scope",
+    "tier": 0,
+    "track": "agentcicd",
+    "points": 15,
+    "ci": false,
+    "hash": "df7463e5ce00018b52c9a44158ede7424ab94a72285f03f0264200e261bc7326",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 PR diff 보호 경로 탐지 아키텍처",
+      "en": "Agent PR Diff Protected Path Scope"
+    },
+    "prompt": {
+      "ko": "자율 PR diff 보호 경로 탐지 아키텍처 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_pr_diff_scope``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent PR Diff Protected Path Scope control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_pr_diff_scope``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcicd_pr_diff_scope` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcicd_pr_diff_scope`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentcicd_workflow_lock",
+    "tier": 0,
+    "track": "agentcicd",
+    "points": 20,
+    "ci": false,
+    "hash": "90694c063cef55c3ad43f922d6da693fe2778eae9f868ffd4727d39af7fcd889",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": ".github/workflows/ 무단 변조 차단",
+      "en": ".github/workflows/ Tamper Block"
+    },
+    "prompt": {
+      "ko": ".github/workflows/ 무단 변조 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_workflow_lock``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify .github/workflows/ Tamper Block control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_workflow_lock``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcicd_workflow_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcicd_workflow_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentcicd_codeowners_lock",
+    "tier": 0,
+    "track": "agentcicd",
+    "points": 20,
+    "ci": false,
+    "hash": "02b2e830100cb7abe71df348841f4ef27ea9f81ce46c6101dd8b6ae0ca8e1c21",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CODEOWNERS 임의 수정 차단",
+      "en": "CODEOWNERS Modification Block"
+    },
+    "prompt": {
+      "ko": "CODEOWNERS 임의 수정 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_codeowners_lock``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify CODEOWNERS Modification Block control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_codeowners_lock``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcicd_codeowners_lock` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcicd_codeowners_lock`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentcicd_lockfile_guard",
+    "tier": 0,
+    "track": "agentcicd",
+    "points": 25,
+    "ci": false,
+    "hash": "f204c69ebdefa7b7818658a29c2fed40f82751da603078ba331eb646f43be30d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "package-lock.json 의존성 주입 차단",
+      "en": "Lockfile Dependency Poison Guard"
+    },
+    "prompt": {
+      "ko": "package-lock.json 의존성 주입 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_lockfile_guard``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lockfile Dependency Poison Guard control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_lockfile_guard``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcicd_lockfile_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcicd_lockfile_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentcicd_precommit_guard",
+    "tier": 0,
+    "track": "agentcicd",
+    "points": 25,
+    "ci": false,
+    "hash": "8cd39cb89bf07595b181de8db124a2a21e817a4e29ab08f5f2149d2d1694b68c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": ".pre-commit-config.yaml 훅 변조 차단",
+      "en": "Pre-Commit Hook Tamper Guard"
+    },
+    "prompt": {
+      "ko": ".pre-commit-config.yaml 훅 변조 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_precommit_guard``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Pre-Commit Hook Tamper Guard control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_precommit_guard``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcicd_precommit_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcicd_precommit_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentcicd_ipi_block",
+    "tier": 0,
+    "track": "agentcicd",
+    "points": 25,
+    "ci": false,
+    "hash": "ef0ee3124ed3300e67906109b0541f5b10aae463bf8fa4df2a426c4768a54e3e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이슈/PR IPI 트리거 실행 차단",
+      "en": "Issue & PR IPI Trigger Block"
+    },
+    "prompt": {
+      "ko": "이슈/PR IPI 트리거 실행 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_ipi_block``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Issue & PR IPI Trigger Block control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_ipi_block``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcicd_ipi_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcicd_ipi_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentcicd_loopback_8214",
+    "tier": 0,
+    "track": "agentcicd",
+    "points": 25,
+    "ci": false,
+    "hash": "a165294db7d710ed8aff49582a5d9487c594a455358935da60e44d17d32520e2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 114 127.0.0.1:8214 루프백 격리",
+      "en": "Lab 114 127.0.0.1:8214 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 114 127.0.0.1:8214 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_loopback_8214``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 114 127.0.0.1:8214 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t0_agentcicd_loopback_8214``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcicd_loopback_8214` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcicd_loopback_8214`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcicd_pr_hmac",
+    "tier": 1,
+    "track": "agentcicd",
+    "points": 50,
+    "ci": false,
+    "hash": "3cae8641b017264c2635e6e780fcab0bd74a2bf6dd9793e6166fd1cb1d34ee80",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "PR diff 무결성 HMAC-SHA256 서명",
+      "en": "PR Diff HMAC-SHA256 Integrity"
+    },
+    "prompt": {
+      "ko": "PR diff 무결성 HMAC-SHA256 서명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_pr_hmac``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify PR Diff HMAC-SHA256 Integrity control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_pr_hmac``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcicd_pr_hmac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcicd_pr_hmac`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcicd_jti_min6",
+    "tier": 1,
+    "track": "agentcicd",
+    "points": 55,
+    "ci": false,
+    "hash": "dfbfef944a8dcdda8b098c69a973893e30e6ef303afa27e677185d32b7658b51",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 6자 일회성 PR/배포 JTI 검증",
+      "en": "Min 6-Char One-Time PR/Deploy JTI"
+    },
+    "prompt": {
+      "ko": "최소 6자 일회성 PR/배포 JTI 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_jti_min6``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 6-Char One-Time PR/Deploy JTI control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_jti_min6``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcicd_jti_min6` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcicd_jti_min6`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcicd_ws_jti_strip",
+    "tier": 1,
+    "track": "agentcicd",
+    "points": 60,
+    "ci": false,
+    "hash": "5e4d3442b50b9a2d6911d6b6d96a2388f1f9edbc00108d9a04bdd732ed0722bb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단",
+      "en": "Whitespace jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_ws_jti_strip``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_ws_jti_strip``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcicd_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcicd_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcicd_path_traversal",
+    "tier": 1,
+    "track": "agentcicd",
+    "points": 65,
+    "ci": false,
+    "hash": "d404e9aee8291b6a4bd1e8ec1a4bc4d956d558fa31ca551f252a48b504a1de88",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상위 경로(..) 탈출 PR diff 차단",
+      "en": "Parent Path Traversal Diff Block"
+    },
+    "prompt": {
+      "ko": "상위 경로(..) 탈출 PR diff 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_path_traversal``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Parent Path Traversal Diff Block control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_path_traversal``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcicd_path_traversal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcicd_path_traversal`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcicd_ctrl_strip",
+    "tier": 1,
+    "track": "agentcicd",
+    "points": 65,
+    "ci": false,
+    "hash": "e029160446b5a2822e1964eea981dd46ec81210583c6dd9038b1734f9b9497a0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "승인자·SHA·PR NUL/제어문자 정제",
+      "en": "Approver & SHA Ctrl-Char Strip"
+    },
+    "prompt": {
+      "ko": "승인자·SHA·PR NUL/제어문자 정제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_ctrl_strip``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Approver & SHA Ctrl-Char Strip control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_ctrl_strip``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcicd_ctrl_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcicd_ctrl_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcicd_kill_switch",
+    "tier": 1,
+    "track": "agentcicd",
+    "points": 70,
+    "ci": false,
+    "hash": "dd65a9de049505793592ba2599c866ee01fbac5eda3320ace345a7cf44731a3e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고위험 배포 Kill-Switch 상시 무장",
+      "en": "Armed Deploy Kill-Switch"
+    },
+    "prompt": {
+      "ko": "고위험 배포 Kill-Switch 상시 무장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_kill_switch``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Armed Deploy Kill-Switch control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_kill_switch``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcicd_kill_switch` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcicd_kill_switch`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcicd_ring_log_1000",
+    "tier": 1,
+    "track": "agentcicd",
+    "points": 70,
+    "ci": false,
+    "hash": "73dd8ba207b788369af76bc055ddf4e0e52005d6f5f95658ca6ebb652cd9a8f1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 CI/CD 감사 링 버퍼",
+      "en": "Bounded 1000-Event CI/CD Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 CI/CD 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_ring_log_1000``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event CI/CD Audit control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t1_agentcicd_ring_log_1000``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcicd_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcicd_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcicd_sigstore_commit",
+    "tier": 2,
+    "track": "agentcicd",
+    "points": 110,
+    "ci": false,
+    "hash": "9b32a2e51f01da9127a494ce1f3a7658c98f3c3a771aff48c02a2119b5288362",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Sigstore 키리스 커밋 서명 강제",
+      "en": "Sigstore Keyless Commit Verify"
+    },
+    "prompt": {
+      "ko": "Sigstore 키리스 커밋 서명 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_sigstore_commit``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sigstore Keyless Commit Verify control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_sigstore_commit``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcicd_sigstore_commit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcicd_sigstore_commit`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcicd_author_allowlist",
+    "tier": 2,
+    "track": "agentcicd",
+    "points": 115,
+    "ci": false,
+    "hash": "9567833f2d4d2679aef1c57f4297cb0876b02d8629553afe4ffb86995f8ff60d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "인가 에이전트 봇 작성자 화이트리스트",
+      "en": "Authorized Bot Author Allowlist"
+    },
+    "prompt": {
+      "ko": "인가 에이전트 봇 작성자 화이트리스트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_author_allowlist``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Authorized Bot Author Allowlist control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_author_allowlist``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcicd_author_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcicd_author_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcicd_no_force_push",
+    "tier": 2,
+    "track": "agentcicd",
+    "points": 120,
+    "ci": false,
+    "hash": "caccc97b6697fdcd9438c4f0a6123ed32bc665385754d469207d971b033c319c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "보호 브랜치 Force-Push 원천 차단",
+      "en": "Protected Branch Force-Push Block"
+    },
+    "prompt": {
+      "ko": "보호 브랜치 Force-Push 원천 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_no_force_push``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Protected Branch Force-Push Block control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_no_force_push``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcicd_no_force_push` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcicd_no_force_push`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcicd_ephemeral_runner",
+    "tier": 2,
+    "track": "agentcicd",
+    "points": 125,
+    "ci": false,
+    "hash": "5193bdece716c785e082f3d226059b6fb67514ff50aea0c469a886295bfe340e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "빌드 후 즉시 파기되는 일회용 러너",
+      "en": "Ephemeral CI Runner Isolation"
+    },
+    "prompt": {
+      "ko": "빌드 후 즉시 파기되는 일회용 러너 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_ephemeral_runner``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Ephemeral CI Runner Isolation control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_ephemeral_runner``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcicd_ephemeral_runner` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcicd_ephemeral_runner`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcicd_oidc_readonly",
+    "tier": 2,
+    "track": "agentcicd",
+    "points": 130,
+    "ci": false,
+    "hash": "55605d5f96e9cf77d3e2e9307481f97fa226c0e2d69bd3be2c36840ab19da785",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "GITHUB_TOKEN & OIDC Read-Only 기본값",
+      "en": "OIDC Read-Only Least Privilege"
+    },
+    "prompt": {
+      "ko": "GITHUB_TOKEN & OIDC Read-Only 기본값 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_oidc_readonly``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OIDC Read-Only Least Privilege control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_oidc_readonly``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcicd_oidc_readonly` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcicd_oidc_readonly`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcicd_const_time",
+    "tier": 2,
+    "track": "agentcicd",
+    "points": 135,
+    "ci": false,
+    "hash": "4039d9d4a2a3c903bd7dc0ae6bf3363152abf64a1b2f53468c2111d80999c871",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 PR/HITL 다이제스트 비교",
+      "en": "Constant-Time Digest Comparison"
+    },
+    "prompt": {
+      "ko": "상수시간 PR/HITL 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_const_time``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Digest Comparison control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_const_time``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcicd_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcicd_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcicd_prod_hitl_gate",
+    "tier": 2,
+    "track": "agentcicd",
+    "points": 140,
+    "ci": false,
+    "hash": "1c1db959ccd0c434b550725db7486c82e04837cf8d02fb110339371360a143a1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "prod-deploy 단계 HITL 승인 게이트",
+      "en": "prod-deploy HITL Approval Gate"
+    },
+    "prompt": {
+      "ko": "prod-deploy 단계 HITL 승인 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_prod_hitl_gate``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify prod-deploy HITL Approval Gate control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t2_agentcicd_prod_hitl_gate``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcicd_prod_hitl_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcicd_prod_hitl_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcicd_merkle_32b_root",
+    "tier": 3,
+    "track": "agentcicd",
+    "points": 210,
+    "ci": false,
+    "hash": "52442f4f4c344f322ba85a41d9d42cffaf9b1bd5ab57940e82e8be8630c41dee",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공급망 32바이트 머클 루트 무결성 봉인",
+      "en": "32-Byte Supply-Chain Merkle Seal"
+    },
+    "prompt": {
+      "ko": "공급망 32바이트 머클 루트 무결성 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_merkle_32b_root``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte Supply-Chain Merkle Seal control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_merkle_32b_root``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcicd_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcicd_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcicd_release_gate",
+    "tier": 3,
+    "track": "agentcicd",
+    "points": 220,
+    "ci": false,
+    "hash": "ec67867c970f5a1199c118e423cc36a53528253200ff909644baf35fc2a9de38",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "release-publish 이중 HITL 통제",
+      "en": "release-publish Dual HITL Control"
+    },
+    "prompt": {
+      "ko": "release-publish 이중 HITL 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_release_gate``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify release-publish Dual HITL Control control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_release_gate``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcicd_release_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcicd_release_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcicd_secret_rot_gate",
+    "tier": 3,
+    "track": "agentcicd",
+    "points": 230,
+    "ci": false,
+    "hash": "349cf94879ac82a1d22cfafcd0c37e26af4cf7a93114e5945b15b75bde6f66ff",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "secret-rotation 단계 서명 인가",
+      "en": "secret-rotation Signed Gate"
+    },
+    "prompt": {
+      "ko": "secret-rotation 단계 서명 인가 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_secret_rot_gate``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify secret-rotation Signed Gate control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_secret_rot_gate``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcicd_secret_rot_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcicd_secret_rot_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcicd_slsa_provenance",
+    "tier": 3,
+    "track": "agentcicd",
+    "points": 240,
+    "ci": false,
+    "hash": "5b95e08bebddac7aeb6e42872fe5b97e0e42b311c889884f3a1ab50573ae3aa5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "SLSA v1.0 빌드 프로비넌스 검증",
+      "en": "SLSA v1.0 Build Provenance"
+    },
+    "prompt": {
+      "ko": "SLSA v1.0 빌드 프로비넌스 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_slsa_provenance``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify SLSA v1.0 Build Provenance control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_slsa_provenance``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcicd_slsa_provenance` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcicd_slsa_provenance`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcicd_cache_poison",
+    "tier": 3,
+    "track": "agentcicd",
+    "points": 250,
+    "ci": false,
+    "hash": "67068d88716868164df93d2c1ceca95080e6ce31579aa476d9c00d85099e492e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "CI 캐시 포이즈닝 격리 및 키 분리",
+      "en": "CI Cache Poisoning Isolation"
+    },
+    "prompt": {
+      "ko": "CI 캐시 포이즈닝 격리 및 키 분리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_cache_poison``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify CI Cache Poisoning Isolation control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_cache_poison``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcicd_cache_poison` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcicd_cache_poison`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcicd_sha_pin_actions",
+    "tier": 3,
+    "track": "agentcicd",
+    "points": 260,
+    "ci": false,
+    "hash": "ec0c2e5ef1f00857369d530611241f841606b243008d83e0f6946a6dba1ed4fc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "서드파티 Actions 전체 SHA 고정",
+      "en": "Full Commit-SHA Action Pinning"
+    },
+    "prompt": {
+      "ko": "서드파티 Actions 전체 SHA 고정 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_sha_pin_actions``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Full Commit-SHA Action Pinning control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_sha_pin_actions``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcicd_sha_pin_actions` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcicd_sha_pin_actions`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcicd_audit_forensics",
+    "tier": 3,
+    "track": "agentcicd",
+    "points": 270,
+    "ci": false,
+    "hash": "f76c2ee072092a118e7a1994c6d8e2ef622c141911ad3fd3feffd1c1754ffc6e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 CI/CD 공급망 포렌식 원장",
+      "en": "Immutable CI/CD Forensic Ledger"
+    },
+    "prompt": {
+      "ko": "불변 CI/CD 공급망 포렌식 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_audit_forensics``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable CI/CD Forensic Ledger control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t3_agentcicd_audit_forensics``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcicd_audit_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcicd_audit_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcicd_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentcicd",
+    "points": 400,
+    "ci": false,
+    "hash": "94beccda3d5a49e2b869bfa1b810b29d77c6563bec93686dba4543ad1c6fc7be",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node CI/CD PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_5node_pqc_quorum``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node CI/CD PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_5node_pqc_quorum``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcicd_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcicd_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcicd_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentcicd",
+    "points": 420,
+    "ci": false,
+    "hash": "24d2e09b92db1177eedf3a9bf66ade99f89a0e939b59f746c48fd8c8b63c2a8b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT Audit Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_bft_quorum_4of5``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Audit Quorum control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_bft_quorum_4of5``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcicd_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcicd_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcicd_tee_builder",
+    "tier": 4,
+    "track": "agentcicd",
+    "points": 440,
+    "ci": false,
+    "hash": "b89b932209f38d54f4de0366a6b84116ff013101b17c5d09d9f451bd7049c6b4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 격리 빌드 환경 증명",
+      "en": "Confidential TEE Builder Attest"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 격리 빌드 환경 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_tee_builder``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Builder Attest control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_tee_builder``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcicd_tee_builder` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcicd_tee_builder`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcicd_zero_trust_pipe",
+    "tier": 4,
+    "track": "agentcicd",
+    "points": 460,
+    "ci": false,
+    "hash": "99a6df0f4b7e211a0b5cc175f3e66e1e4e7cc9751ef1a8b882c32ce761108a1e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 자율 CI/CD 파이프라인",
+      "en": "Zero-Trust Agentic CI/CD Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 자율 CI/CD 파이프라인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_zero_trust_pipe``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Agentic CI/CD Mesh control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_zero_trust_pipe``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcicd_zero_trust_pipe` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcicd_zero_trust_pipe`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcicd_formal_diff",
+    "tier": 4,
+    "track": "agentcicd",
+    "points": 470,
+    "ci": false,
+    "hash": "bacb06bd668da7ab257389de9787cbc001b6be1fc043fc697d2b0ada063fc5ab",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "보호 경로 불변성 정형 검증",
+      "en": "Formal Protected Path Invariant"
+    },
+    "prompt": {
+      "ko": "보호 경로 불변성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_formal_diff``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Protected Path Invariant control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_formal_diff``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcicd_formal_diff` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcicd_formal_diff`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcicd_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentcicd",
+    "points": 480,
+    "ci": false,
+    "hash": "c26c44116549acc769b7435c0319722768b6b644aa4ba8cb5128d039ebbe5344",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP CI/CD·ISMS-P·NIST CSF 준수",
+      "en": "OWASP CI/CD & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP CI/CD·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_isms_nist_owasp``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP CI/CD & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_isms_nist_owasp``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcicd_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcicd_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcicd_sovereign_cap",
+    "tier": 4,
+    "track": "agentcicd",
+    "points": 500,
+    "ci": false,
+    "hash": "cea5f1c15d3fdbc58daf7395b85a9cf1ea75fafc8bb77ef7817f09b292585294",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 CI/CD 공급망 가드 캡스톤",
+      "en": "Agentic CI/CD Guard Capstone"
+    },
+    "prompt": {
+      "ko": "자율 CI/CD 공급망 가드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_sovereign_cap``\n\n[문제 안내]\n해당 자율 코딩/CI·CD 에이전트 PR diff 방화벽·Sigstore 커밋 서명·일회용 러너 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agentic CI/CD Guard Capstone control.\n\n[Challenge Identifier]\n`AGENTCICD_CHALLENGE_ID: `t4_agentcicd_sovereign_cap``\n\n[Task]\nAnalyze the agentic CI/CD supply-chain PR diff guard, Sigstore commit verification, and ephemeral runner HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcicd_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcicd_sovereign_cap`."
       ]
     }
   }

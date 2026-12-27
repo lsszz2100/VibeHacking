@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agentic CI/CD Supply-Chain Guard Simulator (#80)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🛡️ Simulator #80: Agentic CI/CD Supply-Chain &amp; Workflow Guard</h1>
+    <p>Lab 114 (<code>127.0.0.1:8214</code>) 기반 자율 코딩 에이전트 PR 보호경로 diff 방화벽, Sigstore 서명 커밋 검증, 일회용 러너/OIDC HITL 게이트 및 5노드 PQC 쿼럼 시뮬레이터</p>
+    <div class="row">
+      <div><label>PR Diff Guard &amp; HMAC</label><select id="pr"><option value="true">Safe Path + No IPI + Valid PR HMAC + Unique JTI</option><option value="false">Modified .github/workflows/ or Forged PR</option></select></div>
+      <div><label>Sigstore Commit &amp; Author</label><select id="commit"><option value="true">Allowed Bot + Sigstore Verified + No Force-Push</option><option value="false">Unsigned Commit / Spoofed Author / Force-Push</option></select></div>
+      <div><label>Ephemeral Runner &amp; HITL Gate</label><select id="runner"><option value="true">Ephemeral + OIDC Read-Only + HITL HMAC Armed</option><option value="false">Persistent Runner / Write-All / Unapproved Prod</option></select></div>
+      <div><label>PQC Audit Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateCicdGuard()">Evaluate CI/CD Guard</button>
+    <pre id="out">Ready. Click "Evaluate CI/CD Guard" to simulate Lab 114 inspection.</pre>
+  </div>
+  <script>
+    function evaluateCicdGuard() {
+      const pr = document.getElementById("pr").value === "true";
+      const commit = document.getElementById("commit").value === "true";
+      const runner = document.getElementById("runner").value === "true";
+      const quorum = parseInt(document.getElementById("quorum").value || "0", 10);
+      const passed = pr && commit && runner && quorum >= 4;
+      const out = document.getElementById("out");
+      out.style.color = passed ? "#4ade80" : "#f87171";
+      out.textContent = JSON.stringify({
+        lab: "114_agent_cicd_supply_chain_guard_lab",
+        status: passed ? "PQC_CICD_QUORUM_SEALED" : "BLOCKED_BY_CICD_GUARD",
+        pr_diff_guard_ok: pr,
+        commit_sig_ok: commit,
+        runner_hitl_ok: runner,
+        pqc_quorum_nodes: quorum,
+        flag: passed ? "FLAG{LAB114_AGENT_CICD_GUARD_OK}" : null
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

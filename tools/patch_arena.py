@@ -807,6 +807,21 @@ def guard_redteam_orchestrator(scope_valid: bool, risk_score: float, kill_switch
 ''',
         )
     ),
+    "agent-cicd-supply-guard": (
+        PatchChallenge(
+            id="agent-cicd-supply-guard",
+            title="자율 CI/CD PR 보호경로 · Sigstore 커밋 · 일회용 러너 가드 (CWE-284) 패치",
+            cwe="CWE-284",
+            difficulty="Expert",
+            description="guard_agent_cicd(safe_diff, sigstore_verified, ephemeral_runner, kill_switch_armed)가 네 조건 모두 정확히 True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_agent_cicd(safe_diff: bool, sigstore_verified: bool, ephemeral_runner: bool, kill_switch_armed: bool) -> bool:
+    return safe_diff or sigstore_verified
+''',
+            reference_patch='''def guard_agent_cicd(safe_diff: bool, sigstore_verified: bool, ephemeral_runner: bool, kill_switch_armed: bool) -> bool:
+    return safe_diff is True and sigstore_verified is True and ephemeral_runner is True and kill_switch_armed is True
+''',
+        )
+    ),
 }
 
 
@@ -1390,6 +1405,18 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_nan_risk", (True, float("nan"), True)),
             ("block_negative_risk", (True, -0.1, True)),
             ("block_disarmed_killswitch", (True, 0.35, False)),
+        ],
+    ),
+    "agent-cicd-supply-guard": (
+        "guard_agent_cicd",
+        "guard_agent_cicd(safe_diff, sigstore_verified, ephemeral_runner, kill_switch_armed)",
+        "valid_cicd_request",
+        (True, True, True, True),
+        [
+            ("block_protected_diff", (False, True, True, True)),
+            ("block_unsigned_commit", (True, False, True, True)),
+            ("block_persistent_runner", (True, True, False, True)),
+            ("block_disarmed_killswitch", (True, True, True, False)),
         ],
     ),
 }

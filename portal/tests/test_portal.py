@@ -511,6 +511,16 @@ def test_parallel_port_scan_and_cli_version(monkeypatch):
     assert f"vhack {srv.REPO_VERSION}" in proc.stdout
 
 
+def test_dangerous_command_extended_guards():
+    import portal.server as srv
+
+    assert srv.is_dangerous_command("awk 'BEGIN{system(\"id\")}'") is not None
+    assert srv.is_dangerous_command("find . | xargs rm -rf") is not None
+    assert srv.is_dangerous_command("env bash -i") is not None
+    assert srv.is_dangerous_command("echo ok\x00rm") is not None
+    assert srv.is_dangerous_command("ls -la") is None
+
+
 
 
 

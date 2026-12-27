@@ -14,6 +14,7 @@
 | [04_Secret_Detection_and_SBOM.md](./04_Secret_Detection_and_SBOM.md) | **시크릿 탐지 및 SBOM(소프트웨어 자재 명세)** — 시크릿 탐지는 소스코드, git 히스토리, 컨테이너 이미지에 숨겨진 API 키, 패스워드, 인증서 등을 자동으로 찾는 활동입니다. SBOM(Software Bill of Materia... |
 | [05_supply_chain_security.md](./05_supply_chain_security.md) | **공급망 보안 — 의존성 공격·SLSA·서명 검증** — 소프트웨어 공급망 보안은 우리가 사용하는 오픈소스 라이브러리, 빌드 도구, CI/CD 시스템 등 개발 생태계 전체의 신뢰성을 보장하는 분야입니다. SolarWinds(2020)·XZ ... |
 | [06_devsecops_ctf_lab.md](./06_devsecops_ctf_lab.md) | **DevSecOps CTF 실습 랩** — docker network create devsecops-lab --subnet=172.31.0.0/24 |
+| [07_agentic_cicd_supply_chain_and_workflow_guard_deepdive.md](./07_agentic_cicd_supply_chain_and_workflow_guard_deepdive.md) | **자율 코딩/CI·CD 에이전트 PR·커밋 공급망 하이재킹 & 워크플로우 방화벽 심층 분석** — 자율 코딩 에이전트(Autonomous Coding Agent)가 이슈 트리아지, 자동 패치 PR 생성, 의존성 업데이트, 배포 파이프라인 트리거까지 직접 수행하면서... |
 
 ## 🎯 학습 목표
 
