@@ -2052,6 +2052,18 @@ class CTFState:
                     {"index": 0, "cost": 50, "text": "PR 보호경로 diff 방화벽/HMAC, Sigstore 서명 커밋, 일회용 러너·OIDC 최소권한 HITL 검증 후 5노드 PQC 쿼럼을 완료하세요."}
                 ],
             },
+            "LAB115_AGENT_CRON_GUARD": {
+                "id": "LAB115_AGENT_CRON_GUARD",
+                "title": "AgentCronPersistenceGuardLab: Cron Task Allowlist, Webhook SSRF & Daemon HITL Guard",
+                "category": "ai",
+                "initial_points": 500,
+                "flag": "FLAG{LAB115_AGENT_CRON_GUARD_OK}",
+                "solves": [],
+                "first_blood": None,
+                "hints": [
+                    {"index": 0, "cost": 50, "text": "크론 태스크 화이트리스트/HMAC, 웹훅 HTTPS/IMDS SSRF 차단, 비특권 데몬 HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
+                ],
+            },
         }
         self.submissions_log: List[dict] = []
         self.first_bloods_feed: List[dict] = []
@@ -2141,7 +2153,7 @@ class CTFState:
         for q in list(self.subscribers):
             try:
                 q.put_nowait(event)
-            except Exception:
+            except (asyncio.QueueFull, RuntimeError):
                 pass
 
     def get_points(self, chal_id: str) -> int:

@@ -635,6 +635,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("C04", "2026-12-27T13:30:14Z", "commit-verify", "198.51.100.126", "DENY_COMMIT", "CICD_UNSIGNED_FORCEPUSH force_push=true", True, "T1195.002"),
         ],
     ),
+    "agent-cron-persist-breach": SocScenario(
+        id="agent-cron-persist-breach",
+        title="자율 에이전트 비인가 크론 셸 인젝션 및 웹훅 IMDS SSRF 탐지",
+        difficulty="Expert",
+        log_source="cron-guard / scheduler_audit.log",
+        description="정상 에이전트 스케줄러 로그 속에서 크론 셸 인젝션 및 웹훅 IMDS SSRF 유출 시도를 탐지합니다.",
+        recommended_hint="payload에서 'CRON_SHELL_INJECTION' 또는 'WEBHOOK_IMDS_SSRF' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(CRON_SHELL_INJECTION|WEBHOOK_IMDS_SSRF)/i",
+        events=[
+            TelemetryEvent("K01", "2026-12-27T18:55:01Z", "cron-gate", "10.127.1.10", "CRON_OK", "task=health_digest interval=300 hmac=verified", False),
+            TelemetryEvent("K02", "2026-12-27T18:55:05Z", "cron-gate", "198.51.100.127", "DENY_CRON", "CRON_SHELL_INJECTION task=health_digest;curl", True, "T1053.003"),
+            TelemetryEvent("K03", "2026-12-27T18:55:09Z", "webhook-guard", "10.127.2.20", "HOOK_OK", "host=hooks.vhack.internal scheme=https", False),
+            TelemetryEvent("K04", "2026-12-27T18:55:14Z", "webhook-guard", "198.51.100.127", "DENY_HOOK", "WEBHOOK_IMDS_SSRF host=169.254.169.254", True, "T1041"),
+        ],
+    ),
 }
 
 

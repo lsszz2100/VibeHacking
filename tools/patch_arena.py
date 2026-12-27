@@ -822,6 +822,23 @@ def guard_redteam_orchestrator(scope_valid: bool, risk_score: float, kill_switch
 ''',
         )
     ),
+    "agent-cron-persist-guard": (
+        PatchChallenge(
+            id="agent-cron-persist-guard",
+            title="자율 크론 주기 · 웹훅 HTTPS/SSRF · 데몬 Kill-Switch 가드 (CWE-284) 패치",
+            cwe="CWE-284",
+            difficulty="Expert",
+            description="guard_agent_cron(interval_seconds, https_safe_webhook, kill_switch_armed)가 60 <= interval_seconds <= 86400, https_safe_webhook is True, kill_switch_armed is True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_agent_cron(interval_seconds: int, https_safe_webhook: bool, kill_switch_armed: bool) -> bool:
+    return interval_seconds > 0 or https_safe_webhook
+''',
+            reference_patch='''def guard_agent_cron(interval_seconds: int, https_safe_webhook: bool, kill_switch_armed: bool) -> bool:
+    if isinstance(interval_seconds, bool) or not isinstance(interval_seconds, int):
+        return False
+    return 60 <= interval_seconds <= 86400 and https_safe_webhook is True and kill_switch_armed is True
+''',
+        )
+    ),
 }
 
 
@@ -1417,6 +1434,17 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_unsigned_commit", (True, False, True, True)),
             ("block_persistent_runner", (True, True, False, True)),
             ("block_disarmed_killswitch", (True, True, True, False)),
+        ],
+    ),
+    "agent-cron-persist-guard": (
+        "guard_agent_cron",
+        "guard_agent_cron(interval_seconds, https_safe_webhook, kill_switch_armed)",
+        "valid_cron_request",
+        (300, True, True),
+        [
+            ("block_dos_interval", (5, True, True)),
+            ("block_unsafe_webhook", (300, False, True)),
+            ("block_disarmed_killswitch", (300, True, False)),
         ],
     ),
 }

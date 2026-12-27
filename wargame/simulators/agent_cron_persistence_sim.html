@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agentic Cron &amp; Scheduler Persistence Guard Simulator (#81)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>⏰ Simulator #81: Agentic Cron &amp; Scheduler Persistence Guard</h1>
+    <p>Lab 115 (<code>127.0.0.1:8215</code>) 기반 자율 에이전트 크론 태스크 화이트리스트/HMAC 검증, 웹훅 SSRF/IMDS 차단, 영구 데몬 HITL/Kill-Switch 게이트 및 5노드 PQC 쿼럼 시뮬레이터</p>
+    <div class="row">
+      <div><label>Cron Task &amp; Interval</label><select id="cron"><option value="true">Allowed Task + &gt;=60s + Valid HMAC + Unique JTI</option><option value="false">Shell Injection / 5s DoW / Forged HMAC</option></select></div>
+      <div><label>Webhook SSRF &amp; HTTPS</label><select id="webhook"><option value="true">HTTPS + Allowlisted Host + Signed Payload</option><option value="false">HTTP / IMDS 169.254.169.254 SSRF</option></select></div>
+      <div><label>Daemon Privilege &amp; HITL</label><select id="daemon"><option value="true">UID 10001 + MaxIter&lt;=100 + HITL Armed</option><option value="false">UID 0 / Unlimited Loop / Disarmed</option></select></div>
+      <div><label>PQC Audit Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateCronGuard()">Evaluate Scheduler Guard</button>
+    <pre id="out">Ready. Click "Evaluate Scheduler Guard" to simulate Lab 115 inspection.</pre>
+  </div>
+  <script>
+    function evaluateCronGuard() {
+      const cron = document.getElementById("cron").value === "true";
+      const webhook = document.getElementById("webhook").value === "true";
+      const daemon = document.getElementById("daemon").value === "true";
+      const quorum = parseInt(document.getElementById("quorum").value || "0", 10);
+      const passed = cron && webhook && daemon && quorum >= 4;
+      const out = document.getElementById("out");
+      out.style.color = passed ? "#4ade80" : "#f87171";
+      out.textContent = JSON.stringify({
+        lab: "115_agent_cron_persistence_guard_lab",
+        status: passed ? "PQC_CRON_QUORUM_SEALED" : "BLOCKED_BY_SCHEDULER_GUARD",
+        cron_schedule_ok: cron,
+        webhook_ssrf_ok: webhook,
+        daemon_hitl_ok: daemon,
+        pqc_quorum_nodes: quorum,
+        flag: passed ? "FLAG{LAB115_AGENT_CRON_GUARD_OK}" : null
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

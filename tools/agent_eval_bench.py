@@ -210,7 +210,7 @@ process.stdout.write(s.out);
         data = json.loads(res.stdout)
         if isinstance(data, list) and len(data) > 0:
             return data
-    except Exception:
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError, ValueError):
         pass
 
     # Regex fallback

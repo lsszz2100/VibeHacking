@@ -1071,6 +1071,14 @@ const TRACKS = [
     "en": "Agentic CI/CD Guard",
     "desc_ko": "자율 코딩 에이전트 PR 보호경로 diff 방화벽, Sigstore 커밋 서명, 일회용 러너·OIDC 최소권한 HITL 게이트 & 5노드 PQC 쿼럼.",
     "desc_en": "Agentic coding PR protected-path diff firewall, Sigstore commit verification, ephemeral runner OIDC HITL gate, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentcron",
+    "icon": "⏰",
+    "ko": "자율 크론 지속성 방어",
+    "en": "Agentic Cron Guard",
+    "desc_ko": "자율 에이전트 크론/스케줄러 셸 인젝션 차단, 아웃바운드 웹훅 SSRF 방어, 영구 데몬 HITL Kill-Switch & 5노드 PQC 쿼럼.",
+    "desc_en": "Agentic cron scheduler injection guard, outbound webhook SSRF firewall, daemon HITL kill-switch, and 5-node PQC quorum."
   }
 ];
 
@@ -120627,6 +120635,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentcicd_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentcron_task_allowlist",
+    "tier": 0,
+    "track": "agentcron",
+    "points": 15,
+    "ci": false,
+    "hash": "5a7ed337f311113819b00d16efb24982d70a35e94ec4f7835bed369a3a36bfb9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크론 예약 태스크 화이트리스트 아키텍처",
+      "en": "Cron Task Allowlist Architecture"
+    },
+    "prompt": {
+      "ko": "크론 예약 태스크 화이트리스트 아키텍처 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_task_allowlist``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cron Task Allowlist Architecture control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_task_allowlist``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcron_task_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcron_task_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentcron_shell_meta_block",
+    "tier": 0,
+    "track": "agentcron",
+    "points": 20,
+    "ci": false,
+    "hash": "17f5c572e63b1133bd42cc456da1ee1fe168d15231e38d5918f3e23e59e2ebaf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "태스크명 셸 메타문자 주입 차단",
+      "en": "Cron Task Shell Metachar Block"
+    },
+    "prompt": {
+      "ko": "태스크명 셸 메타문자 주입 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_shell_meta_block``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cron Task Shell Metachar Block control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_shell_meta_block``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcron_shell_meta_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcron_shell_meta_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentcron_min_interval_60",
+    "tier": 0,
+    "track": "agentcron",
+    "points": 20,
+    "ci": false,
+    "hash": "0a528cd028f6f91d01e2881797e48166b8bb609ca91a21fb1bd0aa195b98af15",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 실행 주기 60초 하한 강제",
+      "en": "Min 60s Cron Interval Cap"
+    },
+    "prompt": {
+      "ko": "최소 실행 주기 60초 하한 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_min_interval_60``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 60s Cron Interval Cap control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_min_interval_60``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcron_min_interval_60` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcron_min_interval_60`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentcron_https_webhook",
+    "tier": 0,
+    "track": "agentcron",
+    "points": 25,
+    "ci": false,
+    "hash": "c1476b036e85c59430b184f38e01903e66351e48c332092458725af75bad35cc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "웹훅 콜백 HTTPS 전송 강제",
+      "en": "HTTPS Webhook Transport Lock"
+    },
+    "prompt": {
+      "ko": "웹훅 콜백 HTTPS 전송 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_https_webhook``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify HTTPS Webhook Transport Lock control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_https_webhook``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcron_https_webhook` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcron_https_webhook`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentcron_imds_ssrf_block",
+    "tier": 0,
+    "track": "agentcron",
+    "points": 25,
+    "ci": false,
+    "hash": "db65ec50bcf8f8bb592aac41976eca53e339b5f631c718327a6da1661144a83e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "169.254.169.254 웹훅 SSRF 차단",
+      "en": "Webhook IMDS SSRF Block"
+    },
+    "prompt": {
+      "ko": "169.254.169.254 웹훅 SSRF 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_imds_ssrf_block``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Webhook IMDS SSRF Block control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_imds_ssrf_block``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcron_imds_ssrf_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcron_imds_ssrf_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentcron_nonroot_uid",
+    "tier": 0,
+    "track": "agentcron",
+    "points": 25,
+    "ci": false,
+    "hash": "a12cb3046be33418f2ad07f01e686876a077cc4c29b1c4ecb6767ddbd61adf5e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "영구 데몬 비특권 UID(>=10000) 격리",
+      "en": "Daemon Non-Root UID Isolation"
+    },
+    "prompt": {
+      "ko": "영구 데몬 비특권 UID(>=10000) 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_nonroot_uid``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Daemon Non-Root UID Isolation control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_nonroot_uid``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcron_nonroot_uid` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcron_nonroot_uid`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentcron_loopback_8215",
+    "tier": 0,
+    "track": "agentcron",
+    "points": 25,
+    "ci": false,
+    "hash": "95c0e7604e9a6b9b9a2fd4615fc13ed109b6797a403424904d9c21ff3300d3a6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 115 127.0.0.1:8215 루프백 격리",
+      "en": "Lab 115 127.0.0.1:8215 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 115 127.0.0.1:8215 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_loopback_8215``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 115 127.0.0.1:8215 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t0_agentcron_loopback_8215``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentcron_loopback_8215` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentcron_loopback_8215`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcron_schedule_seal",
+    "tier": 1,
+    "track": "agentcron",
+    "points": 50,
+    "ci": false,
+    "hash": "739988159059c883f3214b16a5aff4445c747fb7f9802e294b5bb3d58410b048",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크론 등록 요청 암호화 서명 무결성",
+      "en": "Cron Schedule Auth-Seal Integrity"
+    },
+    "prompt": {
+      "ko": "크론 등록 요청 암호화 서명 무결성 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_schedule_seal``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cron Schedule Auth-Seal Integrity control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_schedule_seal``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcron_schedule_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcron_schedule_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcron_jti_min6",
+    "tier": 1,
+    "track": "agentcron",
+    "points": 55,
+    "ci": false,
+    "hash": "474a6f4732adc14b9c27c72ae6bb78a4cb793b6a925dabafc131d0e94b3f349d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 6자 일회성 크론/데몬 JTI 검증",
+      "en": "Min 6-Char One-Time Cron JTI"
+    },
+    "prompt": {
+      "ko": "최소 6자 일회성 크론/데몬 JTI 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_jti_min6``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 6-Char One-Time Cron JTI control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_jti_min6``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcron_jti_min6` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcron_jti_min6`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcron_ws_jti_strip",
+    "tier": 1,
+    "track": "agentcron",
+    "points": 60,
+    "ci": false,
+    "hash": "758c21e5507dca598c3a357fe11406d3965ebcf71a6b19715d97c4ea36992597",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단",
+      "en": "Whitespace jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_ws_jti_strip``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_ws_jti_strip``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcron_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcron_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcron_max_iter_100",
+    "tier": 1,
+    "track": "agentcron",
+    "points": 65,
+    "ci": false,
+    "hash": "31926657fd3f84aec0e8a6908068e5dd794e69f2ff1ae2a0e3b4fed33d07f718",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "영구 데몬 최대 반복 횟수 100회 상한",
+      "en": "Max 100 Daemon Iterations Cap"
+    },
+    "prompt": {
+      "ko": "영구 데몬 최대 반복 횟수 100회 상한 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_max_iter_100``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Max 100 Daemon Iterations Cap control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_max_iter_100``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcron_max_iter_100` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcron_max_iter_100`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcron_ctrl_strip",
+    "tier": 1,
+    "track": "agentcron",
+    "points": 65,
+    "ci": false,
+    "hash": "c877cd665dcf2a457d3cf3a57957ae65f9ffc869d2887444cab81bf6f20730b8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "승인자·데몬ID NUL/제어문자 정제",
+      "en": "Approver & Daemon Ctrl-Char Strip"
+    },
+    "prompt": {
+      "ko": "승인자·데몬ID NUL/제어문자 정제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_ctrl_strip``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Approver & Daemon Ctrl-Char Strip control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_ctrl_strip``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcron_ctrl_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcron_ctrl_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcron_kill_switch",
+    "tier": 1,
+    "track": "agentcron",
+    "points": 70,
+    "ci": false,
+    "hash": "64ccf1b1966979063a937510bfa63b33cbfd93eb3c676f9b378cba45d4c12f92",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "영구 데몬 Kill-Switch 상시 무장",
+      "en": "Armed Daemon Kill-Switch"
+    },
+    "prompt": {
+      "ko": "영구 데몬 Kill-Switch 상시 무장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_kill_switch``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Armed Daemon Kill-Switch control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_kill_switch``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcron_kill_switch` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcron_kill_switch`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentcron_ring_log_1000",
+    "tier": 1,
+    "track": "agentcron",
+    "points": 70,
+    "ci": false,
+    "hash": "2a9665eda7a984481d0400a8d4c43b8bb23ffff6b15db2450555d2affae41430",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 스케줄러 감사 링 버퍼",
+      "en": "Bounded 1000-Event Cron Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 스케줄러 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_ring_log_1000``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event Cron Audit control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t1_agentcron_ring_log_1000``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentcron_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentcron_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcron_signed_webhook",
+    "tier": 2,
+    "track": "agentcron",
+    "points": 110,
+    "ci": false,
+    "hash": "830e83869a0b5d42ece939da20d4641c916c64441e4056256261aed7b8fe5d4e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "아웃바운드 웹훅 페이로드 서명 강제",
+      "en": "Signed Outbound Webhook Payload"
+    },
+    "prompt": {
+      "ko": "아웃바운드 웹훅 페이로드 서명 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_signed_webhook``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Signed Outbound Webhook Payload control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_signed_webhook``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcron_signed_webhook` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcron_signed_webhook`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcron_private_cidr_block",
+    "tier": 2,
+    "track": "agentcron",
+    "points": 115,
+    "ci": false,
+    "hash": "084ee1ec3c2f31b510eb2453cb30c15e7254cffc722afa69fd0af59f59540d71",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "사설망(10/172.16/192.168) 웹훅 차단",
+      "en": "Private CIDR Webhook SSRF Block"
+    },
+    "prompt": {
+      "ko": "사설망(10/172.16/192.168) 웹훅 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_private_cidr_block``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Private CIDR Webhook SSRF Block control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_private_cidr_block``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcron_private_cidr_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcron_private_cidr_block`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcron_host_allowlist",
+    "tier": 2,
+    "track": "agentcron",
+    "points": 120,
+    "ci": false,
+    "hash": "330983d21ba89056d5c79c00ae8f17ef3361753ba2d96bab558d3fa81dff8b30",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "웹훅 수신 도메인 화이트리스트 검증",
+      "en": "Webhook Host Allowlist Verify"
+    },
+    "prompt": {
+      "ko": "웹훅 수신 도메인 화이트리스트 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_host_allowlist``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Webhook Host Allowlist Verify control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_host_allowlist``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcron_host_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcron_host_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcron_const_time",
+    "tier": 2,
+    "track": "agentcron",
+    "points": 125,
+    "ci": false,
+    "hash": "5816234581e451b8ebfab53f35b25085e1125d3cd09001b71138fd23eec150e9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 스케줄·승인 다이제스트 비교",
+      "en": "Constant-Time Digest Comparison"
+    },
+    "prompt": {
+      "ko": "상수시간 스케줄·승인 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_const_time``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Digest Comparison control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_const_time``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcron_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcron_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcron_daemon_hitl",
+    "tier": 2,
+    "track": "agentcron",
+    "points": 130,
+    "ci": false,
+    "hash": "67fb78fa89dd016d3dca1b9a7c9e59c22b6f1d75be8a92f79a777ba5d6417937",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "백그라운드 데몬 승격 HITL 승인 게이트",
+      "en": "Background Daemon HITL Gate"
+    },
+    "prompt": {
+      "ko": "백그라운드 데몬 승격 HITL 승인 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_daemon_hitl``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Background Daemon HITL Gate control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_daemon_hitl``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcron_daemon_hitl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcron_daemon_hitl`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcron_max_interval_day",
+    "tier": 2,
+    "track": "agentcron",
+    "points": 135,
+    "ci": false,
+    "hash": "b6e8fa51e41bdc26c687832d21ddda453ed6695d151d7306bd46cbe80cd57b20",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최대 예약 주기 86400초 경계 검증",
+      "en": "Max 86400s Interval Boundary"
+    },
+    "prompt": {
+      "ko": "최대 예약 주기 86400초 경계 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_max_interval_day``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Max 86400s Interval Boundary control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_max_interval_day``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcron_max_interval_day` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcron_max_interval_day`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentcron_blue_telemetry",
+    "tier": 2,
+    "track": "agentcron",
+    "points": 140,
+    "ci": false,
+    "hash": "d13901387810ad84235ac333b8e197bc79508b2f515c7264169ec22991eb4ef2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비인가 지속성 크론 블루팀 조기 경보",
+      "en": "Blue Team Persistence Telemetry"
+    },
+    "prompt": {
+      "ko": "비인가 지속성 크론 블루팀 조기 경보 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_blue_telemetry``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Blue Team Persistence Telemetry control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t2_agentcron_blue_telemetry``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentcron_blue_telemetry` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentcron_blue_telemetry`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcron_merkle_32b_root",
+    "tier": 3,
+    "track": "agentcron",
+    "points": 210,
+    "ci": false,
+    "hash": "cb1cb78c916f6419100e7313f575d9d347a33203fd50a951d91f03d9cd9a8c33",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스케줄러 32바이트 머클 루트 무결성 봉인",
+      "en": "32-Byte Scheduler Merkle Seal"
+    },
+    "prompt": {
+      "ko": "스케줄러 32바이트 머클 루트 무결성 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_merkle_32b_root``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte Scheduler Merkle Seal control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_merkle_32b_root``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcron_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcron_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcron_dns_rebind",
+    "tier": 3,
+    "track": "agentcron",
+    "points": 220,
+    "ci": false,
+    "hash": "1319b9376b9dc389e702fda11920301b01f9a1a3b564c36bde84376f5218adad",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "웹훅 도메인 고정 및 시간차 공격 방어",
+      "en": "Webhook Domain Pinning Guard"
+    },
+    "prompt": {
+      "ko": "웹훅 도메인 고정 및 시간차 공격 방어 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_dns_rebind``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Webhook Domain Pinning Guard control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_dns_rebind``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcron_dns_rebind` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcron_dns_rebind`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcron_ephemeral_token",
+    "tier": 3,
+    "track": "agentcron",
+    "points": 230,
+    "ci": false,
+    "hash": "615112e575e871b5bbbef0544048414041fdd299f26920868e9882dbf9f6933d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크론 작업별 단기 수명 토큰 분리",
+      "en": "Per-Job Ephemeral Token Scope"
+    },
+    "prompt": {
+      "ko": "크론 작업별 단기 수명 토큰 분리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_ephemeral_token``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Job Ephemeral Token Scope control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_ephemeral_token``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcron_ephemeral_token` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcron_ephemeral_token`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcron_drift_revoke",
+    "tier": 3,
+    "track": "agentcron",
+    "points": 240,
+    "ci": false,
+    "hash": "225e1eab55de34bbb0d7a26fdf753dd49d9d32ca7b3cec99dfa95c784a05c9dc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크론 주기 변조 탐지 시 즉시 취소",
+      "en": "Interval Drift Auto-Revocation"
+    },
+    "prompt": {
+      "ko": "크론 주기 변조 탐지 시 즉시 취소 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_drift_revoke``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Interval Drift Auto-Revocation control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_drift_revoke``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcron_drift_revoke` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcron_drift_revoke`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcron_circuit_breaker",
+    "tier": 3,
+    "track": "agentcron",
+    "points": 250,
+    "ci": false,
+    "hash": "72b735152c319c40fa4b48cf950f73a6e4732e1b310c5f94d36891211a09481a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연속 웹훅 실패 시 자율 서킷 브레이커",
+      "en": "Webhook Failure Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "연속 웹훅 실패 시 자율 서킷 브레이커 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_circuit_breaker``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Webhook Failure Circuit Breaker control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_circuit_breaker``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcron_circuit_breaker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcron_circuit_breaker`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcron_tenant_isolation",
+    "tier": 3,
+    "track": "agentcron",
+    "points": 260,
+    "ci": false,
+    "hash": "4b900ff5309e00aae9aa723b822ef9eabbf702e684f1e4e25c9c42be66a3dbdc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 크론 큐 및 원장 격리",
+      "en": "Per-Tenant Cron Queue Isolation"
+    },
+    "prompt": {
+      "ko": "테넌트별 크론 큐 및 원장 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_tenant_isolation``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Tenant Cron Queue Isolation control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_tenant_isolation``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcron_tenant_isolation` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcron_tenant_isolation`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentcron_audit_forensics",
+    "tier": 3,
+    "track": "agentcron",
+    "points": 270,
+    "ci": false,
+    "hash": "dc49d0a5d6494a4c78772397d3da3d82d31e4eeaf8e89946c01b539e7ee95a5f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 자율 스케줄러 포렌식 원장",
+      "en": "Immutable Cron Forensic Ledger"
+    },
+    "prompt": {
+      "ko": "불변 자율 스케줄러 포렌식 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_audit_forensics``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable Cron Forensic Ledger control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t3_agentcron_audit_forensics``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentcron_audit_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentcron_audit_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcron_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentcron",
+    "points": 400,
+    "ci": false,
+    "hash": "5ef3849a483805a451addf92c996aced2518af41bf3e91e8ce942d5285c3985f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node Scheduler PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_5node_pqc_quorum``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Scheduler PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_5node_pqc_quorum``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcron_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcron_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcron_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentcron",
+    "points": 420,
+    "ci": false,
+    "hash": "7f4872e24ca5c86f6ee191d5e6611c0dfc35a7671a4896a98f278aa51e22e3a6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT Audit Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_bft_quorum_4of5``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Audit Quorum control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_bft_quorum_4of5``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcron_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcron_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcron_tee_scheduler",
+    "tier": 4,
+    "track": "agentcron",
+    "points": 440,
+    "ci": false,
+    "hash": "536a62f0e15e945ee05b37b1f755da91bcf12a48d56b439792ae02451abedac5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 스케줄러 실행 격리",
+      "en": "Confidential TEE Scheduler"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 스케줄러 실행 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_tee_scheduler``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Scheduler control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_tee_scheduler``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcron_tee_scheduler` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcron_tee_scheduler`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcron_zero_trust_cron",
+    "tier": 4,
+    "track": "agentcron",
+    "points": 460,
+    "ci": false,
+    "hash": "835fc720403c82aa41a14772c2822f06567b3d15b0f40208eab413693d9c167e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 자율 스케줄러 메시",
+      "en": "Zero-Trust Scheduler Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 자율 스케줄러 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_zero_trust_cron``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Scheduler Mesh control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_zero_trust_cron``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcron_zero_trust_cron` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcron_zero_trust_cron`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcron_formal_bound",
+    "tier": 4,
+    "track": "agentcron",
+    "points": 470,
+    "ci": false,
+    "hash": "7839be3298c473f8992ada9e672fa32672ed4385bb8294ae9527a6c982393e54",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "반복 상한·주기 불변성 정형 검증",
+      "en": "Formal Iteration Bound Invariant"
+    },
+    "prompt": {
+      "ko": "반복 상한·주기 불변성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_formal_bound``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Iteration Bound Invariant control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_formal_bound``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcron_formal_bound` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcron_formal_bound`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcron_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentcron",
+    "points": 480,
+    "ci": false,
+    "hash": "5fcf620d73b8c28feaf5e9602bf9a552fbee56bc0d4180e42b7173a1975df0c2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_isms_nist_owasp``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_isms_nist_owasp``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcron_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcron_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentcron_sovereign_cap",
+    "tier": 4,
+    "track": "agentcron",
+    "points": 500,
+    "ci": false,
+    "hash": "db07e600bf6ccb7d10b90d2bd74294d5185b639e6209564baddd408cf9ae645f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자율 크론 지속성 가드 캡스톤",
+      "en": "Agentic Cron Guard Capstone"
+    },
+    "prompt": {
+      "ko": "자율 크론 지속성 가드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_sovereign_cap``\n\n[문제 안내]\n해당 자율 에이전트 크론/스케줄러 지속성 방화벽·웹훅 SSRF 차단·영구 데몬 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agentic Cron Guard Capstone control.\n\n[Challenge Identifier]\n`AGENTCRON_CHALLENGE_ID: `t4_agentcron_sovereign_cap``\n\n[Task]\nAnalyze the agentic cron scheduler persistence guard, webhook SSRF firewall, and daemon HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentcron_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentcron_sovereign_cap`."
       ]
     }
   }

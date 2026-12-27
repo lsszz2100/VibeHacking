@@ -531,6 +531,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "CICD-PQC-QUORUM", "114", "cicd-5node-pqc", "10.126.4.0/24", "10.126.4.40", None, "5-Node CICD Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 CI/CD 공급망 감사 원장 쿼럼 봉인"),
         ],
     ),
+    "agent-cron-persist": RangeScenario(
+        id="agent-cron-persist",
+        title="자율 에이전트 크론 지속성 방화벽 · 웹훅 SSRF & 데몬 HITL 킬체인",
+        difficulty="Expert",
+        description="크론 태스크 화이트리스트/HMAC부터 웹훅 HTTPS/IMDS SSRF 차단, 비특권 데몬 HITL Kill-Switch, 5노드 PQC 감사 원장까지 검증합니다.",
+        jumpbox_port=18038,
+        hops=[
+            RangeHop(1, "CRON-ALLOWLIST-GATE", "115", "cron-task-gate", "10.127.1.0/24", "10.127.1.10", 18038, "Allowlist+HMAC+JTI", "T1053.003", "크론 태스크 화이트리스트, 메타문자 차단, 60초 최소주기 및 HMAC 검증"),
+            RangeHop(2, "WEBHOOK-SSRF-GUARD", "115", "cron-ssrf-gate", "10.127.2.0/24", "10.127.2.20", None, "HTTPS+NoIMDS", "T1041", "웹훅 HTTPS 강제, IMDS(169.254.169.254)·사설망 SSRF 차단"),
+            RangeHop(3, "DAEMON-HITL-KILLSWITCH", "115", "cron-daemon-hitl", "10.127.3.0/24", "10.127.3.30", None, "UID10001+Iter<=100+HITL", "T1543", "비특권 UID>=10000, 반복 상한<=100, HITL HMAC 및 Kill-Switch 무장 확인"),
+            RangeHop(4, "CRON-PQC-QUORUM", "115", "cron-5node-pqc", "10.127.4.0/24", "10.127.4.40", None, "5-Node Cron Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 스케줄러 감사 원장 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

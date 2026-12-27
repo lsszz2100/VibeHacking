@@ -75,7 +75,7 @@ def extract_chapter_title(md_path: Path) -> str:
                 line_s = line.strip()
                 if line_s.startswith("# "):
                     return line_s[2:].strip()
-    except Exception:
+    except OSError:
         pass
     return md_path.stem.replace("_", " ").title()
 
@@ -99,7 +99,7 @@ def build_cover_markdown(sample_mode: bool, stats: dict[str, int] | None = None)
   <p><strong>버전:</strong> {VERSION} | <strong>발행일:</strong> {now_str}</p>
   <p><strong>에디션:</strong> {edition_label}</p>
   <p><strong>저자 및 편찬:</strong> {AUTHOR}</p>
-  <p><strong>라이선스:</strong> Open Source (Community) & B2B Commercial Enterprise (<a href="https://github.com/lsszz2100/VibeHacking">GitHub</a>)</p>
+  <p><strong>라이선스:</strong> 100% Free &amp; Open Source (MIT License · <a href="https://github.com/lsszz2100/VibeHacking">GitHub</a>)</p>
 </div>
 
 ---
@@ -142,7 +142,7 @@ def build_enterprise_appendix() -> str:
         try:
             with open(comm_path, "r", encoding="utf-8") as f:
                 comm_content = f.read()
-        except Exception:
+        except OSError:
             pass
 
     return f"""

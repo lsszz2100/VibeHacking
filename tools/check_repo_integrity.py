@@ -27,7 +27,7 @@ for f in py_files:
     try:
         with open(f, "r", encoding="utf-8") as fp:
             ast.parse(fp.read(), filename=f)
-    except Exception as e:
+    except (OSError, SyntaxError) as e:
         errs.append(f"{f}: {e}")
 if errs:
     print(f"[-] AST Errors found ({len(errs)}):")
@@ -104,7 +104,7 @@ for root, dirs, files in os.walk(ROOT):
                             if any(dummy in m for dummy in ALLOWED_DUMMIES):
                                 continue
                             leaks.append(f"{fpath}:{line_idx+1}: matched {m}")
-            except Exception:
+            except OSError:
                 pass
 if leaks:
     print(f"[-] Secret leaks detected ({len(leaks)}):")

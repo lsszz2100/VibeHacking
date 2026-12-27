@@ -2918,6 +2918,23 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "115": {
+        "title": "115 AgentCronPersistenceGuardLab Agentic Cron & Scheduler Persistence Guard Lab",
+        "category": "Agentic Scheduler & Persistence Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2026-11501",
+                "name": "Agentic Cron Shell Injection, Webhook IMDS SSRF & Unbounded Daemon Persistence",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1053.003",
+                "mitre_technique": "Scheduled Task/Job: Agentic Cron Persistence & Webhook Exfiltration",
+                "mitre_tactic": "Persistence / Execution / Exfiltration",
+                "impact": "Prompt-injected agents register malicious cron tasks with shell metacharacters, exfiltrate IMDS credentials via SSRF webhook URLs, or spawn unbounded root daemons bypassing HITL kill-switches.",
+                "affected_component": "AgentCronPersistenceGuardLab Guard (Port 8215)",
+                "remediation": "Enforce cron task allowlists with shell metacharacter blocking and HMAC/JTI replay guards, mandate HTTPS allowlisted webhooks blocking IMDS/private CIDRs, isolate daemons under UID>=10000 with max_iterations<=100 and HITL kill-switch, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }
 
 

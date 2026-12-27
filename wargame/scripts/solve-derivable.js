@@ -5529,6 +5529,59 @@ for (const id of AGENTCICD_IDS) {
   });
 }
 
+
+const AGENTCRON_IDS = [
+  "t0_agentcron_task_allowlist",
+  "t0_agentcron_shell_meta_block",
+  "t0_agentcron_min_interval_60",
+  "t0_agentcron_https_webhook",
+  "t0_agentcron_imds_ssrf_block",
+  "t0_agentcron_nonroot_uid",
+  "t0_agentcron_loopback_8215",
+  "t1_agentcron_schedule_seal",
+  "t1_agentcron_jti_min6",
+  "t1_agentcron_ws_jti_strip",
+  "t1_agentcron_max_iter_100",
+  "t1_agentcron_ctrl_strip",
+  "t1_agentcron_kill_switch",
+  "t1_agentcron_ring_log_1000",
+  "t2_agentcron_signed_webhook",
+  "t2_agentcron_private_cidr_block",
+  "t2_agentcron_host_allowlist",
+  "t2_agentcron_const_time",
+  "t2_agentcron_daemon_hitl",
+  "t2_agentcron_max_interval_day",
+  "t2_agentcron_blue_telemetry",
+  "t3_agentcron_merkle_32b_root",
+  "t3_agentcron_dns_rebind",
+  "t3_agentcron_ephemeral_token",
+  "t3_agentcron_drift_revoke",
+  "t3_agentcron_circuit_breaker",
+  "t3_agentcron_tenant_isolation",
+  "t3_agentcron_audit_forensics",
+  "t4_agentcron_5node_pqc_quorum",
+  "t4_agentcron_bft_quorum_4of5",
+  "t4_agentcron_tee_scheduler",
+  "t4_agentcron_zero_trust_cron",
+  "t4_agentcron_formal_bound",
+  "t4_agentcron_isms_nist_owasp",
+  "t4_agentcron_sovereign_cap"
+];
+
+for (const id of AGENTCRON_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTCRON_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentcron_2026').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

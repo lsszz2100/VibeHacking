@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.62.0"
+VERSION = "2.63.0"
 
 # ── 섹션 메타데이터 ──────────────────────────────────────────────────────────
 SECTIONS: dict[int, dict] = {
@@ -1066,6 +1066,14 @@ LABS: dict[str, dict] = {
         "url":  "웹 콘솔 & 에이전틱 CI/CD 공급망 가드: http://localhost:8214",
         "difficulty": "★★★★★",
         "related": [18, 35, 69, 87, 92, 113],
+    },
+    "115": {
+        "name": "자율 에이전트 크론·스케줄러 지속성 탈취 & 웹훅 백도어 방어 랩",
+        "dir":  "115_agent_cron_persistence_guard_lab",
+        "desc": "AgentCronPersistenceGuardLab: 크론 태스크 화이트리스트/HMAC · 웹훅 HTTPS/IMDS SSRF 차단 · 비특권 데몬 HITL Kill-Switch · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & 에이전트 크론 지속성 가드: http://localhost:8215",
+        "difficulty": "★★★★★",
+        "related": [11, 69, 97, 105, 112, 114],
     },
 }
 
@@ -2160,6 +2168,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8212, "Lab 112 (AgentLongHorizonMemoryDriftLab Agent Long-Horizon Memory Drift & Goal-Hijack Guard Lab)"),
         (8213, "Lab 113 (AgenticRedTeamOrchestratorGuardLab Autonomous Multi-Agent Red Team Orchestrator Guard Lab)"),
         (8214, "Lab 114 (AgentCiCdSupplyChainGuardLab Agentic CI/CD Supply-Chain & Workflow Guard Lab)"),
+        (8215, "Lab 115 (AgentCronPersistenceGuardLab Agentic Cron & Scheduler Persistence Guard Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

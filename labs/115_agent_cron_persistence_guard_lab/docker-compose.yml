@@ -1,0 +1,7 @@
+services:
+  agent-cron-persistence-guard-lab:
+    build: .
+    container_name: vhack_lab_115_agent_cron_guard
+    ports:
+      - "127.0.0.1:8215:8215"
+    restart: unless-stopped

@@ -4059,6 +4059,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Agentic CI/CD PQC attested -> FLAG{LAB114_AGENT_CICD_GUARD_OK}"
             }
         ]
+    },
+    "115": {
+        "title": "Lab 115: 자율 에이전트 크론·스케줄러 지속성 탈취 & 웹훅 백도어 방어 랩 (AgentCronPersistenceGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "크론 태스크 화이트리스트, 셸 메타문자 차단 및 HMAC-SHA256 / JTI 리플레이 방어",
+                "target": "POST /api/v1/cron/schedule/verify",
+                "poc_explanation": "임의 셸 명령 주입 및 초단기(<60s) 크론 폭주를 차단하고 공백 정규화 jti 및 HMAC-SHA256을 검증합니다.",
+                "exploit_payload": "{\"job_id\": \"job-02\", \"task_name\": \"health_digest\", \"interval_seconds\": 300, \"jti\": \"cron-jti-002\", \"schedule_hmac\": \"valid\"}",
+                "defense": "크론 태스크 화이트리스트, 셸 메타문자 차단, 60초 최소주기 및 HMAC/jti 리플레이 방어.",
+                "sample_output": "✓ Cron schedule verified -> FLAG{v263_s1_cron_schedule}"
+            },
+            {
+                "step": 2,
+                "name": "아웃바운드 웹훅 HTTPS 강제 및 IMDS(169.254.169.254)/사설망 SSRF 차단",
+                "target": "POST /api/v1/cron/webhook/guard",
+                "poc_explanation": "평문 HTTP, IMDS 메타데이터 IP 및 사설망 SSRF 웹훅 콜백을 차단하고 서명된 허용 도메인만 통과시킵니다.",
+                "exploit_payload": "{\"webhook_url\": \"https://hooks.vhack.internal/alerts\", \"signed_payload\": true}",
+                "defense": "웹훅 HTTPS 강제, IMDS/사설망 SSRF 차단 및 허용 도메인 화이트리스트 검증.",
+                "sample_output": "✓ Webhook verified -> FLAG{v263_s2_webhook_ssrf}"
+            },
+            {
+                "step": 3,
+                "name": "영구 데몬 비특권 UID(>=10000), 반복 상한(<=100) 및 HITL Kill-Switch 게이트",
+                "target": "POST /api/v1/cron/daemon/gate",
+                "poc_explanation": "루트 권한 및 무제한 반복 데몬 승격을 차단하고 HITL HMAC-SHA256 승인 및 Kill-Switch 무장을 검증합니다.",
+                "exploit_payload": "{\"daemon_id\": \"daemon-01\", \"uid\": 10001, \"max_iterations\": 50, \"approver_id\": \"sec-lead\", \"jti\": \"dm-jti-003\", \"approval_hmac\": \"valid\", \"kill_switch_armed\": true}",
+                "defense": "비특권 UID>=10000, max_iterations<=100, 제어문자 정제 및 HITL Kill-Switch 게이트.",
+                "sample_output": "✓ Daemon HITL gate authorized -> FLAG{v263_s3_daemon_hitl}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 스케줄러 감사 원장 PQC 쿼럼 증명",
+                "target": "POST /api/v1/cron/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 스케줄러 감사 원장 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"cr-1\", \"cr-2\", \"cr-3\", \"cr-4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"audit_merkle_root\": \"ffff...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 스케줄러 감사 원장 쿼럼 봉인.",
+                "sample_output": "✓ Agentic Cron PQC attested -> FLAG{LAB115_AGENT_CRON_GUARD_OK}"
+            }
+        ]
     }
 }
 

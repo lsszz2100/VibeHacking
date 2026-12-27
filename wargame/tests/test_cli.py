@@ -26,8 +26,9 @@ from wargame.cli import (
 def test_load_wargame_db():
     tiers, tracks, challenges = load_wargame_db()
     assert len(tiers) == 5
-    assert len(tracks) == 126
-    assert len(challenges) == 4410
+    assert len(tracks) == 127
+    assert len(challenges) == 4445
+    assert any(t["id"] == "agentcron" for t in tracks)
     assert any(t["id"] == "agentcicd" for t in tracks)
     assert any(t["id"] == "agentrt" for t in tracks)
     assert any(t["id"] == "agentdrift" for t in tracks)
