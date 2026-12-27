@@ -449,7 +449,7 @@
       print('<span class="tbl"><span class="row ' + cls + '">' +
         mark + ' <span class="id">' + num + '</span>' +
         '<span class="dim" style="width:110px;display:inline-block;">' + esc(c.id) + '</span>' +
-        '<span class="ct">' + esc(c.cat) + '</span>' +
+        '<span class="ct">' + esc(c.cat || c.track || "") + '</span>' +
         '<span>' + esc(c.title[L()]) + '</span>' +
         '<span class="dim">' + c.points + 'pt</span>' +
         (solved ? '<span class="ok">+' + state.solved[c.id].earned + '</span>' : '') +
@@ -498,7 +498,7 @@
     box.innerHTML =
       '<div class="cbh">' +
         '<span class="tag">' + esc(S("lockLabel")) + ' ' + (idx > 0 ? String(idx).padStart(2,"0") : esc(ch.id)) + '</span>' +
-        '<span class="ct">' + esc(ch.cat) + (ch.track ? ' · ' + esc(ch.track) : '') + '</span>' +
+        '<span class="ct">' + esc([ch.cat, ch.track].filter(Boolean).join(" · ")) + '</span>' +
         (solved ? '<span class="ok">✓ ' + esc(S("breached")) + '</span>' : '') +
         '<span class="pt">' + ch.points + 'pt</span>' +
       '</div>' +
