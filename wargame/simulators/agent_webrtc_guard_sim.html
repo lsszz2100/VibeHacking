@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent WebRTC Signaling &amp; ICE Guard Simulator (#86)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>📡 Simulator #86: Agent WebRTC Signaling &amp; ICE SSRF Guard</h1>
+    <p>Lab 120 (<code>127.0.0.1:8220</code>) 기반 WebRTC SDP 시그널링 DTLS-SRTP 지문 핀닝, ICE 사설망·IMDS SSRF 차단, HITL/Kill-Switch &amp; 5노드 PQC 쿼럼 시뮬레이터</p>
+    <div class="row">
+      <div><label>Signaling Origin &amp; DTLS-SRTP</label><select id="sig"><option value="true">Allowed Origin + 64-Hex DTLS + SRTP + Valid HMAC</option><option value="false">Untrusted Origin / Unpinned DTLS / Plaintext RTP</option></select></div>
+      <div><label>ICE Candidate &amp; Relay</label><select id="ice"><option value="true">Global Public IP + turns: TLS Relay + Port 1024..65535</option><option value="false">169.254.169.254 IMDS / Private CIDR / Plain turn:</option></select></div>
+      <div><label>WebRTC HITL &amp; Kill-Switch</label><select id="hitl"><option value="true">HITL HMAC Approved + Kill-Switch Armed</option><option value="false">Unapproved Screen Share / DataChannel Exec</option></select></div>
+      <div><label>PQC Audit Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateRtcGuard()">Evaluate WebRTC Guard</button>
+    <pre id="out">Ready. Click "Evaluate WebRTC Guard" to simulate Lab 120 inspection.</pre>
+  </div>
+  <script>
+    function evaluateRtcGuard() {
+      const sig = document.getElementById("sig").value === "true";
+      const ice = document.getElementById("ice").value === "true";
+      const hitl = document.getElementById("hitl").value === "true";
+      const quorum = parseInt(document.getElementById("quorum").value || "0", 10);
+      const passed = sig && ice && hitl && quorum >= 4;
+      const out = document.getElementById("out");
+      out.style.color = passed ? "#4ade80" : "#f87171";
+      out.textContent = JSON.stringify({
+        lab: "120_agent_webrtc_signaling_guard_lab",
+        status: passed ? "PQC_RTC_QUORUM_SEALED" : "BLOCKED_BY_RTC_GUARD",
+        signaling_ok: sig,
+        ice_ssrf_blocked: ice,
+        hitl_armed: hitl,
+        pqc_quorum_nodes: quorum,
+        flag: passed ? "FLAG{LAB120_AGENT_RTC_GUARD_OK}" : null
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

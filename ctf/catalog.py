@@ -2063,6 +2063,18 @@ DEFAULT_CTF_CHALLENGES: Dict[str, dict] = {
             {"index": 0, "cost": 50, "text": "LSP 바이너리/메타문자 차단, tasks.json 자동실행 방어, HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
         ],
     },
+    "LAB120_AGENT_RTC_GUARD": {
+        "id": "LAB120_AGENT_RTC_GUARD",
+        "title": "AgentWebRtcSignalingGuardLab: DTLS-SRTP Pinning, ICE SSRF & HITL Guard",
+        "category": "ai",
+        "initial_points": 500,
+        "flag": "FLAG{LAB120_AGENT_RTC_GUARD_OK}",
+        "solves": [],
+        "first_blood": None,
+        "hints": [
+            {"index": 0, "cost": 50, "text": "WebRTC 시그널링 DTLS-SRTP 핀닝, ICE IMDS SSRF 차단, HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
+        ],
+    },
 }
 
 

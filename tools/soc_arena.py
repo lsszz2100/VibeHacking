@@ -710,6 +710,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("I04", "2027-01-01T22:00:14Z", "task-pin", "198.51.100.131", "DENY_CFG", "TASK_AUTORUN_BLOCKED path=.vscode/tasks.json", True, "T1195.002"),
         ],
     ),
+    "agent-webrtc-breach": SocScenario(
+        id="agent-webrtc-breach",
+        title="에이전트 WebRTC 시그널링 하이재킹 및 ICE IMDS SSRF 탐지",
+        difficulty="Expert",
+        log_source="rtc-guard / webrtc_signal.log",
+        description="정상 WebRTC 에이전트 시그널링 로그 속에서 비인가 SDP 오리진 및 ICE IMDS SSRF 탐침을 탐지합니다.",
+        recommended_hint="payload에서 'RTC_UNPINNED_DTLS' 또는 'ICE_IMDS_SSRF' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(RTC_UNPINNED_DTLS|ICE_IMDS_SSRF)/i",
+        events=[
+            TelemetryEvent("W01", "2027-01-01T22:45:01Z", "rtc-signal", "198.51.100.10", "SIGNAL_OK", "origin=wss://signal.vhack.internal srtp=true", False),
+            TelemetryEvent("W02", "2027-01-01T22:45:05Z", "rtc-signal", "198.51.100.132", "DENY_SIGNAL", "RTC_UNPINNED_DTLS origin=wss://evil.example", True, "T1040"),
+            TelemetryEvent("W03", "2027-01-01T22:45:09Z", "ice-guard", "198.51.100.44", "ICE_OK", "ip=198.51.100.44 relay=turns port=5349", False),
+            TelemetryEvent("W04", "2027-01-01T22:45:14Z", "ice-guard", "198.51.100.132", "DENY_ICE", "ICE_IMDS_SSRF ip=169.254.169.254 relay=turn", True, "T1041"),
+        ],
+    ),
 }
 
 

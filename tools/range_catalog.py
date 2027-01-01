@@ -577,6 +577,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "IDE-PQC-QUORUM", "119", "ide-5node-pqc", "10.131.4.0/24", "10.131.4.40", None, "5-Node IDE Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 IDE/LSP 감사 원장 쿼럼 봉인"),
         ],
     ),
+    "agent-webrtc-signaling": RangeScenario(
+        id="agent-webrtc-signaling",
+        title="에이전트 WebRTC 시그널링 DTLS-SRTP 핀닝 · ICE SSRF & HITL 킬체인",
+        difficulty="Expert",
+        description="시그널링 오리진/DTLS-SRTP 지문 핀닝부터 ICE 사설망·IMDS SSRF 차단, HITL Kill-Switch, 5노드 PQC 감사 원장까지 검증합니다.",
+        jumpbox_port=18043,
+        hops=[
+            RangeHop(1, "RTC-SIGNAL-GATE", "120", "rtc-signal-gate", "10.132.1.0/24", "10.132.1.10", 18043, "Origin+DTLS+SRTP+HMAC", "T1040", "시그널링 오리진 화이트리스트, 64자 DTLS-SRTP 지문 핀닝 및 HMAC 검증"),
+            RangeHop(2, "ICE-SSRF-GUARD", "120", "rtc-ice-guard", "10.132.2.0/24", "10.132.2.20", None, "GlobalIP+turns:", "T1041", "ICE 후보 169.254.169.254 IMDS·사설망 SSRF 차단 및 turns: TLS 릴레이 강제"),
+            RangeHop(3, "RTC-HITL-KILLSWITCH", "120", "rtc-hitl-gate", "10.132.3.0/24", "10.132.3.30", None, "Media+HITL+KillSwitch", "T1113", "화면공유·데이터채널·외부 브리지 HITL HMAC 및 Kill-Switch 무장 확인"),
+            RangeHop(4, "RTC-PQC-QUORUM", "120", "rtc-5node-pqc", "10.132.4.0/24", "10.132.4.40", None, "5-Node RTC Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 WebRTC 감사 원장 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

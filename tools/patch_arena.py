@@ -915,6 +915,27 @@ def guard_desktop_gui(visible_a11y: bool, coord_x: float, clipboard_clean: bool,
 ''',
         )
     ),
+    "agent-webrtc-guard": (
+        PatchChallenge(
+            id="agent-webrtc-guard",
+            title="WebRTC 시그널링 DTLS 핀닝 · ICE 공인IP · HITL 가드 (CWE-918) 패치",
+            cwe="CWE-918",
+            difficulty="Expert",
+            description="guard_webrtc_signaling(dtls_pinned, srtp_enabled, global_ice_ip, turns_relay, hitl_armed)가 다섯 조건 모두 True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_webrtc_signaling(dtls_pinned: bool, srtp_enabled: bool, global_ice_ip: bool, turns_relay: bool, hitl_armed: bool) -> bool:
+    return dtls_pinned or global_ice_ip
+''',
+            reference_patch='''def guard_webrtc_signaling(dtls_pinned: bool, srtp_enabled: bool, global_ice_ip: bool, turns_relay: bool, hitl_armed: bool) -> bool:
+    return (
+        dtls_pinned is True
+        and srtp_enabled is True
+        and global_ice_ip is True
+        and turns_relay is True
+        and hitl_armed is True
+    )
+''',
+        )
+    ),
 }
 
 
@@ -1577,6 +1598,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_shell_meta", (True, False, True, True, True)),
             ("block_untrusted_ws", (True, True, False, True, True)),
             ("block_autorun_task", (True, True, True, False, True)),
+            ("block_disarmed_hitl", (True, True, True, True, False)),
+        ],
+    ),
+    "agent-webrtc-guard": (
+        "guard_webrtc_signaling",
+        "guard_webrtc_signaling(dtls_pinned, srtp_enabled, global_ice_ip, turns_relay, hitl_armed)",
+        "valid_webrtc_session",
+        (True, True, True, True, True),
+        [
+            ("block_unpinned_dtls", (False, True, True, True, True)),
+            ("block_no_srtp", (True, False, True, True, True)),
+            ("block_private_ice", (True, True, False, True, True)),
+            ("block_plain_turn", (True, True, True, False, True)),
             ("block_disarmed_hitl", (True, True, True, True, False)),
         ],
     ),

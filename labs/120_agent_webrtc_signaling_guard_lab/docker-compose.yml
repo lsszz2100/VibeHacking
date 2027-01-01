@@ -1,0 +1,7 @@
+services:
+  agent-webrtc-signaling-guard-lab:
+    build: .
+    container_name: vhack_lab_120_agent_rtc_guard
+    ports:
+      - "127.0.0.1:8220:8220"
+    restart: unless-stopped

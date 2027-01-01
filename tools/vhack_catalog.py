@@ -1063,6 +1063,14 @@ LABS: dict[str, dict] = {
         "difficulty": "★★★★★",
         "related": [11, 35, 69, 92, 114, 118],
     },
+    "120": {
+        "name": "에이전트 WebRTC 시그널링 DTLS-SRTP 핀닝 · ICE SSRF & HITL 방어 랩",
+        "dir":  "120_agent_webrtc_signaling_guard_lab",
+        "desc": "AgentWebRtcSignalingGuardLab: 시그널링 오리진/DTLS 지문 핀닝 · ICE 사설망·IMDS SSRF 차단 & turns: 릴레이 · HITL Kill-Switch · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & WebRTC 시그널링 가드: http://localhost:8220",
+        "difficulty": "★★★★★",
+        "related": [11, 69, 105, 108, 117, 119],
+    },
 }
 
 LABS_METADATA = LABS

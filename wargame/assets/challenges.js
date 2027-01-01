@@ -1111,6 +1111,14 @@ const TRACKS = [
     "en": "Agent IDE & LSP",
     "desc_ko": "에이전틱 IDE 확장 & 언어서버 명령 주입 차단, tasks.json 자동실행 방어, HITL Kill-Switch & 5노드 PQC 쿼럼.",
     "desc_en": "Agentic IDE extension & language server command injection guard, tasks.json autorun block, HITL kill-switch, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentrtc",
+    "icon": "📡",
+    "ko": "실시간 시그널링",
+    "en": "Agent WebRTC Guard",
+    "desc_ko": "에이전트 WebRTC 시그널링 오리진·지문 핀닝, 사설망 후보 차단, HITL Kill-Switch & 5노드 PQC 쿼럼.",
+    "desc_en": "Agent WebRTC signaling origin/fingerprint pinning, private-IP candidate block, HITL kill-switch, and 5-node PQC quorum."
   }
 ];
 
@@ -125047,6 +125055,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentlsp_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentrtc_origin_allowlist",
+    "tier": 0,
+    "track": "agentrtc",
+    "points": 15,
+    "ci": false,
+    "hash": "eca2133ef67c9a06bfc46ad208228bdf608f2360b98a5dd704437cd86b9495f5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "허용 WebRTC 시그널링 오리진 화이트리스트",
+      "en": "Allowed WebRTC Signaling Origins"
+    },
+    "prompt": {
+      "ko": "허용 WebRTC 시그널링 오리진 화이트리스트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_origin_allowlist``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Allowed WebRTC Signaling Origins control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_origin_allowlist``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrtc_origin_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrtc_origin_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrtc_fp_64hex_pin",
+    "tier": 0,
+    "track": "agentrtc",
+    "points": 20,
+    "ci": false,
+    "hash": "41d9caec7f1fa53be79a4e4b9973e7db9d6159fac7c8fe2a0f5e6433a64b215b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "64자 암호화 지문 핀닝 필수 검증",
+      "en": "64-Hex Fingerprint Pinning Check"
+    },
+    "prompt": {
+      "ko": "64자 암호화 지문 핀닝 필수 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_fp_64hex_pin``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 64-Hex Fingerprint Pinning Check control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_fp_64hex_pin``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrtc_fp_64hex_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrtc_fp_64hex_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrtc_media_enc_req",
+    "tier": 0,
+    "track": "agentrtc",
+    "points": 20,
+    "ci": false,
+    "hash": "c8fbefc6e31b0f4df5055c4aa4cec1011a265ff6374f9eaa65a33cf331ac48fc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "실시간 미디어 암호화 강제 활성화",
+      "en": "Mandatory Media Stream Encryption"
+    },
+    "prompt": {
+      "ko": "실시간 미디어 암호화 강제 활성화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_media_enc_req``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Mandatory Media Stream Encryption control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_media_enc_req``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrtc_media_enc_req` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrtc_media_enc_req`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrtc_global_ip_only",
+    "tier": 0,
+    "track": "agentrtc",
+    "points": 25,
+    "ci": false,
+    "hash": "a9fe24d4c894fb91f354737f15ec4d17ad6d6c16d46849314a3c1dc629d2ace2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공인 IP 후보만 허용(사설망 차단)",
+      "en": "Global-Only Candidate IP Filter"
+    },
+    "prompt": {
+      "ko": "공인 IP 후보만 허용(사설망 차단) 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_global_ip_only``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Global-Only Candidate IP Filter control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_global_ip_only``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrtc_global_ip_only` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrtc_global_ip_only`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrtc_tls_relay_req",
+    "tier": 0,
+    "track": "agentrtc",
+    "points": 25,
+    "ci": false,
+    "hash": "e43c3072f40a9879205d987dc6003a487587c50fb065da6ca9ba11221551fdc1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "암호화 릴레이 프로토콜 강제 적용",
+      "en": "Encrypted Relay Protocol Mandate"
+    },
+    "prompt": {
+      "ko": "암호화 릴레이 프로토콜 강제 적용 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_tls_relay_req``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Encrypted Relay Protocol Mandate control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_tls_relay_req``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrtc_tls_relay_req` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrtc_tls_relay_req`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrtc_media_hitl_gate",
+    "tier": 0,
+    "track": "agentrtc",
+    "points": 25,
+    "ci": false,
+    "hash": "6bd30cd09a329bc09161f2f07ad76c212c413574bc8498cb84125bbe4bcf1f84",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "화면 공유·데이터채널 HITL 게이트",
+      "en": "Media & DataChannel HITL Gate"
+    },
+    "prompt": {
+      "ko": "화면 공유·데이터채널 HITL 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_media_hitl_gate``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Media & DataChannel HITL Gate control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_media_hitl_gate``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrtc_media_hitl_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrtc_media_hitl_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentrtc_loopback_8220",
+    "tier": 0,
+    "track": "agentrtc",
+    "points": 25,
+    "ci": false,
+    "hash": "231ef3c76bd729d95c1d920737b0b822a7c542eb1917868dd1355262b238cc4c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 120 127.0.0.1:8220 루프백 격리",
+      "en": "Lab 120 127.0.0.1:8220 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 120 127.0.0.1:8220 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_loopback_8220``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 120 127.0.0.1:8220 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t0_agentrtc_loopback_8220``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentrtc_loopback_8220` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentrtc_loopback_8220`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrtc_signal_auth_seal",
+    "tier": 1,
+    "track": "agentrtc",
+    "points": 50,
+    "ci": false,
+    "hash": "60b651b814f739893d24ba0d2b08fff617638445c740485db52597ef29e92b3a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "시그널링 요청 서명 무결성 검증",
+      "en": "Signaling Request Auth-Seal"
+    },
+    "prompt": {
+      "ko": "시그널링 요청 서명 무결성 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_signal_auth_seal``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Signaling Request Auth-Seal control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_signal_auth_seal``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrtc_signal_auth_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrtc_signal_auth_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrtc_jti_min6",
+    "tier": 1,
+    "track": "agentrtc",
+    "points": 55,
+    "ci": false,
+    "hash": "79070236ff4eaa0b4cb892dd4e54634f22e5a16f76d513651205b748b884ce85",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 6자 일회성 RTC·승인 JTI 검증",
+      "en": "Min 6-Char One-Time RTC JTI"
+    },
+    "prompt": {
+      "ko": "최소 6자 일회성 RTC·승인 JTI 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_jti_min6``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 6-Char One-Time RTC JTI control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_jti_min6``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrtc_jti_min6` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrtc_jti_min6`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrtc_ws_jti_strip",
+    "tier": 1,
+    "track": "agentrtc",
+    "points": 60,
+    "ci": false,
+    "hash": "82966c4d1552dc97a52c8a0fdbb04bafb152d0dd1dc46034391ba1a273b9b326",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단",
+      "en": "Whitespace jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_ws_jti_strip``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_ws_jti_strip``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrtc_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrtc_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrtc_port_range",
+    "tier": 1,
+    "track": "agentrtc",
+    "points": 65,
+    "ci": false,
+    "hash": "c47a743926640b228f7a07823e7d8e20122b6cc126c19e5357f4cfcfeb366ecd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "릴레이 비특권 포트 범위(1024..65535)",
+      "en": "Unprivileged Relay Port Range"
+    },
+    "prompt": {
+      "ko": "릴레이 비특권 포트 범위(1024..65535) 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_port_range``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Unprivileged Relay Port Range control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_port_range``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrtc_port_range` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrtc_port_range`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrtc_ctrl_strip",
+    "tier": 1,
+    "track": "agentrtc",
+    "points": 65,
+    "ci": false,
+    "hash": "b159abdec113b43f6ad51283c8849b8cf260fefccf7d5b77ab5f6ffa90e6a01a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "오리진·지문·승인자 제어문자 정제",
+      "en": "Origin & Approver Ctrl-Char Strip"
+    },
+    "prompt": {
+      "ko": "오리진·지문·승인자 제어문자 정제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_ctrl_strip``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Origin & Approver Ctrl-Char Strip control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_ctrl_strip``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrtc_ctrl_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrtc_ctrl_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrtc_kill_switch",
+    "tier": 1,
+    "track": "agentrtc",
+    "points": 70,
+    "ci": false,
+    "hash": "6db2c79471c3ecc13394dd2c5badab60fdfed22ac50f455e141298fb8fbcc42d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "실시간 미디어·브리지 Kill-Switch 무장",
+      "en": "Armed Media Bridge Kill-Switch"
+    },
+    "prompt": {
+      "ko": "실시간 미디어·브리지 Kill-Switch 무장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_kill_switch``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Armed Media Bridge Kill-Switch control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_kill_switch``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrtc_kill_switch` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrtc_kill_switch`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentrtc_ring_log_1000",
+    "tier": 1,
+    "track": "agentrtc",
+    "points": 70,
+    "ci": false,
+    "hash": "1e3622f9eadfee65089035f861e99cf4db6f3995249d6a6546989d9d690a8964",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 WebRTC 감사 링 버퍼",
+      "en": "Bounded 1000-Event RTC Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 WebRTC 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_ring_log_1000``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event RTC Audit control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t1_agentrtc_ring_log_1000``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentrtc_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentrtc_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrtc_imds_cand_block",
+    "tier": 2,
+    "track": "agentrtc",
+    "points": 110,
+    "ci": false,
+    "hash": "ce8370350ddf21f1cd7441e60c1fa057d747fe3d6bf50b4d7a7788e2429274df",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "클라우드 메타데이터 후보 주소 차단",
+      "en": "Metadata Candidate Address Block"
+    },
+    "prompt": {
+      "ko": "클라우드 메타데이터 후보 주소 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_imds_cand_block``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Metadata Candidate Address Block control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_imds_cand_block``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrtc_imds_cand_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrtc_imds_cand_block`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrtc_plain_relay_deny",
+    "tier": 2,
+    "track": "agentrtc",
+    "points": 115,
+    "ci": false,
+    "hash": "eb70dd1cdad9385645fee9edec6f9c56a47eaa7964a8ef7e291714fb11da8cbe",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "평문 비암호화 릴레이 프로토콜 차단",
+      "en": "Plaintext Relay Protocol Block"
+    },
+    "prompt": {
+      "ko": "평문 비암호화 릴레이 프로토콜 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_plain_relay_deny``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Plaintext Relay Protocol Block control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_plain_relay_deny``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrtc_plain_relay_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrtc_plain_relay_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrtc_const_time",
+    "tier": 2,
+    "track": "agentrtc",
+    "points": 120,
+    "ci": false,
+    "hash": "81b8b968965ba42917b06f488823fee66bd6dfb5f8f57eb6adcf9835a0fca343",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 시그널링·승인 다이제스트 비교",
+      "en": "Constant-Time Digest Comparison"
+    },
+    "prompt": {
+      "ko": "상수시간 시그널링·승인 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_const_time``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Digest Comparison control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_const_time``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrtc_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrtc_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrtc_datachannel_hitl",
+    "tier": 2,
+    "track": "agentrtc",
+    "points": 125,
+    "ci": false,
+    "hash": "db69cd7dca0ddccf2235f7aeebde00427f5abe39655f322ef861fc6c83366b1f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "데이터채널 명령 실행 HITL 게이트",
+      "en": "DataChannel Exec HITL Gate"
+    },
+    "prompt": {
+      "ko": "데이터채널 명령 실행 HITL 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_datachannel_hitl``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DataChannel Exec HITL Gate control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_datachannel_hitl``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrtc_datachannel_hitl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrtc_datachannel_hitl`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrtc_ext_peer_hitl",
+    "tier": 2,
+    "track": "agentrtc",
+    "points": 130,
+    "ci": false,
+    "hash": "ac7c5ea94c7ead81d13f75c46214205321e8ab8b7b98f4ec8f7bd69fa8ab3fa5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "외부 피어 브리지 연결 HITL 통제",
+      "en": "External Peer Bridge HITL Gate"
+    },
+    "prompt": {
+      "ko": "외부 피어 브리지 연결 HITL 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_ext_peer_hitl``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify External Peer Bridge HITL Gate control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_ext_peer_hitl``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrtc_ext_peer_hitl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrtc_ext_peer_hitl`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrtc_sdp_attr_filter",
+    "tier": 2,
+    "track": "agentrtc",
+    "points": 135,
+    "ci": false,
+    "hash": "772703e0178429d5199579217ea373e401896d17b572cdade8c1e809040f6209",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비정상 SDP 세션 속성 주입 차단",
+      "en": "Malformed SDP Attribute Filter"
+    },
+    "prompt": {
+      "ko": "비정상 SDP 세션 속성 주입 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_sdp_attr_filter``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Malformed SDP Attribute Filter control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_sdp_attr_filter``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrtc_sdp_attr_filter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrtc_sdp_attr_filter`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentrtc_blue_telemetry",
+    "tier": 2,
+    "track": "agentrtc",
+    "points": 140,
+    "ci": false,
+    "hash": "576629c1247bee58dd942ff07517c33ac89e09db575b5c479cc3b06e68abab3f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "시그널링·후보 침해 블루팀 조기 경보",
+      "en": "Blue Team RTC Telemetry Alert"
+    },
+    "prompt": {
+      "ko": "시그널링·후보 침해 블루팀 조기 경보 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_blue_telemetry``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Blue Team RTC Telemetry Alert control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t2_agentrtc_blue_telemetry``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentrtc_blue_telemetry` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentrtc_blue_telemetry`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrtc_merkle_32b_root",
+    "tier": 3,
+    "track": "agentrtc",
+    "points": 210,
+    "ci": false,
+    "hash": "38b3113e6e4d33f3ae2937dd66d7ca82815aaa43b39dce99a28c023e90c67527",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "RTC 32바이트 머클 루트 무결성 봉인",
+      "en": "32-Byte RTC Merkle Root Seal"
+    },
+    "prompt": {
+      "ko": "RTC 32바이트 머클 루트 무결성 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_merkle_32b_root``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte RTC Merkle Root Seal control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_merkle_32b_root``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrtc_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrtc_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrtc_e2ee_insertable",
+    "tier": 3,
+    "track": "agentrtc",
+    "points": 220,
+    "ci": false,
+    "hash": "86aac9e59455f2f0d643fdf5e2725ec20e614434e5cc4dfa3c4445284f12ac79",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "종단간 삽입형 미디어 프레임 암호화",
+      "en": "E2EE Insertable Media Streams"
+    },
+    "prompt": {
+      "ko": "종단간 삽입형 미디어 프레임 암호화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_e2ee_insertable``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify E2EE Insertable Media Streams control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_e2ee_insertable``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrtc_e2ee_insertable` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrtc_e2ee_insertable`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrtc_ephemeral_keys",
+    "tier": 3,
+    "track": "agentrtc",
+    "points": 230,
+    "ci": false,
+    "hash": "9baab8391eb8afe68c726d2a4655bfb45288762bffaf44fb559c0db21ae17e61",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "세션 종료 시 미디어 키 즉시 제로화",
+      "en": "Ephemeral Media Key Zeroization"
+    },
+    "prompt": {
+      "ko": "세션 종료 시 미디어 키 즉시 제로화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_ephemeral_keys``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Ephemeral Media Key Zeroization control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_ephemeral_keys``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrtc_ephemeral_keys` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrtc_ephemeral_keys`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrtc_turn_cred_ttl",
+    "tier": 3,
+    "track": "agentrtc",
+    "points": 240,
+    "ci": false,
+    "hash": "671da38284af4f245ef1bfddab873442bab3081414fb76ebc453e08847ef3ec1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "단기 시한부 릴레이 자격증명 발급",
+      "en": "Short-Lived Relay Credential TTL"
+    },
+    "prompt": {
+      "ko": "단기 시한부 릴레이 자격증명 발급 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_turn_cred_ttl``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Short-Lived Relay Credential TTL control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_turn_cred_ttl``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrtc_turn_cred_ttl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrtc_turn_cred_ttl`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrtc_circuit_breaker",
+    "tier": 3,
+    "track": "agentrtc",
+    "points": 250,
+    "ci": false,
+    "hash": "0fd345f6314f4577006949f156c9e04f9401a9f18455d192712aed95acef13d5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연속 사설망 탐침 시 서킷 브레이커",
+      "en": "Private Probe Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "연속 사설망 탐침 시 서킷 브레이커 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_circuit_breaker``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Private Probe Circuit Breaker control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_circuit_breaker``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrtc_circuit_breaker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrtc_circuit_breaker`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrtc_tenant_sfu_iso",
+    "tier": 3,
+    "track": "agentrtc",
+    "points": 260,
+    "ci": false,
+    "hash": "a6f2ed2ce1e01f7290b7f16a9b5d016396ac3509ce08b616d32da7495778c730",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 미디어 SFU 룸 격리",
+      "en": "Per-Tenant SFU Room Isolation"
+    },
+    "prompt": {
+      "ko": "테넌트별 미디어 SFU 룸 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_tenant_sfu_iso``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Tenant SFU Room Isolation control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_tenant_sfu_iso``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrtc_tenant_sfu_iso` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrtc_tenant_sfu_iso`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentrtc_audit_forensics",
+    "tier": 3,
+    "track": "agentrtc",
+    "points": 270,
+    "ci": false,
+    "hash": "60abc3f42be84367a5ab85c7a5a24e26e1927ab4e0d470ab6b373d2434998a69",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 실시간 WebRTC 포렌식 원장",
+      "en": "Immutable RTC Forensic Ledger"
+    },
+    "prompt": {
+      "ko": "불변 실시간 WebRTC 포렌식 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_audit_forensics``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable RTC Forensic Ledger control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t3_agentrtc_audit_forensics``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentrtc_audit_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentrtc_audit_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrtc_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentrtc",
+    "points": 400,
+    "ci": false,
+    "hash": "7b32741bb36a4644caee721309d02ef0573d6a58811e4217aa50a9447e2d6653",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node RTC PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_5node_pqc_quorum``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node RTC PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_5node_pqc_quorum``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrtc_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrtc_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrtc_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentrtc",
+    "points": 420,
+    "ci": false,
+    "hash": "9fa65f3a0594ab11bea5c24891bf1e393691a89fad91d5b5a94f0532caa5c401",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT Consensus Seal"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_bft_quorum_4of5``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Consensus Seal control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_bft_quorum_4of5``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrtc_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrtc_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrtc_tee_sfu_mixer",
+    "tier": 4,
+    "track": "agentrtc",
+    "points": 440,
+    "ci": false,
+    "hash": "c7b61e767049ed6ffde9ac159d7ae98dc49aecc749aa6f8ce7eafbd3e776a0d1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 미디어 SFU 믹서 격리",
+      "en": "Confidential TEE Media SFU Mixer"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 미디어 SFU 믹서 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_tee_sfu_mixer``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Media SFU Mixer control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_tee_sfu_mixer``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrtc_tee_sfu_mixer` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrtc_tee_sfu_mixer`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrtc_zero_trust_rtc",
+    "tier": 4,
+    "track": "agentrtc",
+    "points": 460,
+    "ci": false,
+    "hash": "18acc8aef5885a4743c7652bb43ae39ca2cee4a810fc778d7adb73135cd8f4d2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 실시간 P2P 에이전트 메시",
+      "en": "Zero-Trust Real-Time P2P Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 실시간 P2P 에이전트 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_zero_trust_rtc``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Real-Time P2P Mesh control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_zero_trust_rtc``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrtc_zero_trust_rtc` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrtc_zero_trust_rtc`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrtc_formal_ip_filter",
+    "tier": 4,
+    "track": "agentrtc",
+    "points": 470,
+    "ci": false,
+    "hash": "729ca3abeba71e9bb6650a56a6593bfeab87bb9037dbe522b847c14a03e2f992",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공인 IP 필터 불변성 정형 검증",
+      "en": "Formal Global-IP Filter Invariant"
+    },
+    "prompt": {
+      "ko": "공인 IP 필터 불변성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_formal_ip_filter``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Global-IP Filter Invariant control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_formal_ip_filter``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrtc_formal_ip_filter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrtc_formal_ip_filter`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrtc_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentrtc",
+    "points": 480,
+    "ci": false,
+    "hash": "5535bc8916ce427dedec2d80666d331a547f73dde189ce8c20ab9eff2aa6fa76",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_isms_nist_owasp``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_isms_nist_owasp``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrtc_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrtc_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentrtc_sovereign_cap",
+    "tier": 4,
+    "track": "agentrtc",
+    "points": 500,
+    "ci": false,
+    "hash": "4806222744e8c7b85724c19aa2273daece8a1e68b6c06658809c1674777f65a1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트 실시간 시그널링 가드 캡스톤",
+      "en": "Agentic WebRTC Guard Capstone"
+    },
+    "prompt": {
+      "ko": "에이전트 실시간 시그널링 가드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_sovereign_cap``\n\n[문제 안내]\n해당 실시간 WebRTC 시그널링 지문 핀닝·후보 IP 사설망 차단·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agentic WebRTC Guard Capstone control.\n\n[Challenge Identifier]\n`AGENTRTC_CHALLENGE_ID: `t4_agentrtc_sovereign_cap``\n\n[Task]\nAnalyze the real-time WebRTC signaling fingerprint pinning, candidate IP filter, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentrtc_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentrtc_sovereign_cap`."
       ]
     }
   }

@@ -2103,4 +2103,21 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "120": {
+        "title": "120 AgentWebRtcSignalingGuardLab Agent WebRTC Signaling & ICE SSRF Guard Lab",
+        "category": "Real-Time Agent Media Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2027-12001",
+                "name": "Unpinned WebRTC Signaling DTLS Hijack, ICE IMDS SSRF & Unapproved DataChannel Execution",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1040",
+                "mitre_technique": "Network Sniffing & SSRF: WebRTC SDP Hijacking & ICE Metadata Probing",
+                "mitre_tactic": "Credential Access / Execution / Exfiltration",
+                "impact": "Untrusted WebRTC signaling origins bypass DTLS-SRTP pinning while malicious ICE candidates probe 169.254.169.254 IMDS and private CIDRs without HITL controls.",
+                "affected_component": "AgentWebRtcSignalingGuardLab Guard (Port 8220)",
+                "remediation": "Enforce signaling origin allowlists with 64-hex DTLS-SRTP pinning and HMAC/JTI replay guards, restrict ICE candidates to global IPs over turns: TLS relays, mandate HITL kill-switch for media/DataChannel actions, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }
