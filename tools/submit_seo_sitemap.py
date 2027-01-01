@@ -52,7 +52,7 @@ def ping_search_engine(name: str, endpoint_url: str, dry_run: bool = False) -> b
         else:
             print(f"    [-] {name} HTTP error: {e.code} {e.reason}")
         return False
-    except Exception as e:
+    except (urllib.error.URLError, OSError, TimeoutError) as e:
         print(f"    [-] {name} failed: {e}")
         return False
 
@@ -91,7 +91,7 @@ def submit_indexnow(urls: List[str], dry_run: bool = False) -> bool:
         body = e.read().decode("utf-8", errors="ignore")
         print(f"    [-] IndexNow HTTP error: {e.code} {e.reason} -> {body}")
         return False
-    except Exception as e:
+    except (urllib.error.URLError, OSError, TimeoutError) as e:
         print(f"    [-] IndexNow submission failed: {e}")
         return False
 

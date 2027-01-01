@@ -959,7 +959,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
     try:
         git_v = subprocess.check_output(["git", "--version"], text=True, stderr=subprocess.DEVNULL).strip()
         report("ok", f"Git: {git_v}")
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         report("warn", "Git 미설치 또는 실행 불가", "업데이트 및 형상 관리에 Git이 필요합니다.")
 
     # 3. Docker Check
@@ -972,7 +972,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
             report("ok", f"Docker: {d_v} (데몬 정상 작동)")
         else:
             report("warn", f"Docker: {d_v}", "Docker 데몬이 실행 중이지 않거나 WSL 연동이 필요합니다. ('vhack setup-docker' 권장)")
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         report("warn", "Docker 미설치 또는 미연동", "CTF 랩 구동을 위해 Docker 설정이 필요합니다. ('vhack setup-docker' 권장)")
 
     # 4. Docker Compose Check
@@ -983,7 +983,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
             compose_ok = True
             report("ok", f"Docker Compose: {c_v}")
             break
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             continue
     if not compose_ok:
         report("warn", "Docker Compose 미설치", "다중 컨테이너 랩 실행에 필요합니다. ('vhack setup-docker' 권장)")
@@ -992,7 +992,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
     try:
         node_v = subprocess.check_output(["node", "--version"], text=True, stderr=subprocess.DEVNULL).strip()
         report("ok", f"Node.js: {node_v} (워게임 검증 스위트 지원)")
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         report("ok", "Node.js 미설치 (선택사항)", "워게임 플레이는 브라우저로 가능하며, node는 스크립트 검증용입니다.")
 
     # 6. Python Libraries Check
@@ -1027,7 +1027,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
             report("warn", f"디스크 여유 공간 부족: {free_gb} GB", "도커 이미지 빌드 시 5GB 이상 권장")
         else:
             report("fail", f"디스크 여유 공간 심각: {free_gb} GB")
-    except Exception:
+    except OSError:
         pass
 
     # 8. Host Ports Check
@@ -1180,7 +1180,7 @@ def _is_wsl() -> bool:
         with open("/proc/version", "r") as f:
             v = f.read().lower()
             return "microsoft" in v or "wsl" in v
-    except Exception:
+    except OSError:
         return False
 
 
@@ -1205,7 +1205,7 @@ def cmd_setup_docker(args: argparse.Namespace) -> None:
                     distro_id = line.strip().split("=")[1].strip('"').lower()
                 elif line.startswith("PRETTY_NAME="):
                     distro_name = line.strip().split("=")[1].strip('"')
-        except Exception:
+        except OSError:
             distro_name = "Linux"
             distro_id = "linux"
     elif os_sys == "Darwin":
@@ -1225,13 +1225,13 @@ def cmd_setup_docker(args: argparse.Namespace) -> None:
     if docker_bin:
         try:
             docker_version = subprocess.check_output([docker_bin, "--version"], text=True, stderr=subprocess.DEVNULL).strip()
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             pass
         try:
             res = subprocess.run([docker_bin, "info"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             if res.returncode == 0:
                 daemon_running = True
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             pass
 
     # compose v2 검사
@@ -1239,13 +1239,13 @@ def cmd_setup_docker(args: argparse.Namespace) -> None:
         try:
             res = subprocess.check_output([docker_bin, "compose", "version"], text=True, stderr=subprocess.DEVNULL).strip()
             compose_version = res
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             pass
     if not compose_version and compose_bin:
         try:
             res = subprocess.check_output([compose_bin, "--version"], text=True, stderr=subprocess.DEVNULL).strip()
             compose_version = res
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             pass
 
     # 그룹 멤버십 검사 (Linux)
@@ -1255,7 +1255,7 @@ def cmd_setup_docker(args: argparse.Namespace) -> None:
             id_grps = subprocess.check_output(["id", "-Gn"], text=True).split()
             if "docker" in id_grps:
                 in_docker_group = True
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             pass
 
     print(bold("  [현재 환경 진단 결과]"))
@@ -1395,10 +1395,10 @@ def _prepare_server_url(host: str, port: int) -> str:
 def _open_browser_quietly(url: str, no_browser: bool) -> None:
     if no_browser:
         return
+    import webbrowser
     try:
-        import webbrowser
         webbrowser.open(url)
-    except Exception:
+    except (OSError, webbrowser.Error):
         pass
 
 
@@ -2005,7 +2005,7 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
     if hasattr(os, "getloadavg"):
         try:
             load_avg = list(os.getloadavg())
-        except Exception:
+        except OSError:
             pass
 
     mem_info = {"total_gb": 0.0, "used_gb": 0.0, "free_gb": 0.0, "percent": 0.0}
@@ -2038,7 +2038,7 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
                     "free_gb": round(swap_free / (1024 * 1024), 2),
                     "percent": round((swap_used / swap_total) * 100, 1),
                 }
-        except Exception:
+        except (OSError, ValueError):
             pass
 
     disk_info = {"total_gb": 0.0, "used_gb": 0.0, "free_gb": 0.0, "percent": 0.0}
@@ -2050,7 +2050,7 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
             "free_gb": round(usage.free / (1024**3), 2),
             "percent": round((usage.used / usage.total) * 100, 1) if usage.total > 0 else 0.0,
         }
-    except Exception:
+    except OSError:
         pass
 
     # 2. Hands-on Labs Telemetry
@@ -2069,7 +2069,7 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
                         "status": parts[1].strip(),
                         "ports": parts[2].strip() if len(parts) >= 3 else ""
                     }
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             pass
 
     running_labs_count = 0
@@ -2086,14 +2086,14 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
             })
 
     # 3. Wargame Telemetry (동적 집계)
-    total_tracks = 107
-    total_challenges = 3745
+    total_tracks = 128
+    total_challenges = 4480
     try:
         from wargame.cli import load_wargame_db
         _, _tracks, _challs = load_wargame_db()
         total_tracks = len(_tracks)
         total_challenges = len(_challs)
-    except Exception:
+    except (ImportError, OSError, ValueError):
         pass
 
     wargame_stats = {
@@ -2111,7 +2111,7 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
             wargame_stats["solved_count"] = len(solved)
             wargame_stats["score"] = prog_data.get("total_score", 0)
             wargame_stats["progress_percent"] = round((len(solved) / total_challenges) * 100, 2) if total_challenges > 0 else 0.0
-        except Exception:
+        except (OSError, json.JSONDecodeError, TypeError, ValueError):
             pass
 
     # 4. Knowledge Base & Metrics (동적 집계)

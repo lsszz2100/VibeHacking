@@ -63,7 +63,7 @@ def load_user_progress() -> dict:
     if PROGRESS_FILE.exists():
         try:
             return json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, json.JSONDecodeError, UnicodeDecodeError):
             pass
     return {"solved": [], "total_score": 0, "history": []}
 
@@ -76,7 +76,7 @@ def save_user_progress(progress: dict) -> None:
             PROGRESS_FILE.chmod(0o600)
         except OSError:
             pass
-    except Exception as e:
+    except (OSError, TypeError, ValueError) as e:
         print(yellow(f"경고: 진행도 저장 실패: {e}"), file=sys.stderr)
 
 

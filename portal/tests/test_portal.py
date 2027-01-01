@@ -521,6 +521,16 @@ def test_dangerous_command_extended_guards():
     assert srv.is_dangerous_command("ls -la") is None
 
 
+def test_patch_arena_syntax_and_missing_func_errors(client):
+    r_syn = client.post("/api/arena/patch/verify", json={"chall_id": "sqli-login", "code": "def broken(:"})
+    assert r_syn.status_code == 400
+    assert "SyntaxError" in r_syn.json()["detail"]
+
+    r_missing = client.post("/api/arena/patch/verify", json={"chall_id": "sqli-login", "code": "def wrong_name(): return True"})
+    assert r_missing.status_code == 400
+    assert "authenticate" in r_missing.json()["detail"]
+
+
 
 
 

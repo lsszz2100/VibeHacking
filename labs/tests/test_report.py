@@ -270,3 +270,16 @@ class TestVhackCLIReportIntegration:
         assert "Finding_ID" in content
         assert "Critical" in content
 
+    def test_detect_active_labs_3digit_ids(self, monkeypatch):
+        """Ensure _detect_active_labs parses 3-digit lab container names (100~116) accurately."""
+        fake_stdout = "vibe-lab01-web\nvibe-lab100-capstone\nvibe-lab116-echo\n"
+
+        class _FakeProc:
+            returncode = 0
+            stdout = fake_stdout
+
+        monkeypatch.setattr(subprocess, "run", lambda *a, **kw: _FakeProc())
+        gen = SecurityReportGenerator(selected_labs=["01"])
+        active = gen._detect_active_labs()
+        assert active == {"01", "100", "116"}
+

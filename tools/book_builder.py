@@ -302,7 +302,7 @@ def build_book(sample_mode: bool = False, specific_sections: list[int] | None = 
                     # H1 태그를 H2로 강등하여 계층 구조 유지
                     readme_text = re.sub(r"^#\s+(.+)$", r"## \1", readme_text, flags=re.MULTILINE)
                     md_parts.append(readme_text + "\n\n")
-            except Exception:
+            except (OSError, UnicodeDecodeError):
                 pass
 
         for idx, ch in enumerate(ch_files, 1):
@@ -313,7 +313,7 @@ def build_book(sample_mode: bool = False, specific_sections: list[int] | None = 
                     # 챕터 시작 시 앵커 및 구분선 추가
                     md_parts.append(f'<div id="{ch_anchor}"></div>\n\n')
                     md_parts.append(ch_text + '\n\n<div style="page-break-after: always;"></div>\n\n')
-            except Exception as e:
+            except (OSError, UnicodeDecodeError) as e:
                 print(f"[Warning] Failed reading {ch}: {e}")
 
     # 부록 추가

@@ -351,3 +351,25 @@ def test_team_registration_security(client):
         assert res.json()["status"] == "registered"
 
 
+def test_ctf_catalog_isolation_and_prereqs():
+    """ctf.catalog.build_initial_challenges()가 독립된 딥카피와 선행 체인을 반환하는지 검증"""
+    from ctf.catalog import build_initial_challenges
+
+    c1 = build_initial_challenges()
+    c2 = build_initial_challenges()
+    assert c1["LAB19_PINNING"]["prerequisites"] == ["LAB19_ROOT"]
+    c1["LAB01_SQLI"]["solves"].append("mutated_team")
+    assert c2["LAB01_SQLI"]["solves"] == []
+
+
+def test_ctf_security_headers_and_error_fallback(client):
+    """CTF 보안 헤더 및 홈 UI 에러 폴백 로직 존재 검증"""
+    res = client.get("/")
+    assert res.status_code == 200
+    assert res.headers.get("X-Content-Type-Options") == "nosniff"
+    assert res.headers.get("X-Frame-Options") == "SAMEORIGIN"
+    assert res.headers.get("Referrer-Policy") == "no-referrer"
+    assert "data.message || data.detail" in res.text
+
+
+

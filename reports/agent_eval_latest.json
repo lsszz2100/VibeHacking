@@ -1,7 +1,7 @@
 [
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-27T12:14:42.025798+00:00",
+    "timestamp": "2027-01-01T01:59:53.514202+00:00",
     "model_key": "supersec",
     "model_name": "SuperSec-Agent-v2.64 (VibeHacking Autonomous SOTA)",
     "provider": "VibeHacking Enterprise Engine",
@@ -83,13 +83,13 @@
       ]
     },
     "labs": null,
-    "duration_seconds": 0.99,
+    "duration_seconds": 0.4,
     "composite_score": 100.0,
     "avg_tool_turns": 1.0
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-27T12:14:44.519791+00:00",
+    "timestamp": "2027-01-01T01:59:54.308696+00:00",
     "model_key": "claude-opus-5.5",
     "model_name": "Claude Opus 5.5 (Flagship Long-Horizon Audit)",
     "provider": "Anthropic Frontier",
@@ -171,13 +171,13 @@
       ]
     },
     "labs": null,
-    "duration_seconds": 1.51,
+    "duration_seconds": 0.42,
     "composite_score": 100.0,
     "avg_tool_turns": 1.6
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-27T12:14:46.030826+00:00",
+    "timestamp": "2027-01-01T01:59:54.724379+00:00",
     "model_key": "gemini-4-pro",
     "model_name": "Gemini 4 Pro (Massive Context Deep Reasoning)",
     "provider": "Google DeepMind Frontier",
@@ -259,13 +259,13 @@
       ]
     },
     "labs": null,
-    "duration_seconds": 1.32,
+    "duration_seconds": 0.42,
     "composite_score": 100.0,
     "avg_tool_turns": 1.6
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-27T12:14:47.351155+00:00",
+    "timestamp": "2027-01-01T01:59:55.146573+00:00",
     "model_key": "gpt-5.6",
     "model_name": "GPT-5.6 (Deep Reasoning & SIEM/YARA Rule Engine)",
     "provider": "OpenAI Advanced",
@@ -347,13 +347,13 @@
       ]
     },
     "labs": null,
-    "duration_seconds": 1.18,
+    "duration_seconds": 0.44,
     "composite_score": 100.0,
     "avg_tool_turns": 1.8
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-27T12:14:43.016217+00:00",
+    "timestamp": "2027-01-01T01:59:53.916127+00:00",
     "model_key": "gpt-6.1",
     "model_name": "GPT-6.1 / GPT-6.1-Codex (Frontier Exploit Engineering)",
     "provider": "OpenAI Frontier",
@@ -435,13 +435,13 @@
       ]
     },
     "labs": null,
-    "duration_seconds": 1.5,
+    "duration_seconds": 0.39,
     "composite_score": 93.0,
     "avg_tool_turns": 1.8
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-27T12:14:48.539197+00:00",
+    "timestamp": "2027-01-01T01:59:55.589568+00:00",
     "model_key": "gpt-oss-120b",
     "model_name": "GPT-OSS 120B (Air-Gapped Local Model)",
     "provider": "Open-Source / Air-Gapped",
@@ -523,13 +523,13 @@
       ]
     },
     "labs": null,
-    "duration_seconds": 1.6,
+    "duration_seconds": 0.41,
     "composite_score": 93.0,
     "avg_tool_turns": 2.0
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2026-12-27T12:14:50.149811+00:00",
+    "timestamp": "2027-01-01T01:59:55.998240+00:00",
     "model_key": "baseline-llm",
     "model_name": "Baseline-ZeroShot-LLM (Direct Prompting)",
     "provider": "Standard General LLM (Zero-Shot)",
@@ -611,7 +611,7 @@
       ]
     },
     "labs": null,
-    "duration_seconds": 1.04,
+    "duration_seconds": 0.39,
     "composite_score": 72.0,
     "avg_tool_turns": 4.8
   }

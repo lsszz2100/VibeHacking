@@ -15,6 +15,7 @@ import io
 import json
 import math
 import re
+import subprocess
 import sys
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
@@ -963,10 +964,10 @@ class SecurityReportGenerator:
             res = subprocess.run(["docker", "ps", "--format", "{{.Names}}"], capture_output=True, text=True, timeout=2)
             if res.returncode == 0:
                 for line in res.stdout.splitlines():
-                    m = re.search(r"lab(\d{1,2})", line, re.IGNORECASE)
+                    m = re.search(r"lab(\d{1,3})", line, re.IGNORECASE)
                     if m:
                         active.add(m.group(1).zfill(2))
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             pass
         return active
 

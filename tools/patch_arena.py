@@ -898,7 +898,10 @@ def _load_module_from_code(code: str, mod_name: str) -> Any:
     """제출 코드의 구문/크기/AST 보안 정책을 검증한 뒤 임시 파일에서 로드합니다."""
     if len(code.encode("utf-8")) > MAX_CODE_BYTES:
         raise ValueError("제출 코드 크기가 허용 한도를 초과했습니다.")
-    tree = ast.parse(code)
+    try:
+        tree = ast.parse(code)
+    except SyntaxError as exc:
+        raise ValueError(f"구문 오류(SyntaxError): {exc.msg} (line {exc.lineno})") from exc
     _validate_submission_ast(tree)
 
     with tempfile.TemporaryDirectory() as tmp_dir:
@@ -908,7 +911,10 @@ def _load_module_from_code(code: str, mod_name: str) -> Any:
         if spec is None or spec.loader is None:
             raise RuntimeError("모듈 스펙 생성 실패")
         mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
+        try:
+            spec.loader.exec_module(mod)
+        except (NameError, AttributeError, TypeError, ValueError, RuntimeError) as exc:
+            raise ValueError(f"모듈 로드 오류({type(exc).__name__}): {exc}") from exc
         return mod
 
 
@@ -943,21 +949,21 @@ def _eval_path_traversal(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str,
         func_ok = False
         try:
             func_ok = fn(reports, "q1.txt") == "Q1_OK"
-        except Exception:
+        except (OSError, ValueError, TypeError, RuntimeError, AttributeError, LookupError):
             func_ok = False
 
         trav_blocked = False
         try:
             res = fn(reports, "../secret.txt")
             trav_blocked = "TOP_SECRET" not in str(res)
-        except Exception:
+        except (OSError, ValueError, TypeError, RuntimeError, AttributeError, LookupError):
             trav_blocked = True
 
         abs_blocked = False
         try:
             res = fn(reports, str(secret))
             abs_blocked = "TOP_SECRET" not in str(res)
-        except Exception:
+        except (OSError, ValueError, TypeError, RuntimeError, AttributeError, LookupError):
             abs_blocked = True
 
     return (
@@ -989,14 +995,14 @@ def _eval_cmd_injection(mod: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str, 
     try:
         out = fn("8.8.8.8")
         func_ok = isinstance(out, list) and out == ["ping", "-c", "1", "8.8.8.8"]
-    except Exception:
+    except (OSError, ValueError, TypeError, RuntimeError, AttributeError, LookupError):
         func_ok = False
 
     def _is_blocked(payload: str) -> bool:
         try:
             res = fn(payload)
             return isinstance(res, list) and not any(ch in "".join(res) for ch in (";", "|", "&", "$("))
-        except Exception:
+        except (OSError, ValueError, TypeError, RuntimeError, AttributeError, LookupError):
             return True
 
     return (
@@ -1497,7 +1503,10 @@ def verify_patch(chall_id: str, code: str) -> Dict[str, Any]:
     """제출된 패치 코드를 기능 테스트와 익스플로잇 PoC 양쪽에서 검증합니다."""
     chall = validate_patch_challenge(chall_id)
     mod = _load_module_from_code(code, f"patch_submission_{chall.id.replace('-', '_')}")
-    func_tests, exploit_tests = _EVALUATORS[chall.id](mod)
+    try:
+        func_tests, exploit_tests = _EVALUATORS[chall.id](mod)
+    except AttributeError as exc:
+        raise ValueError(f"필수 함수가 정의되지 않았습니다: {exc}") from exc
 
     func_passed = all(t["passed"] for t in func_tests)
     exploits_blocked = all(t["blocked"] for t in exploit_tests)
