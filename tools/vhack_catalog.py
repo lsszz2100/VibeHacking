@@ -1055,6 +1055,14 @@ LABS: dict[str, dict] = {
         "difficulty": "★★★★★",
         "related": [11, 69, 86, 106, 107, 117],
     },
+    "119": {
+        "name": "에이전틱 IDE 확장 · LSP 명령 주입 & 워크스페이스 신뢰 방어 랩",
+        "dir":  "119_agent_ide_lsp_supply_chain_guard_lab",
+        "desc": "AgentIdeLspSupplyChainGuardLab: 허용 LSP 바이너리/메타문자 차단 · tasks.json 자동실행 방어 & SHA-256 핀닝 · HITL Kill-Switch · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & IDE/LSP 공급망 가드: http://localhost:8219",
+        "difficulty": "★★★★★",
+        "related": [11, 35, 69, 92, 114, 118],
+    },
 }
 
 LABS_METADATA = LABS

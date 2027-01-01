@@ -1103,6 +1103,14 @@ const TRACKS = [
     "en": "Local LLM Runtime",
     "desc_ko": "로컬 AI 모델 런타임 127.0.0.1 루프백 격리, SafeTensors/GGUF SHA-256 핀닝, HITL Kill-Switch & 5노드 PQC 쿼럼.",
     "desc_en": "Local AI model runtime 127.0.0.1 isolation, SafeTensors/GGUF SHA-256 pinning, HITL kill-switch, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentlsp",
+    "icon": "🧩",
+    "ko": "IDE·언어서버 방어",
+    "en": "Agent IDE & LSP",
+    "desc_ko": "에이전틱 IDE 확장 & 언어서버 명령 주입 차단, tasks.json 자동실행 방어, HITL Kill-Switch & 5노드 PQC 쿼럼.",
+    "desc_en": "Agentic IDE extension & language server command injection guard, tasks.json autorun block, HITL kill-switch, and 5-node PQC quorum."
   }
 ];
 
@@ -124163,6 +124171,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentllmrt_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentlsp_bin_allowlist",
+    "tier": 0,
+    "track": "agentlsp",
+    "points": 15,
+    "ci": false,
+    "hash": "5e9c0657160c6fc07e1692051e74521fccab68f879a5639792b932dc4591c1b7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "허용 언어서버 바이너리 화이트리스트 통제",
+      "en": "Allowed Language Server Binaries"
+    },
+    "prompt": {
+      "ko": "허용 언어서버 바이너리 화이트리스트 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_bin_allowlist``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Allowed Language Server Binaries control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_bin_allowlist``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlsp_bin_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlsp_bin_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentlsp_shell_meta_block",
+    "tier": 0,
+    "track": "agentlsp",
+    "points": 20,
+    "ci": false,
+    "hash": "64b59aada322db4b6142bc50a91d4271ac54002416176d352e2940e475bc8216",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "실행 인자 셸 메타문자 및 경로순회 차단",
+      "en": "Arg Shell Meta & Traversal Block"
+    },
+    "prompt": {
+      "ko": "실행 인자 셸 메타문자 및 경로순회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_shell_meta_block``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Arg Shell Meta & Traversal Block control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_shell_meta_block``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlsp_shell_meta_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlsp_shell_meta_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentlsp_ws_approval",
+    "tier": 0,
+    "track": "agentlsp",
+    "points": 20,
+    "ci": false,
+    "hash": "8c7fc6264a7002abd9162a89db9debfafae1032fbe05cf021ffb78d9676e44db",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "워크스페이스 신뢰 승인 상태 필수 검증",
+      "en": "Workspace Trust Approval Check"
+    },
+    "prompt": {
+      "ko": "워크스페이스 신뢰 승인 상태 필수 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_ws_approval``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Workspace Trust Approval Check control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_ws_approval``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlsp_ws_approval` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlsp_ws_approval`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentlsp_autorun_deny",
+    "tier": 0,
+    "track": "agentlsp",
+    "points": 25,
+    "ci": false,
+    "hash": "89ea51f716e2ad13d57011837a70baa17a33cd86cfba8f29ad761bc670140af6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "폴더 열기 자동 태스크 실행 차단",
+      "en": "Folder-Open Auto-Run Task Block"
+    },
+    "prompt": {
+      "ko": "폴더 열기 자동 태스크 실행 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_autorun_deny``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Folder-Open Auto-Run Task Block control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_autorun_deny``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlsp_autorun_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlsp_autorun_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentlsp_cfg_digest_pin",
+    "tier": 0,
+    "track": "agentlsp",
+    "points": 25,
+    "ci": false,
+    "hash": "96e47e2c0375e326875868a118ed236624b71e661f612eba58aad170b0f4d680",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "64자 워크스페이스 설정 다이제스트 핀닝",
+      "en": "64-Char Config Digest Pinning"
+    },
+    "prompt": {
+      "ko": "64자 워크스페이스 설정 다이제스트 핀닝 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_cfg_digest_pin``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 64-Char Config Digest Pinning control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_cfg_digest_pin``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlsp_cfg_digest_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlsp_cfg_digest_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentlsp_ext_hitl_gate",
+    "tier": 0,
+    "track": "agentlsp",
+    "points": 25,
+    "ci": false,
+    "hash": "bb0c50aff94b5cc7ae49d9fb4f7fe85746d06b4f1a900a88c7c098cd53bcde24",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "IDE 확장 설치 HITL 승인 게이트",
+      "en": "IDE Extension Install HITL Gate"
+    },
+    "prompt": {
+      "ko": "IDE 확장 설치 HITL 승인 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_ext_hitl_gate``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify IDE Extension Install HITL Gate control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_ext_hitl_gate``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlsp_ext_hitl_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlsp_ext_hitl_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentlsp_loopback_8219",
+    "tier": 0,
+    "track": "agentlsp",
+    "points": 25,
+    "ci": false,
+    "hash": "91f245fc361bbbc073ac609f21e02f10c259a9efa797b9bea75ef92d4f9611cb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 119 127.0.0.1:8219 루프백 격리",
+      "en": "Lab 119 127.0.0.1:8219 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 119 127.0.0.1:8219 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_loopback_8219``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 119 127.0.0.1:8219 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t0_agentlsp_loopback_8219``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentlsp_loopback_8219` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentlsp_loopback_8219`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlsp_cmd_auth_seal",
+    "tier": 1,
+    "track": "agentlsp",
+    "points": 50,
+    "ci": false,
+    "hash": "0043269d96a76cf1d84e3ffd50ae4e45f694a70ba678c3865d2dc49412f2f6e8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "언어서버 기동 명령 서명 무결성 검증",
+      "en": "Server Launch Command Auth-Seal"
+    },
+    "prompt": {
+      "ko": "언어서버 기동 명령 서명 무결성 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_cmd_auth_seal``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Server Launch Command Auth-Seal control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_cmd_auth_seal``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlsp_cmd_auth_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlsp_cmd_auth_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlsp_jti_min6",
+    "tier": 1,
+    "track": "agentlsp",
+    "points": 55,
+    "ci": false,
+    "hash": "648ac3d3095481d4191e2b61e8753dd1fef12a63c9b4860f489d11c9c52059c7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 6자 일회성 IDE·승인 JTI 검증",
+      "en": "Min 6-Char One-Time IDE JTI"
+    },
+    "prompt": {
+      "ko": "최소 6자 일회성 IDE·승인 JTI 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_jti_min6``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 6-Char One-Time IDE JTI control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_jti_min6``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlsp_jti_min6` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlsp_jti_min6`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlsp_ws_jti_strip",
+    "tier": 1,
+    "track": "agentlsp",
+    "points": 60,
+    "ci": false,
+    "hash": "61c5ba0a2d72c7d5cd6f81805ffa7cfc81d75aa576cdb9233735c785456eeb42",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단",
+      "en": "Whitespace jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_ws_jti_strip``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_ws_jti_strip``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlsp_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlsp_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlsp_cfg_allowlist",
+    "tier": 1,
+    "track": "agentlsp",
+    "points": 65,
+    "ci": false,
+    "hash": "b174ef151822d883ce9c664f7529d623d3d928ff7c9e143156b6b5aa67640848",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "허용 워크스페이스 설정 파일 목록 통제",
+      "en": "Allowed Workspace Config Files"
+    },
+    "prompt": {
+      "ko": "허용 워크스페이스 설정 파일 목록 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_cfg_allowlist``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Allowed Workspace Config Files control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_cfg_allowlist``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlsp_cfg_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlsp_cfg_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlsp_ctrl_strip",
+    "tier": 1,
+    "track": "agentlsp",
+    "points": 65,
+    "ci": false,
+    "hash": "b8650f68573e107ba689f3ae1590ed97d97ae7ffc001f1860d39432aa808c79a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "바이너리·경로·승인자 제어문자 정제",
+      "en": "Binary & Path Ctrl-Char Strip"
+    },
+    "prompt": {
+      "ko": "바이너리·경로·승인자 제어문자 정제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_ctrl_strip``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Binary & Path Ctrl-Char Strip control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_ctrl_strip``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlsp_ctrl_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlsp_ctrl_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlsp_kill_switch",
+    "tier": 1,
+    "track": "agentlsp",
+    "points": 70,
+    "ci": false,
+    "hash": "4d21ecf680518e545ce612149d0678842797b536a1e4d5a97bf04420545ba7ac",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "IDE 에이전트 변경 Kill-Switch 상시 무장",
+      "en": "Armed IDE Mutation Kill-Switch"
+    },
+    "prompt": {
+      "ko": "IDE 에이전트 변경 Kill-Switch 상시 무장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_kill_switch``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Armed IDE Mutation Kill-Switch control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_kill_switch``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlsp_kill_switch` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlsp_kill_switch`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentlsp_ring_log_1000",
+    "tier": 1,
+    "track": "agentlsp",
+    "points": 70,
+    "ci": false,
+    "hash": "16b74b9a9de0d51c785182306fcba4897580241ce5117690690944406f0727a4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 IDE 감사 링 버퍼",
+      "en": "Bounded 1000-Event IDE Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 IDE 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_ring_log_1000``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event IDE Audit control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t1_agentlsp_ring_log_1000``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentlsp_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentlsp_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlsp_tasks_json_hijack",
+    "tier": 2,
+    "track": "agentlsp",
+    "points": 110,
+    "ci": false,
+    "hash": "5e3402f0416cbf270bf2a6e7fd9eb39c07f0a9caa960674e9f8bd3f737b26e61",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "악성 tasks.json 자동실행 탈취 차단",
+      "en": "Malicious tasks.json Hijack Block"
+    },
+    "prompt": {
+      "ko": "악성 tasks.json 자동실행 탈취 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_tasks_json_hijack``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Malicious tasks.json Hijack Block control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_tasks_json_hijack``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlsp_tasks_json_hijack` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlsp_tasks_json_hijack`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlsp_mcp_json_shadow",
+    "tier": 2,
+    "track": "agentlsp",
+    "points": 115,
+    "ci": false,
+    "hash": "3e5e6f1deaaae55470788543c411dfbe56d0e464e82358395b8b3190c3da0d34",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "저장소 내장 mcp.json 도구 섀도잉 차단",
+      "en": "Repo mcp.json Tool Shadow Block"
+    },
+    "prompt": {
+      "ko": "저장소 내장 mcp.json 도구 섀도잉 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_mcp_json_shadow``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Repo mcp.json Tool Shadow Block control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_mcp_json_shadow``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlsp_mcp_json_shadow` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlsp_mcp_json_shadow`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlsp_const_time",
+    "tier": 2,
+    "track": "agentlsp",
+    "points": 120,
+    "ci": false,
+    "hash": "92e72506697ee0d4211402a72d5d5526ca2a92ae654b476af9ff9e7fef6f7cf5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 명령·승인 다이제스트 비교",
+      "en": "Constant-Time Digest Comparison"
+    },
+    "prompt": {
+      "ko": "상수시간 명령·승인 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_const_time``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Digest Comparison control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_const_time``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlsp_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlsp_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlsp_autorun_hitl",
+    "tier": 2,
+    "track": "agentlsp",
+    "points": 125,
+    "ci": false,
+    "hash": "12e0c9ac727da91981b035178f255b2c8004dc1d90e8c39ba1e8a8298070809b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "태스크 자동실행 승인 HITL 게이트",
+      "en": "Auto-Run Task HITL Gate"
+    },
+    "prompt": {
+      "ko": "태스크 자동실행 승인 HITL 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_autorun_hitl``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Auto-Run Task HITL Gate control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_autorun_hitl``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlsp_autorun_hitl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlsp_autorun_hitl`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlsp_ws_trust_hitl",
+    "tier": 2,
+    "track": "agentlsp",
+    "points": 130,
+    "ci": false,
+    "hash": "a7299ff649899f8a78adf9f90e9f1757d389a8bd5b83c05937afd1809b129255",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "워크스페이스 신뢰 부여 HITL 이중 통제",
+      "en": "Workspace Trust Grant HITL Gate"
+    },
+    "prompt": {
+      "ko": "워크스페이스 신뢰 부여 HITL 이중 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_ws_trust_hitl``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Workspace Trust Grant HITL Gate control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_ws_trust_hitl``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlsp_ws_trust_hitl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlsp_ws_trust_hitl`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlsp_devcontainer_guard",
+    "tier": 2,
+    "track": "agentlsp",
+    "points": 135,
+    "ci": false,
+    "hash": "93fe642d11792aa858dd4114eb5addddbb370cdf9331922986b997ce7dffa1c0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "악성 devcontainer.json postCreate 차단",
+      "en": "Malicious devcontainer postCreate Block"
+    },
+    "prompt": {
+      "ko": "악성 devcontainer.json postCreate 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_devcontainer_guard``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Malicious devcontainer postCreate Block control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_devcontainer_guard``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlsp_devcontainer_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlsp_devcontainer_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentlsp_blue_telemetry",
+    "tier": 2,
+    "track": "agentlsp",
+    "points": 140,
+    "ci": false,
+    "hash": "32c34496ba8f8e724c48582cdd4a1e9bf4290a0200768570c4c8bd86fb46788e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "IDE 공급망 침해 블루팀 조기 경보",
+      "en": "Blue Team IDE Telemetry Alert"
+    },
+    "prompt": {
+      "ko": "IDE 공급망 침해 블루팀 조기 경보 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_blue_telemetry``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Blue Team IDE Telemetry Alert control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t2_agentlsp_blue_telemetry``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentlsp_blue_telemetry` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentlsp_blue_telemetry`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlsp_merkle_32b_root",
+    "tier": 3,
+    "track": "agentlsp",
+    "points": 210,
+    "ci": false,
+    "hash": "38bee04c1f5be2ea3334d2d52f3692be3928f62ae631c645a5b7036d0ba0b161",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "IDE 32바이트 머클 루트 무결성 봉인",
+      "en": "32-Byte IDE Merkle Root Seal"
+    },
+    "prompt": {
+      "ko": "IDE 32바이트 머클 루트 무결성 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_merkle_32b_root``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte IDE Merkle Root Seal control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_merkle_32b_root``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlsp_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlsp_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlsp_ext_sigstore",
+    "tier": 3,
+    "track": "agentlsp",
+    "points": 220,
+    "ci": false,
+    "hash": "c22a1a6f33621ac0153f987591254d393c01de568a56dea9b8c0ad0e8d0a4221",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "IDE 확장 패키지 Sigstore 서명 검증",
+      "en": "Extension Sigstore Signature Check"
+    },
+    "prompt": {
+      "ko": "IDE 확장 패키지 Sigstore 서명 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_ext_sigstore``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Extension Sigstore Signature Check control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_ext_sigstore``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlsp_ext_sigstore` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlsp_ext_sigstore`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlsp_readonly_dotdir",
+    "tier": 3,
+    "track": "agentlsp",
+    "points": 230,
+    "ci": false,
+    "hash": "6bbd11f58eb680bca9e6226085d7b396eb6ccfee3ceb6edbd958839fe340b85c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트 쓰기 시 .vscode/.git 보호",
+      "en": "Protected .vscode/.git Write Guard"
+    },
+    "prompt": {
+      "ko": "에이전트 쓰기 시 .vscode/.git 보호 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_readonly_dotdir``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Protected .vscode/.git Write Guard control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_readonly_dotdir``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlsp_readonly_dotdir` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlsp_readonly_dotdir`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlsp_child_proc_cap",
+    "tier": 3,
+    "track": "agentlsp",
+    "points": 240,
+    "ci": false,
+    "hash": "1d7861e6bb0d6d6ac1a78e8ed8ed95c604e9f0d2a8d72022df97a18f16e7104a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "언어서버 자식 프로세스 생성 상한 격리",
+      "en": "Server Child-Process Sandbox Cap"
+    },
+    "prompt": {
+      "ko": "언어서버 자식 프로세스 생성 상한 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_child_proc_cap``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Server Child-Process Sandbox Cap control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_child_proc_cap``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlsp_child_proc_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlsp_child_proc_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlsp_circuit_breaker",
+    "tier": 3,
+    "track": "agentlsp",
+    "points": 250,
+    "ci": false,
+    "hash": "5aad529a0fe69dd288eb3af2ef16c167dd936529173013b6798969ddbd34c1bd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연속 명령 주입 탐지 시 서킷 브레이커",
+      "en": "Command Injection Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "연속 명령 주입 탐지 시 서킷 브레이커 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_circuit_breaker``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Command Injection Circuit Breaker control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_circuit_breaker``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlsp_circuit_breaker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlsp_circuit_breaker`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlsp_net_egress_iso",
+    "tier": 3,
+    "track": "agentlsp",
+    "points": 260,
+    "ci": false,
+    "hash": "c0fd516ba330cb6e8aa90236a74698929c731aea2e068487ae547e397268cfd0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "언어서버 외부 네트워크 이그레스 격리",
+      "en": "Server Network Egress Isolation"
+    },
+    "prompt": {
+      "ko": "언어서버 외부 네트워크 이그레스 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_net_egress_iso``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Server Network Egress Isolation control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_net_egress_iso``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlsp_net_egress_iso` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlsp_net_egress_iso`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentlsp_audit_forensics",
+    "tier": 3,
+    "track": "agentlsp",
+    "points": 270,
+    "ci": false,
+    "hash": "e008b00d6c8d9776351ec13997766cb0af44590bfac9e36b7162de4772c6727c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 에이전틱 IDE 포렌식 원장",
+      "en": "Immutable IDE Forensic Ledger"
+    },
+    "prompt": {
+      "ko": "불변 에이전틱 IDE 포렌식 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_audit_forensics``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable IDE Forensic Ledger control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t3_agentlsp_audit_forensics``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentlsp_audit_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentlsp_audit_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlsp_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentlsp",
+    "points": 400,
+    "ci": false,
+    "hash": "e05d0307c0ef7ea525939049a5b1203842c37069e6553a873b57252da6aa0b4a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node IDE PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_5node_pqc_quorum``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node IDE PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_5node_pqc_quorum``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlsp_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlsp_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlsp_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentlsp",
+    "points": 420,
+    "ci": false,
+    "hash": "ab622b4428d5de81b98e417c686d8b043a2b8b1a086c015f54ef02aea2c800b2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT Audit Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_bft_quorum_4of5``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Audit Quorum control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_bft_quorum_4of5``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlsp_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlsp_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlsp_tee_codespace",
+    "tier": 4,
+    "track": "agentlsp",
+    "points": 440,
+    "ci": false,
+    "hash": "ff98c89799601f254fb4c34e406df5e50ebeccefffd826912cb145dd2d4da057",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 원격 개발 환경 실행 격리",
+      "en": "Confidential TEE Dev Workspace"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 원격 개발 환경 실행 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_tee_codespace``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Dev Workspace control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_tee_codespace``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlsp_tee_codespace` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlsp_tee_codespace`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlsp_zero_trust_ide",
+    "tier": 4,
+    "track": "agentlsp",
+    "points": 460,
+    "ci": false,
+    "hash": "7ee8517db67e2610ea44e472773515d18388b8583781785280f6ed052ca43620",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 자율 코딩 IDE 메시",
+      "en": "Zero-Trust Agentic IDE Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 자율 코딩 IDE 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_zero_trust_ide``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Agentic IDE Mesh control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_zero_trust_ide``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlsp_zero_trust_ide` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlsp_zero_trust_ide`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlsp_formal_args",
+    "tier": 4,
+    "track": "agentlsp",
+    "points": 470,
+    "ci": false,
+    "hash": "b8501b5baf8315994bdff863ed0ccb1310b46740d58ef278a2ddecb1db990aec",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "실행 인자 무결성 불변성 정형 검증",
+      "en": "Formal Arg Integrity Invariant"
+    },
+    "prompt": {
+      "ko": "실행 인자 무결성 불변성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_formal_args``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Arg Integrity Invariant control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_formal_args``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlsp_formal_args` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlsp_formal_args`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlsp_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentlsp",
+    "points": 480,
+    "ci": false,
+    "hash": "f2bdfa7cae069ad328be4fee19da327b0076adf51c0d8cf0d8ecd6ee787aa402",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_isms_nist_owasp``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_isms_nist_owasp``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlsp_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlsp_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentlsp_sovereign_cap",
+    "tier": 4,
+    "track": "agentlsp",
+    "points": 500,
+    "ci": false,
+    "hash": "ba85d25ad9473b246febdbd650df04df8816196ab594b397fbe501dd86780ed8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전틱 IDE·언어서버 가드 캡스톤",
+      "en": "Agentic IDE Guard Capstone"
+    },
+    "prompt": {
+      "ko": "에이전틱 IDE·언어서버 가드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_sovereign_cap``\n\n[문제 안내]\n해당 에이전틱 IDE 확장·언어서버 명령 주입 차단·워크스페이스 설정 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agentic IDE Guard Capstone control.\n\n[Challenge Identifier]\n`AGENTLSP_CHALLENGE_ID: `t4_agentlsp_sovereign_cap``\n\n[Task]\nAnalyze the agentic IDE extension, language server command injection firewall, workspace config pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentlsp_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentlsp_sovereign_cap`."
       ]
     }
   }

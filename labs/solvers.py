@@ -4223,6 +4223,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Local LLM Runtime PQC attested -> FLAG{LAB118_AGENT_LLMRT_GUARD_OK}"
             }
         ]
+    },
+    "119": {
+        "title": "Lab 119: 에이전틱 IDE 확장 · LSP 명령 주입 & 워크스페이스 신뢰 방어 랩 (AgentIdeLspSupplyChainGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "허용 LSP 바이너리 화이트리스트, 셸 메타문자 차단 및 Workspace Trust HMAC/JTI 검증",
+                "target": "POST /api/v1/ide/lsp-guard",
+                "poc_explanation": "비인가 LSP 바이너리와 셸 메타문자(;|&`$())·경로순회(..)를 차단하고 Workspace Trust 및 HMAC/공백 정규화 jti를 검증합니다.",
+                "exploit_payload": "{\"lsp_binary\": \"pyright\", \"lsp_args\": [\"--stdio\"], \"workspace_trusted\": true, \"jti\": \"lsp-jti-002\", \"lsp_hmac\": \"valid\"}",
+                "defense": "LSP 바이너리 화이트리스트, 셸 메타문자 차단, Workspace Trust 및 HMAC/jti 리플레이 방어.",
+                "sample_output": "✓ LSP verified -> FLAG{v267_s1_lsp_guard}"
+            },
+            {
+                "step": 2,
+                "name": "tasks.json/mcp.json 폴더 열기 자동실행 차단 및 64자 SHA-256 설정 핀닝 검증",
+                "target": "POST /api/v1/ide/task-config-guard",
+                "poc_explanation": "auto_run_on_open=true 설정과 비인가 설정 파일을 차단하고 허용 설정의 64자 SHA-256 다이제스트를 검증합니다.",
+                "exploit_payload": "{\"config_path\": \".vscode/settings.json\", \"auto_run_on_open\": false, \"config_sha256\": \"bbbb...\"}",
+                "defense": "폴더 열기 자동 실행 차단, 설정 파일 화이트리스트 및 64자 SHA-256 핀닝.",
+                "sample_output": "✓ Task config verified -> FLAG{v267_s2_task_config}"
+            },
+            {
+                "step": 3,
+                "name": "IDE 확장 설치·워크스페이스 신뢰 부여 HITL HMAC-SHA256 승인 및 Kill-Switch 게이트",
+                "target": "POST /api/v1/ide/hitl-gate",
+                "poc_explanation": "확장 설치 및 워크스페이스 신뢰 부여 전 HITL HMAC 서명, 제어문자 차단 및 Kill-Switch 무장을 검증합니다.",
+                "exploit_payload": "{\"action_type\": \"trust_workspace\", \"approver_id\": \"secops\", \"jti\": \"ide-hitl-002\", \"approval_hmac\": \"valid\", \"kill_switch_armed\": true}",
+                "defense": "IDE 고위험 액션 HITL HMAC-SHA256 승인 및 Kill-Switch 무장 강제.",
+                "sample_output": "✓ IDE HITL gate authorized -> FLAG{v267_s3_ide_hitl}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 IDE/LSP 감사 원장 PQC 쿼럼 증명",
+                "target": "POST /api/v1/ide/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 IDE/LSP 감사 원장 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"ide-1\", \"ide-2\", \"ide-3\", \"ide-4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"audit_merkle_root\": \"dddd...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 IDE/LSP 감사 원장 쿼럼 봉인.",
+                "sample_output": "✓ IDE/LSP PQC attested -> FLAG{LAB119_AGENT_LSP_GUARD_OK}"
+            }
+        ]
     }
 }
 

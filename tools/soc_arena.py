@@ -695,6 +695,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("L04", "2027-01-01T20:10:14Z", "weight-pin", "198.51.100.130", "DENY_MODEL", "PICKLE_WEIGHT_BLOCKED fmt=pickle reg=evil.example", True, "T1203"),
         ],
     ),
+    "agent-ide-lsp-breach": SocScenario(
+        id="agent-ide-lsp-breach",
+        title="에이전틱 IDE LSP 명령 주입 및 악성 tasks.json 자동실행 탐지",
+        difficulty="Expert",
+        log_source="ide-guard / lsp_supply_chain.log",
+        description="정상 IDE 언어 서버 로그 속에서 LSP 인자 셸 주입 및 tasks.json 자동실행 시도를 탐지합니다.",
+        recommended_hint="payload에서 'LSP_CMD_INJECTION' 또는 'TASK_AUTORUN_BLOCKED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(LSP_CMD_INJECTION|TASK_AUTORUN_BLOCKED)/i",
+        events=[
+            TelemetryEvent("I01", "2027-01-01T22:00:01Z", "lsp-guard", "127.0.0.1", "LSP_OK", "bin=pyright trusted=true hmac=verified", False),
+            TelemetryEvent("I02", "2027-01-01T22:00:05Z", "lsp-guard", "198.51.100.131", "DENY_LSP", "LSP_CMD_INJECTION bin=evil-lsp arg=curl", True, "T1059"),
+            TelemetryEvent("I03", "2027-01-01T22:00:09Z", "task-pin", "127.0.0.1", "CFG_OK", "path=.vscode/settings.json autorun=false", False),
+            TelemetryEvent("I04", "2027-01-01T22:00:14Z", "task-pin", "198.51.100.131", "DENY_CFG", "TASK_AUTORUN_BLOCKED path=.vscode/tasks.json", True, "T1195.002"),
+        ],
+    ),
 }
 
 

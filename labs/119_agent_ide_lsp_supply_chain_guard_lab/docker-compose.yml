@@ -1,0 +1,7 @@
+services:
+  agent-ide-lsp-supply-chain-guard-lab:
+    build: .
+    container_name: vhack_lab_119_agent_lsp_guard
+    ports:
+      - "127.0.0.1:8219:8219"
+    restart: unless-stopped

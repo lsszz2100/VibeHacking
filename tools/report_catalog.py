@@ -2086,4 +2086,21 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "119": {
+        "title": "119 AgentIdeLspSupplyChainGuardLab Agentic IDE Extension & LSP Supply-Chain Guard Lab",
+        "category": "IDE & Developer Supply-Chain Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2027-11901",
+                "name": "LSP Command Injection, Malicious tasks.json Auto-Run & Unapproved Workspace Trust Escalation",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1195.002",
+                "mitre_technique": "Supply Chain Compromise: Agentic IDE Extension & LSP Command Execution",
+                "mitre_tactic": "Execution / Persistence / Privilege Escalation",
+                "impact": "Untrusted repositories inject shell metacharacters into language server arguments or auto-execute tasks.json on folder open without workspace trust and HITL controls.",
+                "affected_component": "AgentIdeLspSupplyChainGuardLab Guard (Port 8219)",
+                "remediation": "Enforce language server binary allowlists with shell metacharacter blocking, workspace trust, and HMAC/JTI replay guards; block auto_run_on_open task configs with 64-char SHA-256 pinning; mandate HITL kill-switch for extensions/trust; and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }

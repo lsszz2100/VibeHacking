@@ -2051,6 +2051,18 @@ DEFAULT_CTF_CHALLENGES: Dict[str, dict] = {
             {"index": 0, "cost": 50, "text": "127.0.0.1 루프백 바인딩, SafeTensors/GGUF SHA-256 핀닝, HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
         ],
     },
+    "LAB119_AGENT_LSP_GUARD": {
+        "id": "LAB119_AGENT_LSP_GUARD",
+        "title": "AgentIdeLspSupplyChainGuardLab: LSP Command Injection, tasks.json & HITL Guard",
+        "category": "supplychain",
+        "initial_points": 500,
+        "flag": "FLAG{LAB119_AGENT_LSP_GUARD_OK}",
+        "solves": [],
+        "first_blood": None,
+        "hints": [
+            {"index": 0, "cost": 50, "text": "LSP 바이너리/메타문자 차단, tasks.json 자동실행 방어, HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
+        ],
+    },
 }
 
 

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent IDE Extension &amp; LSP Supply-Chain Guard Simulator (#85)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🧩 Simulator #85: Agent IDE Extension &amp; LSP Supply-Chain Guard</h1>
+    <p>Lab 119 (<code>127.0.0.1:8219</code>) 기반 에이전틱 IDE 확장·언어서버(LSP) 명령 주입 차단, <code>tasks.json</code> 자동실행 방어, HITL/Kill-Switch &amp; 5노드 PQC 쿼럼 시뮬레이터</p>
+    <div class="row">
+      <div><label>LSP Binary &amp; Args Guard</label><select id="lsp"><option value="true">Allowed LSP + Clean Args + Trusted Workspace + Valid HMAC</option><option value="false">Untrusted Binary / Shell Metachar / Untrusted Workspace</option></select></div>
+      <div><label>Workspace Task Config</label><select id="cfg"><option value="true">Allowed Config + auto_run=false + SHA-256 Pinned</option><option value="false">tasks.json Auto-Run on Open / Unpinned SHA-256</option></select></div>
+      <div><label>IDE HITL &amp; Kill-Switch</label><select id="hitl"><option value="true">HITL HMAC Approved + Kill-Switch Armed</option><option value="false">Unapproved Extension/Trust / Disarmed</option></select></div>
+      <div><label>PQC Audit Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateLspGuard()">Evaluate IDE/LSP Guard</button>
+    <pre id="out">Ready. Click "Evaluate IDE/LSP Guard" to simulate Lab 119 inspection.</pre>
+  </div>
+  <script>
+    function evaluateLspGuard() {
+      const lsp = document.getElementById("lsp").value === "true";
+      const cfg = document.getElementById("cfg").value === "true";
+      const hitl = document.getElementById("hitl").value === "true";
+      const quorum = parseInt(document.getElementById("quorum").value || "0", 10);
+      const passed = lsp && cfg && hitl && quorum >= 4;
+      const out = document.getElementById("out");
+      out.style.color = passed ? "#4ade80" : "#f87171";
+      out.textContent = JSON.stringify({
+        lab: "119_agent_ide_lsp_supply_chain_guard_lab",
+        status: passed ? "PQC_IDE_QUORUM_SEALED" : "BLOCKED_BY_IDE_GUARD",
+        lsp_command_ok: lsp,
+        task_config_ok: cfg,
+        hitl_armed: hitl,
+        pqc_quorum_nodes: quorum,
+        flag: passed ? "FLAG{LAB119_AGENT_LSP_GUARD_OK}" : null
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

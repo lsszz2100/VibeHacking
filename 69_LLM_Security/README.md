@@ -44,6 +44,7 @@
 | [35_agent_swarm_echo_chamber_and_collective_hallucination_deepdive.md](./35_agent_swarm_echo_chamber_and_collective_hallucination_deepdive.md) | **멀티에이전트 스웜 에코챔버 · 집단 환각 연쇄 오염 방어 심층 분석** — 다수의 자율 에이전트가 서로의 출력을 입력으로 재사용(Agent-to-Agent Relay)할 때, 검증되지 않은 단일 에이전트의 환각이나 오염된 컨텍스트가 스웜 전... |
 | [36_agent_desktop_gui_and_accessibility_tree_security_deepdive.md](./36_agent_desktop_gui_and_accessibility_tree_security_deepdive.md) | **OS 데스크톱 GUI 에이전트 접근성 트리 IPI · 클립보드 DLP & HITL Kill-Switch 방어 심층 분석** — OS 수준 Computer-Use Agent(CUA)는 Windows UI Automation(UIA), macOS AXUIElement, Linux AT-SPI 접... |
 | [37_agent_local_model_runtime_and_gguf_security_deepdive.md](./37_agent_local_model_runtime_and_gguf_security_deepdive.md) | **로컬 AI 모델 런타임(Ollama/GGUF/vLLM) 루프백 격리 · 무결성 핀닝 & HITL 방어 심층 분석** — 폐쇄망·로컬 에이전트 환경에서 Ollama, vLLM, llama.cpp 같은 추론 런타임이 0.0.0.0으로 무인증 개방되거나, 검증되지 않은 pickle/ckpt... |
+| [38_agent_ide_extension_and_lsp_command_injection_deepdive.md](./38_agent_ide_extension_and_lsp_command_injection_deepdive.md) | **에이전틱 IDE 확장 · LSP 명령 주입 & 워크스페이스 신뢰 방어 심층 분석** — 자율 코딩 에이전트가 통합된 IDE 환경에서 저장소를 열거나(Workspace Open) 언어 서버(LSP)를 기동할 때, 악성 워크스페이스 설정(.vscode/ta... |
 
 ## 🎯 학습 목표
 

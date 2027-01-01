@@ -894,6 +894,27 @@ def guard_desktop_gui(visible_a11y: bool, coord_x: float, clipboard_clean: bool,
 ''',
         )
     ),
+    "agent-ide-lsp-guard": (
+        PatchChallenge(
+            id="agent-ide-lsp-guard",
+            title="에이전틱 IDE LSP 명령 · 설정 핀닝 · HITL 가드 (CWE-78) 패치",
+            cwe="CWE-78",
+            difficulty="Expert",
+            description="guard_ide_lsp(allowed_bin, clean_args, workspace_trusted, no_autorun, hitl_armed)가 다섯 조건 모두 True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_ide_lsp(allowed_bin: bool, clean_args: bool, workspace_trusted: bool, no_autorun: bool, hitl_armed: bool) -> bool:
+    return allowed_bin or clean_args
+''',
+            reference_patch='''def guard_ide_lsp(allowed_bin: bool, clean_args: bool, workspace_trusted: bool, no_autorun: bool, hitl_armed: bool) -> bool:
+    return (
+        allowed_bin is True
+        and clean_args is True
+        and workspace_trusted is True
+        and no_autorun is True
+        and hitl_armed is True
+    )
+''',
+        )
+    ),
 }
 
 
@@ -1544,6 +1565,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_pickle_format", (True, False, True, True)),
             ("block_unpinned_sha", (True, True, False, True)),
             ("block_disarmed_hitl", (True, True, True, False)),
+        ],
+    ),
+    "agent-ide-lsp-guard": (
+        "guard_ide_lsp",
+        "guard_ide_lsp(allowed_bin, clean_args, workspace_trusted, no_autorun, hitl_armed)",
+        "valid_ide_lsp_launch",
+        (True, True, True, True, True),
+        [
+            ("block_untrusted_bin", (False, True, True, True, True)),
+            ("block_shell_meta", (True, False, True, True, True)),
+            ("block_untrusted_ws", (True, True, False, True, True)),
+            ("block_autorun_task", (True, True, True, False, True)),
+            ("block_disarmed_hitl", (True, True, True, True, False)),
         ],
     ),
 }

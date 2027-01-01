@@ -564,6 +564,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "LLMRT-PQC-QUORUM", "118", "llmrt-5node-pqc", "10.130.4.0/24", "10.130.4.40", None, "5-Node Runtime Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 로컬 LLM 런타임 감사 원장 쿼럼 봉인"),
         ],
     ),
+    "agent-ide-lsp-supply": RangeScenario(
+        id="agent-ide-lsp-supply",
+        title="에이전틱 IDE 확장 · LSP 명령 주입 & 워크스페이스 신뢰 킬체인",
+        difficulty="Expert",
+        description="허용 LSP 바이너리/메타문자 차단부터 tasks.json 자동실행 방어, HITL Kill-Switch, 5노드 PQC 감사 원장까지 검증합니다.",
+        jumpbox_port=18042,
+        hops=[
+            RangeHop(1, "LSP-COMMAND-GATE", "119", "ide-lsp-gate", "10.131.1.0/24", "10.131.1.10", 18042, "Allowlist+NoMeta+HMAC", "T1059", "허용 LSP 바이너리 화이트리스트, 셸 메타문자 차단 및 Workspace Trust 검증"),
+            RangeHop(2, "TASK-CONFIG-PIN", "119", "ide-task-pin", "10.131.2.0/24", "10.131.2.20", None, "NoAutoRun+SHA256", "T1204", "tasks.json/mcp.json 폴더 열기 자동실행 차단 및 64자 SHA-256 핀닝"),
+            RangeHop(3, "IDE-HITL-KILLSWITCH", "119", "ide-hitl-gate", "10.131.3.0/24", "10.131.3.30", None, "Ext+HITL+KillSwitch", "T1195.002", "IDE 확장 설치·워크스페이스 신뢰 부여 HITL HMAC 및 Kill-Switch 무장 확인"),
+            RangeHop(4, "IDE-PQC-QUORUM", "119", "ide-5node-pqc", "10.131.4.0/24", "10.131.4.40", None, "5-Node IDE Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 IDE/LSP 감사 원장 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

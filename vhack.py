@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.66.0"
+VERSION = "2.67.0"
 
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
@@ -1148,6 +1148,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8216, "Lab 116 (AgentSwarmEchoChamberGuardLab Agent Swarm Echo-Chamber & Hallucination Guard Lab)"),
         (8217, "Lab 117 (AgentDesktopGuiGuardLab OS Desktop GUI & Accessibility Tree Guard Lab)"),
         (8218, "Lab 118 (AgentLocalModelRuntimeGuardLab Local AI Model Runtime & Integrity Guard Lab)"),
+        (8219, "Lab 119 (AgentIdeLspSupplyChainGuardLab Agentic IDE Extension & LSP Supply-Chain Guard Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]
@@ -2088,8 +2089,8 @@ def cmd_dashboard(args: argparse.Namespace) -> None:
             })
 
     # 3. Wargame Telemetry (동적 집계)
-    total_tracks = 130
-    total_challenges = 4550
+    total_tracks = 131
+    total_challenges = 4585
     try:
         from wargame.cli import load_wargame_db
         _, _tracks, _challs = load_wargame_db()
