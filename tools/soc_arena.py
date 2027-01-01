@@ -680,6 +680,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("G04", "2027-01-01T15:00:14Z", "clipboard-dlp", "198.51.100.129", "DENY_CLIP", "CLIPBOARD_SECRET_LEAK src=ide dst=browser pattern=AKIA", True, "T1115"),
         ],
     ),
+    "agent-local-model-breach": SocScenario(
+        id="agent-local-model-breach",
+        title="로컬 LLM 런타임 0.0.0.0 노출 및 Pickle 악성 가중치 로딩 탐지",
+        difficulty="Expert",
+        log_source="llmrt-guard / ollama_runtime.log",
+        description="정상 로컬 추론 로그 속에서 0.0.0.0 무인증 바인딩 및 Pickle RCE 모델 로딩 시도를 탐지합니다.",
+        recommended_hint="payload에서 'LLMRT_0000_EXPOSED' 또는 'PICKLE_WEIGHT_BLOCKED' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(LLMRT_0000_EXPOSED|PICKLE_WEIGHT_BLOCKED)/i",
+        events=[
+            TelemetryEvent("L01", "2027-01-01T20:10:01Z", "bind-guard", "127.0.0.1", "BIND_OK", "runtime=ollama host=127.0.0.1 token=required", False),
+            TelemetryEvent("L02", "2027-01-01T20:10:05Z", "bind-guard", "198.51.100.130", "DENY_BIND", "LLMRT_0000_EXPOSED runtime=ollama host=0.0.0.0", True, "T1190"),
+            TelemetryEvent("L03", "2027-01-01T20:10:09Z", "weight-pin", "127.0.0.1", "MODEL_OK", "model=gpt-oss-120b fmt=gguf sha256=pinned", False),
+            TelemetryEvent("L04", "2027-01-01T20:10:14Z", "weight-pin", "198.51.100.130", "DENY_MODEL", "PICKLE_WEIGHT_BLOCKED fmt=pickle reg=evil.example", True, "T1203"),
+        ],
+    ),
 }
 
 

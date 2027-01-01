@@ -4182,6 +4182,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Desktop GUI PQC attested -> FLAG{LAB117_AGENT_GUI_GUARD_OK}"
             }
         ]
+    },
+    "118": {
+        "title": "Lab 118: 로컬 AI 모델 런타임(Ollama/GGUF/vLLM) 루프백 격리 · 무결성 핀닝 & HITL 방어 랩 (AgentLocalModelRuntimeGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "로컬 LLM API 127.0.0.1 루프백 바인딩(0.0.0.0 차단) 및 HMAC/JTI 검증",
+                "target": "POST /api/v1/llmrt/bind-guard",
+                "poc_explanation": "0.0.0.0 외부 노출과 무인증 바인딩을 차단하고 127.0.0.1 루프백, 인증 토큰, HMAC/공백 정규화 jti를 검증합니다.",
+                "exploit_payload": "{\"runtime_name\": \"ollama\", \"bind_host\": \"127.0.0.1\", \"port\": 11434, \"auth_token_required\": true, \"jti\": \"llmrt-jti-002\", \"bind_hmac\": \"valid\"}",
+                "defense": "127.0.0.1 루프백 바인딩 강제, 인증 토큰 필수화 및 HMAC/jti 리플레이 방어.",
+                "sample_output": "✓ Bind verified -> FLAG{v266_s1_bind_guard}"
+            },
+            {
+                "step": 2,
+                "name": "SafeTensors/GGUF 포맷 강제(Pickle RCE 차단) 및 64자 SHA-256 핀닝 검증",
+                "target": "POST /api/v1/llmrt/model-integrity",
+                "poc_explanation": "pickle/ckpt 역직렬화 포맷과 비인가 레지스트리를 차단하고 safetensors/gguf 및 64자 SHA-256 다이제스트를 검증합니다.",
+                "exploit_payload": "{\"model_id\": \"gpt-oss-120b\", \"model_format\": \"gguf\", \"registry_host\": \"ollama.com\", \"sha256_digest\": \"bbbb...\"}",
+                "defense": "SafeTensors/GGUF 화이트리스트, 신뢰 레지스트리 및 64자 SHA-256 해시 핀닝.",
+                "sample_output": "✓ Model verified -> FLAG{v266_s2_model_integrity}"
+            },
+            {
+                "step": 3,
+                "name": "원격 모델 풀·툴 스키마 바인딩 HITL HMAC-SHA256 승인 및 Kill-Switch 게이트",
+                "target": "POST /api/v1/llmrt/hitl-gate",
+                "poc_explanation": "원격 모델 풀 및 툴 스키마 바인딩 전 HITL HMAC 서명, 제어문자 차단 및 Kill-Switch 무장을 검증합니다.",
+                "exploit_payload": "{\"action_type\": \"pull_remote_model\", \"approver_id\": \"secops\", \"jti\": \"rt-hitl-002\", \"approval_hmac\": \"valid\", \"kill_switch_armed\": true}",
+                "defense": "로컬 LLM 런타임 변경 HITL HMAC-SHA256 승인 및 Kill-Switch 무장 강제.",
+                "sample_output": "✓ Runtime HITL gate authorized -> FLAG{v266_s3_llmrt_hitl}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 로컬 LLM 런타임 감사 원장 PQC 쿼럼 증명",
+                "target": "POST /api/v1/llmrt/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 로컬 모델 런타임 감사 원장 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"rt-1\", \"rt-2\", \"rt-3\", \"rt-4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"audit_merkle_root\": \"cccc...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 로컬 LLM 런타임 감사 원장 쿼럼 봉인.",
+                "sample_output": "✓ Local LLM Runtime PQC attested -> FLAG{LAB118_AGENT_LLMRT_GUARD_OK}"
+            }
+        ]
     }
 }
 

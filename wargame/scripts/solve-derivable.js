@@ -5688,6 +5688,59 @@ for (const id of AGENTGUI_IDS) {
   });
 }
 
+
+const AGENTLLMRT_IDS = [
+  "t0_agentllmrt_loopback_bind",
+  "t0_agentllmrt_token_required",
+  "t0_agentllmrt_safe_format",
+  "t0_agentllmrt_reg_allowlist",
+  "t0_agentllmrt_sha256_pin",
+  "t0_agentllmrt_hitl_pull_gate",
+  "t0_agentllmrt_loopback_8218",
+  "t1_agentllmrt_bind_auth_seal",
+  "t1_agentllmrt_jti_min6",
+  "t1_agentllmrt_ws_jti_strip",
+  "t1_agentllmrt_port_range",
+  "t1_agentllmrt_ctrl_strip",
+  "t1_agentllmrt_kill_switch",
+  "t1_agentllmrt_ring_log_1000",
+  "t2_agentllmrt_0000_expose_deny",
+  "t2_agentllmrt_deser_rce_block",
+  "t2_agentllmrt_const_time",
+  "t2_agentllmrt_tool_schema_hitl",
+  "t2_agentllmrt_guardrail_hitl",
+  "t2_agentllmrt_ssrf_pull_block",
+  "t2_agentllmrt_blue_telemetry",
+  "t3_agentllmrt_merkle_32b_root",
+  "t3_agentllmrt_vram_zeroize",
+  "t3_agentllmrt_mmap_readonly",
+  "t3_agentllmrt_cosign_manifest",
+  "t3_agentllmrt_circuit_breaker",
+  "t3_agentllmrt_seccomp_gpu",
+  "t3_agentllmrt_audit_forensics",
+  "t4_agentllmrt_5node_pqc_quorum",
+  "t4_agentllmrt_bft_quorum_4of5",
+  "t4_agentllmrt_tee_vllm",
+  "t4_agentllmrt_zero_trust_rt",
+  "t4_agentllmrt_formal_pinning",
+  "t4_agentllmrt_isms_nist_owasp",
+  "t4_agentllmrt_sovereign_cap"
+];
+
+for (const id of AGENTLLMRT_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTLLMRT_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentllmrt_2027').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

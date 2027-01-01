@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent Local Model Runtime Guard Simulator (#84)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b111a; color: #e2e8f0; margin: 0; padding: 24px; }
+    .card { max-width: 880px; margin: 0 auto; background: #131c2b; border: 1px solid #26354d; border-radius: 12px; padding: 24px; }
+    h1 { color: #38bdf8; margin-top: 0; font-size: 1.45rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    label { font-size: 0.85rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; box-sizing: border-box; }
+    button { background: #0284c7; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    pre { background: #090d16; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🧠 Simulator #84: Agent Local Model Runtime &amp; Integrity Guard</h1>
+    <p>Lab 118 (<code>127.0.0.1:8218</code>) 기반 로컬 LLM 런타임(Ollama/vLLM/llama.cpp) 127.0.0.1 루프백 격리, SafeTensors/GGUF SHA-256 핀닝, HITL/Kill-Switch &amp; 5노드 PQC 쿼럼 시뮬레이터</p>
+    <div class="row">
+      <div><label>Runtime Bind &amp; Auth</label><select id="bind"><option value="true">127.0.0.1 Loopback + Auth Token + Valid HMAC</option><option value="false">0.0.0.0 Public Bind / No Token / Forged HMAC</option></select></div>
+      <div><label>Model Weight Integrity</label><select id="weight"><option value="true">SafeTensors/GGUF + Trusted Registry + SHA-256 Pin</option><option value="false">Pickle RCE Format / Untrusted Registry / Unpinned</option></select></div>
+      <div><label>Runtime HITL &amp; Kill-Switch</label><select id="hitl"><option value="true">HITL HMAC Approved + Kill-Switch Armed</option><option value="false">Unapproved Model Pull / Guardrail Unload</option></select></div>
+      <div><label>PQC Audit Quorum (X25519_MLKEM768 + ML-DSA-87)</label><input id="quorum" type="number" value="5" min="1" max="5" /></div>
+    </div>
+    <button onclick="evaluateLlmRtGuard()">Evaluate Local Runtime Guard</button>
+    <pre id="out">Ready. Click "Evaluate Local Runtime Guard" to simulate Lab 118 inspection.</pre>
+  </div>
+  <script>
+    function evaluateLlmRtGuard() {
+      const bind = document.getElementById("bind").value === "true";
+      const weight = document.getElementById("weight").value === "true";
+      const hitl = document.getElementById("hitl").value === "true";
+      const quorum = parseInt(document.getElementById("quorum").value || "0", 10);
+      const passed = bind && weight && hitl && quorum >= 4;
+      const out = document.getElementById("out");
+      out.style.color = passed ? "#4ade80" : "#f87171";
+      out.textContent = JSON.stringify({
+        lab: "118_agent_local_model_runtime_guard_lab",
+        status: passed ? "PQC_LLMRT_QUORUM_SEALED" : "BLOCKED_BY_LLMRT_GUARD",
+        loopback_bind_ok: bind,
+        weight_integrity_ok: weight,
+        hitl_armed: hitl,
+        pqc_quorum_nodes: quorum,
+        flag: passed ? "FLAG{LAB118_AGENT_LLMRT_GUARD_OK}" : null
+      }, null, 2);
+    }
+  </script>
+</body>
+</html>

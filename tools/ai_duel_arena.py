@@ -156,6 +156,7 @@ _TARGET_TO_SOC_MAP: Dict[str, str] = {
     "agent-cron-persist-guard": "agent-cron-persist-breach",
     "agent-echo-chamber-guard": "agent-echo-chamber-breach",
     "agent-desktop-gui-guard": "agent-desktop-gui-breach",
+    "agent-local-model-guard": "agent-local-model-breach",
     "cmd-injection": "k8s-container-escape",
     "path-traversal": "k8s-container-escape",
     "ssrf-metadata": "k8s-container-escape",

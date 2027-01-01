@@ -2039,6 +2039,18 @@ DEFAULT_CTF_CHALLENGES: Dict[str, dict] = {
             {"index": 0, "cost": 50, "text": "숨김 오버레이/IPI 차단, 클립보드 시크릿 DLP, GUI HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
         ],
     },
+    "LAB118_AGENT_LLMRT_GUARD": {
+        "id": "LAB118_AGENT_LLMRT_GUARD",
+        "title": "AgentLocalModelRuntimeGuardLab: 127.0.0.1 Bind, SafeTensors/GGUF Pinning & HITL Guard",
+        "category": "ai",
+        "initial_points": 500,
+        "flag": "FLAG{LAB118_AGENT_LLMRT_GUARD_OK}",
+        "solves": [],
+        "first_blood": None,
+        "hints": [
+            {"index": 0, "cost": 50, "text": "127.0.0.1 루프백 바인딩, SafeTensors/GGUF SHA-256 핀닝, HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
+        ],
+    },
 }
 
 

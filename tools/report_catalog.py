@@ -2063,9 +2063,26 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
                 "mitre_id": "T1056",
                 "mitre_technique": "Input Capture & GUI Automation Hijacking via Hidden Accessibility Overlay",
                 "mitre_tactic": "Execution / Exfiltration / Privilege Escalation",
-                "impact": "Hidden accessibility tree overlays and out-of-range NaN coordinates hijack desktop GUI agent clicks while unapproved cross-app clipboard pastes exfiltrate API keys and private keys without HITL controls.",
+                "impact": "Hidden accessibility tree overlay layers and out-of-range NaN coordinates hijack desktop GUI agent clicks while unapproved cross-app clipboard pastes exfiltrate API keys and private keys without HITL controls.",
                 "affected_component": "AgentDesktopGuiGuardLab Guard (Port 8217)",
                 "remediation": "Enforce app allowlists with hidden-overlay/IPI blocking, finite normalized coordinates (0..1), and HMAC/JTI replay guards, scan clipboard payloads for secrets across app boundaries, mandate HITL kill-switch for high-risk GUI actions, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
+    "118": {
+        "title": "118 AgentLocalModelRuntimeGuardLab Local AI Model Runtime & Integrity Guard Lab",
+        "category": "Local AI Runtime Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2027-11801",
+                "name": "Unauthenticated 0.0.0.0 Local LLM API Exposure, Pickle Weight RCE & Unverified Model Pull",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1203",
+                "mitre_technique": "Exploitation for Client Execution: Local LLM Runtime Deserialization & Unauthenticated API",
+                "mitre_tactic": "Execution / Persistence / Initial Access",
+                "impact": "Local LLM runtimes bound to 0.0.0.0 without authentication allow remote prompt execution, while loading unpinned Pickle weights from untrusted registries triggers arbitrary code execution.",
+                "affected_component": "AgentLocalModelRuntimeGuardLab Guard (Port 8218)",
+                "remediation": "Enforce 127.0.0.1 loopback binding with auth tokens and HMAC/JTI replay guards, restrict model formats to SafeTensors/GGUF with 64-char SHA-256 pinning from trusted registries, mandate HITL kill-switch for model pulls, and attest via 5-node PQC quorum."
             }
         ]
     },

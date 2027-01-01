@@ -879,6 +879,21 @@ def guard_desktop_gui(visible_a11y: bool, coord_x: float, clipboard_clean: bool,
 ''',
         )
     ),
+    "agent-local-model-guard": (
+        PatchChallenge(
+            id="agent-local-model-guard",
+            title="로컬 LLM 런타임 루프백 · SafeTensors/GGUF · HITL 가드 (CWE-502) 패치",
+            cwe="CWE-502",
+            difficulty="Expert",
+            description="guard_local_model_runtime(loopback_only, safe_format, sha256_pinned, hitl_armed)가 네 조건 모두 True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_local_model_runtime(loopback_only: bool, safe_format: bool, sha256_pinned: bool, hitl_armed: bool) -> bool:
+    return loopback_only or safe_format
+''',
+            reference_patch='''def guard_local_model_runtime(loopback_only: bool, safe_format: bool, sha256_pinned: bool, hitl_armed: bool) -> bool:
+    return loopback_only is True and safe_format is True and sha256_pinned is True and hitl_armed is True
+''',
+        )
+    ),
 }
 
 
@@ -1517,6 +1532,18 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_oob_coord", (True, 1.5, True, True)),
             ("block_dirty_clipboard", (True, 0.5, False, True)),
             ("block_disarmed_hitl", (True, 0.5, True, False)),
+        ],
+    ),
+    "agent-local-model-guard": (
+        "guard_local_model_runtime",
+        "guard_local_model_runtime(loopback_only, safe_format, sha256_pinned, hitl_armed)",
+        "valid_local_model_runtime",
+        (True, True, True, True),
+        [
+            ("block_0000_bind", (False, True, True, True)),
+            ("block_pickle_format", (True, False, True, True)),
+            ("block_unpinned_sha", (True, True, False, True)),
+            ("block_disarmed_hitl", (True, True, True, False)),
         ],
     ),
 }

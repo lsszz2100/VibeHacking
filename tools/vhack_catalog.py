@@ -1047,6 +1047,14 @@ LABS: dict[str, dict] = {
         "difficulty": "★★★★★",
         "related": [11, 69, 81, 101, 111, 116],
     },
+    "118": {
+        "name": "로컬 AI 모델 런타임(Ollama/GGUF/vLLM) 루프백 격리 · 무결성 핀닝 & HITL 방어 랩",
+        "dir":  "118_agent_local_model_runtime_guard_lab",
+        "desc": "AgentLocalModelRuntimeGuardLab: 127.0.0.1 루프백/토큰 격리 · SafeTensors/GGUF SHA-256 핀닝 & Pickle RCE 차단 · HITL Kill-Switch · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & 로컬 LLM 런타임 가드: http://localhost:8218",
+        "difficulty": "★★★★★",
+        "related": [11, 69, 86, 106, 107, 117],
+    },
 }
 
 LABS_METADATA = LABS

@@ -1095,6 +1095,14 @@ const TRACKS = [
     "en": "Agent GUI Guard",
     "desc_ko": "OS 데스크톱 GUI 접근성 트리 IPI 차단, 클립보드·OCR DLP, 위험 GUI 액션 HITL Kill-Switch & 5노드 PQC 쿼럼.",
     "desc_en": "OS desktop GUI accessibility tree IPI guard, clipboard/OCR DLP, HITL kill-switch, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentllmrt",
+    "icon": "🧠",
+    "ko": "로컬 LLM 런타임",
+    "en": "Local LLM Runtime",
+    "desc_ko": "로컬 AI 모델 런타임 127.0.0.1 루프백 격리, SafeTensors/GGUF SHA-256 핀닝, HITL Kill-Switch & 5노드 PQC 쿼럼.",
+    "desc_en": "Local AI model runtime 127.0.0.1 isolation, SafeTensors/GGUF SHA-256 pinning, HITL kill-switch, and 5-node PQC quorum."
   }
 ];
 
@@ -123279,6 +123287,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentgui_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentllmrt_loopback_bind",
+    "tier": 0,
+    "track": "agentllmrt",
+    "points": 15,
+    "ci": false,
+    "hash": "e9e3b202cf4fa16d3ef14e8ee49f7f491d81ee8ca263f3586989fa7b8d80facc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "로컬 LLM API 127.0.0.1 루프백 바인딩 강제",
+      "en": "Local LLM API Loopback Bind"
+    },
+    "prompt": {
+      "ko": "로컬 LLM API 127.0.0.1 루프백 바인딩 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_loopback_bind``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Local LLM API Loopback Bind control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_loopback_bind``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentllmrt_loopback_bind` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentllmrt_loopback_bind`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentllmrt_token_required",
+    "tier": 0,
+    "track": "agentllmrt",
+    "points": 20,
+    "ci": false,
+    "hash": "10d7c644c2bce0958e65131abb6d1e278aefe3ca8ac85f6c9793e1d59697d1d6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "로컬 추론 API 인증 토큰 필수 검증",
+      "en": "Local Inference Auth Token Check"
+    },
+    "prompt": {
+      "ko": "로컬 추론 API 인증 토큰 필수 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_token_required``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Local Inference Auth Token Check control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_token_required``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentllmrt_token_required` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentllmrt_token_required`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentllmrt_safe_format",
+    "tier": 0,
+    "track": "agentllmrt",
+    "points": 20,
+    "ci": false,
+    "hash": "8934bf227c49c92e330d83072804f8d7ad7db0107ee8ef62a6459f6101e90398",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "안전한 가중치 포맷(SafeTensors/GGUF) 강제",
+      "en": "Safe Weight Format Enforcement"
+    },
+    "prompt": {
+      "ko": "안전한 가중치 포맷(SafeTensors/GGUF) 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_safe_format``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Safe Weight Format Enforcement control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_safe_format``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentllmrt_safe_format` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentllmrt_safe_format`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentllmrt_reg_allowlist",
+    "tier": 0,
+    "track": "agentllmrt",
+    "points": 25,
+    "ci": false,
+    "hash": "ee14cd60cb68db49a517efaf9c86aef44d6e2e683edea278199c27acb03d0e0d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "인가 모델 레지스트리 화이트리스트 통제",
+      "en": "Trusted Model Registry Allowlist"
+    },
+    "prompt": {
+      "ko": "인가 모델 레지스트리 화이트리스트 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_reg_allowlist``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Trusted Model Registry Allowlist control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_reg_allowlist``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentllmrt_reg_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentllmrt_reg_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentllmrt_sha256_pin",
+    "tier": 0,
+    "track": "agentllmrt",
+    "points": 25,
+    "ci": false,
+    "hash": "066949d0b0dfaa2db97276655a801bddb80f70b0748f2d38dc86279063b78001",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "64자 SHA-256 모델 다이제스트 핀닝",
+      "en": "64-Char SHA-256 Digest Pinning"
+    },
+    "prompt": {
+      "ko": "64자 SHA-256 모델 다이제스트 핀닝 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_sha256_pin``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 64-Char SHA-256 Digest Pinning control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_sha256_pin``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentllmrt_sha256_pin` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentllmrt_sha256_pin`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentllmrt_hitl_pull_gate",
+    "tier": 0,
+    "track": "agentllmrt",
+    "points": 25,
+    "ci": false,
+    "hash": "4e959435ff1b3d348eda30146ba9ae2aa4793b6b8cb0d5ccfe60b44c890aa677",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "원격 모델 풀 HITL 승인 게이트",
+      "en": "Remote Model Pull HITL Gate"
+    },
+    "prompt": {
+      "ko": "원격 모델 풀 HITL 승인 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_hitl_pull_gate``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Remote Model Pull HITL Gate control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_hitl_pull_gate``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentllmrt_hitl_pull_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentllmrt_hitl_pull_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentllmrt_loopback_8218",
+    "tier": 0,
+    "track": "agentllmrt",
+    "points": 25,
+    "ci": false,
+    "hash": "404e9506d7d7d614b84f636ef591387d0470d4ec7c3bfe020e1e73f8047a1400",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 118 127.0.0.1:8218 루프백 격리",
+      "en": "Lab 118 127.0.0.1:8218 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 118 127.0.0.1:8218 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_loopback_8218``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 118 127.0.0.1:8218 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t0_agentllmrt_loopback_8218``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentllmrt_loopback_8218` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentllmrt_loopback_8218`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentllmrt_bind_auth_seal",
+    "tier": 1,
+    "track": "agentllmrt",
+    "points": 50,
+    "ci": false,
+    "hash": "9d65f1de1795b374fc01358d0d65dc23d7fe00159cbb96a0dd32b084596cb31c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "런타임 바인딩 설정 서명 무결성 검증",
+      "en": "Runtime Bind Config Auth-Seal"
+    },
+    "prompt": {
+      "ko": "런타임 바인딩 설정 서명 무결성 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_bind_auth_seal``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Runtime Bind Config Auth-Seal control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_bind_auth_seal``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentllmrt_bind_auth_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentllmrt_bind_auth_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentllmrt_jti_min6",
+    "tier": 1,
+    "track": "agentllmrt",
+    "points": 55,
+    "ci": false,
+    "hash": "fe4a8fbb64e8cdcce96629e6c6fb049eb3222dd2df29dd9f7a7ace4cfaae0c81",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 6자 일회성 런타임·승인 JTI 검증",
+      "en": "Min 6-Char One-Time Runtime JTI"
+    },
+    "prompt": {
+      "ko": "최소 6자 일회성 런타임·승인 JTI 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_jti_min6``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 6-Char One-Time Runtime JTI control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_jti_min6``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentllmrt_jti_min6` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentllmrt_jti_min6`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentllmrt_ws_jti_strip",
+    "tier": 1,
+    "track": "agentllmrt",
+    "points": 60,
+    "ci": false,
+    "hash": "9d04e2622be377cec3665b787289e00c4e5b0445acb977f92ad7694a6d8309c0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단",
+      "en": "Whitespace jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_ws_jti_strip``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_ws_jti_strip``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentllmrt_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentllmrt_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentllmrt_port_range",
+    "tier": 1,
+    "track": "agentllmrt",
+    "points": 65,
+    "ci": false,
+    "hash": "cfcb16dce35dc698ec197075cea714fca74024e1486c98670ae7a8946eaa5653",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비특권 포트 범위(1024..65535) 검증",
+      "en": "Unprivileged Port Range Guard"
+    },
+    "prompt": {
+      "ko": "비특권 포트 범위(1024..65535) 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_port_range``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Unprivileged Port Range Guard control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_port_range``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentllmrt_port_range` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentllmrt_port_range`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentllmrt_ctrl_strip",
+    "tier": 1,
+    "track": "agentllmrt",
+    "points": 65,
+    "ci": false,
+    "hash": "614aca4cb615ad995573b196dfc99910197a90458e3d625cbfc054c8b37b84d7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "모델ID·호스트·승인자 제어문자 정제",
+      "en": "Model & Host Ctrl-Char Strip"
+    },
+    "prompt": {
+      "ko": "모델ID·호스트·승인자 제어문자 정제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_ctrl_strip``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Model & Host Ctrl-Char Strip control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_ctrl_strip``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentllmrt_ctrl_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentllmrt_ctrl_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentllmrt_kill_switch",
+    "tier": 1,
+    "track": "agentllmrt",
+    "points": 70,
+    "ci": false,
+    "hash": "99986565eecee439e743da2aca2f617c51e2b9ac9561bb8aaddccb93ea4371f4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "로컬 런타임 변경 Kill-Switch 상시 무장",
+      "en": "Armed Runtime Mutation Kill-Switch"
+    },
+    "prompt": {
+      "ko": "로컬 런타임 변경 Kill-Switch 상시 무장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_kill_switch``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Armed Runtime Mutation Kill-Switch control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_kill_switch``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentllmrt_kill_switch` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentllmrt_kill_switch`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentllmrt_ring_log_1000",
+    "tier": 1,
+    "track": "agentllmrt",
+    "points": 70,
+    "ci": false,
+    "hash": "df389327a30d7f93641adfdcda186010ba433cd93fa9a650e9a6a83dfa2b1cd2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 런타임 감사 링 버퍼",
+      "en": "Bounded 1000-Event Runtime Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 런타임 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_ring_log_1000``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event Runtime Audit control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t1_agentllmrt_ring_log_1000``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentllmrt_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentllmrt_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentllmrt_0000_expose_deny",
+    "tier": 2,
+    "track": "agentllmrt",
+    "points": 110,
+    "ci": false,
+    "hash": "61ce38d226571553a0d9e53d12159f247b7339df06bb84fb4c408d00ae7b7864",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "0.0.0.0 전체 인터페이스 바인딩 차단",
+      "en": "Wildcard 0.0.0.0 Bind Block"
+    },
+    "prompt": {
+      "ko": "0.0.0.0 전체 인터페이스 바인딩 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_0000_expose_deny``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Wildcard 0.0.0.0 Bind Block control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_0000_expose_deny``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentllmrt_0000_expose_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentllmrt_0000_expose_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentllmrt_deser_rce_block",
+    "tier": 2,
+    "track": "agentllmrt",
+    "points": 115,
+    "ci": false,
+    "hash": "b8b0600a54c3e205bd0d6d03cb4ef691cfbb5a638eab70fc2d4e9e08b4f70c94",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "역직렬화 취약 가중치 포맷 로딩 차단",
+      "en": "Unsafe Deserialization Weight Block"
+    },
+    "prompt": {
+      "ko": "역직렬화 취약 가중치 포맷 로딩 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_deser_rce_block``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Unsafe Deserialization Weight Block control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_deser_rce_block``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentllmrt_deser_rce_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentllmrt_deser_rce_block`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentllmrt_const_time",
+    "tier": 2,
+    "track": "agentllmrt",
+    "points": 120,
+    "ci": false,
+    "hash": "a3453eb20dff16f3185ad231c70c33678f7123242ba43e2a6198498000c722e4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 바인딩·승인 다이제스트 비교",
+      "en": "Constant-Time Digest Comparison"
+    },
+    "prompt": {
+      "ko": "상수시간 바인딩·승인 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_const_time``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Digest Comparison control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_const_time``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentllmrt_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentllmrt_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentllmrt_tool_schema_hitl",
+    "tier": 2,
+    "track": "agentllmrt",
+    "points": 125,
+    "ci": false,
+    "hash": "195de3331484312e7215353f70d4eeb651f2a74ae46610ffd7cf88f079f2b2d6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "툴 스키마 바인딩 변경 HITL 게이트",
+      "en": "Tool Schema Bind HITL Gate"
+    },
+    "prompt": {
+      "ko": "툴 스키마 바인딩 변경 HITL 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_tool_schema_hitl``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tool Schema Bind HITL Gate control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_tool_schema_hitl``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentllmrt_tool_schema_hitl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentllmrt_tool_schema_hitl`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentllmrt_guardrail_hitl",
+    "tier": 2,
+    "track": "agentllmrt",
+    "points": 130,
+    "ci": false,
+    "hash": "0364cd848b4e42259bb712e8c2a54628f2ad4bc7e4b3f5aea490e322f28a1cbc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "가드레일 해제 요청 HITL 이중 통제",
+      "en": "Guardrail Unload HITL Gate"
+    },
+    "prompt": {
+      "ko": "가드레일 해제 요청 HITL 이중 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_guardrail_hitl``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Guardrail Unload HITL Gate control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_guardrail_hitl``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentllmrt_guardrail_hitl` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentllmrt_guardrail_hitl`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentllmrt_ssrf_pull_block",
+    "tier": 2,
+    "track": "agentllmrt",
+    "points": 135,
+    "ci": false,
+    "hash": "0a84cd0d53c8348909699834f1a47ea61c78d10fe6c61559960f47f9f837b950",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "모델 풀 사설망/IMDS SSRF 우회 차단",
+      "en": "Model Pull Private CIDR SSRF Block"
+    },
+    "prompt": {
+      "ko": "모델 풀 사설망/IMDS SSRF 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_ssrf_pull_block``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Model Pull Private CIDR SSRF Block control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_ssrf_pull_block``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentllmrt_ssrf_pull_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentllmrt_ssrf_pull_block`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentllmrt_blue_telemetry",
+    "tier": 2,
+    "track": "agentllmrt",
+    "points": 140,
+    "ci": false,
+    "hash": "3ad54482008d1a08bf1df311947526c3e40d199c4cda57c2c33e855b2c9d5cac",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "로컬 모델 런타임 침해 블루팀 조기 경보",
+      "en": "Blue Team Runtime Telemetry Alert"
+    },
+    "prompt": {
+      "ko": "로컬 모델 런타임 침해 블루팀 조기 경보 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_blue_telemetry``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Blue Team Runtime Telemetry Alert control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t2_agentllmrt_blue_telemetry``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentllmrt_blue_telemetry` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentllmrt_blue_telemetry`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentllmrt_merkle_32b_root",
+    "tier": 3,
+    "track": "agentllmrt",
+    "points": 210,
+    "ci": false,
+    "hash": "23519ef41a792731822d01d73016c57f98b6390db1c8a582e85dd4d27be800c0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "런타임 32바이트 머클 루트 무결성 봉인",
+      "en": "32-Byte Runtime Merkle Root Seal"
+    },
+    "prompt": {
+      "ko": "런타임 32바이트 머클 루트 무결성 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_merkle_32b_root``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte Runtime Merkle Root Seal control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_merkle_32b_root``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentllmrt_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentllmrt_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentllmrt_vram_zeroize",
+    "tier": 3,
+    "track": "agentllmrt",
+    "points": 220,
+    "ci": false,
+    "hash": "52dcbdbd51ee25764ef0ef5f8e05f1d4b408962a7e9aa015d6bb88b20c987516",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "언로드 시 GPU VRAM/KV 텐서 즉시 제로화",
+      "en": "VRAM & KV Tensor Zeroization"
+    },
+    "prompt": {
+      "ko": "언로드 시 GPU VRAM/KV 텐서 즉시 제로화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_vram_zeroize``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify VRAM & KV Tensor Zeroization control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_vram_zeroize``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentllmrt_vram_zeroize` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentllmrt_vram_zeroize`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentllmrt_mmap_readonly",
+    "tier": 3,
+    "track": "agentllmrt",
+    "points": 230,
+    "ci": false,
+    "hash": "37e0dbcdcac926187ead1224e2f16896583e0740f862c12ead9c45882f4b93ef",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "가중치 mmap 읽기 전용(PROT_READ) 격리",
+      "en": "Read-Only Weight mmap Isolation"
+    },
+    "prompt": {
+      "ko": "가중치 mmap 읽기 전용(PROT_READ) 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_mmap_readonly``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Read-Only Weight mmap Isolation control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_mmap_readonly``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentllmrt_mmap_readonly` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentllmrt_mmap_readonly`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentllmrt_cosign_manifest",
+    "tier": 3,
+    "track": "agentllmrt",
+    "points": 240,
+    "ci": false,
+    "hash": "90ce2bd5f270384ad04334e59d8bdf615673cc5fa86e353747cb287aaa8e894b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "모델 매니페스트 Sigstore Cosign 검증",
+      "en": "Model Manifest Cosign Verify"
+    },
+    "prompt": {
+      "ko": "모델 매니페스트 Sigstore Cosign 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_cosign_manifest``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Model Manifest Cosign Verify control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_cosign_manifest``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentllmrt_cosign_manifest` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentllmrt_cosign_manifest`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentllmrt_circuit_breaker",
+    "tier": 3,
+    "track": "agentllmrt",
+    "points": 250,
+    "ci": false,
+    "hash": "a51ee971651469932e036af59a987ee0bd05b9aa116b7747e9d7658a9156668f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연속 해시 불일치 시 자율 서킷 브레이커",
+      "en": "Hash Mismatch Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "연속 해시 불일치 시 자율 서킷 브레이커 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_circuit_breaker``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Hash Mismatch Circuit Breaker control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_circuit_breaker``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentllmrt_circuit_breaker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentllmrt_circuit_breaker`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentllmrt_seccomp_gpu",
+    "tier": 3,
+    "track": "agentllmrt",
+    "points": 260,
+    "ci": false,
+    "hash": "9f8d9fd5c882c804b2eb597fb8836d0ee71deba78c891e0e8092b598d0142c8a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "추론 프로세스 Seccomp-BPF 최소권한",
+      "en": "Inference Seccomp-BPF Sandbox"
+    },
+    "prompt": {
+      "ko": "추론 프로세스 Seccomp-BPF 최소권한 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_seccomp_gpu``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Inference Seccomp-BPF Sandbox control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_seccomp_gpu``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentllmrt_seccomp_gpu` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentllmrt_seccomp_gpu`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentllmrt_audit_forensics",
+    "tier": 3,
+    "track": "agentllmrt",
+    "points": 270,
+    "ci": false,
+    "hash": "62bf08cf0f80e0ffdd2b6a3142b4b93dbc60b54f5d3f42acb2fc28c2c9452e3c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 로컬 LLM 런타임 포렌식 원장",
+      "en": "Immutable Runtime Forensic Ledger"
+    },
+    "prompt": {
+      "ko": "불변 로컬 LLM 런타임 포렌식 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_audit_forensics``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable Runtime Forensic Ledger control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t3_agentllmrt_audit_forensics``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentllmrt_audit_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentllmrt_audit_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentllmrt_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentllmrt",
+    "points": 400,
+    "ci": false,
+    "hash": "a25f813e8a650c75cc814e7d9fcda5f376902d5209a65fbb82dc5f6798bc07f3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node Runtime PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_5node_pqc_quorum``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Runtime PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_5node_pqc_quorum``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentllmrt_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentllmrt_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentllmrt_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentllmrt",
+    "points": 420,
+    "ci": false,
+    "hash": "5da4360bd7eaaa56ad7c6cf3a9d4481ea8b5dad50871e94ea0d86980ba85ee8b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT Audit Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_bft_quorum_4of5``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Audit Quorum control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_bft_quorum_4of5``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentllmrt_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentllmrt_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentllmrt_tee_vllm",
+    "tier": 4,
+    "track": "agentllmrt",
+    "points": 440,
+    "ci": false,
+    "hash": "257ccb076ef2a3a5b58cda9c420e4187c45c1d2469280c273b6509cd003d8d26",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 GPU TEE 로컬 추론 엔클레이브 격리",
+      "en": "Confidential GPU TEE Inference"
+    },
+    "prompt": {
+      "ko": "기밀 GPU TEE 로컬 추론 엔클레이브 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_tee_vllm``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential GPU TEE Inference control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_tee_vllm``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentllmrt_tee_vllm` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentllmrt_tee_vllm`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentllmrt_zero_trust_rt",
+    "tier": 4,
+    "track": "agentllmrt",
+    "points": 460,
+    "ci": false,
+    "hash": "a1527e44cad1cc26b5a8e7d5cd6a2e1e64409b83d7cbe7e80ef8c865f89c066f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 에어갭 AI 런타임 메시",
+      "en": "Zero-Trust Air-Gapped Runtime"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 에어갭 AI 런타임 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_zero_trust_rt``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Air-Gapped Runtime control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_zero_trust_rt``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentllmrt_zero_trust_rt` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentllmrt_zero_trust_rt`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentllmrt_formal_pinning",
+    "tier": 4,
+    "track": "agentllmrt",
+    "points": 470,
+    "ci": false,
+    "hash": "0d20adf9206dd44d4944ce91e1adb5627c0844825f1f9c6db24f19780960fcba",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "해시 핀닝 불변성 정형 검증",
+      "en": "Formal Digest Pinning Invariant"
+    },
+    "prompt": {
+      "ko": "해시 핀닝 불변성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_formal_pinning``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Digest Pinning Invariant control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_formal_pinning``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentllmrt_formal_pinning` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentllmrt_formal_pinning`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentllmrt_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentllmrt",
+    "points": 480,
+    "ci": false,
+    "hash": "d523b3d039f605c833df1dff35655201834d79147cb975a83ef7c69f4c470d30",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_isms_nist_owasp``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_isms_nist_owasp``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentllmrt_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentllmrt_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentllmrt_sovereign_cap",
+    "tier": 4,
+    "track": "agentllmrt",
+    "points": 500,
+    "ci": false,
+    "hash": "0b39dd3d6f9f3df927afb818902557b9fcf6ca9bb9de580796a8cb1ae25ed4c0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "로컬 LLM 런타임 가드 캡스톤",
+      "en": "Local Model Runtime Capstone"
+    },
+    "prompt": {
+      "ko": "로컬 LLM 런타임 가드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_sovereign_cap``\n\n[문제 안내]\n해당 로컬 AI 모델 런타임 루프백 격리·가중치 무결성 핀닝·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Local Model Runtime Capstone control.\n\n[Challenge Identifier]\n`AGENTLLMRT_CHALLENGE_ID: `t4_agentllmrt_sovereign_cap``\n\n[Task]\nAnalyze the local AI model runtime loopback isolation, weight integrity pinning, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentllmrt_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentllmrt_sovereign_cap`."
       ]
     }
   }

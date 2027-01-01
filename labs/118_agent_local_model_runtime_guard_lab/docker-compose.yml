@@ -1,0 +1,7 @@
+services:
+  agent-local-model-runtime-guard-lab:
+    build: .
+    container_name: vhack_lab_118_agent_llmrt_guard
+    ports:
+      - "127.0.0.1:8218:8218"
+    restart: unless-stopped
