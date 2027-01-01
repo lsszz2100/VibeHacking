@@ -7,14 +7,14 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Status](https://www.12hpy.com/badge/vibehacking.svg)](https://app.12hpy.com/status/vibehacking?utm_source=badge)
 [![Sections](https://img.shields.io/badge/Sections-75-blueviolet)](#table-of-contents)
-[![Files](https://img.shields.io/badge/Chapters-529-brightgreen)](#table-of-contents)
+[![Files](https://img.shields.io/badge/Chapters-530-brightgreen)](#table-of-contents)
 [![Lines](https://img.shields.io/badge/Lines-560%2C000%2B-orange)](#table-of-contents)
 [![AI Powered](https://img.shields.io/badge/AI--Powered-Claude%20%2B%20GPT-red)](#11-ai-powered-cybersecurity)
-[![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4480-9933ff)](https://lsszz2100.github.io/VibeHacking/wargame/)
+[![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4515-9933ff)](https://lsszz2100.github.io/VibeHacking/wargame/)
 &nbsp; [![Wargame source](https://img.shields.io/badge/Wargame_source-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
 [![Mentioned in Awesome AI Security](https://awesome.re/mentioned-badge.svg)](https://github.com/ottosulin/awesome-ai-security)
 
-> 🎮 **Browser terminal infiltration CTF** — drive a fake shell (`connect` · `cat` · `submit`) to breach 5 security layers of `vibe.corp` (perimeter→web→internal→vault→core) and clear 4480 challenges. Boot sequence, `ACCESS GRANTED` effects, matrix rain, sound, hints, KO/EN. Drawn from this repo's 128 tracks. ([about](wargame/README.md) · [play now, free](https://lsszz2100.github.io/VibeHacking/wargame/))
+> 🎮 **Browser terminal infiltration CTF** — drive a fake shell (`connect` · `cat` · `submit`) to breach 5 security layers of `vibe.corp` (perimeter→web→internal→vault→core) and clear 4515 challenges. Boot sequence, `ACCESS GRANTED` effects, matrix rain, sound, hints, KO/EN. Drawn from this repo's 129 tracks. ([about](wargame/README.md) · [play now, free](https://lsszz2100.github.io/VibeHacking/wargame/))
 
 <br/>
 
@@ -27,7 +27,7 @@
 <br/>
 
 <a href="https://lsszz2100.github.io/VibeHacking/wargame/">
-  <img src="https://img.shields.io/badge/🎮_PLAY_THE_WARGAME-5_layers·4480_challenges-9933FF?style=for-the-badge&labelColor=0d0d0d" alt="Play the Wargame" height="48">
+  <img src="https://img.shields.io/badge/🎮_PLAY_THE_WARGAME-5_layers·4515_challenges-9933FF?style=for-the-badge&labelColor=0d0d0d" alt="Play the Wargame" height="48">
 </a>
 
 

@@ -1039,6 +1039,14 @@ LABS: dict[str, dict] = {
         "difficulty": "★★★★★",
         "related": [11, 68, 69, 94, 99, 115],
     },
+    "117": {
+        "name": "OS 데스크톱 GUI 에이전트 접근성 트리 IPI · 클립보드 DLP & HITL 방어 랩",
+        "dir":  "117_agent_desktop_gui_guard_lab",
+        "desc": "AgentDesktopGuiGuardLab: 접근성 트리 숨김 오버레이/IPI 차단 · 클립보드/OCR DLP · 위험 GUI 액션 HITL Kill-Switch · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & 데스크톱 GUI 가드: http://localhost:8217",
+        "difficulty": "★★★★★",
+        "related": [11, 69, 81, 101, 111, 116],
+    },
 }
 
 LABS_METADATA = LABS

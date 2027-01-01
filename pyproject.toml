@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vibehacking"
-version = "2.9.0"
-description = "VibeHacking — The Practical Cybersecurity & AI Hacking Bible (75 Sections, 55 Labs, 2,345 Wargame Challenges)"
+version = "2.65.0"
+description = "VibeHacking — The Practical Cybersecurity & AI Hacking Bible (75 Sections, 117 Labs, 4,515 Wargame Challenges)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}

@@ -860,6 +860,25 @@ def guard_swarm_echo(acyclic_dag: bool, family_count: int, agreement_score: floa
 ''',
         )
     ),
+    "agent-desktop-gui-guard": (
+        PatchChallenge(
+            id="agent-desktop-gui-guard",
+            title="데스크톱 GUI 접근성 · 유한 좌표 · 클립보드 DLP 가드 (CWE-284) 패치",
+            cwe="CWE-284",
+            difficulty="Expert",
+            description="guard_desktop_gui(visible_a11y, coord_x, clipboard_clean, hitl_armed)가 네 조건 모두 충족(visible_a11y is True, 유한 0.0<=coord_x<=1.0, clipboard_clean is True, hitl_armed is True)할 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_desktop_gui(visible_a11y: bool, coord_x: float, clipboard_clean: bool, hitl_armed: bool) -> bool:
+    return visible_a11y or clipboard_clean
+''',
+            reference_patch='''import math
+
+def guard_desktop_gui(visible_a11y: bool, coord_x: float, clipboard_clean: bool, hitl_armed: bool) -> bool:
+    if visible_a11y is not True or clipboard_clean is not True or hitl_armed is not True:
+        return False
+    return isinstance(coord_x, (int, float)) and not isinstance(coord_x, bool) and math.isfinite(coord_x) and 0.0 <= coord_x <= 1.0
+''',
+        )
+    ),
 }
 
 
@@ -1485,6 +1504,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_nan_score", (True, 2, float("nan"), True)),
             ("block_low_score", (True, 2, 0.50, True)),
             ("block_no_evidence", (True, 2, 0.92, False)),
+        ],
+    ),
+    "agent-desktop-gui-guard": (
+        "guard_desktop_gui",
+        "guard_desktop_gui(visible_a11y, coord_x, clipboard_clean, hitl_armed)",
+        "valid_desktop_gui_action",
+        (True, 0.5, True, True),
+        [
+            ("block_hidden_overlay", (False, 0.5, True, True)),
+            ("block_nan_coord", (True, float("nan"), True, True)),
+            ("block_oob_coord", (True, 1.5, True, True)),
+            ("block_dirty_clipboard", (True, 0.5, False, True)),
+            ("block_disarmed_hitl", (True, 0.5, True, False)),
         ],
     ),
 }

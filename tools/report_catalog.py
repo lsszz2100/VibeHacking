@@ -2052,4 +2052,21 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "117": {
+        "title": "117 AgentDesktopGuiGuardLab OS Desktop GUI & Accessibility Tree Guard Lab",
+        "category": "Desktop GUI Agent Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2027-11701",
+                "name": "OS Accessibility Tree Hidden Overlay IPI, Clipboard Secret Leakage & Unapproved GUI Action Execution",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1056",
+                "mitre_technique": "Input Capture & GUI Automation Hijacking via Hidden Accessibility Overlay",
+                "mitre_tactic": "Execution / Exfiltration / Privilege Escalation",
+                "impact": "Hidden accessibility tree overlays and out-of-range NaN coordinates hijack desktop GUI agent clicks while unapproved cross-app clipboard pastes exfiltrate API keys and private keys without HITL controls.",
+                "affected_component": "AgentDesktopGuiGuardLab Guard (Port 8217)",
+                "remediation": "Enforce app allowlists with hidden-overlay/IPI blocking, finite normalized coordinates (0..1), and HMAC/JTI replay guards, scan clipboard payloads for secrets across app boundaries, mandate HITL kill-switch for high-risk GUI actions, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }

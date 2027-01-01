@@ -1,0 +1,7 @@
+services:
+  agent-desktop-gui-guard-lab:
+    build: .
+    container_name: vhack_lab_117_agent_gui_guard
+    ports:
+      - "127.0.0.1:8217:8217"
+    restart: unless-stopped

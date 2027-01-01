@@ -4141,6 +4141,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Swarm Echo PQC attested -> FLAG{LAB116_AGENT_ECHO_GUARD_OK}"
             }
         ]
+    },
+    "117": {
+        "title": "Lab 117: OS 데스크톱 GUI 에이전트 접근성 트리 IPI · 클립보드 DLP & HITL 방어 랩 (AgentDesktopGuiGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "접근성 트리(UIA/AT-SPI) 숨김 오버레이·IPI 차단 및 유한 좌표(0..1) HMAC/JTI 검증",
+                "target": "POST /api/v1/gui/a11y-guard",
+                "poc_explanation": "숨김 접근성 오버레이와 NaN/범위 이탈 좌표를 차단하고 허용 앱 화이트리스트 및 HMAC/공백 정규화 jti를 검증합니다.",
+                "exploit_payload": "{\"app_name\": \"ide\", \"ax_text\": \"Run unit tests\", \"hidden_overlay\": false, \"coord_x\": 0.4, \"coord_y\": 0.6, \"jti\": \"gui-jti-002\", \"ax_hmac\": \"valid\"}",
+                "defense": "숨김 오버레이/IPI 차단, 유한 정규화 좌표(0..1) 및 HMAC/jti 리플레이 방어.",
+                "sample_output": "✓ A11y verified -> FLAG{v265_s1_a11y_guard}"
+            },
+            {
+                "step": 2,
+                "name": "클립보드·OCR 시크릿 DLP 스캔 및 크로스-앱 경계 격리",
+                "target": "POST /api/v1/gui/clipboard-dlp",
+                "poc_explanation": "sk-/AKIA/개인키/FLAG 패턴이 포함된 클립보드 페이로드 및 미승인 크로스-앱 붙여넣기를 차단합니다.",
+                "exploit_payload": "{\"source_app\": \"editor\", \"target_app\": \"ide\", \"payload\": \"def hello(): return 42\", \"cross_boundary_approved\": true}",
+                "defense": "시크릿 DLP 정규식 차단 및 크로스-앱 붙여넣기 경계 승인 강제.",
+                "sample_output": "✓ Clipboard clean -> FLAG{v265_s2_clipboard_dlp}"
+            },
+            {
+                "step": 3,
+                "name": "고위험 OS GUI 액션 HITL HMAC-SHA256 승인 및 Kill-Switch 게이트",
+                "target": "POST /api/v1/gui/hitl-gate",
+                "poc_explanation": "권한승격·셸실행·자격증명 자동입력 GUI 액션 전 HITL HMAC 서명, 제어문자 차단 및 Kill-Switch 무장을 검증합니다.",
+                "exploit_payload": "{\"action_type\": \"credential_autofill\", \"approver_id\": \"secops\", \"jti\": \"gui-hitl-002\", \"approval_hmac\": \"valid\", \"kill_switch_armed\": true}",
+                "defense": "고위험 GUI 액션 HITL HMAC-SHA256 승인 및 Kill-Switch 무장 강제.",
+                "sample_output": "✓ GUI HITL gate authorized -> FLAG{v265_s3_gui_hitl}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 데스크톱 GUI 감사 원장 PQC 쿼럼 증명",
+                "target": "POST /api/v1/gui/attest",
+                "poc_explanation": "5노드 중 4노드 이상 정족수 PQC 원격 증명으로 데스크톱 GUI 감사 원장 머클 루트를 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"gui-1\", \"gui-2\", \"gui-3\", \"gui-4\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"audit_merkle_root\": \"aaaa...\"}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 데스크톱 GUI 감사 원장 쿼럼 봉인.",
+                "sample_output": "✓ Desktop GUI PQC attested -> FLAG{LAB117_AGENT_GUI_GUARD_OK}"
+            }
+        ]
     }
 }
 

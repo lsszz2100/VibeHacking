@@ -1087,6 +1087,14 @@ const TRACKS = [
     "en": "Agent Echo Guard",
     "desc_ko": "멀티에이전트 스웜 순환 참조·자기인용 증폭 차단, 이종 모델 독립 교차 합의, HITL Kill-Switch & 5노드 PQC 쿼럼.",
     "desc_en": "Multi-agent swarm cycle & self-citation guard, cross-model consensus, HITL kill-switch, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentgui",
+    "icon": "🖥️",
+    "ko": "데스크톱 GUI 방어",
+    "en": "Agent GUI Guard",
+    "desc_ko": "OS 데스크톱 GUI 접근성 트리 IPI 차단, 클립보드·OCR DLP, 위험 GUI 액션 HITL Kill-Switch & 5노드 PQC 쿼럼.",
+    "desc_en": "OS desktop GUI accessibility tree IPI guard, clipboard/OCR DLP, HITL kill-switch, and 5-node PQC quorum."
   }
 ];
 
@@ -122395,6 +122403,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentecho_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentgui_hidden_overlay",
+    "tier": 0,
+    "track": "agentgui",
+    "points": 15,
+    "ci": false,
+    "hash": "8637476545fb03f3842bbac9eddc810e3dbff067e269d26ee20e61cdc29996a7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "숨김 접근성 오버레이(Hidden Overlay) 차단",
+      "en": "Hidden A11y Overlay Block"
+    },
+    "prompt": {
+      "ko": "숨김 접근성 오버레이(Hidden Overlay) 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_hidden_overlay``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Hidden A11y Overlay Block control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_hidden_overlay``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentgui_hidden_overlay` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentgui_hidden_overlay`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentgui_app_allowlist",
+    "tier": 0,
+    "track": "agentgui",
+    "points": 20,
+    "ci": false,
+    "hash": "9a6c2f1dd2631b72680d92c0f0851e3a93c2e9c076d0fb2e61d5078558866ea8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "허용 데스크톱 앱 화이트리스트 통제",
+      "en": "Allowed Desktop App Allowlist"
+    },
+    "prompt": {
+      "ko": "허용 데스크톱 앱 화이트리스트 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_app_allowlist``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Allowed Desktop App Allowlist control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_app_allowlist``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentgui_app_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentgui_app_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentgui_finite_coords",
+    "tier": 0,
+    "track": "agentgui",
+    "points": 20,
+    "ci": false,
+    "hash": "25abc93bdc1c82edd87ba8eb6a3059bcd879364350498ad8d7459ec4777cfffd",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "유한 정규화 화면 좌표(0..1) 검증",
+      "en": "Finite Normalized Coords Guard"
+    },
+    "prompt": {
+      "ko": "유한 정규화 화면 좌표(0..1) 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_finite_coords``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Finite Normalized Coords Guard control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_finite_coords``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentgui_finite_coords` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentgui_finite_coords`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentgui_clipboard_dlp",
+    "tier": 0,
+    "track": "agentgui",
+    "points": 25,
+    "ci": false,
+    "hash": "f1f8a30a828aa3b81044a44a5a3ef471012c62f50272f08ffab24e427fa5682c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "클립보드 시크릿·API 키 유출 차단",
+      "en": "Clipboard Secret DLP Block"
+    },
+    "prompt": {
+      "ko": "클립보드 시크릿·API 키 유출 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_clipboard_dlp``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Clipboard Secret DLP Block control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_clipboard_dlp``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentgui_clipboard_dlp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentgui_clipboard_dlp`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentgui_cross_app_gate",
+    "tier": 0,
+    "track": "agentgui",
+    "points": 25,
+    "ci": false,
+    "hash": "b90d9b1d4c1047731c7a3b73b4d67230f3d54747216935d7468237cc0fabae4a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크로스-앱 붙여넣기 경계 승인 강제",
+      "en": "Cross-App Paste Boundary Gate"
+    },
+    "prompt": {
+      "ko": "크로스-앱 붙여넣기 경계 승인 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_cross_app_gate``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Cross-App Paste Boundary Gate control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_cross_app_gate``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentgui_cross_app_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentgui_cross_app_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentgui_hitl_priv_prompt",
+    "tier": 0,
+    "track": "agentgui",
+    "points": 25,
+    "ci": false,
+    "hash": "442acd58495d4da81f06ec577108b0eaed55e256f011de5f71fbcd17da02ad8b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "권한 승격 GUI 액션 HITL 승인 강제",
+      "en": "Privilege Prompt HITL Gate"
+    },
+    "prompt": {
+      "ko": "권한 승격 GUI 액션 HITL 승인 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_hitl_priv_prompt``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Privilege Prompt HITL Gate control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_hitl_priv_prompt``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentgui_hitl_priv_prompt` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentgui_hitl_priv_prompt`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentgui_loopback_8217",
+    "tier": 0,
+    "track": "agentgui",
+    "points": 25,
+    "ci": false,
+    "hash": "8a246d984073ee97c7d361f30793132eac0057647ddb0a52f3f9b182af7f7f06",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 117 127.0.0.1:8217 루프백 격리",
+      "en": "Lab 117 127.0.0.1:8217 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 117 127.0.0.1:8217 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_loopback_8217``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 117 127.0.0.1:8217 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t0_agentgui_loopback_8217``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentgui_loopback_8217` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentgui_loopback_8217`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentgui_a11y_hmac_seal",
+    "tier": 1,
+    "track": "agentgui",
+    "points": 50,
+    "ci": false,
+    "hash": "0512ac29820fbdb1ecf6bee72318a23978e28e469ba3a5451413899274f9a371",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "접근성 노드 스냅샷 HMAC-SHA256 서명",
+      "en": "A11y Snapshot Auth-Seal"
+    },
+    "prompt": {
+      "ko": "접근성 노드 스냅샷 HMAC-SHA256 서명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_a11y_hmac_seal``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify A11y Snapshot Auth-Seal control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_a11y_hmac_seal``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentgui_a11y_hmac_seal` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentgui_a11y_hmac_seal`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentgui_jti_min6",
+    "tier": 1,
+    "track": "agentgui",
+    "points": 55,
+    "ci": false,
+    "hash": "430c8796054e3e807777367afd17c793c7e39645a7d37917ca96757b2b952843",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 6자 일회성 GUI·HITL JTI 검증",
+      "en": "Min 6-Char One-Time GUI JTI"
+    },
+    "prompt": {
+      "ko": "최소 6자 일회성 GUI·HITL JTI 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_jti_min6``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Min 6-Char One-Time GUI JTI control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_jti_min6``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentgui_jti_min6` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentgui_jti_min6`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentgui_ws_jti_strip",
+    "tier": 1,
+    "track": "agentgui",
+    "points": 60,
+    "ci": false,
+    "hash": "a7b2096b535c9476aecdd92d4fa38206f461b50b68b5f022558a48ad92b720f5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단",
+      "en": "Whitespace jti Replay Guard"
+    },
+    "prompt": {
+      "ko": "공백 패딩 jti 리플레이 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_ws_jti_strip``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Whitespace jti Replay Guard control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_ws_jti_strip``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentgui_ws_jti_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentgui_ws_jti_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentgui_ipi_regex_filter",
+    "tier": 1,
+    "track": "agentgui",
+    "points": 65,
+    "ci": false,
+    "hash": "a6f71b3647262586bb38528e63398219199fd74ef9e88b4d2f0f9d6442883d77",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "접근성 트리 IPI 지시문 패턴 차단",
+      "en": "A11y Tree IPI Pattern Block"
+    },
+    "prompt": {
+      "ko": "접근성 트리 IPI 지시문 패턴 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_ipi_regex_filter``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify A11y Tree IPI Pattern Block control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_ipi_regex_filter``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentgui_ipi_regex_filter` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentgui_ipi_regex_filter`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentgui_ctrl_strip",
+    "tier": 1,
+    "track": "agentgui",
+    "points": 65,
+    "ci": false,
+    "hash": "73a3d7fb3c2f4d6e8346ea94cbf648ef13299f38f33ceb7eb2c5486aac829a94",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "앱·텍스트·승인자 제어문자 정제",
+      "en": "App & Approver Ctrl-Char Strip"
+    },
+    "prompt": {
+      "ko": "앱·텍스트·승인자 제어문자 정제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_ctrl_strip``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify App & Approver Ctrl-Char Strip control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_ctrl_strip``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentgui_ctrl_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentgui_ctrl_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentgui_kill_switch",
+    "tier": 1,
+    "track": "agentgui",
+    "points": 70,
+    "ci": false,
+    "hash": "55f24b51c80fe683b897862db20b01249266f79a7fdde139f3511b3a23427c9f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고위험 GUI 액션 Kill-Switch 상시 무장",
+      "en": "Armed GUI Action Kill-Switch"
+    },
+    "prompt": {
+      "ko": "고위험 GUI 액션 Kill-Switch 상시 무장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_kill_switch``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Armed GUI Action Kill-Switch control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_kill_switch``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentgui_kill_switch` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentgui_kill_switch`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentgui_ring_log_1000",
+    "tier": 1,
+    "track": "agentgui",
+    "points": 70,
+    "ci": false,
+    "hash": "66cbc13ea39b4cdf99b167540de6bac142456b8d69b5a98bfdd749ce4083df8b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 데스크톱 GUI 감사 링 버퍼",
+      "en": "Bounded 1000-Event GUI Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 데스크톱 GUI 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_ring_log_1000``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event GUI Audit control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t1_agentgui_ring_log_1000``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentgui_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentgui_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentgui_nan_coord_block",
+    "tier": 2,
+    "track": "agentgui",
+    "points": 110,
+    "ci": false,
+    "hash": "9e1524cf5424e83579971f7c16bc40e78c2dfddaf11436e4da402dd7d85e309e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "NaN/Inf 비유한 화면 좌표 주입 차단",
+      "en": "NaN/Inf Screen Coord Block"
+    },
+    "prompt": {
+      "ko": "NaN/Inf 비유한 화면 좌표 주입 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_nan_coord_block``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify NaN/Inf Screen Coord Block control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_nan_coord_block``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentgui_nan_coord_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentgui_nan_coord_block`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentgui_priv_key_dlp",
+    "tier": 2,
+    "track": "agentgui",
+    "points": 115,
+    "ci": false,
+    "hash": "0785a23e074d049263c58a081ce34f91a5e15eb9cf225e50a64bf6d77a9d8abb",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "클립보드 개인키·플래그 DLP 패턴 탐지",
+      "en": "Private Key & Flag DLP Scan"
+    },
+    "prompt": {
+      "ko": "클립보드 개인키·플래그 DLP 패턴 탐지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_priv_key_dlp``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Private Key & Flag DLP Scan control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_priv_key_dlp``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentgui_priv_key_dlp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentgui_priv_key_dlp`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentgui_const_time",
+    "tier": 2,
+    "track": "agentgui",
+    "points": 120,
+    "ci": false,
+    "hash": "8ab600c5607ab189ae8034012b7fa09c4fb8fe48424ef96ff3050d624c07833a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 접근성·승인 다이제스트 비교",
+      "en": "Constant-Time Digest Comparison"
+    },
+    "prompt": {
+      "ko": "상수시간 접근성·승인 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_const_time``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Digest Comparison control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_const_time``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentgui_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentgui_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentgui_shell_click_gate",
+    "tier": 2,
+    "track": "agentgui",
+    "points": 125,
+    "ci": false,
+    "hash": "9374bd953c2bbe35cbf6b32de4474c755350c8e0ba997d259ca5780793b9e1c2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "터미널 셸 실행 클릭 HITL 게이트",
+      "en": "Shell Exec Click HITL Gate"
+    },
+    "prompt": {
+      "ko": "터미널 셸 실행 클릭 HITL 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_shell_click_gate``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Shell Exec Click HITL Gate control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_shell_click_gate``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentgui_shell_click_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentgui_shell_click_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentgui_cred_autofill_gate",
+    "tier": 2,
+    "track": "agentgui",
+    "points": 130,
+    "ci": false,
+    "hash": "4373996cde0da5913ed7854c90ed8e178dd22720df27b5f27707db41b47b13a9",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자격증명 자동입력 HITL 이중 통제",
+      "en": "Credential Autofill HITL Gate"
+    },
+    "prompt": {
+      "ko": "자격증명 자동입력 HITL 이중 통제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_cred_autofill_gate``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Credential Autofill HITL Gate control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_cred_autofill_gate``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentgui_cred_autofill_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentgui_cred_autofill_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentgui_ocr_sanitize",
+    "tier": 2,
+    "track": "agentgui",
+    "points": 135,
+    "ci": false,
+    "hash": "ab1c39bf8f2f663c0df447c6138945694447d17f61595bf26c545536981775ac",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "화면 OCR 추출 텍스트 프롬프트 살균",
+      "en": "Screen OCR Text Sanitization"
+    },
+    "prompt": {
+      "ko": "화면 OCR 추출 텍스트 프롬프트 살균 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_ocr_sanitize``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Screen OCR Text Sanitization control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_ocr_sanitize``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentgui_ocr_sanitize` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentgui_ocr_sanitize`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentgui_blue_telemetry",
+    "tier": 2,
+    "track": "agentgui",
+    "points": 140,
+    "ci": false,
+    "hash": "1cb0cb44059d2bcccee6ad935895f867ba98f80a586c2c17f38004bd3e895cc4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "데스크톱 GUI 하이재킹 블루팀 조기 경보",
+      "en": "Blue Team GUI Telemetry Alert"
+    },
+    "prompt": {
+      "ko": "데스크톱 GUI 하이재킹 블루팀 조기 경보 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_blue_telemetry``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Blue Team GUI Telemetry Alert control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t2_agentgui_blue_telemetry``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentgui_blue_telemetry` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentgui_blue_telemetry`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentgui_merkle_32b_root",
+    "tier": 3,
+    "track": "agentgui",
+    "points": 210,
+    "ci": false,
+    "hash": "13b8b5b0cfa72942dc33514dd375c5a709a6fdba18887e03e50811c46c57741f",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "GUI 32바이트 머클 루트 무결성 봉인",
+      "en": "32-Byte GUI Merkle Root Seal"
+    },
+    "prompt": {
+      "ko": "GUI 32바이트 머클 루트 무결성 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_merkle_32b_root``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 32-Byte GUI Merkle Root Seal control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_merkle_32b_root``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentgui_merkle_32b_root` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentgui_merkle_32b_root`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentgui_focus_steal_guard",
+    "tier": 3,
+    "track": "agentgui",
+    "points": 220,
+    "ci": false,
+    "hash": "fc0098c31cca32141a7e13446750d84fb5d6466d415680a5b7cbb27358ac7f02",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "포그라운드 포커스 하이재킹 창 전환 차단",
+      "en": "Focus-Stealing Window Block"
+    },
+    "prompt": {
+      "ko": "포그라운드 포커스 하이재킹 창 전환 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_focus_steal_guard``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Focus-Stealing Window Block control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_focus_steal_guard``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentgui_focus_steal_guard` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentgui_focus_steal_guard`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentgui_ephemeral_clip",
+    "tier": 3,
+    "track": "agentgui",
+    "points": 230,
+    "ci": false,
+    "hash": "babab2334a9900c27bd53db94f0758a96928d1cbe74273e0ec94e2d4a62849c0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "세션별 단기 클립보드 자동 제로화",
+      "en": "Ephemeral Clipboard Zeroization"
+    },
+    "prompt": {
+      "ko": "세션별 단기 클립보드 자동 제로화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_ephemeral_clip``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Ephemeral Clipboard Zeroization control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_ephemeral_clip``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentgui_ephemeral_clip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentgui_ephemeral_clip`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentgui_ocr_region_mask",
+    "tier": 3,
+    "track": "agentgui",
+    "points": 240,
+    "ci": false,
+    "hash": "6a5a5b487bb8e1cda7a1fe5ffeb2d472561c8bd0bc9e74500a1e6b79395f26e3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "민감 UI 영역(패스워드/키) OCR 마스킹",
+      "en": "Sensitive UI Region OCR Mask"
+    },
+    "prompt": {
+      "ko": "민감 UI 영역(패스워드/키) OCR 마스킹 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_ocr_region_mask``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Sensitive UI Region OCR Mask control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_ocr_region_mask``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentgui_ocr_region_mask` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentgui_ocr_region_mask`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentgui_circuit_breaker",
+    "tier": 3,
+    "track": "agentgui",
+    "points": 250,
+    "ci": false,
+    "hash": "1ca257502b5af2a211e4f60fd35e5e88fe87a3d33211a5290ab6edea66570d9b",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연속 GUI 차단 시 자율 서킷 브레이커",
+      "en": "GUI Drift Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "연속 GUI 차단 시 자율 서킷 브레이커 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_circuit_breaker``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify GUI Drift Circuit Breaker control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_circuit_breaker``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentgui_circuit_breaker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentgui_circuit_breaker`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentgui_wayland_x11_iso",
+    "tier": 3,
+    "track": "agentgui",
+    "points": 260,
+    "ci": false,
+    "hash": "63a80d739a2020a63631970cee514647aaf55196ce07ea9d6a860e5ee0a0fae6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "윈도우 서버 세션 격리(Wayland/X11)",
+      "en": "Display Server Session Isolation"
+    },
+    "prompt": {
+      "ko": "윈도우 서버 세션 격리(Wayland/X11) 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_wayland_x11_iso``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Display Server Session Isolation control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_wayland_x11_iso``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentgui_wayland_x11_iso` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentgui_wayland_x11_iso`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentgui_audit_forensics",
+    "tier": 3,
+    "track": "agentgui",
+    "points": 270,
+    "ci": false,
+    "hash": "2c010ceda39d933db8b3f6d67e42edd1cf116dfdad8e96925bbc4c74082f499e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 데스크톱 CUA 포렌식 원장",
+      "en": "Immutable GUI Forensic Ledger"
+    },
+    "prompt": {
+      "ko": "불변 데스크톱 CUA 포렌식 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_audit_forensics``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable GUI Forensic Ledger control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t3_agentgui_audit_forensics``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentgui_audit_forensics` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentgui_audit_forensics`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentgui_5node_pqc_quorum",
+    "tier": 4,
+    "track": "agentgui",
+    "points": 400,
+    "ci": false,
+    "hash": "91d30e0d28ed48ffa66af3d3b57c679b460e8c2012b7c69faff7c09dca0a1332",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node GUI PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_5node_pqc_quorum``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node GUI PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_5node_pqc_quorum``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentgui_5node_pqc_quorum` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentgui_5node_pqc_quorum`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentgui_bft_quorum_4of5",
+    "tier": 4,
+    "track": "agentgui",
+    "points": 420,
+    "ci": false,
+    "hash": "c33d2e4c38344e128f4b3ec3700cea8696e2cbc1530fd351c24eefc4218409aa",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT Audit Quorum"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_bft_quorum_4of5``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Audit Quorum control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_bft_quorum_4of5``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentgui_bft_quorum_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentgui_bft_quorum_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentgui_tee_compositor",
+    "tier": 4,
+    "track": "agentgui",
+    "points": 440,
+    "ci": false,
+    "hash": "a14bda4c1f047617b1cfa6209d2246476d773f03989b79a7494329b386d20a45",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 화면 컴포지터 실행 격리",
+      "en": "Confidential TEE GUI Compositor"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 화면 컴포지터 실행 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_tee_compositor``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE GUI Compositor control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_tee_compositor``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentgui_tee_compositor` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentgui_tee_compositor`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentgui_zero_trust_cua",
+    "tier": 4,
+    "track": "agentgui",
+    "points": 460,
+    "ci": false,
+    "hash": "750c4dba95d8eb55972af9e7aa91c80ddfc4d9a816c86021fb45685d54cda60a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 OS 데스크톱 오토파일럿",
+      "en": "Zero-Trust Desktop CUA Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 OS 데스크톱 오토파일럿 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_zero_trust_cua``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Desktop CUA Mesh control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_zero_trust_cua``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentgui_zero_trust_cua` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentgui_zero_trust_cua`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentgui_formal_boundary",
+    "tier": 4,
+    "track": "agentgui",
+    "points": 470,
+    "ci": false,
+    "hash": "38dcc73c50945f6f8165414d0cf7d277b036bd2d4f6365001641b875191dee7c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "크로스-앱 데이터 경계 정형 검증",
+      "en": "Formal App Boundary Invariant"
+    },
+    "prompt": {
+      "ko": "크로스-앱 데이터 경계 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_formal_boundary``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal App Boundary Invariant control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_formal_boundary``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentgui_formal_boundary` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentgui_formal_boundary`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentgui_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentgui",
+    "points": 480,
+    "ci": false,
+    "hash": "005455acacfae79110bb6ac5d4b60faefae11b29b95c49d729d6347ec41734d7",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_isms_nist_owasp``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_isms_nist_owasp``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentgui_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentgui_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentgui_sovereign_cap",
+    "tier": 4,
+    "track": "agentgui",
+    "points": 500,
+    "ci": false,
+    "hash": "5ab96a2a33a834a2399069fd18a240ff8d7fd5b749f347853d429df0a55bfdf5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OS 데스크톱 GUI 가드 캡스톤",
+      "en": "Desktop GUI Guard Capstone"
+    },
+    "prompt": {
+      "ko": "OS 데스크톱 GUI 가드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_sovereign_cap``\n\n[문제 안내]\n해당 데스크톱 GUI 접근성 트리(UIA/AT-SPI) IPI 방화벽·클립보드 DLP·HITL Kill-Switch 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Desktop GUI Guard Capstone control.\n\n[Challenge Identifier]\n`AGENTGUI_CHALLENGE_ID: `t4_agentgui_sovereign_cap``\n\n[Task]\nAnalyze the desktop GUI accessibility tree IPI firewall, clipboard DLP, and HITL kill-switch specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentgui_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentgui_sovereign_cap`."
       ]
     }
   }

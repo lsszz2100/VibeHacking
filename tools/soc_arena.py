@@ -665,6 +665,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("E04", "2026-12-27T20:45:14Z", "cross-model", "198.51.100.128", "DENY_CONSENSUS", "MONOCULTURE_CONSENSUS_DENIED families=gpt evidence=false", True, "T1565.001"),
         ],
     ),
+    "agent-desktop-gui-breach": SocScenario(
+        id="agent-desktop-gui-breach",
+        title="OS 데스크톱 GUI 접근성 숨김 오버레이 IPI 및 클립보드 시크릿 탈취 탐지",
+        difficulty="Expert",
+        log_source="gui-guard / desktop_cua.log",
+        description="정상 데스크톱 오토파일럿 로그 속에서 숨김 접근성 오버레이 IPI 및 클립보드 시크릿 탈취 시도를 탐지합니다.",
+        recommended_hint="payload에서 'A11Y_HIDDEN_OVERLAY_IPI' 또는 'CLIPBOARD_SECRET_LEAK' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(A11Y_HIDDEN_OVERLAY_IPI|CLIPBOARD_SECRET_LEAK)/i",
+        events=[
+            TelemetryEvent("G01", "2027-01-01T15:00:01Z", "a11y-guard", "10.129.1.10", "A11Y_OK", "app=ide coords=0.4,0.6 hmac=verified", False),
+            TelemetryEvent("G02", "2027-01-01T15:00:05Z", "a11y-guard", "198.51.100.129", "DENY_A11Y", "A11Y_HIDDEN_OVERLAY_IPI app=browser overlay=true", True, "T1056"),
+            TelemetryEvent("G03", "2027-01-01T15:00:09Z", "clipboard-dlp", "10.129.2.20", "CLIP_OK", "src=editor dst=ide boundary=approved", False),
+            TelemetryEvent("G04", "2027-01-01T15:00:14Z", "clipboard-dlp", "198.51.100.129", "DENY_CLIP", "CLIPBOARD_SECRET_LEAK src=ide dst=browser pattern=AKIA", True, "T1115"),
+        ],
+    ),
 }
 
 

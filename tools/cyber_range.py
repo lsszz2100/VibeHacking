@@ -557,6 +557,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "ECHO-PQC-QUORUM", "116", "echo-5node-pqc", "10.128.4.0/24", "10.128.4.40", None, "5-Node Echo Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 에코챔버 감사 원장 쿼럼 봉인"),
         ],
     ),
+    "agent-desktop-gui": RangeScenario(
+        id="agent-desktop-gui",
+        title="OS 데스크톱 GUI 접근성 트리 IPI · 클립보드 DLP & HITL 킬체인",
+        difficulty="Expert",
+        description="접근성 트리 숨김 오버레이/IPI 차단부터 클립보드 시크릿 DLP, 고위험 GUI 액션 HITL Kill-Switch, 5노드 PQC 감사 원장까지 검증합니다.",
+        jumpbox_port=18040,
+        hops=[
+            RangeHop(1, "A11Y-OVERLAY-GATE", "117", "gui-a11y-gate", "10.129.1.0/24", "10.129.1.10", 18040, "A11y+Coords+HMAC", "T1056", "접근성 트리 숨김 오버레이/IPI 차단, 유한 좌표(0..1) 및 HMAC 검증"),
+            RangeHop(2, "CLIPBOARD-DLP-GUARD", "117", "gui-clipboard-dlp", "10.129.2.0/24", "10.129.2.20", None, "SecretDLP+Boundary", "T1115", "클립보드 시크릿/개인키 DLP 차단 및 크로스-앱 붙여넣기 경계 검증"),
+            RangeHop(3, "GUI-HITL-KILLSWITCH", "117", "gui-hitl-gate", "10.129.3.0/24", "10.129.3.30", None, "Action+HITL+KillSwitch", "T1548", "권한승격·셸실행·자격증명 GUI 액션 HITL HMAC 및 Kill-Switch 무장 확인"),
+            RangeHop(4, "GUI-PQC-QUORUM", "117", "gui-5node-pqc", "10.129.4.0/24", "10.129.4.40", None, "5-Node GUI Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 데스크톱 GUI 감사 원장 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

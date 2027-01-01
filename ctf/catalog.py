@@ -2027,6 +2027,18 @@ DEFAULT_CTF_CHALLENGES: Dict[str, dict] = {
             {"index": 0, "cost": 50, "text": "비순환 DAG/자기인용 차단, 이종 모델 교차 합의, HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
         ],
     },
+    "LAB117_AGENT_GUI_GUARD": {
+        "id": "LAB117_AGENT_GUI_GUARD",
+        "title": "AgentDesktopGuiGuardLab: OS Accessibility Tree IPI, Clipboard DLP & HITL Guard",
+        "category": "ai",
+        "initial_points": 500,
+        "flag": "FLAG{LAB117_AGENT_GUI_GUARD_OK}",
+        "solves": [],
+        "first_blood": None,
+        "hints": [
+            {"index": 0, "cost": 50, "text": "숨김 오버레이/IPI 차단, 클립보드 시크릿 DLP, GUI HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
+        ],
+    },
 }
 
 
