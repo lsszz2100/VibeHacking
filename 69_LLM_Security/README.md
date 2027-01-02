@@ -46,6 +46,7 @@
 | [37_agent_local_model_runtime_and_gguf_security_deepdive.md](./37_agent_local_model_runtime_and_gguf_security_deepdive.md) | **로컬 AI 모델 런타임(Ollama/GGUF/vLLM) 루프백 격리 · 무결성 핀닝 & HITL 방어 심층 분석** — 폐쇄망·로컬 에이전트 환경에서 Ollama, vLLM, llama.cpp 같은 추론 런타임이 0.0.0.0으로 무인증 개방되거나, 검증되지 않은 pickle/ckpt... |
 | [38_agent_ide_extension_and_lsp_command_injection_deepdive.md](./38_agent_ide_extension_and_lsp_command_injection_deepdive.md) | **에이전틱 IDE 확장 · LSP 명령 주입 & 워크스페이스 신뢰 방어 심층 분석** — 자율 코딩 에이전트가 통합된 IDE 환경에서 저장소를 열거나(Workspace Open) 언어 서버(LSP)를 기동할 때, 악성 워크스페이스 설정(.vscode/ta... |
 | [39_agent_webrtc_signaling_and_ice_ssrf_security_deepdive.md](./39_agent_webrtc_signaling_and_ice_ssrf_security_deepdive.md) | **에이전트 WebRTC 시그널링 DTLS-SRTP 핀닝 · ICE SSRF & HITL 방어 심층 분석** — 음성·화면 공유 기반 실시간 AI 에이전트가 WebRTC/P2P 시그널링을 수행할 때, 위조된 SDP 시그널링 오리진과 ICE 후보 IP(169.254.169.254... |
+| [40_agent_secret_broker_and_keychain_isolation_deepdive.md](./40_agent_secret_broker_and_keychain_isolation_deepdive.md) | **AI 에이전트 시크릿 브로커 · OS 키체인 격리 · JIT 자격증명 방어 심층 해부 (Deep-Dive #91)** — - 에이전트 샌드박스(Landlock LSM + Seccomp-BPF)에서 .env, .ssh/*, .aws/credentials, OS Keychain IPC 소켓... |
 
 ## 🎯 학습 목표
 

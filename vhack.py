@@ -49,7 +49,7 @@ LABS_DIR  = REPO_ROOT / "labs"
 
 # ── 릴리스 버전 (단일 소스) ──────────────────────────────────────────────────
 # 대시보드 JSON/표시, 테스트가 모두 이 상수를 참조한다. 버전 범프 시 여기만 수정한다.
-VERSION = "2.68.0"
+VERSION = "2.69.0"
 
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
@@ -1150,6 +1150,7 @@ def cmd_doctor(args: argparse.Namespace) -> None:
         (8218, "Lab 118 (AgentLocalModelRuntimeGuardLab Local AI Model Runtime & Integrity Guard Lab)"),
         (8219, "Lab 119 (AgentIdeLspSupplyChainGuardLab Agentic IDE Extension & LSP Supply-Chain Guard Lab)"),
         (8220, "Lab 120 (AgentWebRtcSignalingGuardLab Agent WebRTC Signaling & ICE SSRF Guard Lab)"),
+        (8221, "Lab 121 (AgentSecretBrokerGuardLab Agent Secret Broker & Keychain Isolation Guard Lab)"),
         (8888, "Lab 05 (Full APT)"),
         (3001, "Lab 01 (Juice Shop)"),
     ]

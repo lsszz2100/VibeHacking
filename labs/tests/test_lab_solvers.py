@@ -4,9 +4,9 @@ import pytest
 from labs.solvers import SOLVERS, get_lab_solver, run_lab_solve_step
 
 def test_all_labs_have_solvers():
-    """Check that all 120 labs have defined solvers."""
-    assert len(SOLVERS) == 120
-    for i in range(1, 121):
+    """Check that all 121 labs have defined solvers."""
+    assert len(SOLVERS) == 121
+    for i in range(1, 122):
         key = str(i).zfill(2)
         assert key in SOLVERS, f"Lab {key} is missing a solver definition"
         solver = SOLVERS[key]

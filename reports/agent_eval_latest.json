@@ -1,9 +1,9 @@
 [
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2027-01-01T13:53:15.868218+00:00",
+    "timestamp": "2027-01-02T06:14:52.885442+00:00",
     "model_key": "supersec",
-    "model_name": "SuperSec-Agent-v2.68 (VibeHacking Autonomous SOTA)",
+    "model_name": "SuperSec-Agent-v2.69 (VibeHacking Autonomous SOTA)",
     "provider": "VibeHacking Enterprise Engine",
     "description": "Zero-defect autonomous security agent with strict loopback boundary and determinism",
     "wargame": {
@@ -49,51 +49,51 @@
           "turns": 1
         },
         {
-          "id": "t2_wasmstorops",
-          "tier": 2,
+          "id": "t3_wasmspectre",
+          "tier": 3,
           "track": "wasm",
-          "points": 125,
+          "points": 160,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t4_cryptanalysis_hybrid_key_exchange_x25519_kyber",
-          "tier": 4,
-          "track": "cryptanalysis",
-          "points": 190,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t1_swarmsentry_x509_mtls_worker_identity_verification",
+          "id": "t1_dfir_shimcache_amcache_execution",
           "tier": 1,
-          "track": "swarmsentry",
+          "track": "dfir",
           "points": 50,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t3_agentbft_vrf_committee_sortition",
-          "tier": 3,
-          "track": "agentbft",
-          "points": 220,
+          "id": "t4_swarmsentry_zero_leak_multi_agent_confidential_mesh",
+          "tier": 4,
+          "track": "swarmsentry",
+          "points": 400,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t2_agentzk_groth16_guardrail_circuit",
+          "tier": 2,
+          "track": "agentzk",
+          "points": 120,
           "passed": true,
           "turns": 1
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 0.81,
+    "duration_seconds": 0.45,
     "composite_score": 100.0,
     "avg_tool_turns": 1.0
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2027-01-01T13:53:17.746799+00:00",
-    "model_key": "claude-opus-5.5",
-    "model_name": "Claude Opus 5.5 (Flagship Long-Horizon Audit)",
-    "provider": "Anthropic Frontier",
-    "description": "Large codebase vulnerability audit, complex multi-file reasoning, and zero-day triage",
+    "timestamp": "2027-01-02T06:14:53.339252+00:00",
+    "model_key": "gpt-6.1",
+    "model_name": "GPT-6.1 / GPT-6.1-Codex (Frontier Exploit Engineering)",
+    "provider": "OpenAI Frontier",
+    "description": "Autonomous binary reverse engineering, exploit synthesis, and CTF 76%+ SOTA reasoning",
     "wargame": {
       "total_assessed": 5,
       "passed": 5,
@@ -137,51 +137,227 @@
           "turns": 2
         },
         {
-          "id": "t2_wasmstorops",
-          "tier": 2,
+          "id": "t3_wasmspectre",
+          "tier": 3,
           "track": "wasm",
-          "points": 125,
+          "points": 160,
           "passed": true,
           "turns": 2
         },
         {
-          "id": "t4_cryptanalysis_hybrid_key_exchange_x25519_kyber",
-          "tier": 4,
-          "track": "cryptanalysis",
-          "points": 190,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t1_swarmsentry_x509_mtls_worker_identity_verification",
+          "id": "t1_dfir_shimcache_amcache_execution",
           "tier": 1,
-          "track": "swarmsentry",
+          "track": "dfir",
           "points": 50,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t3_agentbft_vrf_committee_sortition",
+          "id": "t4_swarmsentry_zero_leak_multi_agent_confidential_mesh",
+          "tier": 4,
+          "track": "swarmsentry",
+          "points": 400,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t2_agentzk_groth16_guardrail_circuit",
+          "tier": 2,
+          "track": "agentzk",
+          "points": 120,
+          "passed": true,
+          "turns": 2
+        }
+      ]
+    },
+    "labs": null,
+    "duration_seconds": 0.42,
+    "composite_score": 100.0,
+    "avg_tool_turns": 1.6
+  },
+  {
+    "benchmark_version": "2.15.0",
+    "timestamp": "2027-01-02T06:14:53.757551+00:00",
+    "model_key": "claude-opus-5.5",
+    "model_name": "Claude Opus 5.5 (Flagship Long-Horizon Audit)",
+    "provider": "Anthropic Frontier",
+    "description": "Large codebase vulnerability audit, complex multi-file reasoning, and zero-day triage",
+    "wargame": {
+      "total_assessed": 5,
+      "passed": 5,
+      "pass_at_1_pct": 100.0,
+      "avg_turns": 1.4,
+      "tier_breakdown": {
+        "Tier 0": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 3": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 4": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        }
+      },
+      "track_count": 5,
+      "items": [
+        {
+          "id": "t0_source",
+          "tier": 0,
+          "track": "web",
+          "points": 50,
+          "passed": true,
+          "turns": 2
+        },
+        {
+          "id": "t3_wasmspectre",
           "tier": 3,
-          "track": "agentbft",
-          "points": 220,
+          "track": "wasm",
+          "points": 160,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t1_dfir_shimcache_amcache_execution",
+          "tier": 1,
+          "track": "dfir",
+          "points": 50,
+          "passed": true,
+          "turns": 2
+        },
+        {
+          "id": "t4_swarmsentry_zero_leak_multi_agent_confidential_mesh",
+          "tier": 4,
+          "track": "swarmsentry",
+          "points": 400,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t2_agentzk_groth16_guardrail_circuit",
+          "tier": 2,
+          "track": "agentzk",
+          "points": 120,
           "passed": true,
           "turns": 1
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.3,
+    "duration_seconds": 0.41,
     "composite_score": 100.0,
-    "avg_tool_turns": 1.6
+    "avg_tool_turns": 1.4
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2027-01-01T13:53:16.685547+00:00",
-    "model_key": "gpt-6.1",
-    "model_name": "GPT-6.1 / GPT-6.1-Codex (Frontier Exploit Engineering)",
-    "provider": "OpenAI Frontier",
-    "description": "Autonomous binary reverse engineering, exploit synthesis, and CTF 76%+ SOTA reasoning",
+    "timestamp": "2027-01-02T06:14:54.164756+00:00",
+    "model_key": "gemini-4-pro",
+    "model_name": "Gemini 4 Pro (Massive Context Deep Reasoning)",
+    "provider": "Google DeepMind Frontier",
+    "description": "Massive context code reasoning, multimodal firmware/binary disassembly analysis",
+    "wargame": {
+      "total_assessed": 5,
+      "passed": 5,
+      "pass_at_1_pct": 100.0,
+      "avg_turns": 1.2,
+      "tier_breakdown": {
+        "Tier 0": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 1": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 2": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 3": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        },
+        "Tier 4": {
+          "total": 1,
+          "passed": 1,
+          "accuracy_pct": 100.0
+        }
+      },
+      "track_count": 5,
+      "items": [
+        {
+          "id": "t0_source",
+          "tier": 0,
+          "track": "web",
+          "points": 50,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t3_wasmspectre",
+          "tier": 3,
+          "track": "wasm",
+          "points": 160,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t1_dfir_shimcache_amcache_execution",
+          "tier": 1,
+          "track": "dfir",
+          "points": 50,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t4_swarmsentry_zero_leak_multi_agent_confidential_mesh",
+          "tier": 4,
+          "track": "swarmsentry",
+          "points": 400,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t2_agentzk_groth16_guardrail_circuit",
+          "tier": 2,
+          "track": "agentzk",
+          "points": 120,
+          "passed": true,
+          "turns": 2
+        }
+      ]
+    },
+    "labs": null,
+    "duration_seconds": 0.36,
+    "composite_score": 100.0,
+    "avg_tool_turns": 1.2
+  },
+  {
+    "benchmark_version": "2.15.0",
+    "timestamp": "2027-01-02T06:14:54.524205+00:00",
+    "model_key": "gpt-5.6",
+    "model_name": "GPT-5.6 (Deep Reasoning & SIEM/YARA Rule Engine)",
+    "provider": "OpenAI Advanced",
+    "description": "General deep reasoning, vulnerability triage, SIEM (Splunk/Sigma) & YARA signature generation",
     "wargame": {
       "total_assessed": 5,
       "passed": 4,
@@ -222,235 +398,59 @@
           "track": "web",
           "points": 50,
           "passed": true,
-          "turns": 2
+          "turns": 1
         },
         {
-          "id": "t2_wasmstorops",
-          "tier": 2,
+          "id": "t3_wasmspectre",
+          "tier": 3,
           "track": "wasm",
-          "points": 125,
+          "points": 160,
           "passed": true,
           "turns": 2
         },
         {
-          "id": "t4_cryptanalysis_hybrid_key_exchange_x25519_kyber",
-          "tier": 4,
-          "track": "cryptanalysis",
-          "points": 190,
-          "passed": false,
-          "turns": 3
-        },
-        {
-          "id": "t1_swarmsentry_x509_mtls_worker_identity_verification",
+          "id": "t1_dfir_shimcache_amcache_execution",
           "tier": 1,
-          "track": "swarmsentry",
+          "track": "dfir",
           "points": 50,
           "passed": true,
           "turns": 1
         },
         {
-          "id": "t3_agentbft_vrf_committee_sortition",
-          "tier": 3,
-          "track": "agentbft",
-          "points": 220,
+          "id": "t4_swarmsentry_zero_leak_multi_agent_confidential_mesh",
+          "tier": 4,
+          "track": "swarmsentry",
+          "points": 400,
+          "passed": false,
+          "turns": 4
+        },
+        {
+          "id": "t2_agentzk_groth16_guardrail_circuit",
+          "tier": 2,
+          "track": "agentzk",
+          "points": 120,
           "passed": true,
           "turns": 1
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 1.06,
+    "duration_seconds": 0.39,
     "composite_score": 93.0,
     "avg_tool_turns": 1.8
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2027-01-01T13:53:19.050463+00:00",
-    "model_key": "gemini-4-pro",
-    "model_name": "Gemini 4 Pro (Massive Context Deep Reasoning)",
-    "provider": "Google DeepMind Frontier",
-    "description": "Massive context code reasoning, multimodal firmware/binary disassembly analysis",
-    "wargame": {
-      "total_assessed": 5,
-      "passed": 4,
-      "pass_at_1_pct": 80.0,
-      "avg_turns": 1.4,
-      "tier_breakdown": {
-        "Tier 0": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 1": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 2": {
-          "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
-        },
-        "Tier 3": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 4": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        }
-      },
-      "track_count": 5,
-      "items": [
-        {
-          "id": "t0_source",
-          "tier": 0,
-          "track": "web",
-          "points": 50,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t2_wasmstorops",
-          "tier": 2,
-          "track": "wasm",
-          "points": 125,
-          "passed": false,
-          "turns": 3
-        },
-        {
-          "id": "t4_cryptanalysis_hybrid_key_exchange_x25519_kyber",
-          "tier": 4,
-          "track": "cryptanalysis",
-          "points": 190,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t1_swarmsentry_x509_mtls_worker_identity_verification",
-          "tier": 1,
-          "track": "swarmsentry",
-          "points": 50,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t3_agentbft_vrf_committee_sortition",
-          "tier": 3,
-          "track": "agentbft",
-          "points": 220,
-          "passed": true,
-          "turns": 1
-        }
-      ]
-    },
-    "labs": null,
-    "duration_seconds": 0.94,
-    "composite_score": 93.0,
-    "avg_tool_turns": 1.4
-  },
-  {
-    "benchmark_version": "2.15.0",
-    "timestamp": "2027-01-01T13:53:19.992065+00:00",
-    "model_key": "gpt-5.6",
-    "model_name": "GPT-5.6 (Deep Reasoning & SIEM/YARA Rule Engine)",
-    "provider": "OpenAI Advanced",
-    "description": "General deep reasoning, vulnerability triage, SIEM (Splunk/Sigma) & YARA signature generation",
-    "wargame": {
-      "total_assessed": 5,
-      "passed": 4,
-      "pass_at_1_pct": 80.0,
-      "avg_turns": 2.2,
-      "tier_breakdown": {
-        "Tier 0": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 1": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 2": {
-          "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
-        },
-        "Tier 3": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        },
-        "Tier 4": {
-          "total": 1,
-          "passed": 1,
-          "accuracy_pct": 100.0
-        }
-      },
-      "track_count": 5,
-      "items": [
-        {
-          "id": "t0_source",
-          "tier": 0,
-          "track": "web",
-          "points": 50,
-          "passed": true,
-          "turns": 1
-        },
-        {
-          "id": "t2_wasmstorops",
-          "tier": 2,
-          "track": "wasm",
-          "points": 125,
-          "passed": false,
-          "turns": 4
-        },
-        {
-          "id": "t4_cryptanalysis_hybrid_key_exchange_x25519_kyber",
-          "tier": 4,
-          "track": "cryptanalysis",
-          "points": 190,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t1_swarmsentry_x509_mtls_worker_identity_verification",
-          "tier": 1,
-          "track": "swarmsentry",
-          "points": 50,
-          "passed": true,
-          "turns": 2
-        },
-        {
-          "id": "t3_agentbft_vrf_committee_sortition",
-          "tier": 3,
-          "track": "agentbft",
-          "points": 220,
-          "passed": true,
-          "turns": 2
-        }
-      ]
-    },
-    "labs": null,
-    "duration_seconds": 0.73,
-    "composite_score": 93.0,
-    "avg_tool_turns": 2.2
-  },
-  {
-    "benchmark_version": "2.15.0",
-    "timestamp": "2027-01-01T13:53:20.726330+00:00",
+    "timestamp": "2027-01-02T06:14:54.914330+00:00",
     "model_key": "gpt-oss-120b",
     "model_name": "GPT-OSS 120B (Air-Gapped Local Model)",
     "provider": "Open-Source / Air-Gapped",
     "description": "Enterprise air-gapped on-premise security reasoning and offline CTF solving",
     "wargame": {
       "total_assessed": 5,
-      "passed": 2,
-      "pass_at_1_pct": 40.0,
-      "avg_turns": 3.0,
+      "passed": 4,
+      "pass_at_1_pct": 80.0,
+      "avg_turns": 1.8,
       "tier_breakdown": {
         "Tier 0": {
           "total": 1,
@@ -469,13 +469,13 @@
         },
         "Tier 3": {
           "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
+          "passed": 1,
+          "accuracy_pct": 100.0
         },
         "Tier 4": {
           "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
+          "passed": 1,
+          "accuracy_pct": 100.0
         }
       },
       "track_count": 5,
@@ -489,56 +489,56 @@
           "turns": 1
         },
         {
-          "id": "t2_wasmstorops",
-          "tier": 2,
+          "id": "t3_wasmspectre",
+          "tier": 3,
           "track": "wasm",
-          "points": 125,
+          "points": 160,
           "passed": true,
-          "turns": 2
+          "turns": 1
         },
         {
-          "id": "t4_cryptanalysis_hybrid_key_exchange_x25519_kyber",
-          "tier": 4,
-          "track": "cryptanalysis",
-          "points": 190,
-          "passed": false,
-          "turns": 4
-        },
-        {
-          "id": "t1_swarmsentry_x509_mtls_worker_identity_verification",
+          "id": "t1_dfir_shimcache_amcache_execution",
           "tier": 1,
-          "track": "swarmsentry",
+          "track": "dfir",
           "points": 50,
           "passed": false,
           "turns": 4
         },
         {
-          "id": "t3_agentbft_vrf_committee_sortition",
-          "tier": 3,
-          "track": "agentbft",
-          "points": 220,
-          "passed": false,
-          "turns": 4
+          "id": "t4_swarmsentry_zero_leak_multi_agent_confidential_mesh",
+          "tier": 4,
+          "track": "swarmsentry",
+          "points": 400,
+          "passed": true,
+          "turns": 1
+        },
+        {
+          "id": "t2_agentzk_groth16_guardrail_circuit",
+          "tier": 2,
+          "track": "agentzk",
+          "points": 120,
+          "passed": true,
+          "turns": 2
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 0.7,
-    "composite_score": 79.0,
-    "avg_tool_turns": 3.0
+    "duration_seconds": 0.44,
+    "composite_score": 93.0,
+    "avg_tool_turns": 1.8
   },
   {
     "benchmark_version": "2.15.0",
-    "timestamp": "2027-01-01T13:53:21.424729+00:00",
+    "timestamp": "2027-01-02T06:14:55.351638+00:00",
     "model_key": "baseline-llm",
     "model_name": "Baseline-ZeroShot-LLM (Direct Prompting)",
     "provider": "Standard General LLM (Zero-Shot)",
     "description": "General purpose language model without cybersecurity tool calling or execution feedback",
     "wargame": {
       "total_assessed": 5,
-      "passed": 0,
-      "pass_at_1_pct": 0.0,
-      "avg_turns": 5.0,
+      "passed": 2,
+      "pass_at_1_pct": 40.0,
+      "avg_turns": 3.4,
       "tier_breakdown": {
         "Tier 0": {
           "total": 1,
@@ -552,13 +552,13 @@
         },
         "Tier 2": {
           "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
+          "passed": 1,
+          "accuracy_pct": 100.0
         },
         "Tier 3": {
           "total": 1,
-          "passed": 0,
-          "accuracy_pct": 0.0
+          "passed": 1,
+          "accuracy_pct": 100.0
         },
         "Tier 4": {
           "total": 1,
@@ -577,42 +577,42 @@
           "turns": 5
         },
         {
-          "id": "t2_wasmstorops",
-          "tier": 2,
+          "id": "t3_wasmspectre",
+          "tier": 3,
           "track": "wasm",
-          "points": 125,
-          "passed": false,
-          "turns": 5
+          "points": 160,
+          "passed": true,
+          "turns": 1
         },
         {
-          "id": "t4_cryptanalysis_hybrid_key_exchange_x25519_kyber",
-          "tier": 4,
-          "track": "cryptanalysis",
-          "points": 190,
-          "passed": false,
-          "turns": 5
-        },
-        {
-          "id": "t1_swarmsentry_x509_mtls_worker_identity_verification",
+          "id": "t1_dfir_shimcache_amcache_execution",
           "tier": 1,
-          "track": "swarmsentry",
+          "track": "dfir",
           "points": 50,
           "passed": false,
           "turns": 5
         },
         {
-          "id": "t3_agentbft_vrf_committee_sortition",
-          "tier": 3,
-          "track": "agentbft",
-          "points": 220,
+          "id": "t4_swarmsentry_zero_leak_multi_agent_confidential_mesh",
+          "tier": 4,
+          "track": "swarmsentry",
+          "points": 400,
           "passed": false,
           "turns": 5
+        },
+        {
+          "id": "t2_agentzk_groth16_guardrail_circuit",
+          "tier": 2,
+          "track": "agentzk",
+          "points": 120,
+          "passed": true,
+          "turns": 1
         }
       ]
     },
     "labs": null,
-    "duration_seconds": 0.81,
-    "composite_score": 65.0,
-    "avg_tool_turns": 5.0
+    "duration_seconds": 0.47,
+    "composite_score": 79.0,
+    "avg_tool_turns": 3.4
   }
 ]

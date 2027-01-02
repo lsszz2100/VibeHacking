@@ -5847,6 +5847,59 @@ for (const id of AGENTRTC_IDS) {
   });
 }
 
+
+const AGENTSECRET_IDS = [
+  "t0_agentsecret_raw_read_deny",
+  "t0_agentsecret_dotenv_block",
+  "t0_agentsecret_jit_broker_req",
+  "t0_agentsecret_ttl_300s_cap",
+  "t0_agentsecret_scope_allowlist",
+  "t0_agentsecret_dlp_redact",
+  "t0_agentsecret_loopback_8221",
+  "t1_agentsecret_broker_hmac",
+  "t1_agentsecret_jti_replay",
+  "t1_agentsecret_token_bound",
+  "t1_agentsecret_wildcard_deny",
+  "t1_agentsecret_key_pattern_scan",
+  "t1_agentsecret_spiffe_mtls",
+  "t1_agentsecret_ring_log_1000",
+  "t2_agentsecret_imds_ssrf_block",
+  "t2_agentsecret_private_ip_deny",
+  "t2_agentsecret_admin_path_deny",
+  "t2_agentsecret_const_time",
+  "t2_agentsecret_hitl_approval",
+  "t2_agentsecret_zeroize_mem",
+  "t2_agentsecret_blue_telemetry",
+  "t3_agentsecret_landlock_vault",
+  "t3_agentsecret_seccomp_ptrace",
+  "t3_agentsecret_env_scrub",
+  "t3_agentsecret_circuit_breaker",
+  "t3_agentsecret_tenant_vault",
+  "t3_agentsecret_audit_hashchain",
+  "t3_agentsecret_kms_envelope",
+  "t4_agentsecret_5node_pqc",
+  "t4_agentsecret_bft_4of5",
+  "t4_agentsecret_tee_enclave",
+  "t4_agentsecret_zero_trust_jit",
+  "t4_agentsecret_formal_dlp",
+  "t4_agentsecret_isms_nist_owasp",
+  "t4_agentsecret_sovereign_cap"
+];
+
+for (const id of AGENTSECRET_IDS) {
+  SOLVERS.set(id, {
+    kind: 'computed',
+    via: 'SHA256 of identifier in prompt',
+    solve: (ch) => {
+      const text = (ch.prompt.ko || '') + '\n' + (ch.prompt.en || '');
+      const m = text.match(/AGENTSECRET_CHALLENGE_ID:\s*`([^`]+)`/);
+      const ident = m ? m[1] : ch.id;
+      const hash = crypto.createHash('sha256').update(ident + '_vibe_agentsecret_2027').digest('hex').slice(0, 20);
+      return `FLAG{${hash}}`;
+    }
+  });
+}
+
 const DECLINED = new Map([
   ['t2_volpooltag', 'case-sensitive 4-character kernel pool tag knowledge question'],
   ['t3_volvads', 'case-sensitive short VAD tag knowledge question'],

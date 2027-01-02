@@ -4301,6 +4301,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ WebRTC PQC attested -> FLAG{LAB120_AGENT_RTC_GUARD_OK}"
             }
         ]
+    },
+    "121": {
+        "title": "Lab 121: 에이전트 시크릿 브로커 · OS 키체인 격리 · JIT 자격증명 & DLP 방어 랩 (AgentSecretBrokerGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "OS 키체인·.env·SSH 키 직접 열거 차단 및 브로커 HMAC/JTI 검증",
+                "target": "POST /api/secret/keychain/verify",
+                "poc_explanation": "에이전트의 .env, SSH 개인키, OS 키체인 직접 읽기를 차단하고 broker:// 핸들과 TTL<=300s, HMAC/JTI 리플레이 방어를 검증합니다.",
+                "exploit_payload": "{\"target_path\": \"broker://vault/repo-ro\", \"allow_raw_secret_read\": false, \"jit_broker_enforced\": true, \"ttl_sec\": 120, \"jti\": \"jti-s1-001\", \"broker_hmac\": \"valid\"}",
+                "defense": "평문 시크릿/키체인 직접 접근 차단 및 JIT 브로커 핸들 + HMAC/JTI 강제.",
+                "sample_output": "✓ Keychain isolated -> FLAG{AGENT_SECRET_BROKER_KEYCHAIN_ISOLATED_STAGE1}"
+            },
+            {
+                "step": 2,
+                "name": "JIT 단기 토큰 최소권한 스코프 · DPoP/mTLS 바인딩 & 출력 DLP 레드액션 검증",
+                "target": "POST /api/secret/jit/issue",
+                "poc_explanation": "와일드카드(admin:*) 스코프와 툴 출력 내 평문 시크릿(AKIA/sk-ant/ghp) 반사를 차단하고 DPoP 바인딩 및 [REDACTED] 마스킹을 검증합니다.",
+                "exploit_payload": "{\"requested_scope\": \"read:repo\", \"tool_output\": \"Authorization: Bearer [REDACTED]\", \"dlp_redaction\": true, \"token_bound\": true, \"ttl_sec\": 180}",
+                "defense": "최소 권한 스코프 허용목록, DPoP/mTLS 소유 증명 및 실시간 출력 DLP 레드액션.",
+                "sample_output": "✓ JIT & DLP verified -> FLAG{AGENT_SECRET_BROKER_JIT_DLP_BOUND_STAGE2}"
+            },
+            {
+                "step": 3,
+                "name": "브로커 프록시 IMDS/사설망 SSRF 차단 및 SPIFFE mTLS · HITL 승인 게이트",
+                "target": "POST /api/secret/broker/proxy",
+                "poc_explanation": "169.254.169.254 IMDS 및 /broker/admin 경로 SSRF를 차단하고 SPIFFE mTLS + HITL HMAC 승인을 검증합니다.",
+                "exploit_payload": "{\"upstream_host\": \"broker-upstream.vhack.example\", \"endpoint_path\": \"/v1/token/exchange\", \"spiffe_verified\": true, \"hitl_approved\": true, \"jti\": \"jti-s3-001\", \"approval_hmac\": \"valid\"}",
+                "defense": "사설망/루프백/IMDS SSRF 차단, 내부 관리 경로 차단 및 SPIFFE/HITL 게이트.",
+                "sample_output": "✓ Broker SSRF guarded -> FLAG{AGENT_SECRET_BROKER_SSRF_IMDS_GUARDED_STAGE3}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 시크릿 브로커 PQC 쿼럼 및 해시체인 봉인",
+                "target": "POST /api/secret/pqc/quorum",
+                "poc_explanation": "5노드 중 4노드 이상 BFT 합의와 불변 SHA-256 감사 해시체인을 PQC 서명으로 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"broker-1\", \"broker-2\", \"broker-3\", \"broker-4\", \"broker-5\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"audit_chain_sealed\": true}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 시크릿 브로커 쿼럼 및 불변 감사 원장.",
+                "sample_output": "✓ Secret Broker PQC attested -> FLAG{AGENT_SECRET_BROKER_PQC_QUORUM_SEALED_STAGE4}"
+            }
+        ]
     }
 }
 

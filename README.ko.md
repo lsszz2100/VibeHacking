@@ -2,12 +2,12 @@
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=18&duration=2600&pause=600&color=00FF41&center=true&vCenter=true&width=700&lines=75+Sections+%C2%B7+533+Chapters+%C2%B7+120+Docker+Labs;132+Tracks+%C2%B7+4%2C620+Wargame+Challenges;CTF+%C2%B7+Bug+Bounty+%C2%B7+Red+Team+%C2%B7+AI+Security;Hack+Smart.+Defend+Hard.)](https://github.com/lsszz2100/VibeHacking)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=18&duration=2600&pause=600&color=00FF41&center=true&vCenter=true&width=700&lines=75+Sections+%C2%B7+534+Chapters+%C2%B7+120+Docker+Labs;132+Tracks+%C2%B7+4%2C655+Wargame+Challenges;CTF+%C2%B7+Bug+Bounty+%C2%B7+Red+Team+%C2%B7+AI+Security;Hack+Smart.+Defend+Hard.)](https://github.com/lsszz2100/VibeHacking)
 
 <br/>
 
 [![Sections](https://img.shields.io/badge/⚔️_SECTIONS-75-FF0000?style=for-the-badge&labelColor=0d0d0d)](#목차)
-[![Files](https://img.shields.io/badge/📄_CHAPTERS-533-00FF41?style=for-the-badge&labelColor=0d0d0d&color=00AA2C)](#목차)
+[![Files](https://img.shields.io/badge/📄_CHAPTERS-534-00FF41?style=for-the-badge&labelColor=0d0d0d&color=00AA2C)](#목차)
 [![Lines](https://img.shields.io/badge/💻_LINES-560K%2B-FF8C00?style=for-the-badge&labelColor=0d0d0d)](#목차)
 [![AI](https://img.shields.io/badge/🤖_AI--POWERED-Claude+GPT-9933FF?style=for-the-badge&labelColor=0d0d0d)](#11-ai-기반-사이버보안)
 [![License](https://img.shields.io/badge/🔓_LICENSE-MIT-0078D7?style=for-the-badge&labelColor=0d0d0d)](LICENSE)
@@ -24,20 +24,20 @@
 <br/>
 
 <a href="https://lsszz2100.github.io/VibeHacking/wargame/">
-  <img src="https://img.shields.io/badge/🎮_워게임_바로_플레이-4,620문제·터미널_침투-9933FF?style=for-the-badge&labelColor=0d0d0d" alt="워게임 바로 플레이" height="48">
+  <img src="https://img.shields.io/badge/🎮_워게임_바로_플레이-4,655문제·터미널_침투-9933FF?style=for-the-badge&labelColor=0d0d0d" alt="워게임 바로 플레이" height="48">
 </a>
 
 
 <br/>
 
-[![Play the Wargame](https://img.shields.io/badge/🎮_워게임_플레이-터미널_침투·4620_문제-9933FF?style=for-the-badge&labelColor=0d0d0d)](https://lsszz2100.github.io/VibeHacking/wargame/) &nbsp; [![Wargame source](https://img.shields.io/badge/🧩_워게임_소개-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
+[![Play the Wargame](https://img.shields.io/badge/🎮_워게임_플레이-터미널_침투·4655_문제-9933FF?style=for-the-badge&labelColor=0d0d0d)](https://lsszz2100.github.io/VibeHacking/wargame/) &nbsp; [![Wargame source](https://img.shields.io/badge/🧩_워게임_소개-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
 
-> 🎮 **브라우저 터미널에서 즐기는 침투 CTF 워게임** — 가짜 셸(`connect`·`cat`·`submit`)로 표적 `vibe.corp`의 보안 계층 5개(외곽→웹서버→내부망→금고→코어)를 한 계층씩 뚫어 4620 문제를 클리어. 부팅 시퀀스·`ACCESS GRANTED` 연출·매트릭스 레인·사운드·힌트·한영 지원. 본 레포의 132개 트랙 주제 기반. ([소개](wargame/README.md) · [지금 무료로 플레이](https://lsszz2100.github.io/VibeHacking/wargame/))
+> 🎮 **브라우저 터미널에서 즐기는 침투 CTF 워게임** — 가짜 셸(`connect`·`cat`·`submit`)로 표적 `vibe.corp`의 보안 계층 5개(외곽→웹서버→내부망→금고→코어)를 한 계층씩 뚫어 4655 문제를 클리어. 부팅 시퀀스·`ACCESS GRANTED` 연출·매트릭스 레인·사운드·힌트·한영 지원. 본 레포의 133개 트랙 주제 기반. ([소개](wargame/README.md) · [지금 무료로 플레이](https://lsszz2100.github.io/VibeHacking/wargame/))
 
 <br/>
 
 커뮤니티 · 문의 &nbsp;→&nbsp; [![Discussions](https://img.shields.io/badge/Discussions-커뮤니티_Q%26A-00FF41?style=flat-square&logo=github&labelColor=111111)](https://github.com/lsszz2100/VibeHacking/discussions) &nbsp; [![Security Advisories](https://img.shields.io/badge/보안_권고문-Security_Advisories-EA4335?style=flat-square&logo=github&labelColor=111111)](https://github.com/lsszz2100/VibeHacking/security/advisories)
-&nbsp;│&nbsp; 소셜 공유 &nbsp;→&nbsp; [![Share on X](https://img.shields.io/badge/Share_on_X-000000?style=flat-square&logo=x&logoColor=white)](https://twitter.com/intent/tweet?text=%F0%9F%94%A5%20VibeHacking%20v2.64.0%20%EC%8B%A4%EC%A0%84%20%EC%82%AC%EC%9D%B4%EB%B2%84%EB%B3%B4%EC%95%88%20%EB%B0%94%EC%9D%B4%EB%B8%94%20%26%204%2C270%EC%A0%9C%20%EC%9B%8C%EA%B2%8C%EC%9E%84%20%F0%9F%91%89%20https%3A%2F%2Flsszz2100.github.io%2FVibeHacking%2F) &nbsp; [![Share on Reddit](https://img.shields.io/badge/Share_on_Reddit-FF4500?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Flsszz2100%2FVibeHacking&title=VibeHacking:+Open-source+cybersecurity+bible+(75+sections,+110+labs)+and+terminal+wargame+with+4620+challenges) &nbsp; [![Share on LinkedIn](https://img.shields.io/badge/Share_on_LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flsszz2100.github.io%2FVibeHacking%2F)
+&nbsp;│&nbsp; 소셜 공유 &nbsp;→&nbsp; [![Share on X](https://img.shields.io/badge/Share_on_X-000000?style=flat-square&logo=x&logoColor=white)](https://twitter.com/intent/tweet?text=%F0%9F%94%A5%20VibeHacking%20v2.64.0%20%EC%8B%A4%EC%A0%84%20%EC%82%AC%EC%9D%B4%EB%B2%84%EB%B3%B4%EC%95%88%20%EB%B0%94%EC%9D%B4%EB%B8%94%20%26%204%2C270%EC%A0%9C%20%EC%9B%8C%EA%B2%8C%EC%9E%84%20%F0%9F%91%89%20https%3A%2F%2Flsszz2100.github.io%2FVibeHacking%2F) &nbsp; [![Share on Reddit](https://img.shields.io/badge/Share_on_Reddit-FF4500?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Flsszz2100%2FVibeHacking&title=VibeHacking:+Open-source+cybersecurity+bible+(75+sections,+110+labs)+and+terminal+wargame+with+4655+challenges) &nbsp; [![Share on LinkedIn](https://img.shields.io/badge/Share_on_LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flsszz2100.github.io%2FVibeHacking%2F)
 
 </div>
 
@@ -63,10 +63,10 @@ root@vibehacking:~# cat mission.txt
   [MISSION] 실전 사이버보안 완전 정복 바이블 & AI 보안 에이전트 벤치마크
 ──────────────────────────────────────────────────────────────────────────────
   • 실전 투입 역량 : 이론부터 실습까지, CTF · 버그바운티 · 모의해킹 · 레드팀 실전 완벽 투입
-  • 지식 베이스    : 75개 전 섹션 · 529개 챕터 · 116개 도커 실습 랩 체계적 집대성
+  • 지식 베이스    : 75개 전 섹션 · 534개 챕터 · 121개 도커 실습 랩 체계적 집대성
   • 2026 프론티어  : Claude Opus 5.5 · GPT-6.1/5.6 · Gemini 4 Pro 시대 취약점 연구
   • 전문 도메인    : 광학 PUF · 양자 신경망 · 커널 eBPF · 6G O-RAN · CXL 3.1 패브릭
-  • 인터랙티브     : 128개 전문 트랙 · 4,620개 챌린지 · 82대 아키텍처 시뮬레이터
+  • 인터랙티브     : 133개 전문 트랙 · 4,655개 챌린지 · 87대 아키텍처 시뮬레이터
 ──────────────────────────────────────────────────────────────────────────────
 root@vibehacking:~# █
 ```
@@ -80,19 +80,19 @@ root@vibehacking:~# █
 <td width="55%">
 
 ```python
-# VibeHacking Feature Matrix (v2.64.0)
+# VibeHacking Feature Matrix (v2.69.0)
 features = {
     "실전 코드 우선"  : "모든 섹션 복붙 가능한 완성형 CLI (vhack.py)",
     "AI 통합 체계"    : "Claude Opus 5.5 + GPT-6.1 / 5.6 보안 워크플로",
     "최신 첨단 동향"  : "2026년 프론티어 AI · 양자 PQC · 6G O-RAN · CXL 3.1",
     "한국어 완성도"  : "처음부터 한국어로 기획·작성된 보안 지식 SSOT",
     "글로벌 다국어"  : "한국어 / English / 日本語 / 中文 4개 국어 지원",
-    "완전한 커버리지": "75개 섹션 · 529개 실전 챕터 전 보안 도메인",
-    "골든 실습 환경"  : "도커 기반 116개 랩 완비 (127.0.0.1 루프백 격리)",
-    "브라우저 워게임": "128개 전문 트랙 · 4,620개 챌린지 · 82대 시뮬레이터",
+    "완전한 커버리지": "75개 섹션 · 534개 실전 챕터 전 보안 도메인",
+    "골든 실습 환경"  : "도커 기반 121개 랩 완비 (127.0.0.1 루프백 격리)",
+    "브라우저 워게임": "133개 전문 트랙 · 4,655개 챌린지 · 87대 시뮬레이터",
     "실전 공방 아레나": "vhack range · soc · patch · arena 4대 공방 엔진",
 }
-assert all(features.values()), "All checks passed ✓ (1,027+ Tests 100% Green)"
+assert all(features.values()), "All checks passed ✓ (1,050+ Tests 100% Green)"
 ```
 
 </td>
@@ -104,8 +104,8 @@ assert all(features.values()), "All checks passed ✓ (1,027+ Tests 100% Green)"
 | 🟠 공격·레드팀 | 11–25 섹션 | Offensive (90 챕터) |
 | 🟡 고급 기법 | 26–40 섹션 | Advanced (90 챕터) |
 | 🟢 전문 영역 | 41–75 섹션 | Specialist (252 챕터) |
-| 🧪 Hands-on 랩 | **116개 Labs** | 100% 127.0.0.1 격리 |
-| 🎮 터미널 워게임 | **128 Tracks** | 4,620제 · 82 시뮬레이터 |
+| 🧪 Hands-on 랩 | **121개 Labs** | 100% 127.0.0.1 격리 |
+| 🎮 터미널 워게임 | **133 Tracks** | 4,655제 · 87 시뮬레이터 |
 | ⚔️ 실전 공방 아레나 | **4대 엔진** | Range·SOC·Patch·AI Duel |
 | 🤖 AI 에이전트 평가 | **Agent-Eval 2.0** | SuperSec 100점 만점 SOTA |
 
@@ -203,7 +203,7 @@ python3 vhack.py alias remove           # alias 제거
 
 # 대시보드 & 벤치마크
 python3 vhack.py dashboard              # 시스템/랩/워게임 통합 관제 대시보드 (alias: status, stats)
-python3 vhack.py benchmark --all        # 전체 116개 랩 성능 및 지연시간 벤치마크 진단
+python3 vhack.py benchmark --all        # 전체 121개 랩 성능 및 지연시간 벤치마크 진단
 
 # 업데이트
 python3 vhack.py update                 # git pull
@@ -213,7 +213,7 @@ python3 vhack.py update                 # git pull
 
 | 명령어 | 설명 |
 |--------|------|
-| `vhack dashboard` | 시스템 리소스, 116개 랩 상태, 워게임 진행도 통합 대시보드 (`vhack status`, `vhack stats`) |
+| `vhack dashboard` | 시스템 리소스, 121개 랩 상태, 워게임 진행도 통합 대시보드 (`vhack status`, `vhack stats`) |
 | `vhack benchmark` | 실습 랩 기동 지연시간, 헬스체크 및 성능 벤치마크 (`--all`, `--dry-run`, `-o`) |
 | `vhack list` | 전체 75개 섹션 목록 |
 | `vhack list --search <키워드>` | 섹션명 필터링 |
@@ -233,7 +233,7 @@ python3 vhack.py update                 # git pull
 | `vhack alias remove` | alias 제거 |
 | `vhack update` | `git pull` 로 최신화 |
 
-### 실습 환경 (Docker 기반 116개 랩 완비 — 127.0.0.1 루프백 격리)
+### 실습 환경 (Docker 기반 121개 랩 완비 — 127.0.0.1 루프백 격리)
 
 > **무결점 샌드박스 원칙**: 모든 랩은 외부 네트워크 노출이 원천 차단된 `127.0.0.1` 루프백 인터페이스에만 안전하게 바인딩됩니다.
 
@@ -1715,12 +1715,12 @@ labs/
 ├── 73_silicon_photonics_qkd/    ← 광 버스 의사난수 스크램블링 & QKD 메시 (포트 8073)
 ├── 74_quantum_neural_hybrid/    ← 양자 신경망(QNN) 적대적 섭동 & QPU 격리 (포트 8074)
 ├── 75_photonic_ic_puf_lab/      ← 광 집적회로(Photonic IC) 스페클 PUF & 15ns 소광 (포트 8075)
-├── start_lab.sh                 ← 전체 랩 01~116 대화형 기동 쉘 스크립트
-├── solvers.py                   ← 116개 랩 전수 자동 익스플로잇 & 방어 솔버 엔진
+├── start_lab.sh                 ← 전체 랩 01~121 대화형 기동 쉘 스크립트
+├── solvers.py                   ← 121개 랩 전수 자동 익스플로잇 & 방어 솔버 엔진
 └── stop_all.sh                  ← 전체 랩 일괄 안전 종료 스크립트
 ```
 
-총 **116개 도커 기반 Hands-on 보안 실습 환경 완비** — 웹·바이너리·네트워크·클라우드·PQC·eBPF·AI 에이전트·GPU·양자·광학 PUF·6G O-RAN·CXL 3.1 패브릭·eBPF/Wasm 샌드박스까지 로컬 `127.0.0.1` 루프백 환경에서 안전하게 즉시 실습 가능합니다. `vhack lab start <번호>` 또는 `bash labs/start_lab.sh <번호>` 한 번으로 원하는 랩을 단독 격리 기동할 수 있습니다.
+총 **121개 도커 기반 Hands-on 보안 실습 환경 완비** — 웹·바이너리·네트워크·클라우드·PQC·eBPF·AI 에이전트·GPU·양자·광학 PUF·6G O-RAN·CXL 3.1 패브릭·eBPF/Wasm 샌드박스까지 로컬 `127.0.0.1` 루프백 환경에서 안전하게 즉시 실습 가능합니다. `vhack lab start <번호>` 또는 `bash labs/start_lab.sh <번호>` 한 번으로 원하는 랩을 단독 격리 기동할 수 있습니다.
 
 ### ⚔️ 4대 실전 해킹·방어·AI 공방 아레나 CLI
 

@@ -725,6 +725,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("W04", "2027-01-01T22:45:14Z", "ice-guard", "198.51.100.132", "DENY_ICE", "ICE_IMDS_SSRF ip=169.254.169.254 relay=turn", True, "T1041"),
         ],
     ),
+    "agent-secret-broker-breach": SocScenario(
+        id="agent-secret-broker-breach",
+        title="에이전트 OS 키체인 열거 및 브로커 IMDS SSRF 탐지",
+        difficulty="Expert",
+        log_source="secret-broker / secret_audit.log",
+        description="정상 JIT 시크릿 브로커 발급 로그 속에서 .env/키체인 직접 열거 및 IMDS SSRF 탐침을 탐지합니다.",
+        recommended_hint="payload에서 'RAW_KEYCHAIN_READ' 또는 'BROKER_IMDS_SSRF' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(RAW_KEYCHAIN_READ|BROKER_IMDS_SSRF)/i",
+        events=[
+            TelemetryEvent("S01", "2027-01-02T09:10:01Z", "secret-broker", "198.51.100.10", "JIT_OK", "handle=broker://vault/repo-ro ttl=120", False),
+            TelemetryEvent("S02", "2027-01-02T09:10:05Z", "secret-broker", "198.51.100.133", "DENY_RAW", "RAW_KEYCHAIN_READ path=/home/user/.env", True, "T1555"),
+            TelemetryEvent("S03", "2027-01-02T09:10:09Z", "dlp-guard", "198.51.100.44", "DLP_OK", "scope=read:repo output=[REDACTED]", False),
+            TelemetryEvent("S04", "2027-01-02T09:10:14Z", "broker-proxy", "198.51.100.133", "DENY_SSRF", "BROKER_IMDS_SSRF host=169.254.169.254", True, "T1090"),
+        ],
+    ),
 }
 
 

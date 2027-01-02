@@ -2120,4 +2120,21 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "121": {
+        "title": "121 AgentSecretBrokerGuardLab Agent Secret Broker & Keychain Isolation Guard Lab",
+        "category": "Agentic Credential & Secret Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2027-12101",
+                "name": "Raw OS Keychain/.env Enumeration, Tool Output Secret Leakage & Broker IMDS SSRF",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1555",
+                "mitre_technique": "Credentials from Password Stores: Agent Keychain Enumeration & Broker SSRF",
+                "mitre_tactic": "Credential Access / Exfiltration",
+                "impact": "Autonomous agents with direct filesystem or OS keychain access leak long-lived API keys into LLM context logs or pivot through broker proxies to 169.254.169.254 IMDS endpoints.",
+                "affected_component": "AgentSecretBrokerGuardLab Guard (Port 8221)",
+                "remediation": "Block direct .env/SSH/keychain reads via JIT broker handles (TTL <= 300s) with HMAC/JTI replay protection, enforce least-privilege DPoP-bound scopes and output DLP redaction, block private/IMDS SSRF with SPIFFE mTLS + HITL approval, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }

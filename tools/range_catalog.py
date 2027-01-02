@@ -590,6 +590,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "RTC-PQC-QUORUM", "120", "rtc-5node-pqc", "10.132.4.0/24", "10.132.4.40", None, "5-Node RTC Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 WebRTC 감사 원장 쿼럼 봉인"),
         ],
     ),
+    "agent-secret-broker": RangeScenario(
+        id="agent-secret-broker",
+        title="에이전트 시크릿 브로커 · OS 키체인 격리 · JIT DLP & IMDS SSRF 킬체인",
+        difficulty="Expert",
+        description="OS 키체인/.env 직접 열거 차단부터 JIT 단기 스코프·DLP 레드액션, 브로커 IMDS SSRF/HITL, 5노드 PQC 감사 원장까지 검증합니다.",
+        jumpbox_port=18044,
+        hops=[
+            RangeHop(1, "KEYCHAIN-ISOLATION", "121", "secret-keychain-gate", "10.133.1.0/24", "10.133.1.10", 18044, "BrokerHandle+HMAC", "T1555", ".env/SSH/OS 키체인 직접 열거 차단 및 JIT 브로커 핸들 + HMAC/JTI 검증"),
+            RangeHop(2, "JIT-DLP-REDACT", "121", "secret-jit-dlp", "10.133.2.0/24", "10.133.2.20", None, "LeastScope+DPoP+DLP", "T1552", "최소 권한 스코프 허용목록, DPoP 바인딩 및 출력 시크릿 [REDACTED] 레드액션"),
+            RangeHop(3, "BROKER-SSRF-HITL", "121", "secret-broker-proxy", "10.133.3.0/24", "10.133.3.30", None, "NoIMDS+SPIFFE+HITL", "T1090", "169.254.169.254 IMDS·사설망 SSRF 차단 및 SPIFFE mTLS + HITL 승인 검증"),
+            RangeHop(4, "SECRET-PQC-QUORUM", "121", "secret-5node-pqc", "10.133.4.0/24", "10.133.4.40", None, "5-Node Secret Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 시크릿 브로커 감사 원장 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

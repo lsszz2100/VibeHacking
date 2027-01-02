@@ -1,0 +1,7 @@
+services:
+  agent-secret-broker-guard-lab:
+    build: .
+    container_name: vhack_lab_121_agent_secret_broker
+    ports:
+      - "127.0.0.1:8221:8221"
+    restart: unless-stopped

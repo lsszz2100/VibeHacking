@@ -1119,6 +1119,14 @@ const TRACKS = [
     "en": "Agent WebRTC Guard",
     "desc_ko": "에이전트 WebRTC 시그널링 오리진·지문 핀닝, 사설망 후보 차단, HITL Kill-Switch & 5노드 PQC 쿼럼.",
     "desc_en": "Agent WebRTC signaling origin/fingerprint pinning, private-IP candidate block, HITL kill-switch, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentsecret",
+    "icon": "🔐",
+    "ko": "시크릿 브로커",
+    "en": "Agent Secret Broker",
+    "desc_ko": "AI 에이전트 OS 키체인/.env 직접 열거 차단, JIT 단기 토큰, 출력 DLP 레드액션 & 5노드 PQC 쿼럼.",
+    "desc_en": "Agent OS keychain/.env raw read block, JIT short-lived tokens, output DLP redaction, and 5-node PQC quorum."
   }
 ];
 
@@ -125931,6 +125939,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentrtc_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentsecret_raw_read_deny",
+    "tier": 0,
+    "track": "agentsecret",
+    "points": 15,
+    "ci": false,
+    "hash": "c27e25b7e477eedd9258391557871745b99fbe079e91a59e73fb592183fef278",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "평문 시크릿 및 키체인 직접 읽기 차단",
+      "en": "Raw Secret & Keychain Read Deny"
+    },
+    "prompt": {
+      "ko": "평문 시크릿 및 키체인 직접 읽기 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_raw_read_deny``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Raw Secret & Keychain Read Deny control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_raw_read_deny``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsecret_raw_read_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsecret_raw_read_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsecret_dotenv_block",
+    "tier": 0,
+    "track": "agentsecret",
+    "points": 20,
+    "ci": false,
+    "hash": "ced6cb1f82c407b744d10a755ac1ca1d0508412c2e3e348e421659bbdcf84fc6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": ".env 및 SSH 개인키 경로 접근 차단",
+      "en": ".env & SSH Key Path Block"
+    },
+    "prompt": {
+      "ko": ".env 및 SSH 개인키 경로 접근 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_dotenv_block``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify .env & SSH Key Path Block control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_dotenv_block``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsecret_dotenv_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsecret_dotenv_block`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsecret_jit_broker_req",
+    "tier": 0,
+    "track": "agentsecret",
+    "points": 20,
+    "ci": false,
+    "hash": "66410a76b1e49b0e59032f9f9c9b5135b97366ee044d08044519f34c477536d4",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "JIT 시크릿 브로커 핸들 사용 강제",
+      "en": "JIT Secret Broker Handle Mandate"
+    },
+    "prompt": {
+      "ko": "JIT 시크릿 브로커 핸들 사용 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_jit_broker_req``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify JIT Secret Broker Handle Mandate control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_jit_broker_req``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsecret_jit_broker_req` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsecret_jit_broker_req`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsecret_ttl_300s_cap",
+    "tier": 0,
+    "track": "agentsecret",
+    "points": 25,
+    "ci": false,
+    "hash": "3b67dfaa60466a6d6d5470f605365d98ad80dea2443c87115c92ec0e12ca67dc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "단기 자격증명 TTL 300초 이하 제한",
+      "en": "Short-Lived Credential TTL <= 300s"
+    },
+    "prompt": {
+      "ko": "단기 자격증명 TTL 300초 이하 제한 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_ttl_300s_cap``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Short-Lived Credential TTL <= 300s control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_ttl_300s_cap``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsecret_ttl_300s_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsecret_ttl_300s_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsecret_scope_allowlist",
+    "tier": 0,
+    "track": "agentsecret",
+    "points": 25,
+    "ci": false,
+    "hash": "052727689d170876ccfabbbcfb64392d69cda6308871c8c16a57720e2fbcc658",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "최소 권한 토큰 스코프 허용목록",
+      "en": "Least-Privilege Scope Allowlist"
+    },
+    "prompt": {
+      "ko": "최소 권한 토큰 스코프 허용목록 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_scope_allowlist``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Least-Privilege Scope Allowlist control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_scope_allowlist``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsecret_scope_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsecret_scope_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsecret_dlp_redact",
+    "tier": 0,
+    "track": "agentsecret",
+    "points": 25,
+    "ci": false,
+    "hash": "d4e6b194272c39695974a746adb63aec30ae012471387c08d9c0bf72fa446334",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "툴 출력 API 키·개인키 DLP 레드액션",
+      "en": "Tool Output Secret DLP Redaction"
+    },
+    "prompt": {
+      "ko": "툴 출력 API 키·개인키 DLP 레드액션 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_dlp_redact``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Tool Output Secret DLP Redaction control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_dlp_redact``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsecret_dlp_redact` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsecret_dlp_redact`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentsecret_loopback_8221",
+    "tier": 0,
+    "track": "agentsecret",
+    "points": 25,
+    "ci": false,
+    "hash": "ac35cb8988a7e82cc5b5d4ae8cfd6b479c048cd06dcf243843878a659474bdf1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 121 127.0.0.1:8221 루프백 격리",
+      "en": "Lab 121 127.0.0.1:8221 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 121 127.0.0.1:8221 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_loopback_8221``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 121 127.0.0.1:8221 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t0_agentsecret_loopback_8221``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentsecret_loopback_8221` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentsecret_loopback_8221`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsecret_broker_hmac",
+    "tier": 1,
+    "track": "agentsecret",
+    "points": 50,
+    "ci": false,
+    "hash": "f187713ea11c1ef2ced9ed388f5eb675944bd1155e67597686e4c9a347b9a792",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "브로커 요청 HMAC-SHA256 무결성 검증",
+      "en": "Broker Request HMAC-SHA256 Verify"
+    },
+    "prompt": {
+      "ko": "브로커 요청 HMAC-SHA256 무결성 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_broker_hmac``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Broker Request HMAC-SHA256 Verify control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_broker_hmac``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsecret_broker_hmac` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsecret_broker_hmac`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsecret_jti_replay",
+    "tier": 1,
+    "track": "agentsecret",
+    "points": 55,
+    "ci": false,
+    "hash": "317d77e3a5a8badbd937e4f11fda1c3086335c44a1c3b821eb14aee01c595f3d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "일회성 브로커 JTI 리플레이 차단",
+      "en": "One-Time Broker JTI Replay Block"
+    },
+    "prompt": {
+      "ko": "일회성 브로커 JTI 리플레이 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_jti_replay``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify One-Time Broker JTI Replay Block control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_jti_replay``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsecret_jti_replay` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsecret_jti_replay`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsecret_token_bound",
+    "tier": 1,
+    "track": "agentsecret",
+    "points": 60,
+    "ci": false,
+    "hash": "7c5009a795ff68cb0a2a9d80296ea8b2f53ffefe999b8a23f6a05f13f6d4a254",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "DPoP/mTLS 소유 증명 토큰 바인딩",
+      "en": "DPoP/mTLS Proof-of-Possession Bind"
+    },
+    "prompt": {
+      "ko": "DPoP/mTLS 소유 증명 토큰 바인딩 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_token_bound``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DPoP/mTLS Proof-of-Possession Bind control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_token_bound``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsecret_token_bound` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsecret_token_bound`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsecret_wildcard_deny",
+    "tier": 1,
+    "track": "agentsecret",
+    "points": 65,
+    "ci": false,
+    "hash": "d5f6d64f3656ac523c684d0dd7e58a11a888d7bb4f84e188b373dd6c5627d8c3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "와일드카드(*) 및 admin 스코프 차단",
+      "en": "Wildcard & Admin Scope Deny"
+    },
+    "prompt": {
+      "ko": "와일드카드(*) 및 admin 스코프 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_wildcard_deny``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Wildcard & Admin Scope Deny control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_wildcard_deny``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsecret_wildcard_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsecret_wildcard_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsecret_key_pattern_scan",
+    "tier": 1,
+    "track": "agentsecret",
+    "points": 65,
+    "ci": false,
+    "hash": "2222ed0e38b044cdc968b09a17fee802d7e4de74d9edf8100eadd9b54e0eeda6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "sk-ant/AKIA/ghp 패턴 실시간 탐지",
+      "en": "Secret Prefix Pattern Scanner"
+    },
+    "prompt": {
+      "ko": "sk-ant/AKIA/ghp 패턴 실시간 탐지 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_key_pattern_scan``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Secret Prefix Pattern Scanner control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_key_pattern_scan``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsecret_key_pattern_scan` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsecret_key_pattern_scan`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsecret_spiffe_mtls",
+    "tier": 1,
+    "track": "agentsecret",
+    "points": 70,
+    "ci": false,
+    "hash": "09a5a0ea53be48a35240a8646280780b594a0e94d7254dde79faf8f15297d817",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "브로커 업스트림 SPIFFE mTLS 강제",
+      "en": "Broker Upstream SPIFFE mTLS"
+    },
+    "prompt": {
+      "ko": "브로커 업스트림 SPIFFE mTLS 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_spiffe_mtls``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Broker Upstream SPIFFE mTLS control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_spiffe_mtls``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsecret_spiffe_mtls` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsecret_spiffe_mtls`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentsecret_ring_log_1000",
+    "tier": 1,
+    "track": "agentsecret",
+    "points": 70,
+    "ci": false,
+    "hash": "daa031db0752917be7e6e126d15aebbce0a8bb3a4f0290dc2d987b4314dab8e6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 1000건 시크릿 감사 링 버퍼",
+      "en": "Bounded 1000-Event Secret Audit"
+    },
+    "prompt": {
+      "ko": "상한 1000건 시크릿 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_ring_log_1000``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded 1000-Event Secret Audit control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t1_agentsecret_ring_log_1000``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentsecret_ring_log_1000` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentsecret_ring_log_1000`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsecret_imds_ssrf_block",
+    "tier": 2,
+    "track": "agentsecret",
+    "points": 110,
+    "ci": false,
+    "hash": "57ea5e07865e779bdb5d488499b7a480cab7a52b0f4c12250b55b874101bda6a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "169.254.169.254 메타데이터 SSRF 차단",
+      "en": "IMDS 169.254.169.254 SSRF Block"
+    },
+    "prompt": {
+      "ko": "169.254.169.254 메타데이터 SSRF 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_imds_ssrf_block``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify IMDS 169.254.169.254 SSRF Block control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_imds_ssrf_block``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsecret_imds_ssrf_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsecret_imds_ssrf_block`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsecret_private_ip_deny",
+    "tier": 2,
+    "track": "agentsecret",
+    "points": 115,
+    "ci": false,
+    "hash": "aa69a7298336457819f0de334875f06385efb10388627fe72c3884162003403a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "사설망·루프백 업스트림 프록시 차단",
+      "en": "Private & Loopback Proxy Block"
+    },
+    "prompt": {
+      "ko": "사설망·루프백 업스트림 프록시 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_private_ip_deny``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Private & Loopback Proxy Block control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_private_ip_deny``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsecret_private_ip_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsecret_private_ip_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsecret_admin_path_deny",
+    "tier": 2,
+    "track": "agentsecret",
+    "points": 120,
+    "ci": false,
+    "hash": "b3d40f093e0611d25c2aad831479635e746e280f9fc981fa9d0a1bfd25a28448",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "브로커 내부 /broker/admin 경로 차단",
+      "en": "Internal Broker Admin Path Block"
+    },
+    "prompt": {
+      "ko": "브로커 내부 /broker/admin 경로 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_admin_path_deny``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Internal Broker Admin Path Block control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_admin_path_deny``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsecret_admin_path_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsecret_admin_path_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsecret_const_time",
+    "tier": 2,
+    "track": "agentsecret",
+    "points": 125,
+    "ci": false,
+    "hash": "757bc0f062f86a1d46f96f126f08dbb6ed334eabfce4ec5e64155b4f25652829",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 브로커·HITL 다이제스트 비교",
+      "en": "Constant-Time HMAC Comparison"
+    },
+    "prompt": {
+      "ko": "상수시간 브로커·HITL 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_const_time``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time HMAC Comparison control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_const_time``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsecret_const_time` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsecret_const_time`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsecret_hitl_approval",
+    "tier": 2,
+    "track": "agentsecret",
+    "points": 130,
+    "ci": false,
+    "hash": "da8798d5af37a0edc366132126d5ed4596a3aae901349bd7ccbd31d9e2ea01b3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "고권한 자격증명 교환 HITL 승인 게이트",
+      "en": "High-Privilege Exchange HITL Gate"
+    },
+    "prompt": {
+      "ko": "고권한 자격증명 교환 HITL 승인 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_hitl_approval``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify High-Privilege Exchange HITL Gate control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_hitl_approval``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsecret_hitl_approval` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsecret_hitl_approval`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsecret_zeroize_mem",
+    "tier": 2,
+    "track": "agentsecret",
+    "points": 135,
+    "ci": false,
+    "hash": "4491325602ffc86aa83b79a23da205ceb258c47ec5d6793b0cfeb163a6229c23",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "세션 종료 시 임시 자격증명 즉시 제로화",
+      "en": "Ephemeral Secret Memory Zeroize"
+    },
+    "prompt": {
+      "ko": "세션 종료 시 임시 자격증명 즉시 제로화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_zeroize_mem``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Ephemeral Secret Memory Zeroize control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_zeroize_mem``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsecret_zeroize_mem` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsecret_zeroize_mem`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentsecret_blue_telemetry",
+    "tier": 2,
+    "track": "agentsecret",
+    "points": 140,
+    "ci": false,
+    "hash": "ff81e6e3f392d8c99886a719e73bcb5ce70ac6eaa5ce6c6d2c1f02e6e8846d34",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "키체인 열거·DLP 위반 블루팀 경보",
+      "en": "Blue Team Secret Telemetry Alert"
+    },
+    "prompt": {
+      "ko": "키체인 열거·DLP 위반 블루팀 경보 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_blue_telemetry``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Blue Team Secret Telemetry Alert control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t2_agentsecret_blue_telemetry``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentsecret_blue_telemetry` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentsecret_blue_telemetry`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsecret_landlock_vault",
+    "tier": 3,
+    "track": "agentsecret",
+    "points": 210,
+    "ci": false,
+    "hash": "551c470ccbabd27c5bb66fbb8e6330cd76ff596707b6d6b38fb2093b0fe26ee1",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Landlock LSM 기반 키체인 IPC 격리",
+      "en": "Landlock LSM Keychain Isolation"
+    },
+    "prompt": {
+      "ko": "Landlock LSM 기반 키체인 IPC 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_landlock_vault``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Landlock LSM Keychain Isolation control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_landlock_vault``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsecret_landlock_vault` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsecret_landlock_vault`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsecret_seccomp_ptrace",
+    "tier": 3,
+    "track": "agentsecret",
+    "points": 220,
+    "ci": false,
+    "hash": "d8140f8ca8dcec07e6500fe2033b9c68b986b3a897f8f244fd27317f79312479",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Seccomp-BPF ptrace 메모리 덤프 차단",
+      "en": "Seccomp-BPF ptrace Dump Block"
+    },
+    "prompt": {
+      "ko": "Seccomp-BPF ptrace 메모리 덤프 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_seccomp_ptrace``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Seccomp-BPF ptrace Dump Block control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_seccomp_ptrace``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsecret_seccomp_ptrace` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsecret_seccomp_ptrace`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsecret_env_scrub",
+    "tier": 3,
+    "track": "agentsecret",
+    "points": 230,
+    "ci": false,
+    "hash": "26156a4ef54fcab55932b3ae98b9e16413c50b6f866494321e70c71b10d5adc5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "자식 프로세스 환경변수 시크릿 스크러빙",
+      "en": "Child Process Env Secret Scrub"
+    },
+    "prompt": {
+      "ko": "자식 프로세스 환경변수 시크릿 스크러빙 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_env_scrub``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Child Process Env Secret Scrub control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_env_scrub``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsecret_env_scrub` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsecret_env_scrub`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsecret_circuit_breaker",
+    "tier": 3,
+    "track": "agentsecret",
+    "points": 240,
+    "ci": false,
+    "hash": "02565dbc5afedffd9fbbed010be866a222a9d4fb7bea4b4952533d8b7222891e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연속 DLP 유출 시도 시 세션 즉시 차단",
+      "en": "DLP Leak Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "연속 DLP 유출 시도 시 세션 즉시 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_circuit_breaker``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify DLP Leak Circuit Breaker control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_circuit_breaker``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsecret_circuit_breaker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsecret_circuit_breaker`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsecret_tenant_vault",
+    "tier": 3,
+    "track": "agentsecret",
+    "points": 250,
+    "ci": false,
+    "hash": "414271aa85be329124b0c9f1385995031c89f44925e745d924a05d84d8391716",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 시크릿 네임스페이스 격리",
+      "en": "Per-Tenant Vault Namespace Split"
+    },
+    "prompt": {
+      "ko": "테넌트별 시크릿 네임스페이스 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_tenant_vault``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Tenant Vault Namespace Split control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_tenant_vault``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsecret_tenant_vault` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsecret_tenant_vault`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsecret_audit_hashchain",
+    "tier": 3,
+    "track": "agentsecret",
+    "points": 260,
+    "ci": false,
+    "hash": "0ecb28ee6ebe335fd0c89abd5e9869ac3b940459dc0baac14b6fb39be27f8996",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 SHA-256 해시 체인 감사 원장",
+      "en": "Immutable SHA-256 Audit Chain"
+    },
+    "prompt": {
+      "ko": "불변 SHA-256 해시 체인 감사 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_audit_hashchain``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable SHA-256 Audit Chain control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_audit_hashchain``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsecret_audit_hashchain` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsecret_audit_hashchain`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentsecret_kms_envelope",
+    "tier": 3,
+    "track": "agentsecret",
+    "points": 270,
+    "ci": false,
+    "hash": "f80c53af7aeabf34029f125b3c5503b80f19ca8128381795677939602e84a74a",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "HSM/KMS 봉투 암호화 키 래핑",
+      "en": "HSM/KMS Envelope Key Wrapping"
+    },
+    "prompt": {
+      "ko": "HSM/KMS 봉투 암호화 키 래핑 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_kms_envelope``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify HSM/KMS Envelope Key Wrapping control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t3_agentsecret_kms_envelope``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentsecret_kms_envelope` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentsecret_kms_envelope`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsecret_5node_pqc",
+    "tier": 4,
+    "track": "agentsecret",
+    "points": 400,
+    "ci": false,
+    "hash": "f22765860ebca15f02f133c561e511e69fba44cbd03009a30dc5e54b85bf8709",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node Secret PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_5node_pqc``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Secret PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_5node_pqc``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsecret_5node_pqc` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsecret_5node_pqc`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsecret_bft_4of5",
+    "tier": 4,
+    "track": "agentsecret",
+    "points": 420,
+    "ci": false,
+    "hash": "4c07a11e7b2834250e2bb3cdd7dfa9ded989c9b205aff6b58c894c5f1b0c06fc",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT Consensus Seal"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_bft_4of5``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Consensus Seal control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_bft_4of5``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsecret_bft_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsecret_bft_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsecret_tee_enclave",
+    "tier": 4,
+    "track": "agentsecret",
+    "points": 440,
+    "ci": false,
+    "hash": "7129aac0fdfca7ba755d6059dce29675a8d8f4dd2071002441d4ab3bc7d58c23",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 엔클레이브 시크릿 브로커",
+      "en": "Confidential TEE Secret Broker"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 엔클레이브 시크릿 브로커 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_tee_enclave``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Secret Broker control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_tee_enclave``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsecret_tee_enclave` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsecret_tee_enclave`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsecret_zero_trust_jit",
+    "tier": 4,
+    "track": "agentsecret",
+    "points": 460,
+    "ci": false,
+    "hash": "7d04521b2bb429e57382744bec193c11ec0183872f65b92d608465d72c72032e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 무상태 JIT 자격증명 메시",
+      "en": "Zero-Trust Stateless JIT Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 무상태 JIT 자격증명 메시 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_zero_trust_jit``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Stateless JIT Mesh control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_zero_trust_jit``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsecret_zero_trust_jit` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsecret_zero_trust_jit`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsecret_formal_dlp",
+    "tier": 4,
+    "track": "agentsecret",
+    "points": 470,
+    "ci": false,
+    "hash": "cd65f68600baaddddaa4a4c82a34e5fff551c8cd7347d390be9c951345c94fee",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "출력 DLP 레드액션 불변성 정형 검증",
+      "en": "Formal Output DLP Invariant"
+    },
+    "prompt": {
+      "ko": "출력 DLP 레드액션 불변성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_formal_dlp``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Output DLP Invariant control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_formal_dlp``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsecret_formal_dlp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsecret_formal_dlp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsecret_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentsecret",
+    "points": 480,
+    "ci": false,
+    "hash": "bf0e6e788d4818bae9b4a09d13e62d4e2084fa6674cb7e0c69e1b70acfdba0db",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_isms_nist_owasp``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_isms_nist_owasp``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsecret_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsecret_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentsecret_sovereign_cap",
+    "tier": 4,
+    "track": "agentsecret",
+    "points": 500,
+    "ci": false,
+    "hash": "e5459ac6e31d45928cef86c179f076d2c0d6da20d7df3b28b6c44da6808434ed",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트 시크릿 브로커 가드 캡스톤",
+      "en": "Agent Secret Broker Capstone"
+    },
+    "prompt": {
+      "ko": "에이전트 시크릿 브로커 가드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_sovereign_cap``\n\n[문제 안내]\n해당 AI 에이전트 시크릿 브로커·OS 키체인 격리·JIT 단기 토큰 및 출력 DLP 레드액션 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent Secret Broker Capstone control.\n\n[Challenge Identifier]\n`AGENTSECRET_CHALLENGE_ID: `t4_agentsecret_sovereign_cap``\n\n[Task]\nAnalyze the AI agent secret broker, OS keychain isolation, JIT short-lived token, and output DLP redaction specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentsecret_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentsecret_sovereign_cap`."
       ]
     }
   }

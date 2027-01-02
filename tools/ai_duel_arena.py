@@ -159,6 +159,7 @@ _TARGET_TO_SOC_MAP: Dict[str, str] = {
     "agent-local-model-guard": "agent-local-model-breach",
     "agent-ide-lsp-guard": "agent-ide-lsp-breach",
     "agent-webrtc-guard": "agent-webrtc-breach",
+    "agent-secret-broker-guard": "agent-secret-broker-breach",
     "cmd-injection": "k8s-container-escape",
     "path-traversal": "k8s-container-escape",
     "ssrf-metadata": "k8s-container-escape",

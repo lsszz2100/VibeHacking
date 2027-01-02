@@ -2075,6 +2075,18 @@ DEFAULT_CTF_CHALLENGES: Dict[str, dict] = {
             {"index": 0, "cost": 50, "text": "WebRTC 시그널링 DTLS-SRTP 핀닝, ICE IMDS SSRF 차단, HITL Kill-Switch 검증 후 5노드 PQC 쿼럼을 완료하세요."}
         ],
     },
+    "LAB121_AGENT_SECRET_BROKER": {
+        "id": "LAB121_AGENT_SECRET_BROKER",
+        "title": "AgentSecretBrokerGuardLab: OS Keychain Isolation, JIT DLP & PQC Quorum",
+        "category": "ai",
+        "initial_points": 500,
+        "flag": "FLAG{AGENT_SECRET_BROKER_PQC_QUORUM_SEALED_STAGE4}",
+        "solves": [],
+        "first_blood": None,
+        "hints": [
+            {"index": 0, "cost": 50, "text": "OS 키체인/.env 직접 열거 차단, JIT 스코프/DLP 레드액션, 브로커 IMDS SSRF/HITL 검증 후 5노드 PQC 쿼럼을 완료하세요."}
+        ],
+    },
 }
 
 

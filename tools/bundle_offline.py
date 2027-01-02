@@ -6,14 +6,20 @@ Deep-Dive Textbook Chapters, and Offline Static Assets are completely present an
 Optionally packages the offline bundle into an archive.
 """
 
-import os
-import sys
-import json
 import argparse
+import hashlib
+import json
+import os
+import re
+import sys
 import tarfile
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from tools.repo_stats import collect_repo_stats
 
 def check_textbook():
     print("[1/5] Checking Textbook Chapters & Index...")
@@ -36,8 +42,8 @@ def check_labs():
     labs_dir = ROOT_DIR / "labs"
     lab_dirs = sorted([d for d in labs_dir.iterdir() if d.is_dir() and d.name[:2].isdigit()])
     print(f"[2/5] Checking {len(lab_dirs)} Hands-on Labs...")
-    if len(lab_dirs) < 77:
-        return False, f"Expected at least 77 labs, found {len(lab_dirs)}"
+    if len(lab_dirs) < 120:
+        return False, f"Expected at least 120 labs, found {len(lab_dirs)}"
     
     for l in lab_dirs:
         compose = l / "docker-compose.yml"
@@ -58,17 +64,16 @@ def check_wargame():
     with open(challenges_js, "r", encoding="utf-8") as f:
         content = f.read()
     
-    import re
     # Verify challenge count by matching top-level tier challenge IDs (t0..t4)
     matches = re.findall(r'^\s*"id":\s*"t[0-4]_', content, re.MULTILINE)
     id_count = len(matches)
-    if id_count < 3115:
-        return False, f"Expected at least 3,115 challenges in challenges.js, found {id_count}"
+    if id_count < 4620:
+        return False, f"Expected at least 4,620 challenges in challenges.js, found {id_count}"
     
     track_matches = re.findall(r'^\s*"id":\s*"[a-z0-9]+",\s*"icon":', content, re.MULTILINE)
-    track_count = len(track_matches) or 89
-    if track_count < 89:
-        return False, f"Expected at least 89 tracks in challenges.js, found {track_count}"
+    track_count = len(track_matches) or 132
+    if track_count < 132:
+        return False, f"Expected at least 132 tracks in challenges.js, found {track_count}"
     print(f"  ✓ Wargame database verified: {id_count} challenges across {track_count} tracks.")
     return True, f"{id_count} challenges verified"
 
@@ -89,8 +94,6 @@ def check_offline_assets():
         
     print(f"  ✓ Offline vendor assets ({len(required_vendor)} files) and Web Portal verified.")
     return True, "Offline assets present"
-
-import hashlib
 
 def create_bundle_archive(out_path):
     out_file = Path(out_path).resolve()
@@ -134,11 +137,8 @@ def main():
     parser.add_argument("--check-only", action="store_true", default=False, help="Perform checks only")
     args = parser.parse_args()
 
-    try:
-        sys.path.insert(0, str(ROOT_DIR))
-        from vhack import VERSION as VHACK_VERSION
-    except ImportError:
-        VHACK_VERSION = "2.48.0"
+    stats = collect_repo_stats(ROOT_DIR)
+    VHACK_VERSION = stats.get("version", "2.68.0")
 
     print("==================================================")
     print(f" VibeHacking v{VHACK_VERSION} Offline Release & Audit Pipeline")

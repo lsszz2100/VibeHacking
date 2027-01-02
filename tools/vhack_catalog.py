@@ -1071,6 +1071,14 @@ LABS: dict[str, dict] = {
         "difficulty": "★★★★★",
         "related": [11, 69, 105, 108, 117, 119],
     },
+    "121": {
+        "name": "에이전트 시크릿 브로커 · OS 키체인 격리 · JIT 자격증명 & DLP 방어 랩",
+        "dir":  "121_agent_secret_broker_guard_lab",
+        "desc": "AgentSecretBrokerGuardLab: OS 키체인/.env/SSH 키 직접 읽기 차단 · JIT 단기 토큰 스코프/DLP 레드액션 · 브로커 IMDS SSRF 차단 & HITL · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & 시크릿 브로커 가드: http://localhost:8221",
+        "difficulty": "★★★★★",
+        "related": [11, 69, 91, 104, 105, 120],
+    },
 }
 
 LABS_METADATA = LABS
