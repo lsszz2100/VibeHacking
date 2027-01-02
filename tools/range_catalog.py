@@ -603,6 +603,19 @@ RANGE_SCENARIOS: Dict[str, RangeScenario] = {
             RangeHop(4, "SECRET-PQC-QUORUM", "121", "secret-5node-pqc", "10.133.4.0/24", "10.133.4.40", None, "5-Node Secret Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 시크릿 브로커 감사 원장 쿼럼 봉인"),
         ],
     ),
+    "agent-clipboard-filedrop": RangeScenario(
+        id="agent-clipboard-filedrop",
+        title="에이전트 클립보드 · 파일 드롭 경계 · EXIF 메타데이터 IPI 킬체인",
+        difficulty="Expert",
+        description="클립보드 text/plain 살균부터 파일 드롭 심볼릭 링크/경로 순회 차단, EXIF 메타데이터 제거·HITL, 5노드 PQC 감사 원장까지 검증합니다.",
+        jumpbox_port=18045,
+        hops=[
+            RangeHop(1, "CLIPBOARD-SANITIZE", "122", "clip-mime-gate", "10.134.1.0/24", "10.134.1.10", 18045, "PlainText+TTL60+HMAC", "T1115", "text/html 숨겨진 IPI 차단 및 text/plain + 60초 TTL + HMAC/JTI 검증"),
+            RangeHop(2, "FILEDROP-CONFINEMENT", "122", "drop-symlink-gate", "10.134.2.0/24", "10.134.2.20", None, "NoSymlink+Magic+10MB", "T1083", "심볼릭 링크·../../ 경로 순회 차단 및 매직 바이트 + 10MB 크기 검증"),
+            RangeHop(3, "EXIF-HITL-GATE", "122", "meta-hitl-gate", "10.134.3.0/24", "10.134.3.30", None, "StripEXIF+HITL", "T1027", "EXIF/XMP 메타데이터 IPI 제거 및 HITL HMAC 승인 게이트 검증"),
+            RangeHop(4, "BOUNDARY-PQC-QUORUM", "122", "boundary-5node-pqc", "10.134.4.0/24", "10.134.4.40", None, "5-Node Boundary Seal", "T1565", "X25519_MLKEM768 + ML-DSA-87 5노드 경계 감사 원장 쿼럼 봉인"),
+        ],
+    ),
 }
 
 

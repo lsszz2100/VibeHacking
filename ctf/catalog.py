@@ -2087,6 +2087,18 @@ DEFAULT_CTF_CHALLENGES: Dict[str, dict] = {
             {"index": 0, "cost": 50, "text": "OS 키체인/.env 직접 열거 차단, JIT 스코프/DLP 레드액션, 브로커 IMDS SSRF/HITL 검증 후 5노드 PQC 쿼럼을 완료하세요."}
         ],
     },
+    "LAB122_AGENT_CLIPBOARD_FILEDROP": {
+        "id": "LAB122_AGENT_CLIPBOARD_FILEDROP",
+        "title": "AgentClipboardFileDropGuardLab: Clipboard IPI, Symlink Drop & PQC Quorum",
+        "category": "ai",
+        "initial_points": 500,
+        "flag": "FLAG{AGENT_CLIPBOARD_FILEDROP_PQC_SEALED_STAGE4}",
+        "solves": [],
+        "first_blood": None,
+        "hints": [
+            {"index": 0, "cost": 50, "text": "클립보드 text/plain 살균, 파일 드롭 심볼릭 링크/경로 순회 차단, EXIF 메타데이터 제거 및 HITL 검증 후 5노드 PQC 쿼럼을 완료하세요."}
+        ],
+    },
 }
 
 

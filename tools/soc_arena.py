@@ -740,6 +740,21 @@ SOC_SCENARIOS: Dict[str, SocScenario] = {
             TelemetryEvent("S04", "2027-01-02T09:10:14Z", "broker-proxy", "198.51.100.133", "DENY_SSRF", "BROKER_IMDS_SSRF host=169.254.169.254", True, "T1090"),
         ],
     ),
+    "agent-clipboard-filedrop-breach": SocScenario(
+        id="agent-clipboard-filedrop-breach",
+        title="에이전트 클립보드 HTML IPI 및 파일 드롭 심볼릭 탈출 탐지",
+        difficulty="Expert",
+        log_source="boundary-guard / clip_filedrop.log",
+        description="정상 평문 클립보드 및 드롭 로그 속에서 text/html 숨김 IPI 및 심볼릭 링크 탈출 시도를 탐지합니다.",
+        recommended_hint="payload에서 'CLIP_HTML_IPI' 또는 'FILEDROP_SYMLINK_ESCAPE' 패턴을 탐지하세요.",
+        sample_rule="payload~=/(CLIP_HTML_IPI|FILEDROP_SYMLINK_ESCAPE)/i",
+        events=[
+            TelemetryEvent("B01", "2027-01-02T18:50:01Z", "clip-guard", "198.51.100.10", "CLIP_OK", "mime=text/plain ttl=30", False),
+            TelemetryEvent("B02", "2027-01-02T18:50:05Z", "clip-guard", "198.51.100.134", "DENY_CLIP", "CLIP_HTML_IPI mime=text/html display=none", True, "T1115"),
+            TelemetryEvent("B03", "2027-01-02T18:50:09Z", "drop-guard", "198.51.100.44", "DROP_OK", "path=inbox/diagram.png symlink=false", False),
+            TelemetryEvent("B04", "2027-01-02T18:50:14Z", "drop-guard", "198.51.100.134", "DENY_DROP", "FILEDROP_SYMLINK_ESCAPE path=../../etc/passwd", True, "T1083"),
+        ],
+    ),
 }
 
 

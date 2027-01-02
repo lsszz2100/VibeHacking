@@ -2137,4 +2137,21 @@ LAB_CATALOG: Dict[str, Dict[str, Any]] = {
             }
         ]
     },
+    "122": {
+        "title": "122 AgentClipboardFileDropGuardLab Agent Clipboard & File-Drop Boundary Guard Lab",
+        "category": "Agentic Host-Sandbox Boundary Security",
+        "findings": [
+            {
+                "vuln_id": "VIBE-2027-12201",
+                "name": "Clipboard Rich-HTML IPI, Symlink File-Drop Escape & Unstripped EXIF Metadata Injection",
+                "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                "mitre_id": "T1115",
+                "mitre_technique": "Clipboard Data & Path Traversal: Hidden MIME IPI & Symlink Boundary Escape",
+                "mitre_tactic": "Execution / Collection / Exfiltration",
+                "impact": "Malicious text/html clipboard payloads or symlinked file drops with embedded EXIF prompt injections escape sandbox confinement and hijack autonomous agent execution.",
+                "affected_component": "AgentClipboardFileDropGuardLab Guard (Port 8222)",
+                "remediation": "Enforce text/plain clipboard sanitization with 60s TTL and HMAC/JTI replay guards, block symlinks/path traversal with magic-byte and 10MB checks, strip EXIF/XMP metadata with HITL approval, and attest via 5-node PQC quorum."
+            }
+        ]
+    },
 }

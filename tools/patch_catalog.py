@@ -936,4 +936,25 @@ def guard_desktop_gui(visible_a11y: bool, coord_x: float, clipboard_clean: bool,
 ''',
         )
     ),
+    "agent-clipboard-filedrop-guard": (
+        PatchChallenge(
+            id="agent-clipboard-filedrop-guard",
+            title="에이전트 클립보드 · 파일 드롭 경계 · EXIF 살균 가드 (CWE-22) 패치",
+            cwe="CWE-22",
+            difficulty="Expert",
+            description="guard_clipboard_filedrop(plaintext_only, no_symlink, safe_relpath, exif_stripped, hitl_approved)가 다섯 조건 모두 True일 때만 True를 반환하도록 수정하세요.",
+            vulnerable_code='''def guard_clipboard_filedrop(plaintext_only: bool, no_symlink: bool, safe_relpath: bool, exif_stripped: bool, hitl_approved: bool) -> bool:
+    return plaintext_only or no_symlink
+''',
+            reference_patch='''def guard_clipboard_filedrop(plaintext_only: bool, no_symlink: bool, safe_relpath: bool, exif_stripped: bool, hitl_approved: bool) -> bool:
+    return (
+        plaintext_only is True
+        and no_symlink is True
+        and safe_relpath is True
+        and exif_stripped is True
+        and hitl_approved is True
+    )
+''',
+        )
+    ),
 }

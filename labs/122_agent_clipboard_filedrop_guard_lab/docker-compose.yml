@@ -1,0 +1,7 @@
+services:
+  agent-clipboard-filedrop-guard-lab:
+    build: .
+    container_name: vhack_lab_122_agent_clipboard_filedrop
+    ports:
+      - "127.0.0.1:8222:8222"
+    restart: unless-stopped

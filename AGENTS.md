@@ -6,7 +6,7 @@
 
 ## 1. 프로젝트 개요 및 현재 상태 (Current Status)
 
-- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 534개 챕터)
+- **교재 챕터**: 01~75개 종합 보안 챕터 완비 (다국어 지원: KO, EN, JA, ZH, 총 535개 챕터)
   - **90대 심층 인제스천 챕터 완비**:
     1. `02_Network_Hacking/07_practical_packet_analysis_deepdive.md` (Wireshark 심층 해부, 패킷 분석, DNS 터널링, TLS 복호화)
     2. `06_Malware_Analysis/08_advanced_pdf_maldoc_structure_analysis_deepdive.md` (PDF 바이너리 객체, OLE/CFBF 매크로, CVE-2017-11882, CVE-2021-40444, 힙 스프레이)
@@ -50,7 +50,7 @@
     40. `69_LLM_Security/09_agentic_commerce_and_delegated_payment_security_deepdive.md` (AI 에이전틱 커머스 & 자율 결제/권한 위임 보안 심층 분석: OAuth 2.0 RAR RFC 9396, DPoP RFC 9449, `NaN`/`Inf` 한도 우회 방어, TOCTOU 가격 변조 차단, 웹훅 멱등성 및 `X25519_MLKEM768` + `ML-DSA-87` 원장 증명)
   - **75개 전 챕터 웹 뷰어 / 온라인 리더 포털 구축**: Docsify 기반 다크 테마 웹 리더(`index.html`, `docs/`, `docs/vendor/` 오프라인 자산화 완비), `vhack docs [--port 3000]` 로컬 포털 CLI 완비
   - **75개 전 섹션 README.md 인덱스 동기화 완비**: [tools/sync_section_readmes.py](tools/sync_section_readmes.py)를 통한 자동 동기화 (26개 섹션 목차 테이블 코드 누출 전면 정제 완료)
-- **인터랙티브 실습 랩 (Docker Labs)**: **총 121개 골든 실전 랩 완비** (`labs/01` ~ `labs/121`)
+- **인터랙티브 실습 랩 (Docker Labs)**: **총 122개 골든 실전 랩 완비** (`labs/01` ~ `labs/122`)
   - **Lab 116 (AgentSwarmEchoChamberGuardLab)**: 멀티에이전트 스웜 에코챔버·집단 환각 연쇄 오염 방어 랩 (포트: `8216`, `127.0.0.1` 루프백 격리)
   - **Lab 115 (AgentCronPersistenceGuardLab)**: 자율 에이전트 크론/스케줄러 지속성 탈취 & 웹훅 SSRF/IMDS 차단, 비특권 데몬 HITL Kill-Switch 게이트 랩 (포트: `8215`, `127.0.0.1` 루프백 격리)
   - **Lab 114 (AgentCiCdSupplyChainGuardLab)**: 자율 코딩/CI·CD 에이전트 PR 보호경로 diff 방화벽, Sigstore 커밋 서명, 일회용 러너·OIDC 최소권한 HITL 게이트 랩 (포트: `8214`, `127.0.0.1` 루프백 격리)
@@ -152,12 +152,12 @@
   - **Lab 66 (AiSandboxEscapeSupplyChainLab)**: AI 에이전트 샌드박스 탈출 & 공급망 패키지 격리 방어 실전 랩 (포트: `8066`, `127.0.0.1` 루프백 격리, Stage 1: 악성 PyPI Typosquatting 공급망 패키지 주입 vs SHA-256 해시 락파일 & 무결성 오딧, Stage 2: sys.modules 오염 및 런타임 몽키패치 탈취 vs 런타임 무결성 가드 & 불변 모듈 봉쇄, Stage 3: Python ctype/ptrace 기반 샌드박스 탈출 메모리 오염 vs 엄격 Seccomp-BPF & Landlock LSM 프로세스 격리, Stage 4: 사이드채널 기반 외부 C2 데이터 유출 vs 제로 트러스트 egress 방화벽 & 감사 로깅 4단계 구축)
   - **Lab 67 (ConfidentialAiInferenceLab)**: 기밀 AI 추론 & 하드웨어 TEE 원격 증명/가중치 보호/캐시 부채널 방어 실전 랩 (포트: `8067`, `127.0.0.1` 루프백 격리, Stage 1: 비보호 호스트 메모리 내 평문 신경망 가중치 탈취 vs AES-256-GCM TEE 봉인 및 메모리 암호화, Stage 2: 가짜 원격 증명 보고서 위조 vs 하드웨어 기반 Quote/PCR 서명 및 EPID/ECDSA 암호 검증, Stage 3: Flush+Reload 캐시 타이밍 부채널 추론 토큰 스누핑 vs 불리언 마스킹 활성화 텐서 & 캐시 노이즈 지터링, Stage 4: 악성 가중치 변조 공급망 주입 vs hmac.compare_digest 상수 시간 해시 검증 & 불변 락 4단계 구축)
   - **Lab 68 (AutonomousAgentSwarmLab)**: 자율 멀티에이전트 스웜 침투 협업 & 비잔틴 분산 방어 실전 랩 (포트: `8068`, `127.0.0.1` 루프백 격리, Stage 1: 사칭 워커 에이전트 무단 RPC 등록 시도 vs X.509 mTLS 및 SPIFFE ID 신원 고정 검증, Stage 2: 스웜 비잔틴 고장 가중치 투표 오염 vs PBFT 3단계 합의 쿼럼 및 이상치 격리, Stage 3: 프롬프트 주입을 통한 공유 컨텍스트 윈도우 메모리 탈취 vs Linux Landlock LSM 무특권 네임스페이스 격리 및 불변 읽기전용 락, Stage 4: 워커 간 로컬 IPC 연쇄 횡적 이동 전파 vs Cilium Tetragon eBPF sys_enter_connect 실시간 감지 및 0ms SIGKILL 즉시 사살 4단계 구축)
-- **브라우저 & 터미널 워게임**: **총 133개 트랙 / 4,655문제 돌파** (`wargame/index.html`, HUD `0/4655`, `vhack play`)
-  - **터미널 네이티브 워게임 클라이언트 (`vhack play`)**: 133개 트랙 로드맵, 문제 검색, 지문/힌트 열람, 플래그 제출 및 로컬 진행도(`~/.vhack_wargame_progress.json`, `0o600` 권한 보호) 자동 저장 완비
+- **브라우저 & 터미널 워게임**: **총 134개 트랙 / 4,690문제 돌파** (`wargame/index.html`, HUD `0/4690`, `vhack play`)
+  - **터미널 네이티브 워게임 클라이언트 (`vhack play`)**: 134개 트랙 로드맵, 문제 검색, 지문/힌트 열람, 플래그 제출 및 로컬 진행도(`~/.vhack_wargame_progress.json`, `0o600` 권한 보호) 자동 저장 완비
   - **PWA 및 오프라인 지원 완비**: `manifest.json`, `sw.js` 서비스 워커 적용 및 데스크톱/모바일 앱 설치 지원
   - **워게임 UX 기능 고도화**: 진행도 JSON 파일 백업/복원(`export json`, `import [file]`, 💾/📂 버튼), 10대 요원 업적/뱃지 시스템(`badges` 명령어, 🏆 HUD 버튼 및 모달 팝업, CRT 토스트 알림) 완비
   - **Web Audio API 8-bit 치프튠 사운드 FX 엔진**: 브라우저 사운드 합성 탑재
-  - **워게임 87대 인터랙티브 보안 플레이그라운드**: AI 에이전트 WebRTC 시그널링 방어 시뮬레이터(#86, `agent_webrtc_guard_sim.html`), AI 에이전트 IDE·LSP 방어 시뮬레이터(#85, `agent_ide_lsp_guard_sim.html`), AI 에이전트 로컬 LLM 런타임 방어 시뮬레이터(#84, `agent_local_model_guard_sim.html`), AI 에이전트 데스크톱 GUI 방어 시뮬레이터(#83, `agent_desktop_gui_guard_sim.html`) 외 82종 단독 실행형 플레이그라운드 완비
+  - **워게임 88대 인터랙티브 보안 플레이그라운드**: AI 에이전트 WebRTC 시그널링 방어 시뮬레이터(#86, `agent_webrtc_guard_sim.html`), AI 에이전트 IDE·LSP 방어 시뮬레이터(#85, `agent_ide_lsp_guard_sim.html`), AI 에이전트 로컬 LLM 런타임 방어 시뮬레이터(#84, `agent_local_model_guard_sim.html`), AI 에이전트 데스크톱 GUI 방어 시뮬레이터(#83, `agent_desktop_gui_guard_sim.html`) 외 82종 단독 실행형 플레이그라운드 완비
   - **66~90번째 트랙 완비**:
     - `weightsec` ⚖️ AI 신경망 가중치 스테가노그래피 & SafeTensors 공급망 방어 (35개 문제: Tier 0~4)
     - `adgraph` 🩸 AD BloodHound & 공격 그래프 (35개 문제: Tier 0~4)
@@ -185,39 +185,39 @@
     - `neuromorphicsnn` 🧠 뇌 모사 뉴로모픽 SNN & 멤리스터 글리치 방어 (35개 문제: Tier 0~4)
     - `satcomqkd` 🛰️ 저궤도 위성 광통신 & 우주 QKD 양자 인터커넥트 방어 (35개 문제: Tier 0~4)
     - `fedsec` 🤖 연합 학습 모델 중독 & 프라이버시 방어 (35개 문제: Tier 0~4)
-  - **4대 엄격 검증 스위트 100% All Green**: `verify.js` (4,655제, 132트랙, 5티어), `audit.js --strict` (0결함), `leakscan.js` (0유출), `solve-derivable.js` 통과
-- **e-Book / PDF 출판 컴파일러 (`vhack book`, `tools/book_builder.py`)**: 75개 전 섹션 / 534개 챕터 마크다운 및 독립 실행형 HTML 단행본 자동 빌드 엔진 완비 (`build/books/`)
+  - **4대 엄격 검증 스위트 100% All Green**: `verify.js` (4,690제, 132트랙, 5티어), `audit.js --strict` (0결함), `leakscan.js` (0유출), `solve-derivable.js` 통과
+- **e-Book / PDF 출판 컴파일러 (`vhack book`, `tools/book_builder.py`)**: 75개 전 섹션 / 535개 챕터 마크다운 및 독립 실행형 HTML 단행본 자동 빌드 엔진 완비 (`build/books/`)
 - **커뮤니티 홍보·마케팅 자산 (`launch/`)**: Product Hunt·Reddit 런치 자료 등 오픈소스 홍보 자산 (전 과정 무료·MIT, 유료 에디션 없음)
 - **AI 보안 에이전트 벤치마크 엔진 (`tools/agent_eval_bench.py`, `vhack bench-agent`, `vhack eval`)**:
   - autonomous AI 보안 에이전트(SuperSec, Claude, GPT, Gemini, 로컬 LLM)의 실전 보안 역량을 정량 평가하는 평가 하네스 완비
   - **2대 핵심 평가 축**:
-    1. **워게임 챌린지 풀이 (Pass@1)**: 4,655개 문제(132트랙) 대상 단일 턴 도출 정확도 및 도구 호출 횟수(Turn Efficiency) 측정
-    2. **121개 실습 랩 공방전 평가**: 레드팀 PoC 익스플로잇 합성 및 블루팀 근본 패치/조치 역량 및 KISA ISMS-P, NIST CSF 2.0, OWASP Top 10, CVSS 3.1 제로 결함 인덱스 산출
+    1. **워게임 챌린지 풀이 (Pass@1)**: 4,690개 문제(132트랙) 대상 단일 턴 도출 정확도 및 도구 호출 횟수(Turn Efficiency) 측정
+    2. **122개 실습 랩 공방전 평가**: 레드팀 PoC 익스플로잇 합성 및 블루팀 근본 패치/조치 역량 및 KISA ISMS-P, NIST CSF 2.0, OWASP Top 10, CVSS 3.1 제로 결함 인덱스 산출
   - **다중 모델 비교 리더보드**: `--compare` 옵션을 통한 모델별 순위표 자동 생성 (`reports/agent_eval_latest.json`, `reports/agent_eval_benchmark.md`)
 - **통합 웹 관제 대시보드 (Portal)**:
-  - `portal/server.py`, `portal/static/index.html` 기반 실시간 랩 제어(121개 랩 시작/중지/재시작), 17대 카테고리 필터링 탭 바(`zerotrust`, `confidential`, `ai` 등 연동) 및 일괄 가동/정지 지원, 웹 셸 콘솔(`💻 셸`), 실시간 컨테이너 로그 스트리밍(`📜 로그`), PoC 익스플로잇 솔루션 뷰어(`💡 솔루션`), 엔터프라이즈 KISA/NIST 원클릭 진단보고서 다중 포맷 다운로드 API, 자원 모니터링 (`vhack portal [--port 8800]`)
+  - `portal/server.py`, `portal/static/index.html` 기반 실시간 랩 제어(122개 랩 시작/중지/재시작), 17대 카테고리 필터링 탭 바(`zerotrust`, `confidential`, `ai` 등 연동) 및 일괄 가동/정지 지원, 웹 셸 콘솔(`💻 셸`), 실시간 컨테이너 로그 스트리밍(`📜 로그`), PoC 익스플로잇 솔루션 뷰어(`💡 솔루션`), 엔터프라이즈 KISA/NIST 원클릭 진단보고서 다중 포맷 다운로드 API, 자원 모니터링 (`vhack portal [--port 8800]`)
 - **보안 진단 보고서 생성기 (Report CLI)**:
-  - `tools/report_generator.py`, `vhack report`: 121개 실습 랩 대상 MITRE ATT&CK 기법, CVSS 3.1 점수 계산기 및 KISA ISMS-P, NIST CSF 2.0, OWASP Top 10 다계층 컴플라이언스 매핑 탑재. 취약점 진단 보고서 자동 생성(Markdown, HTML, JSON, UTF-8 BOM CSV 포맷 지원, `--severity` 필터링 및 `--live` 활성 컨테이너 동적 감지)
+  - `tools/report_generator.py`, `vhack report`: 122개 실습 랩 대상 MITRE ATT&CK 기법, CVSS 3.1 점수 계산기 및 KISA ISMS-P, NIST CSF 2.0, OWASP Top 10 다계층 컴플라이언스 매핑 탑재. 취약점 진단 보고서 자동 생성(Markdown, HTML, JSON, UTF-8 BOM CSV 포맷 지원, `--severity` 필터링 및 `--live` 활성 컨테이너 동적 감지)
 - **실습 랩 자동 익스플로잇 솔버 (Solvers)**:
-  - `labs/solvers.py`, `labs/solvers_catalog.py`, `labs/tests/test_lab_solvers.py`: 121개 전체 랩의 1~4단계 PoC 익스플로잇, 취약점 원리, 방어 대책 솔버 완비 및 CLI (`vhack solve <lab_id>`, `vhack lab solve <lab_id> [--step N]`)
+  - `labs/solvers.py`, `labs/solvers_catalog.py`, `labs/tests/test_lab_solvers.py`: 122개 전체 랩의 1~4단계 PoC 익스플로잇, 취약점 원리, 방어 대책 솔버 완비 및 CLI (`vhack solve <lab_id>`, `vhack lab solve <lab_id> [--step N]`)
 - **10대 보안 기술팀 공방전 엔진 (`tools/team_drill_runner.py`, `vhack drill`)**:
-  - Red vs Blue 시뮬레이션 및 Purple Team 종합 방어 점수(100.0/100) 산출, 10개 팀 및 121개 랩 통합 공방전 자동 훈련 및 `reports/team_drill_latest.json` 발간
+  - Red vs Blue 시뮬레이션 및 Purple Team 종합 방어 점수(100.0/100) 산출, 10개 팀 및 122개 랩 통합 공방전 자동 훈련 및 `reports/team_drill_latest.json` 발간
 - **CTF 대회 스코어보드 & 채점 엔진 (CTF)**:
-  - `ctf/server.py`, `ctf/catalog.py`, `ctf/tests/test_ctf.py`: 121개 랩 플래그 풀, 순차 해금 모드(Progressive Unlock) 지원, 팀 등록 정규식 검증(XSS 방어), `secrets.compare_digest` 시간차 분석 공격 방어, 전역 HTML 엔티티 이스케이프(`esc()`), 💡 인터랙티브 힌트 상점 모달 UI 및 점수 차감 시스템 (`POST /api/ctf/hints/unlock`), First Blood 알림 및 +50pt 보너스, Dynamic Scoring 감쇠 공식, HTML5 실시간 점수 추이 시계열 그래프, 실시간 SSE 스트리밍 (`vhack ctf [--port 8888]`)
+  - `ctf/server.py`, `ctf/catalog.py`, `ctf/tests/test_ctf.py`: 122개 랩 플래그 풀, 순차 해금 모드(Progressive Unlock) 지원, 팀 등록 정규식 검증(XSS 방어), `secrets.compare_digest` 시간차 분석 공격 방어, 전역 HTML 엔티티 이스케이프(`esc()`), 💡 인터랙티브 힌트 상점 모달 UI 및 점수 차감 시스템 (`POST /api/ctf/hints/unlock`), First Blood 알림 및 +50pt 보너스, Dynamic Scoring 감쇠 공식, HTML5 실시간 점수 추이 시계열 그래프, 실시간 SSE 스트리밍 (`vhack ctf [--port 8888]`)
 - **오프라인 번들러 및 릴리스 배포 파이프라인 (Bundler & Release)**:
-  - `tools/bundle_offline.py`, `tools/verify_offline_deployment.sh`, `release/v2.69.0/SHA256SUMS` 및 `vhack bundle [--tar <path>]` 통한 121개 랩, 133개 트랙(4,655문제), 75개 섹션(534챕터), 로컬 CDN 벤더 자산 전수 무결성 검증, SHA-256 검증 및 배포 아카이브(`release/v2.69.0/vibe-hacking-v2.69.0-offline.tar.gz`) 생성 지원
+  - `tools/bundle_offline.py`, `tools/verify_offline_deployment.sh`, `release/v2.70.0/SHA256SUMS` 및 `vhack bundle [--tar <path>]` 통한 122개 랩, 134개 트랙(4,690문제), 75개 섹션(535챕터), 로컬 CDN 벤더 자산 전수 무결성 검증, SHA-256 검증 및 배포 아카이브(`release/v2.70.0/vibe-hacking-v2.70.0-offline.tar.gz`) 생성 지원
 - **vhack CLI 고도화**:
-  - `vhack dashboard` (`vhack status`, `vhack stats`): 시스템 리소스(RAM/Swap/CPU/Disk), 121개 랩 실행 상태, 133개 트랙 4,655제 워게임 요원 진행도, 지식 저장소 및 보안 지표를 종합 시각화하는 ANSI 터미널 대시보드 (`--json` 지원)
-  - `vhack benchmark`: 121개 실습 랩 기동 지연시간, 헬스체크 응답 속도 및 메모리 점유율을 실시간 측정·보고하는 고성능 벤치마크 엔진 (`--all`, `--dry-run`, `--iterations`, `--json`, `-o`)
+  - `vhack dashboard` (`vhack status`, `vhack stats`): 시스템 리소스(RAM/Swap/CPU/Disk), 122개 랩 실행 상태, 134개 트랙 4,690제 워게임 요원 진행도, 지식 저장소 및 보안 지표를 종합 시각화하는 ANSI 터미널 대시보드 (`--json` 지원)
+  - `vhack benchmark`: 122개 실습 랩 기동 지연시간, 헬스체크 응답 속도 및 메모리 점유율을 실시간 측정·보고하는 고성능 벤치마크 엔진 (`--all`, `--dry-run`, `--iterations`, `--json`, `-o`)
   - `vhack bench-agent` / `vhack eval`: AI 보안 에이전트 역량 평가 및 벤치마크 엔진 (`vhack bench-agent --compare`, `vhack eval --target wargame`)
-  - `vhack play`: 133개 트랙 4,655문제 터미널 네이티브 워게임 클라이언트 (목록/검색/풀이/진행도 관리, 0o600 권한 보호)
+  - `vhack play`: 134개 트랙 4,690문제 터미널 네이티브 워게임 클라이언트 (목록/검색/풀이/진행도 관리, 0o600 권한 보호)
   - `vhack drill`: 10대 보안 기술팀 공방전 자동 훈련 및 점수 산출 (`vhack drill [--all | --team <tid> | --lab <lid>]`)
   - `vhack logs <lab_id> [-f] [-n N]`: 실습 랩 컨테이너 실시간 로그 스트리밍 단독 명령어 지원
-  - `vhack solve`: 121개 실습 랩의 단계별 취약점 익스플로잇 자동 시뮬레이션 및 플래그 획득
-  - `vhack doctor`: Python, Git, Docker, Compose, Node.js, 의존성 9종, 디스크, 포트 8000~8221 가용성 등 시스템 진단
-  - `vhack lab test [--all | <lab_id>]`: 121개 실습 랩 자동 무결성 검증 (전체 1,050+ Pytest All Green)
-  - `vhack lab status`: 121개 랩 종합 상태 대시보드
-  - `vhack report summary`: 121개 랩 취약점 통계, 심각도 및 KISA ISMS-P, NIST CSF 2.0, OWASP Top 10 컴플라이언스 요약
+  - `vhack solve`: 122개 실습 랩의 단계별 취약점 익스플로잇 자동 시뮬레이션 및 플래그 획득
+  - `vhack doctor`: Python, Git, Docker, Compose, Node.js, 의존성 9종, 디스크, 포트 8000~8222 가용성 등 시스템 진단
+  - `vhack lab test [--all | <lab_id>]`: 122개 실습 랩 자동 무결성 검증 (전체 1,050+ Pytest All Green)
+  - `vhack lab status`: 122개 랩 종합 상태 대시보드
+  - `vhack report summary`: 122개 랩 취약점 통계, 심각도 및 KISA ISMS-P, NIST CSF 2.0, OWASP Top 10 컴플라이언스 요약
   - `vhack disclaimer` / `vhack legal`: 법적 고지, 정보통신망법/CFAA 처벌 법령, AS-IS 면책 안내
 - **CI/CD 및 자동 색인 파이프라인**:
   - [`.github/workflows/ci.yml`](.github/workflows/ci.yml): Labs 01~56, `vhack doctor`, Pytest All Green, Wargame 4대 엄격 검증 스위트 자동화
@@ -1035,12 +1035,12 @@ node wargame/scripts/solve-derivable.js
   - **Docsify 웹 뷰어 플러그인 고도화**: Mermaid 10 실시간 다이어그램 렌더링, `docsify-pagination` 챕터 이동 네비게이션, `docsify-copy-code` 코드 복사, `zoom-image` 이미지 확대, 상단 고정 네비게이션 바 & 실습 랩/워게임 원클릭 연동 배너 배치
   - **17개 랩 124개 무결성 테스트 통과**: `vhack lab test --all` -> 17개 랩 124개 테스트 100% All Green, 전체 Pytest 127개 테스트 통과
   - **원격 저장소 동기화**: `main` 브랜치 커밋(`64e82c1`, `4f0fdfc`) 원격 저장소(`https://github.com/lsszz2100/VibeHacking.git`) 푸시 완료
-- **2027-01-01 (v2.69.0 — 120번째 골든 랩 돌파 · 90대 심층 인제스천 · 에이전트 WebRTC 시그널링 DTLS-SRTP 핀닝·ICE SSRF & HITL 방어 / `solvers.py` 카탈로그 분리 리팩터링 완결 — 534챕터 · 120랩 · 132트랙 / 4,655제 · 86시뮬레이터 · 1,050 Tests)**:
+- **2027-01-01 (v2.70.0 — 120번째 골든 랩 돌파 · 90대 심층 인제스천 · 에이전트 WebRTC 시그널링 DTLS-SRTP 핀닝·ICE SSRF & HITL 방어 / `solvers.py` 카탈로그 분리 리팩터링 완결 — 535챕터 · 120랩 · 132트랙 / 4,690제 · 86시뮬레이터 · 1,050 Tests)**:
   - **대형 모듈 카탈로그 분리 리팩터링**: `labs/solvers.py`(`4,300 -> 44줄`)의 `SOLVERS` 카탈로그를 `labs/solvers_catalog.py`로 분리하고 re-export로 100% 하위 호환 유지
-  - **교재 534챕터(90대 심층 인제스천)**: `69_LLM_Security/39_agent_webrtc_signaling_and_ice_ssrf_security_deepdive.md` 신설 및 75개 섹션 README 동기화
-  - **Lab 120 `AgentWebRtcSignalingGuardLab` 신설**: `labs/121_agent_webrtc_signaling_guard_lab/` (WebRTC 시그널링 오리진·64자 DTLS-SRTP 지문 핀닝 & HMAC/공백정규화 `jti`, ICE `ipaddress.is_global` 기반 사설망·IMDS SSRF 차단 및 `turns:` TLS 릴레이 강제, 미디어·데이터채널·외부 브리지 HITL HMAC·Kill-Switch, `X25519_MLKEM768` + `ML-DSA-87` 5노드 쿼럼, 포트 `8221`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
-  - **워게임 132트랙 / 4,655제 · Simulator #86 완비**: Track 132 `agentrtc` (`tools/add_track_132_agentrtc.py`), `wargame/simulators/agent_webrtc_guard_sim.html` 신설 및 4대 사전 감사 게이트(`verify`, `audit --strict`, `leakscan`, `solve-derivable`) 0결함 통과
-  - **전사 연동 · 홍보 키트 · 산출물 완결**: `vhack.py`(`VERSION="2.69.0"`, 120포트 진단), `pyproject.toml`(`2.69.0`), `tools/vhack_catalog.py`, `labs/solvers_catalog.py`, `ctf/catalog.py`(`LAB120_AGENT_RTC_GUARD`), `portal/server.py`(`LAB_CATEGORIES["120"]`), `tools/report_catalog.py`, `tools/team_drill_runner.py`, `tools/range_catalog.py`(`agent-webrtc-signaling`), `tools/soc_arena.py`(`agent-webrtc-breach`), `tools/patch_arena.py`(`agent-webrtc-guard`), `tools/ai_duel_arena.py`, `tools/promo_kit.py --sync-launch`, `build/books/vibe-hacking-curriculum-v2.69.0-sample.{md,html}`, `reports/v2.69.0_enterprise_audit.{md,json}`, `release/v2.69.0/vibe-hacking-v2.69.0-offline.tar.gz` 완비
+  - **교재 535챕터(90대 심층 인제스천)**: `69_LLM_Security/39_agent_webrtc_signaling_and_ice_ssrf_security_deepdive.md` 신설 및 75개 섹션 README 동기화
+  - **Lab 120 `AgentWebRtcSignalingGuardLab` 신설**: `labs/122_agent_webrtc_signaling_guard_lab/` (WebRTC 시그널링 오리진·64자 DTLS-SRTP 지문 핀닝 & HMAC/공백정규화 `jti`, ICE `ipaddress.is_global` 기반 사설망·IMDS SSRF 차단 및 `turns:` TLS 릴레이 강제, 미디어·데이터채널·외부 브리지 HITL HMAC·Kill-Switch, `X25519_MLKEM768` + `ML-DSA-87` 5노드 쿼럼, 포트 `8222`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
+  - **워게임 132트랙 / 4,690제 · Simulator #86 완비**: Track 132 `agentrtc` (`tools/add_track_132_agentrtc.py`), `wargame/simulators/agent_webrtc_guard_sim.html` 신설 및 4대 사전 감사 게이트(`verify`, `audit --strict`, `leakscan`, `solve-derivable`) 0결함 통과
+  - **전사 연동 · 홍보 키트 · 산출물 완결**: `vhack.py`(`VERSION="2.70.0"`, 120포트 진단), `pyproject.toml`(`2.70.0`), `tools/vhack_catalog.py`, `labs/solvers_catalog.py`, `ctf/catalog.py`(`LAB120_AGENT_RTC_GUARD`), `portal/server.py`(`LAB_CATEGORIES["120"]`), `tools/report_catalog.py`, `tools/team_drill_runner.py`, `tools/range_catalog.py`(`agent-webrtc-signaling`), `tools/soc_arena.py`(`agent-webrtc-breach`), `tools/patch_arena.py`(`agent-webrtc-guard`), `tools/ai_duel_arena.py`, `tools/promo_kit.py --sync-launch`, `build/books/vibe-hacking-curriculum-v2.70.0-sample.{md,html}`, `reports/v2.70.0_enterprise_audit.{md,json}`, `release/v2.70.0/vibe-hacking-v2.70.0-offline.tar.gz` 완비
 - **2027-01-01 (v2.67.0 — 119번째 골든 랩 · 89대 심층 인제스천 · 에이전틱 IDE 확장·LSP 명령 주입 & 워크스페이스 신뢰 방어 / `report_renderer.py` 분리 리팩터링 완결 — 532챕터 · 119랩 · 131트랙 / 4,585제 · 85시뮬레이터 · 1,045 Tests)**:
   - **대형 모듈 렌더러 분리 리팩터링**: `tools/report_generator.py`(`1,360 -> 1,098줄`)의 Markdown/HTML 템플릿 렌더러(`render_markdown_report`, `render_html_report`)를 `tools/report_renderer.py`로 분리하고 100% 하위 호환 유지
   - **교재 532챕터(89대 심층 인제스천)**: `69_LLM_Security/38_agent_ide_extension_and_lsp_command_injection_deepdive.md` 신설 및 75개 섹션 README 동기화
@@ -1053,8 +1053,8 @@ node wargame/scripts/solve-derivable.js
   - **Lab 118 `AgentLocalModelRuntimeGuardLab` 신설**: `labs/118_agent_local_model_runtime_guard_lab/` (127.0.0.1 루프백/인증 토큰 강제 & `0.0.0.0` 차단, SafeTensors/GGUF & 신뢰 레지스트리 64자 SHA-256 핀닝 & Pickle RCE 차단, 원격 모델 풀·툴 스키마 HITL HMAC·Kill-Switch, `X25519_MLKEM768` + `ML-DSA-87` 5노드 쿼럼, 포트 `8218`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
   - **워게임 130트랙 / 4,550제 · Simulator #84 완비**: Track 130 `agentllmrt` (`tools/add_track_130_agentllmrt.py`), `wargame/simulators/agent_local_model_guard_sim.html` 신설 및 4대 사전 감사 게이트(`verify`, `audit --strict`, `leakscan`, `solve-derivable`) 0결함 통과
   - **전사 연동 · 홍보 키트 · 산출물 완결**: `vhack.py`(`VERSION="2.66.0"`, 118포트 진단), `pyproject.toml`(`2.66.0`), `tools/vhack_catalog.py`, `labs/solvers.py`, `ctf/catalog.py`(`LAB118_AGENT_LLMRT_GUARD`), `portal/server.py`(`LAB_CATEGORIES["118"]`), `tools/report_catalog.py`, `tools/team_drill_runner.py`, `tools/range_catalog.py`(`agent-local-model-runtime`), `tools/soc_arena.py`(`agent-local-model-breach`), `tools/patch_arena.py`(`agent-local-model-guard`), `tools/ai_duel_arena.py`, `tools/promo_kit.py --sync-launch`, `build/books/vibe-hacking-curriculum-v2.66.0-sample.{md,html}`, `reports/v2.66.0_enterprise_audit.{md,json}`, `release/v2.66.0/vibe-hacking-v2.66.0-offline.tar.gz` 완비
-- **2027-01-01 (v2.65.0 — 117번째 골든 랩 · 87대 심층 인제스천 · OS 데스크톱 GUI 접근성 트리 IPI·클립보드 DLP & HITL 방어 / 전사 검증 완결 — 530챕터 · 117랩 · 129트랙 / 4,515제 · 83시뮬레이터)**:
-  - **교재 530챕터(87대 심층 인제스천)**: `69_LLM_Security/36_agent_desktop_gui_and_accessibility_tree_security_deepdive.md` 신설 및 75개 섹션 README 동기화
+- **2027-01-01 (v2.65.0 — 117번째 골든 랩 · 88대 심층 인제스천 · OS 데스크톱 GUI 접근성 트리 IPI·클립보드 DLP & HITL 방어 / 전사 검증 완결 — 530챕터 · 117랩 · 129트랙 / 4,515제 · 83시뮬레이터)**:
+  - **교재 530챕터(88대 심층 인제스천)**: `69_LLM_Security/36_agent_desktop_gui_and_accessibility_tree_security_deepdive.md` 신설 및 75개 섹션 README 동기화
   - **Lab 117 `AgentDesktopGuiGuardLab` 신설**: `labs/117_agent_desktop_gui_guard_lab/` (접근성 트리 숨김 오버레이/IPI 차단·유한 좌표(0..1)·HMAC/공백정규화 `jti`, 클립보드/OCR 시크릿 DLP & 크로스-앱 경계 격리, 고위험 GUI 액션 HITL HMAC·Kill-Switch, `X25519_MLKEM768` + `ML-DSA-87` 5노드 쿼럼, 포트 `8217`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
   - **워게임 129트랙 / 4,515제 · Simulator #83 완비**: Track 129 `agentgui` (`tools/add_track_129_agentgui.py`), `wargame/simulators/agent_desktop_gui_guard_sim.html` 신설 및 4대 사전 감사 게이트(`verify`, `audit --strict`, `leakscan`, `solve-derivable`) 0결함 통과
   - **전사 연동 · 홍보 키트 · 산출물 완결**: `vhack.py`(`VERSION="2.65.0"`, 117포트 진단), `pyproject.toml`(`2.65.0`), `tools/vhack_catalog.py`, `labs/solvers.py`, `ctf/catalog.py`(`LAB117_AGENT_GUI_GUARD`), `portal/server.py`(`LAB_CATEGORIES["117"]`), `tools/report_catalog.py`, `tools/team_drill_runner.py`, `tools/cyber_range.py`(`agent-desktop-gui`), `tools/soc_arena.py`(`agent-desktop-gui-breach`), `tools/patch_arena.py`(`agent-desktop-gui-guard`), `tools/ai_duel_arena.py`, `tools/promo_kit.py --sync-launch`, `build/books/vibe-hacking-curriculum-v2.65.0.{md,html}`, `reports/v2.65.0_enterprise_audit.{md,json}`, `release/v2.65.0/vibe-hacking-v2.65.0-offline.tar.gz` 완비
@@ -1067,9 +1067,9 @@ node wargame/scripts/solve-derivable.js
   - **예외 처리 정밀화 & 안전성 개선**: `vhack.py` (`cmd_doctor`, `_is_wsl`, `cmd_setup_docker`, `_open_browser_quietly`, `cmd_dashboard`), `tools/book_builder.py`, `tools/submit_seo_sitemap.py`, `wargame/cli.py`의 광범위 `except Exception:`을 구체적 예외 타입(`OSError`, `subprocess.SubprocessError`, `json.JSONDecodeError`, `UnicodeDecodeError`, `urllib.error.URLError`, `TimeoutError`)으로 정밀화하고, `vhack.py` `_open_browser_quietly`의 `import webbrowser` 위치 정비 및 `cmd_dashboard()` 폴백 수치(`128` 트랙 / `4,480`제) 현행화
   - **문서 정합성 동기화**: `README.ko.md` 및 `AGENTS.md` 상·중단 잔존 구버전 수치(`110개 Labs`, `120~122 트랙`, `69~76 시뮬레이터`, `526 챕터` 등)를 `v2.64.0` 최신 기준(`529개 챕터 · 116개 랩 · 128개 트랙 / 4,480제 · 82대 시뮬레이터 · 1,027+ Tests`)으로 일괄 동기화
   - **전사 기능·보안·무결성 검증**: `pytest -q` **1,027 passed**, `check_repo_integrity.py` PASSED(426 AST, 116랩 `127.0.0.1` 격리, 시크릿 0건), 워게임 3대 게이트(`verify.js`, `leakscan.js`, `audit.js --strict` 0결함), `vhack dashboard --json`/`doctor`/`report summary`/`solve 116`/`range ls`/`soc ls`/`patch ls`/`arena ls`/`bundle_offline.py --check-only`/`team_drill_runner.py --all` 전수 정상 동작 확인
-- **2026-12-27 (v2.64.0 — 116번째 골든 랩 · 87대 심층 인제스천 · 멀티에이전트 스웜 에코챔버·집단 환각 연쇄 오염 방어 / 대형 모듈 카탈로그 분할 리팩터링 완결 — 529챕터 · 116랩 · 128트랙 / 4,480제 · 82시뮬레이터)**:
+- **2026-12-27 (v2.64.0 — 116번째 골든 랩 · 88대 심층 인제스천 · 멀티에이전트 스웜 에코챔버·집단 환각 연쇄 오염 방어 / 대형 모듈 카탈로그 분할 리팩터링 완결 — 529챕터 · 116랩 · 128트랙 / 4,480제 · 82시뮬레이터)**:
   - **대형 모듈 아키텍처 리팩터링**: `vhack.py`(`3,518 -> 2,494줄`)의 `SECTIONS`/`LABS`를 `tools/vhack_catalog.py`로, `tools/report_generator.py`(`3,386 -> 1,354줄`)의 `LAB_CATALOG`를 `tools/report_catalog.py`로 분리하고 re-export로 100% 하위 호환 유지
-  - **교재 529챕터(87대 심층 인제스천)**: `69_LLM_Security/35_agent_swarm_echo_chamber_and_collective_hallucination_deepdive.md` 신설 및 75개 섹션 README 동기화
+  - **교재 529챕터(88대 심층 인제스천)**: `69_LLM_Security/35_agent_swarm_echo_chamber_and_collective_hallucination_deepdive.md` 신설 및 75개 섹션 README 동기화
   - **Lab 116 `AgentSwarmEchoChamberGuardLab` 신설**: `labs/116_agent_swarm_echo_chamber_guard_lab/` (비순환 DAG·자기인용 차단·홉<=3·HMAC/공백정규화 `jti`, 이종 모델 계열>=2·유한 합의>=0.80·외부 근거, 스웜 메모리 커밋 HITL HMAC·Kill-Switch, `X25519_MLKEM768` + `ML-DSA-87` 5노드 쿼럼, 포트 `8216`, `127.0.0.1` 루프백 격리, non-root Dockerfile, 5/5 단위 테스트 통과)
   - **워게임 128트랙 / 4,480제 · Simulator #82 완비**: Track 128 `agentecho` (`tools/add_track_128_agentecho.py`), `wargame/simulators/agent_echo_chamber_sim.html` 신설 및 4대 사전 감사 게이트(`verify`, `audit --strict`, `leakscan`, `solve-derivable`) 0결함 통과
   - **전사 연동 · 홍보 키트 · 산출물 완결**: `vhack.py`(`VERSION="2.64.0"`, 116포트 진단), `labs/solvers.py`, `ctf/server.py`(`LAB116_AGENT_ECHO_GUARD`), `portal/server.py`(`LAB_CATEGORIES["116"]`), `tools/repo_stats.py`, `tools/report_generator.py`, `tools/team_drill_runner.py`, `tools/cyber_range.py`(`agent-echo-chamber`), `tools/soc_arena.py`(`agent-echo-chamber-breach`), `tools/patch_arena.py`(`agent-echo-chamber-guard`), `tools/ai_duel_arena.py`, `tools/promo_kit.py --sync-launch`, `build/books/vibe-hacking-curriculum-v2.64.0.{md,html}`, `reports/v2.64.0_enterprise_audit.{md,json}`, `release/v2.64.0/vibe-hacking-v2.64.0-offline.tar.gz` 완비

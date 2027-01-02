@@ -1079,6 +1079,14 @@ LABS: dict[str, dict] = {
         "difficulty": "★★★★★",
         "related": [11, 69, 91, 104, 105, 120],
     },
+    "122": {
+        "name": "에이전트 클립보드 · 파일 드롭 경계 · EXIF 메타데이터 IPI 방어 랩",
+        "dir":  "122_agent_clipboard_filedrop_guard_lab",
+        "desc": "AgentClipboardFileDropGuardLab: 클립보드 MIME/HTML IPI 살균 · 파일 드롭 심볼릭 링크/경로 탈출·매직바이트 검증 · EXIF 메타데이터 제거 & HITL · X25519_MLKEM768 + ML-DSA-87 5노드 쿼럼",
+        "url":  "웹 콘솔 & 클립보드·드롭 경계 가드: http://localhost:8222",
+        "difficulty": "★★★★★",
+        "related": [11, 69, 108, 111, 117, 121],
+    },
 }
 
 LABS_METADATA = LABS

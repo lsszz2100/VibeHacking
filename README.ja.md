@@ -6,14 +6,14 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Sections](https://img.shields.io/badge/Sections-75-blueviolet)](#目次)
-[![Files](https://img.shields.io/badge/Chapters-534-brightgreen)](#目次)
+[![Files](https://img.shields.io/badge/Chapters-535-brightgreen)](#目次)
 [![Lines](https://img.shields.io/badge/Lines-560%2C000%2B-orange)](#目次)
 [![AI Powered](https://img.shields.io/badge/AI--Powered-Claude%20%2B%20GPT-red)](#11-aiを活用したサイバーセキュリティ)
-[![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4655-9933ff)](https://lsszz2100.github.io/VibeHacking/wargame/)
+[![Play Wargame](https://img.shields.io/badge/Play_Wargame-terminal_infiltration·4690-9933ff)](https://lsszz2100.github.io/VibeHacking/wargame/)
 &nbsp; [![Wargame source](https://img.shields.io/badge/Wargame_source-wargame/-555555?style=flat-square&labelColor=111111)](wargame/README.md)
 [![Mentioned in Awesome AI Security](https://awesome.re/mentioned-badge.svg)](https://github.com/ottosulin/awesome-ai-security)
 
-> 🎮 **ブラウザのターミナルで遊ぶ侵入CTFワーゲーム** — 偽シェル（`connect`・`cat`・`submit`）でターゲット `vibe.corp` のセキュリティ層5つ（外周→Web→内部→金庫→コア）を1層ずつ突破し、4655 問をクリア。起動シーケンス・`ACCESS GRANTED` 演出・マトリックスレイン・サウンド・ヒント・日英対応。本リポジトリの133 トラック基盤。([紹介](wargame/README.md) · [今すぐ無料でプレイ](https://lsszz2100.github.io/VibeHacking/wargame/))
+> 🎮 **ブラウザのターミナルで遊ぶ侵入CTFワーゲーム** — 偽シェル（`connect`・`cat`・`submit`）でターゲット `vibe.corp` のセキュリティ層5つ（外周→Web→内部→金庫→コア）を1層ずつ突破し、4690 問をクリア。起動シーケンス・`ACCESS GRANTED` 演出・マトリックスレイン・サウンド・ヒント・日英対応。本リポジトリの134 トラック基盤。([紹介](wargame/README.md) · [今すぐ無料でプレイ](https://lsszz2100.github.io/VibeHacking/wargame/))
 
 <br/>
 

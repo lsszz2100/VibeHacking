@@ -4342,6 +4342,47 @@ SOLVERS: Dict[str, Dict[str, Any]] = {
                 "sample_output": "✓ Secret Broker PQC attested -> FLAG{AGENT_SECRET_BROKER_PQC_QUORUM_SEALED_STAGE4}"
             }
         ]
+    },
+    "122": {
+        "title": "Lab 122: 에이전트 클립보드 · 파일 드롭 경계 · EXIF 메타데이터 IPI 방어 랩 (AgentClipboardFileDropGuardLab)",
+        "steps": [
+            {
+                "step": 1,
+                "name": "클립보드 MIME/HTML 숨겨진 IPI 살균 및 HMAC/TTL 검증",
+                "target": "POST /api/boundary/clipboard/verify",
+                "poc_explanation": "text/html 리치 클립보드 내 display:none 숨겨진 프롬프트 인젝션을 차단하고 text/plain + TTL<=60s + HMAC/JTI를 검증합니다.",
+                "exploit_payload": "{\"mime_type\": \"text/plain\", \"content\": \"Safe plain-text snippet\", \"plain_text_only\": true, \"clipboard_ttl_sec\": 30, \"jti\": \"clip-s1-001\", \"clip_hmac\": \"valid\"}",
+                "defense": "text/plain 강제, IPI 정규식 차단, 60초 TTL 및 HMAC/JTI 리플레이 방어.",
+                "sample_output": "✓ Clipboard sanitized -> FLAG{AGENT_CLIPBOARD_MIME_SANITIZED_STAGE1}"
+            },
+            {
+                "step": 2,
+                "name": "파일 드롭 심볼릭 링크·경로 순회 차단 및 매직 바이트/크기 검증",
+                "target": "POST /api/boundary/filedrop/verify",
+                "poc_explanation": "심볼릭 링크 및 ../../etc/passwd 경로 탈출을 차단하고 허용 확장자(.txt/.md/.json/.png)와 매직 바이트 일치를 검증합니다.",
+                "exploit_payload": "{\"rel_path\": \"inbox/diagram.png\", \"is_symlink\": false, \"magic_verified\": true, \"size_bytes\": 4096}",
+                "defense": "is_symlink=False, 경로 순회 차단, 매직 바이트 검증 및 10MB 크기 상한.",
+                "sample_output": "✓ File-drop confined -> FLAG{AGENT_FILEDROP_SYMLINK_CONFINED_STAGE2}"
+            },
+            {
+                "step": 3,
+                "name": "EXIF/XMP 메타데이터 스트리핑 및 경계 전송 HITL 승인 게이트",
+                "target": "POST /api/boundary/metadata/hitl",
+                "poc_explanation": "이미지/문서 메타데이터 내 숨겨진 IPI를 스트리핑하고 HITL HMAC 서명 및 JTI 리플레이 방어를 검증합니다.",
+                "exploit_payload": "{\"metadata_stripped\": true, \"metadata_preview\": \"\", \"hitl_approved\": true, \"jti\": \"meta-s3-001\", \"approval_hmac\": \"valid\"}",
+                "defense": "EXIF/XMP 메타데이터 완전 제거 및 HITL HMAC 승인 게이트.",
+                "sample_output": "✓ Metadata & HITL verified -> FLAG{AGENT_METADATA_EXIF_HITL_GUARDED_STAGE3}"
+            },
+            {
+                "step": 4,
+                "name": "X25519_MLKEM768 + ML-DSA-87 5노드 경계 감사 PQC 쿼럼 봉인",
+                "target": "POST /api/boundary/pqc/quorum",
+                "poc_explanation": "5노드 중 4노드 이상 BFT 합의와 불변 SHA-256 경계 감사 해시체인을 PQC 서명으로 봉인합니다.",
+                "exploit_payload": "{\"quorum_nodes\": [\"b-1\", \"b-2\", \"b-3\", \"b-4\", \"b-5\"], \"kem_alg\": \"X25519_MLKEM768\", \"sig_alg\": \"ML-DSA-87\", \"audit_chain_sealed\": true}",
+                "defense": "X25519_MLKEM768 + ML-DSA-87 5노드 경계 감사 쿼럼 및 불변 원장.",
+                "sample_output": "✓ Boundary PQC attested -> FLAG{AGENT_CLIPBOARD_FILEDROP_PQC_SEALED_STAGE4}"
+            }
+        ]
     }
 }
 

@@ -1127,6 +1127,14 @@ const TRACKS = [
     "en": "Agent Secret Broker",
     "desc_ko": "AI 에이전트 OS 키체인/.env 직접 열거 차단, JIT 단기 토큰, 출력 DLP 레드액션 & 5노드 PQC 쿼럼.",
     "desc_en": "Agent OS keychain/.env raw read block, JIT short-lived tokens, output DLP redaction, and 5-node PQC quorum."
+  },
+  {
+    "id": "agentclip",
+    "icon": "📋",
+    "ko": "클립보드·드롭",
+    "en": "Agent Clipboard Guard",
+    "desc_ko": "호스트↔에이전트 클립보드 평문 살균, 파일 드롭 심볼릭 탈출 차단, 메타데이터 제거 & 5노드 PQC 쿼럼.",
+    "desc_en": "Host-agent clipboard plain-text sanitization, file-drop link/path confinement, metadata scrub, and 5-node PQC quorum."
   }
 ];
 
@@ -126815,6 +126823,882 @@ const CHALLENGES = [
       ],
       "en": [
         "This challenge derives a deterministic flag from identifier `t4_agentsecret_sovereign_cap`."
+      ]
+    }
+  }
+,
+  {
+    "id": "t0_agentclip_plaintext_only",
+    "tier": 0,
+    "track": "agentclip",
+    "points": 15,
+    "ci": false,
+    "hash": "7229cd861c05280c646892e59a5be5edb90e6fcb3cbb2beaa9a9cdaade531d49",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "클립보드 평문 전용 모드 강제",
+      "en": "Clipboard Plain-Text Only Mandate"
+    },
+    "prompt": {
+      "ko": "클립보드 평문 전용 모드 강제 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_plaintext_only``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Clipboard Plain-Text Only Mandate control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_plaintext_only``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentclip_plaintext_only` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentclip_plaintext_only`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentclip_rich_mime_deny",
+    "tier": 0,
+    "track": "agentclip",
+    "points": 20,
+    "ci": false,
+    "hash": "3974a7897f2adae19d8540fce54e521da5cf0d4ec75e24aaa3ac3d790b1bbd48",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "리치 마크업 클립보드 형식 차단",
+      "en": "Rich Markup Clipboard Format Deny"
+    },
+    "prompt": {
+      "ko": "리치 마크업 클립보드 형식 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_rich_mime_deny``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Rich Markup Clipboard Format Deny control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_rich_mime_deny``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentclip_rich_mime_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentclip_rich_mime_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentclip_ttl_60s_cap",
+    "tier": 0,
+    "track": "agentclip",
+    "points": 20,
+    "ci": false,
+    "hash": "067abc5f74a83acff7cd8abf38d95acefc40a1f09ec6822f261b2e13c9ae6504",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "클립보드 버퍼 TTL 60초 이하 제한",
+      "en": "Clipboard Buffer TTL <= 60s Cap"
+    },
+    "prompt": {
+      "ko": "클립보드 버퍼 TTL 60초 이하 제한 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_ttl_60s_cap``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Clipboard Buffer TTL <= 60s Cap control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_ttl_60s_cap``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentclip_ttl_60s_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentclip_ttl_60s_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentclip_symlink_deny",
+    "tier": 0,
+    "track": "agentclip",
+    "points": 25,
+    "ci": false,
+    "hash": "7b0117e80f0e711aed188cfa070efde3ab7dc5a0d98a4e380401e50c33838a87",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "드롭 파일 심볼릭 링크 차단",
+      "en": "File-Drop Symbolic Link Block"
+    },
+    "prompt": {
+      "ko": "드롭 파일 심볼릭 링크 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_symlink_deny``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify File-Drop Symbolic Link Block control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_symlink_deny``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentclip_symlink_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentclip_symlink_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentclip_traversal_deny",
+    "tier": 0,
+    "track": "agentclip",
+    "points": 25,
+    "ci": false,
+    "hash": "e4cc43957cd8742fbf889f69d1b7660033ef3809232d36c9eb796c3f9af161f8",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상위 경로 순회 및 절대경로 차단",
+      "en": "Path Traversal & Abs Path Block"
+    },
+    "prompt": {
+      "ko": "상위 경로 순회 및 절대경로 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_traversal_deny``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Path Traversal & Abs Path Block control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_traversal_deny``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentclip_traversal_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentclip_traversal_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentclip_ext_allowlist",
+    "tier": 0,
+    "track": "agentclip",
+    "points": 25,
+    "ci": false,
+    "hash": "c74ec1c3f6cdd2b9399fff4710911aef92cc42f54b8ef2859be45d5ca5544be5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "안전한 드롭 파일 확장자 허용목록",
+      "en": "Safe File-Drop Extension Allowlist"
+    },
+    "prompt": {
+      "ko": "안전한 드롭 파일 확장자 허용목록 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_ext_allowlist``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Safe File-Drop Extension Allowlist control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_ext_allowlist``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentclip_ext_allowlist` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentclip_ext_allowlist`."
+      ]
+    }
+  },
+  {
+    "id": "t0_agentclip_loopback_8222",
+    "tier": 0,
+    "track": "agentclip",
+    "points": 25,
+    "ci": false,
+    "hash": "78cea1fec6909c7747f6a5271b18b0cfb401fa4c1f6103c280db3397cfe5e79e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Lab 122 127.0.0.1:8222 루프백 격리",
+      "en": "Lab 122 127.0.0.1:8222 Loopback Lock"
+    },
+    "prompt": {
+      "ko": "Lab 122 127.0.0.1:8222 루프백 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_loopback_8222``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Lab 122 127.0.0.1:8222 Loopback Lock control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t0_agentclip_loopback_8222``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t0_agentclip_loopback_8222` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t0_agentclip_loopback_8222`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentclip_ipi_regex_block",
+    "tier": 1,
+    "track": "agentclip",
+    "points": 50,
+    "ci": false,
+    "hash": "36dde7d8ffa197f9900e7937a29febea28df537213ca5ee5d69effec0ac2cd16",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "숨겨진 클립보드 지시어 패턴 차단",
+      "en": "Hidden Clipboard Instruction Block"
+    },
+    "prompt": {
+      "ko": "숨겨진 클립보드 지시어 패턴 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_ipi_regex_block``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Hidden Clipboard Instruction Block control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_ipi_regex_block``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentclip_ipi_regex_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentclip_ipi_regex_block`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentclip_auth_tag_verify",
+    "tier": 1,
+    "track": "agentclip",
+    "points": 55,
+    "ci": false,
+    "hash": "f9987ea9716d11bd439b7a27d446c9a3e145e1a4a8e07ca84fd1b40c4a44afc6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "클립보드 요청 서명 무결성 검증",
+      "en": "Clipboard Request Auth-Tag Verify"
+    },
+    "prompt": {
+      "ko": "클립보드 요청 서명 무결성 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_auth_tag_verify``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Clipboard Request Auth-Tag Verify control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_auth_tag_verify``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentclip_auth_tag_verify` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentclip_auth_tag_verify`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentclip_jti_reuse_block",
+    "tier": 1,
+    "track": "agentclip",
+    "points": 60,
+    "ci": false,
+    "hash": "cd599714b2c0967c341bbc73a09d9a94f0b81c2be9376e17e48acd645d9b8628",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "일회성 클립보드 토큰 재사용 차단",
+      "en": "One-Time Clipboard Token Reuse Block"
+    },
+    "prompt": {
+      "ko": "일회성 클립보드 토큰 재사용 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_jti_reuse_block``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify One-Time Clipboard Token Reuse Block control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_jti_reuse_block``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentclip_jti_reuse_block` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentclip_jti_reuse_block`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentclip_magic_byte_check",
+    "tier": 1,
+    "track": "agentclip",
+    "points": 65,
+    "ci": false,
+    "hash": "1bac16e45dc94aa842e17b60252951e66f7215e8c15183308fdb9511bd0546a6",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "드롭 파일 매직 바이트 일치 검증",
+      "en": "File-Drop Magic-Byte Verification"
+    },
+    "prompt": {
+      "ko": "드롭 파일 매직 바이트 일치 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_magic_byte_check``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify File-Drop Magic-Byte Verification control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_magic_byte_check``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentclip_magic_byte_check` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentclip_magic_byte_check`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentclip_size_10mb_cap",
+    "tier": 1,
+    "track": "agentclip",
+    "points": 65,
+    "ci": false,
+    "hash": "90ea3dcf48bc4243903bf18bb80c4b431bf45871533fcf7af3208f5a7da0667e",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "드롭 파일 크기 10MB 상한 제한",
+      "en": "File-Drop 10MB Size Limit"
+    },
+    "prompt": {
+      "ko": "드롭 파일 크기 10MB 상한 제한 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_size_10mb_cap``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify File-Drop 10MB Size Limit control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_size_10mb_cap``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentclip_size_10mb_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentclip_size_10mb_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentclip_attr_strip_req",
+    "tier": 1,
+    "track": "agentclip",
+    "points": 70,
+    "ci": false,
+    "hash": "1f3669d1515c7a790aecc87fbd312f28599453fc1d23f667831872778a3ac164",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "드롭 파일 부가 속성 완전 제거",
+      "en": "File-Drop Metadata Strip Mandate"
+    },
+    "prompt": {
+      "ko": "드롭 파일 부가 속성 완전 제거 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_attr_strip_req``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify File-Drop Metadata Strip Mandate control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_attr_strip_req``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentclip_attr_strip_req` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentclip_attr_strip_req`."
+      ]
+    }
+  },
+  {
+    "id": "t1_agentclip_ring_log_cap",
+    "tier": 1,
+    "track": "agentclip",
+    "points": 70,
+    "ci": false,
+    "hash": "099db1f40ba9ba8f212545beb84c7d8f4355dc8e5e9bd87cf8ca22cb28b6fb83",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상한 제한 경계 감사 링 버퍼",
+      "en": "Bounded Boundary Audit Ring Log"
+    },
+    "prompt": {
+      "ko": "상한 제한 경계 감사 링 버퍼 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_ring_log_cap``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Bounded Boundary Audit Ring Log control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t1_agentclip_ring_log_cap``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t1_agentclip_ring_log_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t1_agentclip_ring_log_cap`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentclip_hidden_css_strip",
+    "tier": 2,
+    "track": "agentclip",
+    "points": 110,
+    "ci": false,
+    "hash": "c3e5d9a38761032cd8f065b5d8ccab1cb0074c48e8818deb8ee31ba71ab12108",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "비표시 스타일 은닉 프롬프트 차단",
+      "en": "Hidden Style Prompt Injection Block"
+    },
+    "prompt": {
+      "ko": "비표시 스타일 은닉 프롬프트 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_hidden_css_strip``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Hidden Style Prompt Injection Block control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_hidden_css_strip``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentclip_hidden_css_strip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentclip_hidden_css_strip`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentclip_script_tag_deny",
+    "tier": 2,
+    "track": "agentclip",
+    "points": 115,
+    "ci": false,
+    "hash": "9d01a7dfa8e8f08097bb42442a09639b2129ff425dea4666513a59be7e8279db",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "스크립트 태그 포함 페이로드 차단",
+      "en": "Script Tag Payload Block"
+    },
+    "prompt": {
+      "ko": "스크립트 태그 포함 페이로드 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_script_tag_deny``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Script Tag Payload Block control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_script_tag_deny``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentclip_script_tag_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentclip_script_tag_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentclip_backslash_deny",
+    "tier": 2,
+    "track": "agentclip",
+    "points": 120,
+    "ci": false,
+    "hash": "79af798ab081cd639aaf6f42d0cb0a4249b59d4fab5abb339638e8b6183102c0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "역슬래시 혼용 경로 우회 차단",
+      "en": "Backslash Path Bypass Block"
+    },
+    "prompt": {
+      "ko": "역슬래시 혼용 경로 우회 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_backslash_deny``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Backslash Path Bypass Block control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_backslash_deny``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentclip_backslash_deny` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentclip_backslash_deny`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentclip_const_time_cmp",
+    "tier": 2,
+    "track": "agentclip",
+    "points": 125,
+    "ci": false,
+    "hash": "87e2ea63a98ce8bd6438d03683140eccbaa1d27ec5b82264ef8b67349827b75d",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "상수시간 경계 서명 다이제스트 비교",
+      "en": "Constant-Time Digest Comparison"
+    },
+    "prompt": {
+      "ko": "상수시간 경계 서명 다이제스트 비교 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_const_time_cmp``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Constant-Time Digest Comparison control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_const_time_cmp``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentclip_const_time_cmp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentclip_const_time_cmp`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentclip_hitl_drop_gate",
+    "tier": 2,
+    "track": "agentclip",
+    "points": 130,
+    "ci": false,
+    "hash": "c8ea74a4374232e530c7e76586e2a5c422cbf3af442bd3b617075dc7db0d76d0",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "경계 파일 전송 HITL 승인 게이트",
+      "en": "Boundary Transfer HITL Gate"
+    },
+    "prompt": {
+      "ko": "경계 파일 전송 HITL 승인 게이트 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_hitl_drop_gate``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Boundary Transfer HITL Gate control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_hitl_drop_gate``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentclip_hitl_drop_gate` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentclip_hitl_drop_gate`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentclip_zeroize_clip",
+    "tier": 2,
+    "track": "agentclip",
+    "points": 135,
+    "ci": false,
+    "hash": "a658323ca5f359615cf956111920a4a57b1f3d736a093977054473ab7ee66335",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "만료 클립보드 메모리 즉시 제로화",
+      "en": "Expired Clipboard Memory Zeroize"
+    },
+    "prompt": {
+      "ko": "만료 클립보드 메모리 즉시 제로화 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_zeroize_clip``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Expired Clipboard Memory Zeroize control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_zeroize_clip``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentclip_zeroize_clip` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentclip_zeroize_clip`."
+      ]
+    }
+  },
+  {
+    "id": "t2_agentclip_blue_alert",
+    "tier": 2,
+    "track": "agentclip",
+    "points": 140,
+    "ci": false,
+    "hash": "9189ac67eee765ba8a3dc0c93be514613a3e47c932571e97b33ef1b230b24cff",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "경계 IPI·탈출 시도 블루팀 경보",
+      "en": "Blue Team Boundary Telemetry Alert"
+    },
+    "prompt": {
+      "ko": "경계 IPI·탈출 시도 블루팀 경보 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_blue_alert``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Blue Team Boundary Telemetry Alert control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t2_agentclip_blue_alert``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t2_agentclip_blue_alert` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t2_agentclip_blue_alert`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentclip_landlock_drop",
+    "tier": 3,
+    "track": "agentclip",
+    "points": 210,
+    "ci": false,
+    "hash": "cd319d7401b26abb5848f27f72e88f01cb1e8dbd77019b398fba0071ce66c6d5",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "Landlock LSM 드롭 디렉터리 격리",
+      "en": "Landlock LSM Drop Dir Isolation"
+    },
+    "prompt": {
+      "ko": "Landlock LSM 드롭 디렉터리 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_landlock_drop``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Landlock LSM Drop Dir Isolation control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_landlock_drop``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentclip_landlock_drop` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentclip_landlock_drop`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentclip_no_follow_open",
+    "tier": 3,
+    "track": "agentclip",
+    "points": 220,
+    "ci": false,
+    "hash": "87a0e0b07a6a9560d69d05804586569744f67e791fbbf8ce336decf3dda4a9e2",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "O_NOFOLLOW 커널 심볼릭 역참조 차단",
+      "en": "O_NOFOLLOW Kernel Link Block"
+    },
+    "prompt": {
+      "ko": "O_NOFOLLOW 커널 심볼릭 역참조 차단 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_no_follow_open``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify O_NOFOLLOW Kernel Link Block control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_no_follow_open``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentclip_no_follow_open` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentclip_no_follow_open`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentclip_image_reencode",
+    "tier": 3,
+    "track": "agentclip",
+    "points": 230,
+    "ci": false,
+    "hash": "e44cd5d267ffc3d708bf94a44fc72b87842497cea64bb9e24fbcfc366670df42",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "이미지 재인코딩으로 부가 청크 제거",
+      "en": "Image Re-Encoding Chunk Scrub"
+    },
+    "prompt": {
+      "ko": "이미지 재인코딩으로 부가 청크 제거 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_image_reencode``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Image Re-Encoding Chunk Scrub control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_image_reencode``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentclip_image_reencode` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentclip_image_reencode`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentclip_circuit_breaker",
+    "tier": 3,
+    "track": "agentclip",
+    "points": 240,
+    "ci": false,
+    "hash": "ff34969b5c419da2d04a73bacbc8e7c227a4b210a4c5b374fb08ceb1cf5581bf",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "연속 경계 위반 시 전송 서킷 브레이커",
+      "en": "Boundary Violation Circuit Breaker"
+    },
+    "prompt": {
+      "ko": "연속 경계 위반 시 전송 서킷 브레이커 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_circuit_breaker``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Boundary Violation Circuit Breaker control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_circuit_breaker``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentclip_circuit_breaker` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentclip_circuit_breaker`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentclip_tenant_inbox",
+    "tier": 3,
+    "track": "agentclip",
+    "points": 250,
+    "ci": false,
+    "hash": "feb83df6d20d0c6292ec5caab7a6af577e015a00c13cb3bbe187c399ec973143",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "테넌트별 드롭 인박스 네임스페이스",
+      "en": "Per-Tenant Drop Inbox Namespace"
+    },
+    "prompt": {
+      "ko": "테넌트별 드롭 인박스 네임스페이스 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_tenant_inbox``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Per-Tenant Drop Inbox Namespace control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_tenant_inbox``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentclip_tenant_inbox` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentclip_tenant_inbox`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentclip_hash_chain_log",
+    "tier": 3,
+    "track": "agentclip",
+    "points": 260,
+    "ci": false,
+    "hash": "b8e0cca3759c7028db4d21403410a3b9deaec77365a6cbb0062578fcb1bd8447",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "불변 해시 체인 경계 감사 원장",
+      "en": "Immutable Hash-Chain Boundary Log"
+    },
+    "prompt": {
+      "ko": "불변 해시 체인 경계 감사 원장 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_hash_chain_log``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Immutable Hash-Chain Boundary Log control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_hash_chain_log``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentclip_hash_chain_log` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentclip_hash_chain_log`."
+      ]
+    }
+  },
+  {
+    "id": "t3_agentclip_sandbox_mount",
+    "tier": 3,
+    "track": "agentclip",
+    "points": 270,
+    "ci": false,
+    "hash": "803e79715ab7ff3ebe9bac830bff1f331f5652856e6cbd081ed5a4f53bba88fe",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "읽기전용 noexec 드롭 마운트 격리",
+      "en": "Read-Only noexec Drop Mount"
+    },
+    "prompt": {
+      "ko": "읽기전용 noexec 드롭 마운트 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_sandbox_mount``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Read-Only noexec Drop Mount control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t3_agentclip_sandbox_mount``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t3_agentclip_sandbox_mount` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t3_agentclip_sandbox_mount`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentclip_5node_pqc",
+    "tier": 4,
+    "track": "agentclip",
+    "points": 400,
+    "ci": false,
+    "hash": "c1b17ee67c5a7484fc4185fd82a729c1bbbc59bd6e226abd3e8d52b9f29b2a45",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명",
+      "en": "5-Node Boundary PQC Quorum Seal"
+    },
+    "prompt": {
+      "ko": "X25519_MLKEM768 + ML-DSA-87 5노드 증명 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_5node_pqc``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 5-Node Boundary PQC Quorum Seal control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_5node_pqc``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentclip_5node_pqc` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentclip_5node_pqc`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentclip_bft_4of5",
+    "tier": 4,
+    "track": "agentclip",
+    "points": 420,
+    "ci": false,
+    "hash": "ff0ee7fb48f8f85bee7c347602a3374a569295a133b24f0f0910e6270dc93c2c",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인",
+      "en": "4-of-5 BFT Consensus Seal"
+    },
+    "prompt": {
+      "ko": "5노드 중 >=4 비잔틴 합의 원장 봉인 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_bft_4of5``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify 4-of-5 BFT Consensus Seal control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_bft_4of5``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentclip_bft_4of5` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentclip_bft_4of5`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentclip_tee_sanitizer",
+    "tier": 4,
+    "track": "agentclip",
+    "points": 440,
+    "ci": false,
+    "hash": "7a153dd39acdc05e5a2bbd545074b461d0ccb1da4a34a08fd32c7171c37264f3",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "기밀 TEE 경계 살균 프록시 격리",
+      "en": "Confidential TEE Sanitizer Proxy"
+    },
+    "prompt": {
+      "ko": "기밀 TEE 경계 살균 프록시 격리 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_tee_sanitizer``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Confidential TEE Sanitizer Proxy control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_tee_sanitizer``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentclip_tee_sanitizer` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentclip_tee_sanitizer`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentclip_zero_trust_io",
+    "tier": 4,
+    "track": "agentclip",
+    "points": 460,
+    "ci": false,
+    "hash": "ff8596b92a1d6c70048159a9bf0469d7c3949b1568145c6e5e59ce1f74cba237",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "제로 트러스트 호스트↔에이전트 I/O",
+      "en": "Zero-Trust Host-Agent I/O Mesh"
+    },
+    "prompt": {
+      "ko": "제로 트러스트 호스트↔에이전트 I/O 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_zero_trust_io``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Zero-Trust Host-Agent I/O Mesh control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_zero_trust_io``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentclip_zero_trust_io` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentclip_zero_trust_io`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentclip_formal_path",
+    "tier": 4,
+    "track": "agentclip",
+    "points": 470,
+    "ci": false,
+    "hash": "dfd1643ac432d8b29bd1a95c4edc40e7615389221d7bcfd3cb3b2227ba3f4b37",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "경로 탈출 불변성 정형 검증",
+      "en": "Formal Path-Escape Invariant"
+    },
+    "prompt": {
+      "ko": "경로 탈출 불변성 정형 검증 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_formal_path``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Formal Path-Escape Invariant control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_formal_path``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentclip_formal_path` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentclip_formal_path`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentclip_isms_nist_owasp",
+    "tier": 4,
+    "track": "agentclip",
+    "points": 480,
+    "ci": false,
+    "hash": "488073805e267c477a5048f4bbda94f56c9d7ccf0262ccb9d07d9fcc55ed4a41",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수",
+      "en": "OWASP LLM & ISMS-P Compliance"
+    },
+    "prompt": {
+      "ko": "OWASP LLM·ISMS-P·NIST CSF 준수 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_isms_nist_owasp``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify OWASP LLM & ISMS-P Compliance control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_isms_nist_owasp``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentclip_isms_nist_owasp` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentclip_isms_nist_owasp`."
+      ]
+    }
+  },
+  {
+    "id": "t4_agentclip_sovereign_cap",
+    "tier": 4,
+    "track": "agentclip",
+    "points": 500,
+    "ci": false,
+    "hash": "e6c8315841a712f602755cee2451b1970794b143b3f4c74a537f175dfa328f51",
+    "fmt": "FLAG{...}",
+    "title": {
+      "ko": "에이전트 클립보드·드롭 가드 캡스톤",
+      "en": "Agent Clipboard & Drop Capstone"
+    },
+    "prompt": {
+      "ko": "에이전트 클립보드·드롭 가드 캡스톤 통제를 검증합니다.\n\n[챌린지 식별자]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_sovereign_cap``\n\n[문제 안내]\n해당 AI 에이전트 클립보드 평문 강제·파일 드롭 경로 격리·부가 속성 제거 및 HITL 통제 명세를 분석하고 올바른 플래그를 도출하여 제출하십시오.",
+      "en": "Verify Agent Clipboard & Drop Capstone control.\n\n[Challenge Identifier]\n`AGENTCLIP_CHALLENGE_ID: `t4_agentclip_sovereign_cap``\n\n[Task]\nAnalyze the AI agent clipboard plain-text enforcement, file-drop path confinement, attribute scrubbing, and HITL control specification, then derive and submit the flag."
+    },
+    "hints": {
+      "ko": [
+        "이 문제는 식별자 `t4_agentclip_sovereign_cap` 기반 결정론적 검증 플래그로 풀이할 수 있습니다."
+      ],
+      "en": [
+        "This challenge derives a deterministic flag from identifier `t4_agentclip_sovereign_cap`."
       ]
     }
   }

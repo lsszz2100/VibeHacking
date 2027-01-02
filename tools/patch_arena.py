@@ -721,6 +721,19 @@ _BOOLEAN_GUARD_SPECS: Dict[str, tuple] = {
             ("block_missing_hitl", (True, True, True, True, False)),
         ],
     ),
+    "agent-clipboard-filedrop-guard": (
+        "guard_clipboard_filedrop",
+        "guard_clipboard_filedrop(plaintext_only, no_symlink, safe_relpath, exif_stripped, hitl_approved)",
+        "valid_clipboard_filedrop_tx",
+        (True, True, True, True, True),
+        [
+            ("block_rich_html_clip", (False, True, True, True, True)),
+            ("block_symlink_drop", (True, False, True, True, True)),
+            ("block_traversal_path", (True, True, False, True, True)),
+            ("block_unstripped_exif", (True, True, True, False, True)),
+            ("block_missing_hitl", (True, True, True, True, False)),
+        ],
+    ),
 }
 
 

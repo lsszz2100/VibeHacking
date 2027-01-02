@@ -29,13 +29,15 @@ from tools.report_generator import LAB_CATALOG, COMPLIANCE_MAP
 
 # ── 10대 보안 기술팀 정의 (SSOT: Technical_Team.md) ───────────────────────────
 
+_FRONTIER_LABS: List[str] = [str(i) for i in range(70, 123)]
+
 TEAMS: Dict[str, Dict[str, Any]] = {
     "red": {
         "id": "red",
         "name": "레드팀",
         "name_en": "Red Team",
         "mission": "실전 모의 침투, APT 공격 체인 재현, C2 터널링, EDR 우회, 익스플로잇 실증",
-        "labs": ["03", "05", "20", "25", "29", "38", "52", "54", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121"],
+        "labs": ["03", "05", "20", "25", "29", "38", "52", "54", *_FRONTIER_LABS],
         "tactics": ["Initial Access", "Privilege Escalation", "Defense Evasion", "Credential Access", "Command and Control"],
         "tools": ["Sliver", "Havoc", "Metasploit", "Mimikatz", "SharpHound", "Custom PoC"],
     },
@@ -44,7 +46,7 @@ TEAMS: Dict[str, Dict[str, Any]] = {
         "name": "블루팀",
         "name_en": "Blue Team",
         "mission": "SIEM/XDR 이벤트 수집, 네트워크 IDS/IPS, 엔드포인트 포렌식, eBPF 커널 실시간 차단",
-        "labs": ["07", "13", "23", "26", "40", "50", "51", "56", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121"],
+        "labs": ["07", "13", "23", "26", "40", "50", "51", "56", *_FRONTIER_LABS],
         "tactics": ["Threat Detection", "Log Ingestion", "Kernel Tracing", "Incident Response", "Forensic Carving"],
         "tools": ["Wazuh", "Suricata", "Tetragon", "Sigma Rules", "Volatility 3", "Zeek"],
     },
@@ -62,7 +64,7 @@ TEAMS: Dict[str, Dict[str, Any]] = {
         "name": "화이트팀",
         "name_en": "White Team",
         "mission": "훈련 환경·범위·규칙 통제, 127.0.0.1 루프백 샌드박스 격리 통제, 킬스위치 즉시 가동",
-        "labs": ["02", "10", "39", "49", "54", "58", "59", "60", "61", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100", "101", "102", "103", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114", "115", "116", "117", "118", "119", "120", "121"],
+        "labs": ["02", "10", "39", "49", "54", "58", "59", "60", "61", "67", "68", "69", *_FRONTIER_LABS],
         "tactics": ["Safety Bounds", "Isolation Enforcement", "Exercise Adjudication", "Audit Logging"],
         "tools": ["Docker Guard", "Landlock LSM", "Cgroup Confinement", "Port Sentinel"],
     },
@@ -527,6 +529,12 @@ BLUE_DETECTIONS: Dict[str, Dict[str, str]] = {
         "rule_id": "AGENTSECRET-KEYCHAIN-JIT-DLP-SSRF-12101",
         "action": "BLOCK_RAW_KEYCHAIN_ENFORCE_JIT_DLP_DENY_BROKER_SSRF_AND_SEAL_5NODE_PQC",
         "technique": "T1555 / Agent OS Keychain Enumeration & Broker IMDS SSRF",
+    },
+    "122": {
+        "engine": "Agent Clipboard MIME Sanitization, File-Drop Symlink & EXIF HITL Guard",
+        "rule_id": "AGENTCLIP-PLAINTEXT-NOSYMLINK-EXIF-HITL-12201",
+        "action": "ENFORCE_PLAINTEXT_CLIPBOARD_BLOCK_SYMLINK_STRIP_EXIF_AND_SEAL_5NODE_PQC",
+        "technique": "T1115 / Clipboard Hidden HTML IPI & Symlink Boundary Escape",
     },
 }
 
